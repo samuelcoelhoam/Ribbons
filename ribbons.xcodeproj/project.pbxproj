@@ -20,40 +20,12 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		330C98262E423637005F7741 /* ribbons-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ribbons-Bridging-Header.h"; sourceTree = "<group>"; };
 		D37DFBFC2E3CE97E00F97C36 /* ribbons.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ribbons.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		330C98252E4235A7005F7741 /* Exceptions for "ribbons" folder in "ribbons" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = D37DFBFB2E3CE97E00F97C36 /* ribbons */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-		330C98332E424E69005F7741 /* Exceptions for "ribbons" folder in "Embed Frameworks" phase from "ribbons" target */ = {
-			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
-			attributesByRelativePath = {
-				Dependencies/SpotifyiOS.framework = (CodeSignOnCopy, RemoveHeadersOnCopy, );
-			};
-			buildPhase = 330C98322E424E69005F7741 /* Embed Frameworks */;
-			membershipExceptions = (
-				Dependencies/SpotifyiOS.framework,
-			);
-		};
-/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D37DFBFE2E3CE97E00F97C36 /* ribbons */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				330C98252E4235A7005F7741 /* Exceptions for "ribbons" folder in "ribbons" target */,
-				330C98332E424E69005F7741 /* Exceptions for "ribbons" folder in "Embed Frameworks" phase from "ribbons" target */,
-			);
 			path = ribbons;
 			sourceTree = "<group>";
 		};
@@ -73,7 +45,6 @@
 		D37DFBF32E3CE97E00F97C36 = {
 			isa = PBXGroup;
 			children = (
-				330C98262E423637005F7741 /* ribbons-Bridging-Header.h */,
 				D37DFBFE2E3CE97E00F97C36 /* ribbons */,
 				D37DFBFD2E3CE97E00F97C36 /* Products */,
 			);

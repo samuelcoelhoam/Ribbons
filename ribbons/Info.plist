@@ -5,12 +5,12 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.spotify.iOS-SDK-Quick-Start</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>spotify-ios-quick-start</string>
 			</array>
-			<key>CFBundleURLName</key>
-			<string>com.spotify.iOS-SDK-Quick-Start</string>
 		</dict>
 	</array>
 	<key>LSApplicationQueriesSchemes</key>

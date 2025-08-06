@@ -6,13 +6,53 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXCopyFilesBuildPhase section */
+		330C98322E424E69005F7741 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		D37DFBFC2E3CE97E00F97C36 /* ribbons.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ribbons.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		33F9EACA2E440C5B00015E61 /* Exceptions for "ribbons" folder in "ribbons" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D37DFBFB2E3CE97E00F97C36 /* ribbons */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		33F9EACC2E440E5800015E61 /* Exceptions for "ribbons" folder in "Embed Frameworks" phase from "ribbons" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			attributesByRelativePath = {
+				Dependencies/SpotifyiOS.framework = (CodeSignOnCopy, RemoveHeadersOnCopy, );
+			};
+			buildPhase = 330C98322E424E69005F7741 /* Embed Frameworks */;
+			membershipExceptions = (
+				Dependencies/SpotifyiOS.framework,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D37DFBFE2E3CE97E00F97C36 /* ribbons */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				33F9EACA2E440C5B00015E61 /* Exceptions for "ribbons" folder in "ribbons" target */,
+				33F9EACC2E440E5800015E61 /* Exceptions for "ribbons" folder in "Embed Frameworks" phase from "ribbons" target */,
+			);
 			path = ribbons;
 			sourceTree = "<group>";
 		};
@@ -55,6 +95,7 @@
 				D37DFBF82E3CE97E00F97C36 /* Sources */,
 				D37DFBF92E3CE97E00F97C36 /* Frameworks */,
 				D37DFBFA2E3CE97E00F97C36 /* Resources */,
+				330C98322E424E69005F7741 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -254,8 +295,13 @@
 				DEVELOPMENT_ASSET_PATHS = "\"ribbons/Preview Content\"";
 				DEVELOPMENT_TEAM = 527MA6AD9C;
 				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/ribbons/Dependencies",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
+				INFOPLIST_FILE = ribbons/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -266,6 +312,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "\"-ObjC\"";
 				PRODUCT_BUNDLE_IDENTIFIER = jessicasouza.ribbonss;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -273,6 +320,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "ribbons-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -288,8 +336,13 @@
 				DEVELOPMENT_ASSET_PATHS = "\"ribbons/Preview Content\"";
 				DEVELOPMENT_TEAM = 527MA6AD9C;
 				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/ribbons/Dependencies",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
+				INFOPLIST_FILE = ribbons/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -300,6 +353,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "\"-ObjC\"";
 				PRODUCT_BUNDLE_IDENTIFIER = jessicasouza.ribbonss;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -307,6 +361,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "ribbons-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};

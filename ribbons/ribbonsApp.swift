@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct ribbonsApp: App {
+    
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     var body: some Scene {
         WindowGroup {
-            SpotifyLogViewTest()
+            MusicView()
         }
     }
 }

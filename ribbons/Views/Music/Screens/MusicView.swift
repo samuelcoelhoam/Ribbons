@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MusicView: View {
-    @StateObject private var musicViewModel = MusicViewModel()
+    @ObservedObject var musicViewModel: MusicViewModel
     
     var body: some View {
         VStack (spacing: 16) {
@@ -46,5 +46,5 @@ struct MusicView: View {
 }
 
 #Preview {
-    MusicView()
+    MusicView(musicViewModel: MusicViewModel())
 }

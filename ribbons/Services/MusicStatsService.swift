@@ -18,35 +18,41 @@ class MusicStatsService {
     
     /// Busca os álbuns mais ouvidos do usuário (Top N)
     func fetchMostPlayedAlbums(limit: Int = 10) async throws -> [AlbumPlayCount] {
-
+        
         var request = MusicLibraryRequest<Song>()
-//        request.sort(by: \.playCount, ascending: false)
         request.limit = 200 // pega mais músicas para ter dados suficientes
         
         let response = try await request.response()
         let playedSongs = response.items
-        print(playedSongs)
-//         3. Agrupa músicas por título do álbum
-        var albumPlayDict: [String: Int] = [:]
+        
+        // 1. Agrupa músicas por título do álbum + artista
+        struct AlbumKey: Hashable {
+            let title: String
+            let artist: String
+        }
+        var albumPlayDict: [AlbumKey: Int] = [:]
+        
         for song in playedSongs {
             guard let albumTitle = song.albumTitle else { continue }
+            let artistName = song.artistName // fallback para string vazia
             let plays = song.playCount ?? 0
-            albumPlayDict[albumTitle, default: 0] += plays
+            
+            let key = AlbumKey(title: albumTitle, artist: artistName)
+            albumPlayDict[key, default: 0] += plays
         }
         
-        // 4. Ordena e pega os top N pelo total de plays
-        let sortedAlbumsByTitle = albumPlayDict.sorted { $0.value > $1.value }
-        let topAlbumTitles = Array(sortedAlbumsByTitle.prefix(limit))
+        // 2. Ordena e pega os top N pelo total de plays
+        let sortedAlbums = albumPlayDict.sorted { $0.value > $1.value }
+        let topAlbumEntries = Array(sortedAlbums.prefix(limit))
         
-        // 5. Para cada álbum do Top N, busca os metadados completos via MusicCatalogSearchRequest
-        var allAlbums: [AlbumPlayCount] = []
-        for (title, plays) in topAlbumTitles {
-            if let album = try await searchAlbumByTitle(title, ) {
-                allAlbums.append(AlbumPlayCount(album: album, totalPlays: plays))
+        // 3. Para cada álbum do Top N, busca os metadados completos
+        var topAlbums: [AlbumPlayCount] = []
+        for (albumKey, plays) in topAlbumEntries {
+            if let album = try await searchAlbumByTitle(albumKey.title, artist: albumKey.artist) {
+                topAlbums.append(AlbumPlayCount(album: album, totalPlays: plays))
             }
         }
-        print(topAlbums)
-        print("dsa")
+
         return topAlbums
     }
     

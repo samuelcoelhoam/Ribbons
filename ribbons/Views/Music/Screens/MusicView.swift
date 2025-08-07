@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MusicView: View {
-    @StateObject private var musicViewModel = MusicViewModel()
+    @ObservedObject var musicViewModel: MusicViewModel
     @StateObject private var spotifyManager = SpotifyManager()
     
     var body: some View {
@@ -55,5 +55,5 @@ struct MusicView: View {
 }
 
 #Preview {
-    MusicView()
+    MusicView(musicViewModel: MusicViewModel())
 }

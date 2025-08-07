@@ -46,6 +46,12 @@ class MusicViewModel: ObservableObject {
         @unknown default:
             break
         }
+        
+        if authorizationStatus == .authorized {
+                await MainActor.run {
+                    isMusicAuthorized = true
+                }
+            }
     }
     
     private func updateStatus(_ status: MusicAuthorization.Status) {

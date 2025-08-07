@@ -13,19 +13,23 @@ struct AlbumPlayCount {
     let totalPlays: Int
 }
 
+struct ArtistPlayCount {
+    let artist: Artist
+    let totalPlays: Int
+}
+
 @MainActor
 class MusicStatsService {
     
-    /// Busca os álbuns mais ouvidos do usuário (Top N)
-    func fetchMostPlayedAlbums(limit: Int = 10) async throws -> [AlbumPlayCount] {
+    /// Busca os álbuns mais ouvidos do usuário (Top 3)
+    func fetchMostPlayedAlbums() async throws -> [AlbumPlayCount] {
         
         var request = MusicLibraryRequest<Song>()
-        request.limit = 200 // pega mais músicas para ter dados suficientes
+        request.limit = 200
         
         let response = try await request.response()
         let playedSongs = response.items
         
-        // 1. Agrupa músicas por título do álbum + artista
         struct AlbumKey: Hashable {
             let title: String
             let artist: String
@@ -41,18 +45,22 @@ class MusicStatsService {
             albumPlayDict[key, default: 0] += plays
         }
         
-        // 2. Ordena e pega os top N pelo total de plays
         let sortedAlbums = albumPlayDict.sorted { $0.value > $1.value }
-        let topAlbumEntries = Array(sortedAlbums.prefix(limit))
+        let allAlbumEntries = Array(sortedAlbums.prefix(10))
         
-        // 3. Para cada álbum do Top N, busca os metadados completos
-        var topAlbums: [AlbumPlayCount] = []
-        for (albumKey, plays) in topAlbumEntries {
+        var allAlbums: [AlbumPlayCount] = []
+        for (albumKey, plays) in allAlbumEntries {
             if let album = try await searchAlbumByTitle(albumKey.title, artist: albumKey.artist) {
-                topAlbums.append(AlbumPlayCount(album: album, totalPlays: plays))
+                allAlbums.append(AlbumPlayCount(album: album, totalPlays: plays))
             }
         }
-
+        
+        let topAlbums = Array(
+            allAlbums
+                .sorted(by: { $0.totalPlays > $1.totalPlays })
+                .prefix(3)
+        )
+        
         return topAlbums
     }
     
@@ -69,6 +77,51 @@ class MusicStatsService {
         return response.albums.first {
             $0.title.compare(title, options: .caseInsensitive) == .orderedSame &&
             $0.artistName.compare(artist, options: .caseInsensitive) == .orderedSame
+        }
+    }
+    
+    /// Busca os artistas mais ouvidos do usuário (Top 3)
+    func fetchMostPlayedArtists() async throws -> [ArtistPlayCount] {
+        var request = MusicLibraryRequest<Song>()
+        request.limit = 200
+        
+        let response = try await request.response()
+        let playedSongs = response.items
+        
+        // Soma o total de execuções por artista
+        var artistPlayDict: [String: Int] = [:]
+        
+        for song in playedSongs {
+            let artistName = song.artistName
+            let plays = song.playCount ?? 0
+            artistPlayDict[artistName, default: 0] += plays
+        }
+        
+        // Ordena por mais tocados e pega os 3 principais
+        let sortedArtists = artistPlayDict.sorted { $0.value > $1.value }
+        let topEntries = Array(sortedArtists.prefix(3))
+        
+        // Busca os dados reais dos artistas no catálogo da Apple Music
+        var topArtists: [ArtistPlayCount] = []
+        
+        for (artistName, plays) in topEntries {
+            if let artist = try await searchArtistByName(artistName) {
+                topArtists.append(ArtistPlayCount(artist: artist, totalPlays: plays))
+            }
+        }
+        
+        return topArtists
+    }
+    
+    /// Faz uma busca no catálogo da Apple Music pelo nome do artista
+    private func searchArtistByName(_ name: String) async throws -> Artist? {
+        var searchRequest = MusicCatalogSearchRequest(term: name, types: [Artist.self])
+        searchRequest.limit = 5
+
+        let response = try await searchRequest.response()
+        
+        return response.artists.first {
+            $0.name.range(of: name, options: .caseInsensitive) != nil
         }
     }
 }

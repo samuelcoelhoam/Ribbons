@@ -11,7 +11,14 @@ struct ExploreView: View {
     var body: some View {
         VStack {
             Text("Hello, World!")
+            Text("Top álbuns")
+                .padding(.top)
+
             TopAlbums()
+            
+            Text("Top artistas")
+
+            TopArtists()
         }
     }
 }

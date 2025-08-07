@@ -15,8 +15,8 @@ struct TopAlbums: View {
     var body: some View {
         List(viewModel.topAlbums, id: \.album.id) { item in
             HStack(spacing: 12) {
-                AsyncImage(url: item.album.artwork?.url(width: 80, height: 80)) { image in
-                    image.resizable().aspectRatio(contentMode: .fit)
+                AsyncImage(url: item.album.artwork?.url(width: 200, height: 200)) { image in
+                    image.resizable().aspectRatio(contentMode: .fill)
                 } placeholder: {
                     Color.gray
                 }

@@ -33,7 +33,7 @@ struct MusicView: View {
                 VStack {
                     Button {
                         Task {
-                            await musicViewModel.requestMusicAuthorization()
+                            await musicViewModel.requestAppleMusicAuthorization()
                         }
                     } label: {
                         Rectangle()

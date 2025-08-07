@@ -13,25 +13,25 @@ class MusicViewModel: ObservableObject {
     @Published var isMusicAuthorized: Bool = false
     @Published var statusMessage: String = "Aguardando autorização"
     
-    private var authorizationStatus: MusicAuthorization.Status = .notDetermined
+    private var appleMusicAuthorizationStatus: MusicAuthorization.Status = .notDetermined
     
     init() {
-        checkAuthorizationStatus()
+        checkAppleMusicAuthorizationStatus()
     }
     
-    func checkAuthorizationStatus() {
-        authorizationStatus =  MusicAuthorization.currentStatus
-        isMusicAuthorized = (authorizationStatus == .authorized)
+    func checkAppleMusicAuthorizationStatus() {
+        appleMusicAuthorizationStatus =  MusicAuthorization.currentStatus
+        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized)
         statusMessage = isMusicAuthorized ? "Acesso autorizado" : "Aguardando autorização"
     }
     
-    func requestMusicAuthorization() async {
-        authorizationStatus = MusicAuthorization.currentStatus
+    func requestAppleMusicAuthorization() async {
+        appleMusicAuthorizationStatus = MusicAuthorization.currentStatus
         
-        switch authorizationStatus {
+        switch appleMusicAuthorizationStatus {
         case .notDetermined:
             let newStatus = await MusicAuthorization.request()
-            authorizationStatus = newStatus
+            appleMusicAuthorizationStatus = newStatus
             updateStatus(newStatus)
             
         case .denied:
@@ -47,7 +47,7 @@ class MusicViewModel: ObservableObject {
             break
         }
         
-        if authorizationStatus == .authorized {
+        if appleMusicAuthorizationStatus == .authorized {
                 await MainActor.run {
                     isMusicAuthorized = true
                 }

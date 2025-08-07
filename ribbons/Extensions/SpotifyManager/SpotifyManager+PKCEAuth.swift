@@ -69,6 +69,8 @@ extension SpotifyManager {
         if let url = components.url {
             UIApplication.shared.open(url)
         }
+        
+        UserDefaults.standard.set(MusicService.spotify.rawValue, forKey: userDefaultsKey)
     }
 
     func getWebToken(code: String) {

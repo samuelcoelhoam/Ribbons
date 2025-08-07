@@ -77,5 +77,11 @@ final class SpotifyManager: NSObject, ObservableObject, SPTAppRemoteDelegate {
             appRemote.disconnect()
         }
     }
+    
+    func requestAuthorization() {
+        if !appRemote.isConnected {
+            authorize()
+        }
+    }
 
 }

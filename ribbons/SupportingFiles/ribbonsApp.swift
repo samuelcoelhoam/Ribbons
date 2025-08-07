@@ -6,6 +6,7 @@
 //
 import Foundation
 import SwiftUI
+import MusicKit
 
 @main
 struct ribbonsApp: App {
@@ -14,7 +15,7 @@ struct ribbonsApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MusicView()
+            RootView()
         }
     }
 }

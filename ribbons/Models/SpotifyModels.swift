@@ -59,7 +59,7 @@ struct PlayedItem: Codable {
 }
 
 struct Track: Codable {
-    let album: Album
+    let album: SpotifyAlbum
     let artists: [Artist]
     let availableMarkets: [String]
     let discNumber: Int
@@ -99,7 +99,7 @@ struct Track: Codable {
     }
 }
 
-struct Album: Codable {
+struct SpotifyAlbum: Codable {
     let albumType: String
     let totalTracks: Int
     let availableMarkets: [String]

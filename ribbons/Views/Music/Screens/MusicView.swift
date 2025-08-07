@@ -8,8 +8,7 @@
 import SwiftUI
 
 struct MusicView: View {
-    @StateObject private var musicViewModel = MusicViewModel()
-    @StateObject private var spotifyViewModel = SpotifyAuthViewModel()
+    @ObservedObject var musicViewModel: MusicViewModel
     
     var body: some View {
         VStack (spacing: 16) {
@@ -19,15 +18,12 @@ struct MusicView: View {
             Text("Texto breve de como funciona, texto breve de como funciona, texto breve de como funciona")
                 .font(.headline)
             
-            Button("Carregar músicas") {
-                spotifyViewModel.loadTopArtists()
-            }
-
-            
             HStack (spacing: 32) {
                 VStack {
                     Button {
-                        spotifyViewModel.loginWithSpotify()
+                        UserDefaults.standard.set(MusicService.spotify.rawValue, forKey: userDefaultsKey)
+                        
+                        musicViewModel.loginWithSpotify()
                     } label: {
                         Rectangle()
                             .fill(.gray)
@@ -37,6 +33,8 @@ struct MusicView: View {
                 }
                 VStack {
                     Button {
+                        UserDefaults.standard.set(MusicService.apple.rawValue, forKey: userDefaultsKey)
+                        
                         Task {
                             await musicViewModel.requestMusicAuthorization()
                         }
@@ -49,18 +47,14 @@ struct MusicView: View {
                 }
             }
             
+            
+            
             Text(musicViewModel.statusMessage)
         }
-        .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
-            if let url = notification.object as? URL {
-                spotifyViewModel.handleCallbackURL(url)
-            }
-        }
-
         .padding()
     }
 }
 
 #Preview {
-    MusicView()
+    MusicView(musicViewModel: MusicViewModel())
 }

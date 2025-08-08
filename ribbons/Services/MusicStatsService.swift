@@ -37,10 +37,13 @@ class MusicStatsService {
         var albumPlayDict: [AlbumKey: Int] = [:]
         
         for song in playedSongs {
-            guard let albumTitle = song.albumTitle else { continue }
-            let artistName = song.artistName // fallback para string vazia
-            let plays = song.playCount ?? 0
+            guard
+                let albumTitle = song.albumTitle,
+                let plays = song.playCount,
+                plays > 0
+            else { continue }
             
+            let artistName = song.artistName
             let key = AlbumKey(title: albumTitle, artist: artistName)
             albumPlayDict[key, default: 0] += plays
         }
@@ -92,8 +95,8 @@ class MusicStatsService {
         var artistPlayDict: [String: Int] = [:]
         
         for song in playedSongs {
+            guard let plays = song.playCount, plays > 0 else { continue }
             let artistName = song.artistName
-            let plays = song.playCount ?? 0
             artistPlayDict[artistName, default: 0] += plays
         }
         
@@ -117,7 +120,7 @@ class MusicStatsService {
     private func searchArtistByName(_ name: String) async throws -> Artist? {
         var searchRequest = MusicCatalogSearchRequest(term: name, types: [Artist.self])
         searchRequest.limit = 5
-
+        
         let response = try await searchRequest.response()
         
         return response.artists.first {

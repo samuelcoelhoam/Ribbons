@@ -9,7 +9,6 @@ import SwiftUI
 
 struct MusicView: View {
     @ObservedObject var musicViewModel: MusicViewModel
-    @StateObject private var spotifyManager = SpotifyManager()
     
     var body: some View {
         VStack (spacing: 16) {
@@ -22,7 +21,7 @@ struct MusicView: View {
             HStack (spacing: 32) {
                 VStack {
                     Button {
-                        spotifyManager.requestAuthorization()
+                        musicViewModel.loginWithSpotify()
                     } label: {
                         Rectangle()
                             .fill(.gray)
@@ -32,6 +31,7 @@ struct MusicView: View {
                 }
                 VStack {
                     Button {
+                        
                         Task {
                             await musicViewModel.requestAppleMusicAuthorization()
                         }
@@ -43,13 +43,9 @@ struct MusicView: View {
                     Text("Apple Music")
                 }
             }
-            
+
             Text(musicViewModel.statusMessage)
         }
-        .onOpenURL { url in
-            spotifyManager.setAccessToken(from: url)
-        }
-        .environmentObject(spotifyManager)
         .padding()
     }
 }

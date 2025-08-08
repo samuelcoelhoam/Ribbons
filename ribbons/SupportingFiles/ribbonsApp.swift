@@ -11,6 +11,9 @@ import MusicKit
 @main
 struct ribbonsApp: App {
     
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @StateObject private var musicViewModel = MusicViewModel()
+
     var body: some Scene {
         WindowGroup {
             RootView()

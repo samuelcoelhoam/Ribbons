@@ -8,21 +8,11 @@
 
 import MusicKit
 
-struct AlbumPlayCount {
-    let album: Album
-    let totalPlays: Int
-}
-
-struct ArtistPlayCount {
-    let artist: Artist
-    let totalPlays: Int
-}
-
 @MainActor
 class MusicStatsService {
     
     /// Busca os álbuns mais ouvidos do usuário (Top 3)
-    func fetchMostPlayedAlbums() async throws -> [AlbumPlayCount] {
+    func fetchMostPlayedAlbums() async throws -> [AlbumData] {
         
         var request = MusicLibraryRequest<Song>()
         request.limit = 200
@@ -51,10 +41,10 @@ class MusicStatsService {
         let sortedAlbums = albumPlayDict.sorted { $0.value > $1.value }
         let allAlbumEntries = Array(sortedAlbums.prefix(10))
         
-        var allAlbums: [AlbumPlayCount] = []
+        var allAlbums: [AlbumData] = []
         for (albumKey, plays) in allAlbumEntries {
             if let album = try await searchAlbumByTitle(albumKey.title, artist: albumKey.artist) {
-                allAlbums.append(AlbumPlayCount(album: album, totalPlays: plays))
+                allAlbums.append(AlbumData(id: UUID().uuidString, name: album.title, artist: album.artistName, imageUrl: album.artwork?.url(width: 300, height: 300)?.absoluteString, totalPlays: plays))
             }
         }
         
@@ -84,7 +74,7 @@ class MusicStatsService {
     }
     
     /// Busca os artistas mais ouvidos do usuário (Top 3)
-    func fetchMostPlayedArtists() async throws -> [ArtistPlayCount] {
+    func fetchMostPlayedArtists() async throws -> [ArtistData] {
         var request = MusicLibraryRequest<Song>()
         request.limit = 200
         
@@ -105,11 +95,12 @@ class MusicStatsService {
         let topEntries = Array(sortedArtists.prefix(3))
         
         // Busca os dados reais dos artistas no catálogo da Apple Music
-        var topArtists: [ArtistPlayCount] = []
+        var topArtists: [ArtistData] = []
         
         for (artistName, plays) in topEntries {
             if let artist = try await searchArtistByName(artistName) {
-                topArtists.append(ArtistPlayCount(artist: artist, totalPlays: plays))
+                topArtists.append(ArtistData(id: UUID().uuidString, name: artistName, imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString, totalPlays: plays))
+                
             }
         }
         

@@ -15,7 +15,7 @@ struct TopArtistResponse: Codable {
     let offset: Int
     let previous: String?
     let total: Int
-    let items: [Artist]
+    let items: [SpotifyArtist]
 }
 
 struct ArtistInfo: Identifiable {
@@ -60,7 +60,7 @@ struct PlayedItem: Codable {
 
 struct Track: Codable {
     let album: SpotifyAlbum
-    let artists: [Artist]
+    let artists: [SpotifyArtist]
     let availableMarkets: [String]
     let discNumber: Int
     let durationMs: Int
@@ -113,7 +113,7 @@ struct SpotifyAlbum: Codable {
     let restrictions: Restrictions?
     let type: String
     let uri: String
-    let artists: [Artist]
+    let artists: [SpotifyArtist]
 
     enum CodingKeys: String, CodingKey {
         case albumType = "album_type"
@@ -127,7 +127,7 @@ struct SpotifyAlbum: Codable {
     }
 }
 
-struct Artist: Codable {
+struct SpotifyArtist: Codable {
     let externalUrls: ExternalUrls
     let followers: Followers
     let genres: [String]

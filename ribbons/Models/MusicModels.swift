@@ -14,3 +14,10 @@ enum MusicService: String {
 
 let userDefaultsKey = "selectedMusicService"
 
+struct ArtistData {
+    let id: String
+    let name: String
+    let imageUrl: String?
+    let totalPlays: Int
+}
+

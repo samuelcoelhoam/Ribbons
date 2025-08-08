@@ -12,9 +12,9 @@ struct TopArtists: View {
     @StateObject private var viewModel = ExploreViewModel()
     
     var body: some View {
-        List(viewModel.topArtists, id: \.artist.id) { item in
+        List(viewModel.topArtists, id: \.id) { item in
             HStack(spacing: 12) {
-                AsyncImage(url: item.artist.artwork?.url(width: 200, height: 200)) { image in
+                AsyncImage(url: URL(string: item.imageUrl ?? "0000")) { image in
                     image.resizable().aspectRatio(contentMode: .fill)
                 } placeholder: {
                     Color.gray
@@ -24,9 +24,9 @@ struct TopArtists: View {
                 .cornerRadius(8)
                 
                 VStack(alignment: .leading) {
-                    Text(item.artist.name)
+                    Text(item.name)
                         .font(.headline)
-                    Text(item.artist.name)
+                    Text(item.name)
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
@@ -38,7 +38,7 @@ struct TopArtists: View {
             }
         }
         .task {
-            await viewModel.loadTopArtists()
+            await viewModel.loadTopArtist()
         }
     }
 }

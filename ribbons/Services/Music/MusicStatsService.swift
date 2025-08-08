@@ -81,7 +81,7 @@ class MusicStatsService {
     }
     
     /// Busca os artistas mais ouvidos do usuário (Top 3)
-    func fetchMostPlayedArtists() async throws -> [ArtistPlayCount] {
+    func fetchMostPlayedArtists() async throws -> [ArtistData] {
         var request = MusicLibraryRequest<Song>()
         request.limit = 200
         
@@ -102,11 +102,12 @@ class MusicStatsService {
         let topEntries = Array(sortedArtists.prefix(3))
         
         // Busca os dados reais dos artistas no catálogo da Apple Music
-        var topArtists: [ArtistPlayCount] = []
+        var topArtists: [ArtistData] = []
         
         for (artistName, plays) in topEntries {
             if let artist = try await searchArtistByName(artistName) {
-                topArtists.append(ArtistPlayCount(artist: artist, totalPlays: plays))
+                topArtists.append(ArtistData(id: UUID().uuidString, name: artistName, imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString, totalPlays: plays))
+                
             }
         }
         

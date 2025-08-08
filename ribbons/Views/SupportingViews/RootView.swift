@@ -9,7 +9,6 @@ import SwiftUI
 
 struct RootView: View {
     @StateObject private var musicViewModel = MusicViewModel()
-    @State private var isMusicStreamingAuthorized: Bool = false
 
     var body: some View {
         Group {
@@ -20,5 +19,10 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut, value: musicViewModel.isMusicAuthorized)
+        .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
+            if let url = notification.object as? URL {
+                musicViewModel.handleCallbackURL(url)
+            }
+        }
     }
 }

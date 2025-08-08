@@ -11,10 +11,14 @@ import MusicKit
 @MainActor
 class ExploreViewModel: ObservableObject {
     @Published var topAlbums: [AlbumPlayCount] = []
-    @Published var topArtists: [ArtistPlayCount] = []
+    @Published var topArtists: [ArtistData] = []
+    @Published var tracks: [String] = []
+    @Published var isLoading = false
+    @Published var errorMessage: String?
     private let statsService = MusicStatsService()
+    private let spotifyService = SpotifyManager.shared
     
-    func loadTopAlbums() async {
+    func loadTopAlbumsFromAppleMusic() async {
         do {
             topAlbums = try await statsService.fetchMostPlayedAlbums()
         } catch {
@@ -22,11 +26,65 @@ class ExploreViewModel: ObservableObject {
         }
     }
     
-    func loadTopArtists() async {
+    func loadTopArtistsFromAppleMusic() async {
         do {
             topArtists = try await statsService.fetchMostPlayedArtists()
         } catch {
             print("Erro ao buscar artistas mais ouvidos: \(error)")
+        }
+    }
+    
+    func loadRecentlyPlayedFromSpotify() {
+        isLoading = true
+        errorMessage = nil
+
+        Task {
+            do {
+                let trackNames = try await spotifyService.fetchLatestTracks()
+                self.tracks = trackNames
+            } catch {
+                self.errorMessage = "Erro ao buscar músicas: \(error.localizedDescription)"
+            }
+
+            isLoading = false
+        }
+    }
+    
+    func loadTopArtistsFromSpotify() {
+        isLoading = true
+        errorMessage = nil
+        
+        spotifyService.getRefreshToken()
+
+        Task {
+            do {
+                let topArtists = try await spotifyService.fetchTopArtists()
+                self.topArtists = topArtists
+            } catch {
+                self.errorMessage = "Erro ao buscar artistas: \(error.localizedDescription)"
+            }
+
+            self.isLoading = false
+        }
+    }
+    
+    func loadTopArtist() async {
+        
+        print("função do load artists foi chamada")
+        
+        guard let streamingService = UserDefaults.standard.string(forKey: userDefaultsKey) else {
+            print("Nenhum serviço de streaming selecionado.")
+            return
+        }
+        
+        if streamingService == MusicService.spotify.rawValue {
+            print("Serviço: \(MusicService.spotify.rawValue)")
+            loadTopArtistsFromSpotify()
+        }
+        
+        if streamingService == MusicService.apple.rawValue {
+            print("Serviço: \(MusicService.apple.rawValue)")
+            await loadTopArtistsFromAppleMusic()
         }
     }
 }

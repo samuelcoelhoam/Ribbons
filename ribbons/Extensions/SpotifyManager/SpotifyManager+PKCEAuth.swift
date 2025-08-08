@@ -14,7 +14,7 @@ extension SpotifyManager {
         let possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
         let possibleChars = Array(possible)
         var randomString = ""
-
+        
         for _ in 0..<length {
             let randomByte = UInt8.random(in: 0..<UInt8.max)
             let index = Int(randomByte) % possibleChars.count
@@ -22,7 +22,7 @@ extension SpotifyManager {
         }
         
         print(randomString)
-
+        
         return randomString
     }
     
@@ -38,7 +38,7 @@ extension SpotifyManager {
             .replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "=", with: "")
-
+        
         return base64
     }
     
@@ -48,14 +48,14 @@ extension SpotifyManager {
         
         return codeChallenge
     }
-
+    
     func startSpotifyAuthentication(codeVerifier: String, codeChallenge: String) {
         let clientId = APIConstants.clientID
         let redirectUri = spotifyRedirectURL
         let scope = APIConstants.scopes
-
+        
         UserDefaults.standard.set(codeVerifier, forKey: "code_verifier")
-
+        
         var components = URLComponents(string: "https://accounts.spotify.com/authorize")!
         components.queryItems = [
             URLQueryItem(name: "response_type", value: "code"),
@@ -65,20 +65,20 @@ extension SpotifyManager {
             URLQueryItem(name: "code_challenge", value: codeChallenge),
             URLQueryItem(name: "redirect_uri", value: redirectUri.absoluteString)
         ]
-
+        
         if let url = components.url {
             UIApplication.shared.open(url)
         }
         
         UserDefaults.standard.set(MusicService.spotify.rawValue, forKey: userDefaultsKey)
     }
-
+    
     func getWebToken(code: String) {
         guard let codeVerifier = UserDefaults.standard.string(forKey: "code_verifier") else {
             print("Code verifier not found")
             return
         }
-
+        
         let url = URL(string: "https://accounts.spotify.com/api/token")!
         
         var request = URLRequest(url: url)
@@ -106,12 +106,18 @@ extension SpotifyManager {
                 print("No data received")
                 return
             }
-
+            
             do {
                 if let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
                    let accessToken = json["access_token"] as? String {
                     UserDefaults.standard.set(accessToken, forKey: "access_token")
                     print("Access token saved: \(accessToken)")
+                    
+                    if let refreshToken = json["refresh_token"] as? String {
+                        UserDefaults.standard.set(refreshToken, forKey: "refresh_token")
+                        print("Refresh token saved: \(refreshToken)")
+                    }
+                    
                 } else {
                     print("Invalid response: \(String(data: data, encoding: .utf8) ?? "")")
                 }
@@ -120,6 +126,59 @@ extension SpotifyManager {
             }
         }
         
+        task.resume()
+        UserDefaults.standard.set(true, forKey: "isAuthenticated")
+    }
+    
+    
+    func getRefreshToken() {
+        guard let refreshToken = UserDefaults.standard.string(forKey: "refresh_token") else {
+            print("No refresh token found.")
+            return
+        }
+
+        let url = URL(string: "https://accounts.spotify.com/api/token")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        
+        let clientId = APIConstants.clientID
+
+        let bodyParams = [
+            "grant_type": "refresh_token",
+            "refresh_token": refreshToken,
+            "client_id": clientId
+        ]
+
+        let bodyString = bodyParams
+            .map { "\($0.key)=\($0.value)" }
+            .joined(separator: "&")
+        
+        request.httpBody = bodyString.data(using: .utf8)
+        request.addValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+
+        let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            guard let data = data, error == nil else {
+                print("Network error:", error ?? "Unknown error")
+                return
+            }
+
+            do {
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    if let accessToken = json["access_token"] as? String {
+                        UserDefaults.standard.set(accessToken, forKey: "access_token")
+                        print("Access token updated.")
+                    }
+
+                    if let newRefreshToken = json["refresh_token"] as? String {
+                        UserDefaults.standard.set(newRefreshToken, forKey: "refresh_token")
+                        print("Refresh token updated.")
+                    }
+                }
+            } catch {
+                print("JSON decode error:", error)
+            }
+        }
+
         task.resume()
     }
 }

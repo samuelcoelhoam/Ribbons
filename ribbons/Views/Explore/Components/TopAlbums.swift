@@ -37,9 +37,10 @@ struct TopAlbums: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
+
         }
         .task {
-            await viewModel.loadTopAlbums()
+            await viewModel.loadTopAlbumsFromAppleMusic()
         }
     }
 }

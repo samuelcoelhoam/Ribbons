@@ -98,7 +98,7 @@ extension SpotifyManager {
         return request
     }
     
-    func fetchTopArtists() async throws -> [ArtistInfo] {
+    func fetchTopArtists() async throws -> [ArtistData] {
         guard let urlRequest = createURLRequestTopArtists() else {throw NetworkErrors.invalidURL}
         print("a url do request: \(urlRequest)")
         
@@ -108,6 +108,10 @@ extension SpotifyManager {
             print("Status code: \(httpResponse.statusCode)")
             if httpResponse.statusCode != 200 {
                 print("Resposta: \(String(data: data, encoding: .utf8) ?? "No body")")
+                
+                if httpResponse.statusCode == 401 {
+                    getRefreshToken()
+                }
             }
         }
         
@@ -115,10 +119,11 @@ extension SpotifyManager {
         let results = try decoder.decode(TopArtistResponse.self, from: data)
         
         let simplifiedArtists = results.items.map { artist in
-            ArtistInfo(
+            ArtistData(
                 id: artist.id,
                 name: artist.name,
-                imageUrl: artist.images.first?.url
+                imageUrl: artist.images.first?.url,
+                totalPlays: artist.popularity
             )
         }
         

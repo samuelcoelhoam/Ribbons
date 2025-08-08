@@ -21,8 +21,6 @@ struct MusicView: View {
             HStack (spacing: 32) {
                 VStack {
                     Button {
-                        UserDefaults.standard.set(MusicService.spotify.rawValue, forKey: userDefaultsKey)
-                        
                         musicViewModel.loginWithSpotify()
                     } label: {
                         Rectangle()
@@ -33,7 +31,6 @@ struct MusicView: View {
                 }
                 VStack {
                     Button {
-                        UserDefaults.standard.set(MusicService.apple.rawValue, forKey: userDefaultsKey)
                         
                         Task {
                             await musicViewModel.requestMusicAuthorization()
@@ -46,9 +43,7 @@ struct MusicView: View {
                     Text("Apple Music")
                 }
             }
-            
-            
-            
+
             Text(musicViewModel.statusMessage)
         }
         .padding()

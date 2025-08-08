@@ -10,18 +10,18 @@ import UIKit
 
 @MainActor
 class MusicViewModel: ObservableObject {
-    private let spotify = SpotifyManager()
+    private let spotify = SpotifyManager.shared
     @Published var isMusicAuthorized: Bool = false
     @Published var statusMessage: String = "Aguardando autorização"
-    @Published var tracks: [String] = []
-    @Published var artists: [ArtistInfo] = []
-    @Published var isLoading = false
-    @Published var errorMessage: String?
     
     private var authorizationStatus: MusicAuthorization.Status = .notDetermined
     
     init() {
         checkAuthorizationStatus()
+        
+        if UserDefaults.standard.bool(forKey: "loggedIn") {
+            isMusicAuthorized = true
+        }
     }
     
     func checkAuthorizationStatus() {
@@ -55,6 +55,8 @@ class MusicViewModel: ObservableObject {
         if authorizationStatus == .authorized {
                 await MainActor.run {
                     isMusicAuthorized = true
+                    UserDefaults.standard.set(true, forKey: "loggedIn")
+                    UserDefaults.standard.set(MusicService.apple.rawValue, forKey: userDefaultsKey)
                 }
             }
     }
@@ -85,37 +87,7 @@ class MusicViewModel: ObservableObject {
         }
         
         spotify.getWebToken(code: code)
-    }
-    
-    func loadRecentlyPlayed() {
-        isLoading = true
-        errorMessage = nil
-
-        Task {
-            do {
-                let trackNames = try await spotify.fetchLatestTracks()
-                self.tracks = trackNames
-            } catch {
-                self.errorMessage = "Erro ao buscar músicas: \(error.localizedDescription)"
-            }
-
-            isLoading = false
-        }
-    }
-    
-    func loadTopArtists() {
-        isLoading = true
-        errorMessage = nil
-
-        Task {
-            do {
-                let topArtists = try await spotify.fetchTopArtists()
-                self.artists = topArtists
-            } catch {
-                self.errorMessage = "Erro ao buscar artistas: \(error.localizedDescription)"
-            }
-
-            isLoading = false
-        }
+        
+        UserDefaults.standard.set(true, forKey: "loggedIn")
     }
 }

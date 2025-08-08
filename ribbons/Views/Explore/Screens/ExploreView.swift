@@ -16,6 +16,11 @@ struct ExploreView: View {
             Text("Top artistas")
                 .padding(.top, 40)
             TopArtists()
+                .padding(.top, 40)
+            
+            Text("Top albums")
+                .padding(.top, 40)
+            TopAlbums()
         }
     }
 }

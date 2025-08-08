@@ -21,3 +21,12 @@ struct ArtistData {
     let totalPlays: Int
 }
 
+
+struct AlbumData {
+    let id: String
+    let name: String
+    let artist: String?
+    let imageUrl: String?
+    let totalPlays: Int
+}
+

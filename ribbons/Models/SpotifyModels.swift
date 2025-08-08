@@ -7,6 +7,25 @@
 
 import Foundation
 
+struct SavedAlbumResponse: Codable {
+    let href: String
+    let items: [SavedAlbumItem]
+    let limit: Int
+    let next: String?
+    let offset: Int
+    let previous: String?
+    let total: Int
+}
+
+struct SavedAlbumItem: Codable {
+    let addedAt: String?
+    let album: SpotifyAlbum
+
+    enum CodingKeys: String, CodingKey {
+        case addedAt = "added_at"
+        case album
+    }
+}
 
 struct TopArtistResponse: Codable {
     let href: String
@@ -16,12 +35,6 @@ struct TopArtistResponse: Codable {
     let previous: String?
     let total: Int
     let items: [SpotifyArtist]
-}
-
-struct ArtistInfo: Identifiable {
-    let id: String
-    let name: String
-    let imageUrl: String?
 }
 
 struct SpotifyTokenResponse: Codable {
@@ -47,8 +60,8 @@ struct Cursors: Codable {
 }
 
 struct PlayedItem: Codable {
-    let track: Track
-    let playedAt: String
+    let track: Track?
+    let playedAt: String?
     let context: PlaybackContext?
 
     enum CodingKeys: String, CodingKey {
@@ -59,26 +72,26 @@ struct PlayedItem: Codable {
 }
 
 struct Track: Codable {
-    let album: SpotifyAlbum
-    let artists: [SpotifyArtist]
-    let availableMarkets: [String]
-    let discNumber: Int
-    let durationMs: Int
-    let explicit: Bool
-    let externalIDs: ExternalIDs
-    let externalURLs: [String: String]
-    let href: String
-    let id: String
+    let album: SpotifyAlbum?
+    let artists: [SpotifyArtist]?
+    let availableMarkets: [String]?
+    let discNumber: Int?
+    let durationMs: Int?
+    let explicit: Bool?
+    let externalIDs: ExternalIDs?
+    let externalURLs: [String: String]?
+    let href: String?
+    let id: String?
     let isPlayable: Bool?
     let linkedFrom: [String: String]?
     let restrictions: Restrictions?
-    let name: String
-    let popularity: Int
+    let name: String?
+    let popularity: Int?
     let previewURL: String?
-    let trackNumber: Int
-    let type: String
-    let uri: String
-    let isLocal: Bool
+    let trackNumber: Int?
+    let type: String?
+    let uri: String?
+    let isLocal: Bool?
 
     enum CodingKeys: String, CodingKey {
         case album, artists
@@ -99,21 +112,49 @@ struct Track: Codable {
     }
 }
 
+struct Tracks: Codable {
+    let href: String?
+    let limit: Int?
+    let next: String?
+    let offset: Int?
+    let previous: String?
+    let total: Int?
+    let items: [Track]?
+}
+
+struct Copyright: Codable {
+    let text: String?
+    let type: String?
+}
+
+struct ExternalIds: Codable {
+    let isrc: String?
+    let ean: String?
+    let upc: String?
+}
+
 struct SpotifyAlbum: Codable {
-    let albumType: String
-    let totalTracks: Int
-    let availableMarkets: [String]
-    let externalURLs: [String: String]
-    let href: String
-    let id: String
-    let images: [SpotifyImage]
-    let name: String
-    let releaseDate: String
-    let releaseDatePrecision: String
+    let albumType: String?
+    let totalTracks: Int?
+    let availableMarkets: [String]?
+    let externalURLs: [String: String]?
+    let href: String?
+    let id: String?
+    let images: [SpotifyImage]?
+    let name: String?
+    let releaseDate: String?
+    let releaseDatePrecision: String?
     let restrictions: Restrictions?
-    let type: String
-    let uri: String
-    let artists: [SpotifyArtist]
+    let type: String?
+    let uri: String?
+    let artists: [SpotifyArtist]?
+    let tracks: Tracks?
+    let copyrights: [Copyright]?
+    let externalIds: ExternalIds?
+    let genres: [String]?
+    let label: String?
+    let popularity: Int?
+    let isPlayable: Bool?
 
     enum CodingKeys: String, CodingKey {
         case albumType = "album_type"
@@ -123,21 +164,25 @@ struct SpotifyAlbum: Codable {
         case href, id, images, name
         case releaseDate = "release_date"
         case releaseDatePrecision = "release_date_precision"
-        case restrictions, type, uri, artists
+        case restrictions, type, uri, artists, tracks, copyrights
+        case externalIds = "external_ids"
+        case isPlayable = "is_playable"
+        case genres, label, popularity
     }
 }
 
+
 struct SpotifyArtist: Codable {
-    let externalUrls: ExternalUrls
-    let followers: Followers
-    let genres: [String]
-    let href: String
-    let id: String
-    let images: [SpotifyImage]
-    let name: String
-    let popularity: Int
-    let type: String
-    let uri: String
+    let externalUrls: ExternalUrls?
+    let href: String?
+    let followers: Followers?
+    let genres: [String]?
+    let id: String?
+    let images: [SpotifyImage]?
+    let name: String?
+    let popularity: Int?
+    let type: String?
+    let uri: String?
 
     enum CodingKeys: String, CodingKey {
         case externalUrls = "external_urls"
@@ -154,16 +199,16 @@ struct SpotifyArtist: Codable {
 }
 
 struct ExternalUrls: Codable {
-    let spotify: String
+    let spotify: String?
 }
 
 struct Followers: Codable {
     let href: String?
-    let total: Int
+    let total: Int?
 }
 
 struct SpotifyImage: Codable {
-    let url: String
+    let url: String?
     let height: Int?
     let width: Int?
 }
@@ -175,14 +220,14 @@ struct ExternalIDs: Codable {
 }
 
 struct Restrictions: Codable {
-    let reason: String
+    let reason: String?
 }
 
 struct PlaybackContext: Codable {
-    let type: String
-    let href: String
-    let externalURLs: [String: String]
-    let uri: String
+    let type: String?
+    let href: String?
+    let externalURLs: [String: String]?
+    let uri: String?
 
     enum CodingKeys: String, CodingKey {
         case type, href

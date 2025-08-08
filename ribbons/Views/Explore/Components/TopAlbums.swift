@@ -13,9 +13,9 @@ struct TopAlbums: View {
     @StateObject private var viewModel = ExploreViewModel()
     
     var body: some View {
-        List(viewModel.topAlbums, id: \.album.id) { item in
+        List(viewModel.topAlbums, id: \.id) { item in
             HStack(spacing: 12) {
-                AsyncImage(url: item.album.artwork?.url(width: 200, height: 200)) { image in
+                AsyncImage(url: URL(string: item.imageUrl ?? "0000")) { image in
                     image.resizable().aspectRatio(contentMode: .fill)
                 } placeholder: {
                     Color.gray
@@ -25,9 +25,9 @@ struct TopAlbums: View {
                 .cornerRadius(8)
                 
                 VStack(alignment: .leading) {
-                    Text(item.album.title)
+                    Text(item.name)
                         .font(.headline)
-                    Text(item.album.artistName)
+                    Text(item.artist ?? "Unknown")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
@@ -40,7 +40,7 @@ struct TopAlbums: View {
 
         }
         .task {
-            await viewModel.loadTopAlbumsFromAppleMusic()
+            await viewModel.loadTopAlbums()
         }
     }
 }

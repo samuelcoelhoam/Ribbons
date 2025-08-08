@@ -13,7 +13,7 @@ enum APIConstants {
     static let clientID     = "13c2e69a32bc49208cf63e39d041d986"
     static let redirectURI  = "spotify-ios-quick-start://spotify-login-callback"
     static let responseType = "token"
-    static let scopes       = "user-read-private user-read-email user-read-recently-played user-top-read"
+    static let scopes       = "user-read-private user-read-email user-read-recently-played user-top-read user-library-read"
     
     static var authParams = [
         "response_type": responseType,

@@ -10,7 +10,7 @@ import MusicKit
 
 @MainActor
 class ExploreViewModel: ObservableObject {
-    @Published var topAlbums: [AlbumPlayCount] = []
+    @Published var topAlbums: [AlbumData] = []
     @Published var topArtists: [ArtistData] = []
     @Published var tracks: [String] = []
     @Published var isLoading = false
@@ -31,6 +31,24 @@ class ExploreViewModel: ObservableObject {
             topArtists = try await statsService.fetchMostPlayedArtists()
         } catch {
             print("Erro ao buscar artistas mais ouvidos: \(error)")
+        }
+    }
+    
+    func loadTopAlbumsFromSpotify() {
+        isLoading = true
+        errorMessage = nil
+        
+        spotifyService.getRefreshToken()
+        
+        Task {
+            do {
+                self.topAlbums = try await spotifyService.fetchAlbums()
+                print("cheguei simmm a fzr top albums")
+            } catch {
+                self.errorMessage = "Erro ao buscar albums: \(error.localizedDescription)"
+            }
+
+            self.isLoading = false
         }
     }
     
@@ -85,6 +103,27 @@ class ExploreViewModel: ObservableObject {
         if streamingService == MusicService.apple.rawValue {
             print("Serviço: \(MusicService.apple.rawValue)")
             await loadTopArtistsFromAppleMusic()
+        }
+    }
+    
+    
+    func loadTopAlbums() async {
+        
+        print("função do load albums foi chamada")
+        
+        guard let streamingService = UserDefaults.standard.string(forKey: userDefaultsKey) else {
+            print("Nenhum serviço de streaming selecionado.")
+            return
+        }
+        
+        if streamingService == MusicService.spotify.rawValue {
+            print("Serviço: \(MusicService.spotify.rawValue)")
+            loadTopAlbumsFromSpotify()
+        }
+        
+        if streamingService == MusicService.apple.rawValue {
+            print("Serviço: \(MusicService.apple.rawValue)")
+            await loadTopAlbumsFromAppleMusic()
         }
     }
 }

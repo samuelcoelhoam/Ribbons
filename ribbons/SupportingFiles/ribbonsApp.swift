@@ -13,7 +13,7 @@ struct ribbonsApp: App {
     
     var body: some Scene {
         WindowGroup {
-            RootView()
+            PermissionsView()
         }
     }
 }

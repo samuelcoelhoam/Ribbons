@@ -10,7 +10,7 @@ import UIKit
 
 @MainActor
 class MusicViewModel: ObservableObject {
-    @Published var isMusicAuthorized: Bool = false
+    @Published var isMusicAuthorized: PermissionStatus = .undefined
     @Published var statusMessage: String = "Aguardando autorização"
     
     private var appleMusicAuthorizationStatus: MusicAuthorization.Status = .notDetermined
@@ -21,8 +21,8 @@ class MusicViewModel: ObservableObject {
     
     func checkAppleMusicAuthorizationStatus() {
         appleMusicAuthorizationStatus =  MusicAuthorization.currentStatus
-        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized)
-        statusMessage = isMusicAuthorized ? "Acesso autorizado" : "Aguardando autorização"
+        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized) ? .allowed : isMusicAuthorized
+        statusMessage = isMusicAuthorized == .allowed ? "Acesso autorizado" : "Aguardando autorização"
     }
     
     func requestAppleMusicAuthorization() async {
@@ -49,14 +49,14 @@ class MusicViewModel: ObservableObject {
         
         if appleMusicAuthorizationStatus == .authorized {
                 await MainActor.run {
-                    isMusicAuthorized = true
+                    isMusicAuthorized = .allowed
                 }
             }
     }
     
     private func updateStatus(_ status: MusicAuthorization.Status) {
-        isMusicAuthorized = (status == .authorized)
-        statusMessage = isMusicAuthorized ? "Acesso autorizado" : "Aguardando autorização"
+        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized) ? .allowed : isMusicAuthorized
+        statusMessage = (isMusicAuthorized == .allowed) ? "Acesso autorizado" : "Aguardando autorização"
     }
     
     private func openAppSettings() {

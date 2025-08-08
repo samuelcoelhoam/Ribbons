@@ -12,12 +12,17 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if musicViewModel.isMusicAuthorized {
+            if musicViewModel.isMusicAuthorized == .allowed{
                 ExploreView()
             } else {
                 MusicView(musicViewModel: musicViewModel)
             }
         }
         .animation(.easeInOut, value: musicViewModel.isMusicAuthorized)
+        .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
+            if let url = notification.object as? URL {
+                musicViewModel.handleCallbackURL(url)
+            }
+        }
     }
 }

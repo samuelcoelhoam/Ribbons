@@ -23,7 +23,7 @@ struct SteamResponse: Decodable {
     let response: Response
 }
 
-struct RecentlyPlayedResponse: Decodable {
+struct RecentlyPlayedGamesResponse: Decodable {
     struct Response: Decodable {
         let total_count: Int
         let games: [SteamGame]?
@@ -61,7 +61,7 @@ class GameViewModel: ObservableObject {
             guard let http2 = resp2 as? HTTPURLResponse, http2.statusCode == 200 else {
                 throw URLError(.badServerResponse)
             }
-            let r2 = try JSONDecoder().decode(RecentlyPlayedResponse.self, from: data2)
+            let r2 = try JSONDecoder().decode(RecentlyPlayedGamesResponse.self, from: data2)
             guard let games = r2.response.games, !games.isEmpty else {
                 errorMessage = "Não foi possível obter jogos. Certifique-se que a privacidade está definida como Pública."
                 return

@@ -10,24 +10,22 @@ import UIKit
 
 @MainActor
 class MusicViewModel: ObservableObject {
+    @Published var isMusicAuthorized: PermissionStatus = .undefined
     private let spotify = SpotifyManager.shared
-    @Published var isMusicAuthorized: Bool = false
     @Published var statusMessage: String = "Aguardando autorização"
     
     private var appleMusicAuthorizationStatus: MusicAuthorization.Status = .notDetermined
     
     init() {
-        checkAuthorizationStatus()
-        
         if UserDefaults.standard.bool(forKey: "loggedIn") {
-            isMusicAuthorized = true
+            isMusicAuthorized = .allowed
         }
     }
     
     func checkAppleMusicAuthorizationStatus() {
         appleMusicAuthorizationStatus =  MusicAuthorization.currentStatus
-        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized)
-        statusMessage = isMusicAuthorized ? "Acesso autorizado" : "Aguardando autorização"
+        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized) ? .allowed : isMusicAuthorized
+        statusMessage = isMusicAuthorized == .allowed ? "Acesso autorizado" : "Aguardando autorização"
     }
     
     func requestAppleMusicAuthorization() async {
@@ -54,7 +52,7 @@ class MusicViewModel: ObservableObject {
         
         if appleMusicAuthorizationStatus == .authorized {
                 await MainActor.run {
-                    isMusicAuthorized = true
+                    isMusicAuthorized = .allowed
                     UserDefaults.standard.set(true, forKey: "loggedIn")
                     UserDefaults.standard.set(MusicService.apple.rawValue, forKey: userDefaultsKey)
                 }
@@ -62,8 +60,8 @@ class MusicViewModel: ObservableObject {
     }
     
     private func updateStatus(_ status: MusicAuthorization.Status) {
-        isMusicAuthorized = (status == .authorized)
-        statusMessage = isMusicAuthorized ? "Acesso autorizado" : "Aguardando autorização"
+        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized) ? .allowed : isMusicAuthorized
+        statusMessage = (isMusicAuthorized == .allowed) ? "Acesso autorizado" : "Aguardando autorização"
     }
     
     private func openAppSettings() {
@@ -76,7 +74,7 @@ class MusicViewModel: ObservableObject {
         let verifier = spotify.generateCodeVerifier(length: 64)
         let challenge = spotify.generateCodeChallenge(verifier)
         spotify.startSpotifyAuthentication(codeVerifier: verifier, codeChallenge: challenge)
-        isMusicAuthorized = true
+        isMusicAuthorized = .allowed
     }
     
     func handleCallbackURL(_ url: URL) {

@@ -20,10 +20,6 @@ class MusicStatsService {
         let response = try await request.response()
         let playedSongs = response.items
         
-        struct AlbumKey: Hashable {
-            let title: String
-            let artist: String
-        }
         var albumPlayDict: [AlbumKey: Int] = [:]
         
         for song in playedSongs {
@@ -51,7 +47,7 @@ class MusicStatsService {
         let topAlbums = Array(
             allAlbums
                 .sorted(by: { $0.totalPlays > $1.totalPlays })
-                .prefix(3)
+                .prefix(5)
         )
         
         return topAlbums
@@ -62,11 +58,10 @@ class MusicStatsService {
         let searchTerm = "\(title) \(artist)"
         
         var searchRequest = MusicCatalogSearchRequest(term: searchTerm, types: [Album.self])
-        searchRequest.limit = 5 // Pode aumentar o limite para aumentar chance de encontrar o correto
+        searchRequest.limit = 5
         
         let response = try await searchRequest.response()
         
-        // Filtrar manualmente após a resposta
         return response.albums.first {
             $0.title.compare(title, options: .caseInsensitive) == .orderedSame &&
             $0.artistName.compare(artist, options: .caseInsensitive) == .orderedSame
@@ -81,7 +76,6 @@ class MusicStatsService {
         let response = try await request.response()
         let playedSongs = response.items
         
-        // Soma o total de execuções por artista
         var artistPlayDict: [String: Int] = [:]
         
         for song in playedSongs {
@@ -90,7 +84,6 @@ class MusicStatsService {
             artistPlayDict[artistName, default: 0] += plays
         }
         
-        // Ordena por mais tocados e pega os 3 principais
         let sortedArtists = artistPlayDict.sorted { $0.value > $1.value }
         let topEntries = Array(sortedArtists.prefix(3))
         
@@ -100,7 +93,6 @@ class MusicStatsService {
         for (artistName, plays) in topEntries {
             if let artist = try await searchArtistByName(artistName) {
                 topArtists.append(ArtistData(id: UUID().uuidString, name: artistName, imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString, totalPlays: plays))
-                
             }
         }
         
@@ -118,4 +110,5 @@ class MusicStatsService {
             $0.name.range(of: name, options: .caseInsensitive) != nil
         }
     }
+    
 }

@@ -21,7 +21,6 @@ struct ArtistData {
     let totalPlays: Int
 }
 
-
 struct AlbumData {
     let id: String
     let name: String
@@ -30,3 +29,7 @@ struct AlbumData {
     let totalPlays: Int
 }
 
+struct AlbumKey: Hashable {
+    let title: String
+    let artist: String
+}

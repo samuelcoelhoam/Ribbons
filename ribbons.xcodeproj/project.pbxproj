@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3306621A2E490D1F001BEF04 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 330662192E490D1F001BEF04 /* Apollo */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		330C98322E424E69005F7741 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -63,6 +67,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3306621A2E490D1F001BEF04 /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -106,6 +111,7 @@
 			);
 			name = ribbons;
 			packageProductDependencies = (
+				330662192E490D1F001BEF04 /* Apollo */,
 			);
 			productName = ribbons;
 			productReference = D37DFBFC2E3CE97E00F97C36 /* ribbons.app */;
@@ -135,6 +141,9 @@
 			);
 			mainGroup = D37DFBF32E3CE97E00F97C36;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				330662182E490D1F001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D37DFBFD2E3CE97E00F97C36 /* Products */;
 			projectDirPath = "";
@@ -389,6 +398,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		330662182E490D1F001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 1.23.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		330662192E490D1F001BEF04 /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 330662182E490D1F001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D37DFBF42E3CE97E00F97C36 /* Project object */;
 }

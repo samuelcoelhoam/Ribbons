@@ -1,0 +1,52 @@
+//
+//  BookViewModel.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 09/08/25.
+//
+
+import Foundation
+import Combine
+
+protocol BookServiceProtocol {
+    func searchBooks(query: String) -> AnyPublisher<[Book], Error>
+}
+
+
+@MainActor
+class BooksViewModel: ObservableObject {
+    private var cancellables = Set<AnyCancellable>()
+    @Published var books: [Book] = []
+    @Published var input : String = ""
+    let bookService: BookServiceProtocol
+    
+    init(bookService: BookServiceProtocol) {
+        self.bookService = bookService
+        getInput()
+    }
+    
+    
+    private func fetchBooks(query: String) {
+        bookService.searchBooks(query: query)
+            .receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { completion in
+                if case .failure(let error) = completion {
+                    print("Erro ao buscar livros:", error)
+                }
+            }, receiveValue: { [weak self] books in
+                self?.books = books
+            })
+            .store(in: &cancellables)
+    }
+    
+    func getInput() {
+        $input
+            .debounce(for: 0.5, scheduler: DispatchQueue.main)
+            .removeDuplicates()
+            .sink { [weak self] returnedInput in
+                self?.fetchBooks(query: returnedInput)
+            }
+            .store(in: &cancellables)
+
+    }
+}

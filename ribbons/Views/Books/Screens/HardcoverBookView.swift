@@ -8,8 +8,20 @@
 import SwiftUI
 
 struct HardcoverBookView: View {
+    @StateObject var bookAPI = HardcoverAPIViewModel()
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        List(bookAPI.books, id: \.title) { book in
+            HardcoverBookCard(book: book)
+        }
+        .refreshable {
+            bookAPI.fetchBooks()
+        }
+        .task {
+            if bookAPI.books.isEmpty {
+                bookAPI.fetchBooks()
+            }
+        }
     }
 }
 

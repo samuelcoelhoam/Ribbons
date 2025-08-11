@@ -7,7 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		3306621A2E490D1F001BEF04 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 330662192E490D1F001BEF04 /* Apollo */; };
+		330662BF2E4968CD001BEF04 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 330662BE2E4968CD001BEF04 /* Apollo */; };
+		330662C12E4968CD001BEF04 /* ApolloWebSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 330662C02E4968CD001BEF04 /* ApolloWebSocket */; };
+		330662C92E496C91001BEF04 /* HardcoverAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 330662C82E496C91001BEF04 /* HardcoverAPI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -67,7 +69,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3306621A2E490D1F001BEF04 /* Apollo in Frameworks */,
+				330662C92E496C91001BEF04 /* HardcoverAPI in Frameworks */,
+				330662C12E4968CD001BEF04 /* ApolloWebSocket in Frameworks */,
+				330662BF2E4968CD001BEF04 /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -111,7 +115,9 @@
 			);
 			name = ribbons;
 			packageProductDependencies = (
-				330662192E490D1F001BEF04 /* Apollo */,
+				330662BE2E4968CD001BEF04 /* Apollo */,
+				330662C02E4968CD001BEF04 /* ApolloWebSocket */,
+				330662C82E496C91001BEF04 /* HardcoverAPI */,
 			);
 			productName = ribbons;
 			productReference = D37DFBFC2E3CE97E00F97C36 /* ribbons.app */;
@@ -142,7 +148,8 @@
 			mainGroup = D37DFBF32E3CE97E00F97C36;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				330662182E490D1F001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				330662BD2E4968CD001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				330662C72E496C91001BEF04 /* XCLocalSwiftPackageReference "HardcoverAPI" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D37DFBFD2E3CE97E00F97C36 /* Products */;
@@ -399,8 +406,15 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		330662C72E496C91001BEF04 /* XCLocalSwiftPackageReference "HardcoverAPI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = HardcoverAPI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
-		330662182E490D1F001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+		330662BD2E4968CD001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
 			requirement = {
@@ -411,10 +425,19 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		330662192E490D1F001BEF04 /* Apollo */ = {
+		330662BE2E4968CD001BEF04 /* Apollo */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 330662182E490D1F001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			package = 330662BD2E4968CD001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */;
 			productName = Apollo;
+		};
+		330662C02E4968CD001BEF04 /* ApolloWebSocket */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 330662BD2E4968CD001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = ApolloWebSocket;
+		};
+		330662C82E496C91001BEF04 /* HardcoverAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HardcoverAPI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -8,19 +8,33 @@
 import SwiftUI
 
 struct ExploreView: View {
-    
     @ObservedObject var exploreViewModel = ExploreViewModel()
     
     var body: some View {
-        VStack {
-            Text("Top artistas")
-                .padding(.top, 40)
-            TopArtists()
-                .padding(.top, 40)
-            
-            Text("Top albums")
-                .padding(.top, 40)
-            TopAlbums()
+        ScrollView {
+            VStack(spacing: 20) {
+                Text("Top artistas")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal)
+                
+                TopArtists()
+                
+                Text("Top albums")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal)
+                
+                TopAlbums()
+                
+                Text("Livros")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal)
+                
+                TopBooks()
+            }
+            .padding(.vertical)
         }
     }
 }

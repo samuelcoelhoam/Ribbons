@@ -66,10 +66,10 @@ struct ImageLinks: Codable {
 }
 
 struct ISBNdbSearchResponse: Decodable {
-    let books: [Book]?
+    let books: [BookFromAPI]?
 }
 
-struct Book: Decodable, Identifiable {
+struct BookFromAPI: Decodable, Identifiable {
     var id = UUID()
     let title: String?
     let isbn: String?
@@ -83,5 +83,22 @@ struct Book: Decodable, Identifiable {
     
     private enum CodingKeys: String, CodingKey {
         case title, isbn, authors, image
+    }
+}
+
+
+struct Book: Decodable, Identifiable {
+    var id = UUID()
+    let title: String?
+    let authors: [String]?
+    let image: String?
+    
+    var imageURL: URL? {
+        guard let image = image else { return nil }
+        return URL(string: image)
+    }
+    
+    private enum CodingKeys: String, CodingKey {
+        case title, authors, image
     }
 }

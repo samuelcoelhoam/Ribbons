@@ -9,14 +9,14 @@ import Foundation
 import Combine
 
 protocol BookServiceProtocol {
-    func searchBooks(query: String) -> AnyPublisher<[Book], Error>
+    func searchBooks(query: String) -> AnyPublisher<[BookFromAPI], Error>
 }
 
 
 @MainActor
 class BooksViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
-    @Published var books: [Book] = []
+    @Published var books: [BookFromAPI] = []
     @Published var input : String = ""
     let bookService: BookServiceProtocol
     

@@ -7,7 +7,7 @@ class ISBNdbService: BookServiceProtocol {
     
     static let shared = ISBNdbService()
     
-    func searchBooks(query title: String) -> AnyPublisher<[Book], Error> {
+    func searchBooks(query title: String) -> AnyPublisher<[BookFromAPI], Error> {
         guard let encodedTitle = title.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
               let url = URL(string: "\(baseURL)/books/\(encodedTitle)?page=1&pageSize=20&shouldMatchAll=0") else {
             return Fail(error: URLError(.badURL)).eraseToAnyPublisher()

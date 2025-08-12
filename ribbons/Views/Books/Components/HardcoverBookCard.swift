@@ -20,13 +20,10 @@ struct HardcoverBookCard: View {
     
     var body: some View {
         HStack(spacing: 12) {
-            // Imagem do livro
             bookCoverImage
             
-            // Detalhes do livro
             bookDetails
             
-            // Botão de favorito
             favoriteButton
         }
         .frame(height: 150)

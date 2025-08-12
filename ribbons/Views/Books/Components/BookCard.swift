@@ -9,7 +9,7 @@ import SwiftUI
 
 struct BookCard: View {
     
-    var book: Book
+    var book: BookFromAPI
     
     var body: some View {
         HStack {

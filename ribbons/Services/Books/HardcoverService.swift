@@ -104,20 +104,34 @@ class HardcoverService {
     
     static let shared = HardcoverService()
     
+    private init() {}
     
-    let apollo: ApolloClient = {
+    private func getToken() -> String {
+        UserDefaults.standard.string(forKey: "HardcoverAPIKey") ?? ""
+    }
+    
+    lazy var apollo: ApolloClient = {
         let endpointURL = URL(string: "https://api.hardcover.app/v1/graphql")!
         let store = ApolloStore()
+        
+        let token = getToken()
+        
         let interceptorProvider = NetworkInterceptorsProvider(
-            interceptors: [TokenInterceptor(token: BookAPIConstants.bookToken), RequestLoggingInterceptor(), StatusCodeOverrideInterceptor()],
+            interceptors: [
+                TokenInterceptor(token: token),
+                RequestLoggingInterceptor(),
+                StatusCodeOverrideInterceptor()
+            ],
             store: store
         )
+        
         let networkTransport = RequestChainNetworkTransport(
-            interceptorProvider: interceptorProvider, endpointURL: endpointURL
+            interceptorProvider: interceptorProvider,
+            endpointURL: endpointURL
         )
+        
         return ApolloClient(networkTransport: networkTransport, store: store)
     }()
-    
     
     private func getBooks(completion: @escaping ([BookQuery.Data.Me.User_book.Book]?) -> Void) {
         apollo.fetch(query: BookQuery()) { result in
@@ -147,7 +161,7 @@ class HardcoverService {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.addValue("\(BookAPIConstants.bookToken)", forHTTPHeaderField: "Authorization")
+        request.addValue(getToken(), forHTTPHeaderField: "Authorization")
 
         let query = """
         {
@@ -177,8 +191,5 @@ class HardcoverService {
                 print("Resposta:", String(data: data, encoding: .utf8) ?? "")
             }
         }.resume()
-        
-        
-        
     }
 }

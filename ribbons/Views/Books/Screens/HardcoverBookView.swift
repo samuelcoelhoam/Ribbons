@@ -8,18 +8,18 @@
 import SwiftUI
 
 struct HardcoverBookView: View {
-    @StateObject var bookAPI = HardcoverAPIViewModel()
+    @StateObject var exploreVM = ExploreViewModel()
     
     var body: some View {
-        List(bookAPI.books, id: \.title) { book in
+        List(exploreVM.books, id: \.title) { book in
             HardcoverBookCard(book: book)
         }
         .refreshable {
-            bookAPI.fetchBooks()
+            exploreVM.loadBooks()
         }
         .task {
-            if bookAPI.books.isEmpty {
-                bookAPI.fetchBooks()
+            if exploreVM.books.isEmpty {
+                exploreVM.loadBooks()
             }
         }
     }

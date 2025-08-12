@@ -2,15 +2,15 @@
 //  HardcoverAPIViewModel.swift
 //  ribbons
 //
-//  Created by Jessica Rodrigues on 10/08/25.
-//
 
 import SwiftUI
 import Apollo
 import HardcoverAPI
 
 class HardcoverAPIViewModel: ObservableObject {
-    @Published var books : [BookQuery.Data.Me.User_book.Book] = []
+    @Published var books: [BookQuery.Data.Me.User_book.Book] = []
+    @Published var apiKey: String = ""
+    @Published var savedMessage: String?
     
     func fetchBooks() {
         HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
@@ -26,5 +26,11 @@ class HardcoverAPIViewModel: ObservableObject {
                 }
             }
         }
+    }
+    
+    func saveApiKey() {
+        guard !apiKey.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        UserDefaults.standard.set(apiKey, forKey: "HardcoverAPIKey")
+        savedMessage = "API Key saved successfully!"
     }
 }

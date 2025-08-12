@@ -12,7 +12,7 @@ struct HardcoverBookView: View {
     
     var body: some View {
         List(exploreVM.books, id: \.title) { book in
-            HardcoverBookCard(book: book)
+            BookCard(book: book)
         }
         .refreshable {
             exploreVM.loadBooks()

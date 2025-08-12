@@ -29,9 +29,7 @@ struct BooksView: View {
                     LazyVStack(alignment: .leading) {
                         ForEach(vm.books, id: \.id) { book in
                             BookCard(book: book)
-                                .onAppear() {
-                                    print(book.image ?? "Sem thumbnail")
-                                }
+                                .padding(.horizontal)
                         }
                     }
                 }

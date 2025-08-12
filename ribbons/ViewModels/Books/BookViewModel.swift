@@ -16,8 +16,9 @@ protocol BookServiceProtocol {
 @MainActor
 class BooksViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
-    @Published var books: [BookFromAPI] = []
-    @Published var input : String = ""
+    @Published var books: [Book] = []
+    @Published var isbndBooks: [BookFromAPI] = []
+    @Published var input: String = ""
     let bookService: BookServiceProtocol
     
     init(bookService: BookServiceProtocol) {
@@ -34,7 +35,9 @@ class BooksViewModel: ObservableObject {
                     print("Erro ao buscar livros:", error)
                 }
             }, receiveValue: { [weak self] books in
-                self?.books = books
+                self?.isbndBooks = books
+                self?.books = self?.isbndBooks.map { Book(from: $0) } ?? []
+                print("Livros carregados:", books.count)
             })
             .store(in: &cancellables)
     }

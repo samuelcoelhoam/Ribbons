@@ -1,0 +1,27 @@
+//
+//  ISBNdb+Book.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 11/08/25.
+//
+
+import Foundation
+import HardcoverAPI
+
+extension Book {
+    init(from apiBook: BookFromAPI) {
+        self.id = apiBook.id
+        self.title = apiBook.title
+        self.authors = apiBook.authors
+        self.imageURL = apiBook.imageURL?.absoluteString
+    }
+}
+
+extension Book {
+    init(from hardcoverBook: BookQuery.Data.Me.User_book.Book) {
+        self.title = hardcoverBook.title
+        self.authors = hardcoverBook.contributions.compactMap { $0.author?.name }
+        self.imageURL = hardcoverBook.image?.url
+    }
+}
+

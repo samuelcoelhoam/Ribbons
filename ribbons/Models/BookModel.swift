@@ -87,18 +87,16 @@ struct BookFromAPI: Decodable, Identifiable {
 }
 
 
-struct Book: Decodable, Identifiable {
+struct Book: Identifiable {
     var id = UUID()
-    let title: String?
-    let authors: [String]?
-    let image: String?
-    
-    var imageURL: URL? {
-        guard let image = image else { return nil }
-        return URL(string: image)
-    }
-    
-    private enum CodingKeys: String, CodingKey {
-        case title, authors, image
-    }
+    var title: String?
+    var authors: [String]?
+    var imageURL: String?
+}
+
+protocol BookProtocol {
+    var id: String { get }
+    var title: String? { get }
+    var authors: [String]? { get }
+    var coverImageURL: URL? { get }
 }

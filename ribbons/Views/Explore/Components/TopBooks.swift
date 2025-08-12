@@ -15,7 +15,7 @@ struct TopBooks: View {
     var body: some View {
         VStack(spacing: 12) {
             ForEach(exploreVM.books, id: \.title) { book in
-                HardcoverBookCard(book: book)
+                BookCard(book: book)
                     .padding(.horizontal)
             }
         }

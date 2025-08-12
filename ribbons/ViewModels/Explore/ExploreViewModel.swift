@@ -14,7 +14,9 @@ class ExploreViewModel: ObservableObject {
     @Published var topAlbums: [AlbumData] = []
     @Published var topArtists: [ArtistData] = []
     @Published var tracks: [String] = []
-    @Published var books: [BookQuery.Data.Me.User_book.Book] = []
+    @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
+    @Published var ISBNndBooks: [BookFromAPI] = []
+    @Published var books: [Book] = []
     @Published var isLoading = false
     @Published var errorMessage: String?
     private let statsService = MusicStatsService()
@@ -136,7 +138,8 @@ class ExploreViewModel: ObservableObject {
                 switch result {
                 case .success(let response):
                     if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
-                        self?.books = books
+                        self?.hardcoverBooks = books
+                        self?.books = self?.hardcoverBooks.map { Book(from: $0) } ?? []
                         print("Livros carregados:", books.count)
                     }
                 case .failure(let error):

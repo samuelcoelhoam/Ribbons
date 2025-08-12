@@ -1,0 +1,17 @@
+query BookQuery {
+  me {
+    user_books(where: {status_id: {_in: [1, 3]}}) {
+      book {
+        title
+        image {
+          url
+        }
+        contributions {
+          author {
+            name
+          }
+        }
+      }
+    }
+  }
+}

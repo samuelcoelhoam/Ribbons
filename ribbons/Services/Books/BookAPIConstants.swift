@@ -1,0 +1,14 @@
+//
+//  BookAPIConstants.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 10/08/25.
+//
+
+import Foundation
+
+enum BookAPIConstants {
+    
+    static let bookToken = "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJIYXJkY292ZXIiLCJ2ZXJzaW9uIjoiOCIsImp0aSI6IjQ3YmI3YmI4LWU3MTctNGRjNy1hMjg0LTNkYjA3OGU5MWRiYiIsImFwcGxpY2F0aW9uSWQiOjIsInN1YiI6IjQyMzI5IiwiYXVkIjoiMSIsImlkIjoiNDIzMjkiLCJsb2dnZWRJbiI6dHJ1ZSwiaWF0IjoxNzU0ODQ2Nzc1LCJleHAiOjE3ODYzODI3NzUsImh0dHBzOi8vaGFzdXJhLmlvL2p3dC9jbGFpbXMiOnsieC1oYXN1cmEtYWxsb3dlZC1yb2xlcyI6WyJ1c2VyIl0sIngtaGFzdXJhLWRlZmF1bHQtcm9sZSI6InVzZXIiLCJ4LWhhc3VyYS1yb2xlIjoidXNlciIsIlgtaGFzdXJhLXVzZXItaWQiOiI0MjMyOSJ9LCJ1c2VyIjp7ImlkIjo0MjMyOX19.7tPzDn4LIm1nHTGkGarwvHgduYhsdPDHv_-WMrPRBPw"
+    
+}

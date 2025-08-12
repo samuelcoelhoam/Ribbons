@@ -1,11 +1,24 @@
+//
+//  SteamService.swift
+//  ribbons
+//
+//  Created by Jorge Samuel Silva Coelho on 12/08/25.
+//
+
+
 struct SteamService {
-    private let apiKey = "SUA_CHAVE"
+    private let apiKey = "EF2804B5A1DA442A36C69A1F69D8CDB9"
     
     func getTop3Games(from profileURL: String) async throws -> [SteamGame] {
         let steamid = try await extractSteamID(from: profileURL)
         let games = try await fetchOwnedGames(for: steamid)
         return top3Games(from: games)
     }
+    
+    func validateProfileURL(_ urlString: String) async throws {
+        _ = try await extractSteamID(from: urlString) // apenas valida se dá para extrair o SteamID
+    }
+    
     
     func extractSteamID(from urlString: String) async throws -> String {
         guard let url = URL(string: urlString) else {

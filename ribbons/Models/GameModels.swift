@@ -1,0 +1,53 @@
+//
+//  GameModels.swift
+//  ribbons
+//
+//  Created by Jorge Samuel Silva Coelho on 09/08/25.
+//
+
+import SwiftUI
+
+struct SteamResponse: Decodable {
+    struct Response: Decodable {
+        let steamid: String?
+        let success: Int?
+    }
+    let response: Response
+}
+
+struct RecentlyPlayedGamesResponse: Decodable {
+    struct Response: Decodable {
+        let total_count: Int
+        let games: [SteamGame]?
+    }
+    let response: Response
+}
+
+struct OwnedGamesResponse: Codable {
+    struct Response: Codable {
+        let game_count: Int
+        let games: [SteamGame]?
+    }
+    let response: Response
+}
+
+struct SteamGame: Codable, Identifiable {
+    let appid: Int
+    let name: String
+    let playtime_forever: Int
+    let img_icon_url: String?
+    
+    var id: Int { appid }
+    
+    var iconURL: URL? {
+        guard let hash = img_icon_url else { return nil }
+        return URL(string: "https://media.steampowered.com/steamcommunity/public/images/apps/\(appid)/\(hash).jpg")
+    }
+}
+
+enum SteamError: Error {
+    case invalidURL
+    case profileNotFound
+    case noGamesFound
+    case badResponse
+}

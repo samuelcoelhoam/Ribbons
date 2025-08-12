@@ -9,18 +9,18 @@ import SwiftUI
 
 struct ExploreView: View {
     
-    @ObservedObject var exploreViewModel = ExploreViewModel()
+    @StateObject private var exploreViewModel = ExploreViewModel()
     
     var body: some View {
         VStack {
             Text("Top artistas")
                 .padding(.top, 40)
-            TopArtists()
+            TopArtists(exploreViewModel: exploreViewModel)
                 .padding(.top, 40)
             
             Text("Top albums")
                 .padding(.top, 40)
-            TopAlbums()
+            TopAlbums(exploreViewModel: exploreViewModel)
         }
     }
 }

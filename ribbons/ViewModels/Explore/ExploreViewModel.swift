@@ -17,6 +17,7 @@ class ExploreViewModel: ObservableObject {
     @Published var errorMessage: String?
     private let statsService = MusicStatsService()
     private let spotifyService = SpotifyManager.shared
+    private let userDefaultsMusicService = ConnectedServices.musicService
     
     func loadTopAlbumsFromAppleMusic() async {
         do {
@@ -47,7 +48,7 @@ class ExploreViewModel: ObservableObject {
             } catch {
                 self.errorMessage = "Erro ao buscar albums: \(error.localizedDescription)"
             }
-
+            
             self.isLoading = false
         }
     }
@@ -55,7 +56,7 @@ class ExploreViewModel: ObservableObject {
     func loadRecentlyPlayedFromSpotify() {
         isLoading = true
         errorMessage = nil
-
+        
         Task {
             do {
                 let trackNames = try await spotifyService.fetchLatestTracks()
@@ -63,7 +64,7 @@ class ExploreViewModel: ObservableObject {
             } catch {
                 self.errorMessage = "Erro ao buscar músicas: \(error.localizedDescription)"
             }
-
+            
             isLoading = false
         }
     }
@@ -73,7 +74,7 @@ class ExploreViewModel: ObservableObject {
         errorMessage = nil
         
         spotifyService.getRefreshToken()
-
+        
         Task {
             do {
                 let topArtists = try await spotifyService.fetchTopArtists()
@@ -81,7 +82,7 @@ class ExploreViewModel: ObservableObject {
             } catch {
                 self.errorMessage = "Erro ao buscar artistas: \(error.localizedDescription)"
             }
-
+            
             self.isLoading = false
         }
     }
@@ -89,19 +90,20 @@ class ExploreViewModel: ObservableObject {
     func loadTopArtist() async {
         
         print("função do load artists foi chamada")
+        let streamingService = UserDefaults.standard.musicService(forKey: userDefaultsMusicService)
         
-        guard let streamingService = UserDefaults.standard.string(forKey: userDefaultsKey) else {
+        if  streamingService == .undefined {
             print("Nenhum serviço de streaming selecionado.")
             return
         }
         
-        if streamingService == MusicService.spotify.rawValue {
+        if streamingService == .spotify {
             print("Serviço: \(MusicService.spotify.rawValue)")
             loadTopArtistsFromSpotify()
         }
         
-        if streamingService == MusicService.apple.rawValue {
-            print("Serviço: \(MusicService.apple.rawValue)")
+        if streamingService == .appleMusic {
+            print("Serviço: \(MusicService.appleMusic.rawValue)")
             await loadTopArtistsFromAppleMusic()
         }
     }
@@ -110,19 +112,20 @@ class ExploreViewModel: ObservableObject {
     func loadTopAlbums() async {
         
         print("função do load albums foi chamada")
+        let streamingService = UserDefaults.standard.musicService(forKey: userDefaultsMusicService)
         
-        guard let streamingService = UserDefaults.standard.string(forKey: userDefaultsKey) else {
+        if  streamingService == .undefined {
             print("Nenhum serviço de streaming selecionado.")
             return
         }
         
-        if streamingService == MusicService.spotify.rawValue {
+        if streamingService == .spotify {
             print("Serviço: \(MusicService.spotify.rawValue)")
             loadTopAlbumsFromSpotify()
         }
         
-        if streamingService == MusicService.apple.rawValue {
-            print("Serviço: \(MusicService.apple.rawValue)")
+        if streamingService == .appleMusic {
+            print("Serviço: \(MusicService.appleMusic.rawValue)")
             await loadTopAlbumsFromAppleMusic()
         }
     }

@@ -11,13 +11,24 @@ enum PermissionStatus: String {
     case allowed
 }
 
-struct UserDefaultsKeys {
-    static let steamProfileURL = "steamProfileURL"
-    static let spotifyProfileURL = "spotifyProfileURL"
+enum MusicService: String {
+    case undefined
+    case spotify
+    case appleMusic
 }
 
 struct PermissionAccess {
     static let musicPermission = "musicPermission"
     static let gamePermission = "gamePermission"
     static let bookPermission = "bookPermission"
+}
+
+struct UserDefaultsKeys {
+    static let steamProfileURL = "steamProfileURL"
+    static let spotifyProfileURL = "spotifyProfileURL"
+}
+
+struct ConnectedServices {
+    static let musicService = "musicService"
+    static let streamService = "streamService"
 }

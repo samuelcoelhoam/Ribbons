@@ -10,6 +10,7 @@ import SwiftUI
 struct PermissionsView: View {
     @StateObject private var musicViewModel = MusicViewModel()
     @StateObject private var gameViewModel = GameViewModel()
+    @StateObject var bookViewModel = HardcoverAPIViewModel()
     
     var body: some View {
         Group {
@@ -20,11 +21,12 @@ struct PermissionsView: View {
             } else if gameViewModel.isGameAuthorized == .undefined {
                 GameView(gameViewModel: gameViewModel)
                     .transition(.move(edge: .trailing))
-
+            } else if bookViewModel.isBookAuthorized == .undefined {
+                BookPermissionView(bookViewModel: bookViewModel)
+                    .transition(.move(edge: .trailing))
             } else {
                 ExploreView()
                     .transition(.move(edge: .trailing))
-
             }
         }
         .animation(

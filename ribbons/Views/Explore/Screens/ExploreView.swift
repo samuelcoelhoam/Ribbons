@@ -18,14 +18,14 @@ struct ExploreView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.horizontal)
                 
-                TopArtists()
+                TopArtists(exploreViewModel: exploreViewModel)
                 
                 Text("Top albums")
                     .font(.headline)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.horizontal)
                 
-                TopAlbums()
+                TopAlbums(exploreViewModel: exploreViewModel)
                 
                 Text("Livros")
                     .font(.headline)

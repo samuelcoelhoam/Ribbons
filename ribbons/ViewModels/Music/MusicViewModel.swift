@@ -47,8 +47,9 @@ class MusicViewModel: ObservableObject {
             let newStatusRaw = await MusicAuthorization.request()
             appleMusicAuthorizationStatus = newStatusRaw
             let newStatus: PermissionStatus = (newStatusRaw == .authorized) ? .allowed : .denied
-            updatePermissionStatus(newStatus)
-            
+            if (newStatusRaw == .authorized) {
+                updatePermissionStatus(newStatus)
+            }
             
         case .denied:
             openAppSettings()

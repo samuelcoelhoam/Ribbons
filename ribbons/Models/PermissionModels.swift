@@ -26,6 +26,7 @@ struct PermissionAccess {
 struct UserDefaultsKeys {
     static let steamProfileURL = "steamProfileURL"
     static let spotifyProfileURL = "spotifyProfileURL"
+    static let hardCoverProfileKey = "hardCoverProfileKey"
 }
 
 struct ConnectedServices {

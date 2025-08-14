@@ -1,13 +1,16 @@
 //
-//  YoutubeLoginScreen.swift
-//  Ribbons
+//  YoutubePermissionView.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 14/08/25.
 //
 
+import Foundation
 import SwiftUI
 import GoogleSignIn
 import UIKit
 
-struct YoutubeLoginScreen: View {
+struct YoutubePermissionView: View {
     @ObservedObject var videoViewModel: YoutubeViewModel
     
     
@@ -37,28 +40,6 @@ struct YoutubeLoginScreen: View {
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
-            
-            Button {
-                videoViewModel.fetchAllSubscriptions()
-            } label: {
-                Text("Fetch Subscriptions Info")
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                    .background(Color.red)
-                    .foregroundColor(.white)
-                    .cornerRadius(10)
-            }
-            
-            Button {
-                videoViewModel.fetchLikedVideos()
-            } label: {
-                Text("Fetch Liked Videos Info")
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                    .background(Color.red)
-                    .foregroundColor(.white)
-                    .cornerRadius(10)
-            }
         }
         .padding()
         .onAppear {
@@ -74,8 +55,4 @@ func getRootViewController() -> UIViewController? {
         }
     }
     return nil
-}
-
-#Preview {
-    YoutubeLoginScreen(videoViewModel: YoutubeViewModel())
 }

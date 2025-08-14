@@ -11,6 +11,12 @@ import GoogleSignIn
 class YoutubeViewModel: ObservableObject {
     @Published var channels: [Channel] = []
     @Published var videos: [Video] = []
+    @Published var isVideoAuthorized: PermissionStatus
+    private let userDefaultsKey = PermissionAccess.videoPermission
+    
+    init() {
+        isVideoAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
+    }
     
     
     func handleSignIn() {
@@ -43,6 +49,7 @@ class YoutubeViewModel: ObservableObject {
             print("Refresh Token:", refreshToken)
             
             self.fetchYouTubeChannelInfo()
+            self.updatePermissionStatus(PermissionStatus.allowed)
         }
     }
     
@@ -269,6 +276,8 @@ class YoutubeViewModel: ObservableObject {
         print("Usuário desconectado do YouTube e tokens removidos")
     }
     
-    
-    
+    private func updatePermissionStatus(_ status: PermissionStatus) {
+        isVideoAuthorized = status
+        UserDefaults.standard.setPermissionStatus(status, forKey: userDefaultsKey)
+    }
 }

@@ -11,6 +11,7 @@ struct PermissionsView: View {
     @StateObject private var musicViewModel = MusicViewModel()
     @StateObject private var gameViewModel = GameViewModel()
     @StateObject var bookViewModel = HardcoverAPIViewModel()
+    @StateObject var youtubeViewModel = YoutubeViewModel()
     
     var body: some View {
         Group {
@@ -23,6 +24,9 @@ struct PermissionsView: View {
                     .transition(.move(edge: .trailing))
             } else if bookViewModel.isBookAuthorized == .undefined {
                 BookPermissionView(bookViewModel: bookViewModel)
+                    .transition(.move(edge: .trailing))
+            } else if youtubeViewModel.isVideoAuthorized == .undefined {
+                YoutubePermissionView(videoViewModel: youtubeViewModel)
                     .transition(.move(edge: .trailing))
             } else {
                 ExploreView()

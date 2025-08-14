@@ -7,12 +7,14 @@
 import Foundation
 import SwiftUI
 import MusicKit
+import GoogleSignIn
 
 @main
 struct ribbonsApp: App {
     
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var musicViewModel = MusicViewModel()
+    @StateObject private var videoViewModel = YoutubeViewModel()
 
     var body: some Scene {
         WindowGroup {

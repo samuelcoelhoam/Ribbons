@@ -9,6 +9,9 @@ import Foundation
 import GoogleSignIn
 
 class YoutubeViewModel: ObservableObject {
+    @Published var channels: [Channel] = []
+    @Published var videos: [Video] = []
+    
     
     func handleSignIn() {
         guard let rootVC = getRootViewController() else { return }
@@ -122,9 +125,10 @@ class YoutubeViewModel: ObservableObject {
         }.resume()
     }
     
-    func fetchAllSubscriptions(pageToken: String? = nil) {
+    func fetchAllSubscriptions(pageToken: String? = nil, completion: @escaping ([Channel]) -> Void) {
         guard let token = UserDefaults.standard.string(forKey: "youtubeAccessToken") else {
             print("Nenhum token de acesso disponível")
+            completion([])
             return
         }
 
@@ -133,81 +137,126 @@ class YoutubeViewModel: ObservableObject {
             urlString += "&pageToken=\(pageToken)"
         }
         
-        guard let url = URL(string: urlString) else { return }
-        
-        var request = URLRequest(url: url)
-        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        
-        URLSession.shared.dataTask(with: request) { data, response, error in
-            
-            if let error = error {
-                print("Erro:", error.localizedDescription)
-                return
-            }
-            
-            guard let data = data else { return }
-            
-            do {
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    if let items = json["items"] as? [[String: Any]] {
-                        for item in items {
-                            if let snippet = item["snippet"] as? [String: Any],
-                               let title = snippet["title"] as? String {
-                                print("Inscrito em:", title)
-                            }
-                        }
-                    }
-                    
-                    if let nextPageToken = json["nextPageToken"] as? String {
-                        self.fetchAllSubscriptions(pageToken: nextPageToken)
-                    }
-                }
-            } catch {
-                print("Erro ao parsear JSON:", error)
-            }
-        }.resume()
-    }
-    
-    func fetchLikedVideos(pageToken: String? = nil) {
-        guard let token = UserDefaults.standard.string(forKey: "youtubeAccessToken") else {
-            print("Nenhum token de acesso disponível")
+        guard let url = URL(string: urlString) else {
+            completion([])
             return
         }
-
-        var urlString = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId=LL&maxResults=10"
-        if let pageToken = pageToken {
-            urlString += "&pageToken=\(pageToken)"
-        }
-        
-        guard let url = URL(string: urlString) else { return }
         
         var request = URLRequest(url: url)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         
-        URLSession.shared.dataTask(with: request) { data, response, error in
+        URLSession.shared.dataTask(with: request) { data, _, error in
             if let error = error {
                 print("Erro:", error.localizedDescription)
+                completion([])
                 return
             }
             
-            guard let data = data else { return }
+            guard let data = data else {
+                completion([])
+                return
+            }
             
             do {
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    if let items = json["items"] as? [[String: Any]] {
-                        for item in items {
-                            if let snippet = item["snippet"] as? [String: Any],
-                               let title = snippet["title"] as? String {
-                                print("Vídeo curtido:", title)
-                            }
-                        }
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+                   let items = json["items"] as? [[String: Any]] {
+                    
+                    let channels: [Channel] = items.compactMap { item in
+                        guard let snippet = item["snippet"] as? [String: Any] else { return nil }
+                        let name = snippet["title"] as? String
+                        let thumbnails = (snippet["thumbnails"] as? [String: Any])?["default"] as? [String: Any]
+                        let icon = thumbnails?["url"] as? String
+                        return Channel(name: name, icon: icon)
                     }
+                    
+                    DispatchQueue.main.async {
+                        completion(channels)
+                    }
+                    
+                } else {
+                    completion([])
                 }
             } catch {
                 print("Erro ao parsear JSON:", error)
+                completion([])
             }
         }.resume()
     }
+
+    
+
+    func fetchLikedVideos(pageToken: String? = nil, completion: @escaping ([Video]) -> Void) {
+            guard let token = UserDefaults.standard.string(forKey: "youtubeAccessToken") else {
+                print("Nenhum token de acesso disponível")
+                completion([])
+                return
+            }
+            
+            var urlString = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId=LL&maxResults=10"
+            if let pageToken = pageToken {
+                urlString += "&pageToken=\(pageToken)"
+            }
+            
+            guard let url = URL(string: urlString) else {
+                completion([])
+                return
+            }
+            
+            var request = URLRequest(url: url)
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            
+            URLSession.shared.dataTask(with: request) { data, _, error in
+                if let error = error {
+                    print("Erro:", error.localizedDescription)
+                    completion([])
+                    return
+                }
+                
+                guard let data = data else {
+                    completion([])
+                    return
+                }
+                
+                do {
+                    if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+                       let items = json["items"] as? [[String: Any]] {
+                        
+                        let videos: [Video] = items.compactMap { item in
+                            guard let snippet = item["snippet"] as? [String: Any] else { return nil }
+                            
+                            let title = snippet["title"] as? String
+                            let description = snippet["description"] as? String
+                            let channelTitle = snippet["channelTitle"] as? String
+                            
+                            let thumbnails = snippet["thumbnails"] as? [String: Any]
+                            let defaultThumb = (thumbnails?["medium"] ?? thumbnails?["default"]) as? [String: Any]
+                            let thumbnailURL = defaultThumb?["url"] as? String
+                            
+                            let channel = Channel(name: channelTitle, icon: nil)
+                            
+                            return Video(title: title,
+                                         channel: channel,
+                                         thumbnail: thumbnailURL,
+                                         description: description)
+                        }
+                        
+                        DispatchQueue.main.async {
+                            completion(videos)
+                        }
+                    } else {
+                        DispatchQueue.main.async {
+                            completion([])
+                        }
+                    }
+                } catch {
+                    print("Erro ao parsear JSON:", error)
+                    DispatchQueue.main.async {
+                        completion([])
+                    }
+                }
+            }.resume()
+        }
+
 
     
 

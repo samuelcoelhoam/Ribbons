@@ -10,32 +10,46 @@ import UIKit
 
 @MainActor
 class MusicViewModel: ObservableObject {
-    @Published var isMusicAuthorized: PermissionStatus = .undefined
+    @Published var isMusicAuthorized: PermissionStatus
+    
+    private let userDefaultsKey = PermissionAccess.musicPermission
+    private let userDefaultsMusicService = ConnectedServices.musicService
+    
     private let spotify = SpotifyManager.shared
     @Published var statusMessage: String = "Aguardando autorização"
     
     private var appleMusicAuthorizationStatus: MusicAuthorization.Status = .notDetermined
     
     init() {
-        if UserDefaults.standard.bool(forKey: "loggedIn") {
-            isMusicAuthorized = .allowed
-        }
+        isMusicAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
+        appleMusicAuthorizationStatus =  MusicAuthorization.currentStatus
     }
     
     func checkAppleMusicAuthorizationStatus() {
         appleMusicAuthorizationStatus =  MusicAuthorization.currentStatus
-        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized) ? .allowed : isMusicAuthorized
-        statusMessage = isMusicAuthorized == .allowed ? "Acesso autorizado" : "Aguardando autorização"
+        let newStatus: PermissionStatus = (appleMusicAuthorizationStatus == .authorized) ? .allowed : .denied
+        updatePermissionStatus(newStatus)
     }
+    
+    private func updatePermissionStatus(_ status: PermissionStatus) {
+        isMusicAuthorized = status
+        UserDefaults.standard.setPermissionStatus(status, forKey: userDefaultsKey)
+        statusMessage = (status == .allowed) ? "Acesso autorizado" : "Aguardando autorização"
+    }
+    
+    
     
     func requestAppleMusicAuthorization() async {
         appleMusicAuthorizationStatus = MusicAuthorization.currentStatus
         
         switch appleMusicAuthorizationStatus {
         case .notDetermined:
-            let newStatus = await MusicAuthorization.request()
-            appleMusicAuthorizationStatus = newStatus
-            updateStatus(newStatus)
+            let newStatusRaw = await MusicAuthorization.request()
+            appleMusicAuthorizationStatus = newStatusRaw
+            let newStatus: PermissionStatus = (newStatusRaw == .authorized) ? .allowed : .denied
+            if (newStatusRaw == .authorized) {
+                updatePermissionStatus(newStatus)
+            }
             
         case .denied:
             openAppSettings()
@@ -44,24 +58,15 @@ class MusicViewModel: ObservableObject {
             statusMessage = "O acesso à mídia está restrito."
             
         case .authorized:
-             updateStatus(.authorized)
+            updatePermissionStatus(.allowed)
             
         @unknown default:
             break
         }
         
         if appleMusicAuthorizationStatus == .authorized {
-                await MainActor.run {
-                    isMusicAuthorized = .allowed
-                    UserDefaults.standard.set(true, forKey: "loggedIn")
-                    UserDefaults.standard.set(MusicService.apple.rawValue, forKey: userDefaultsKey)
-                }
-            }
-    }
-    
-    private func updateStatus(_ status: MusicAuthorization.Status) {
-        isMusicAuthorized = (appleMusicAuthorizationStatus == .authorized) ? .allowed : isMusicAuthorized
-        statusMessage = (isMusicAuthorized == .allowed) ? "Acesso autorizado" : "Aguardando autorização"
+            UserDefaults.standard.setMusicService(.appleMusic, forKey: userDefaultsMusicService)
+        }
     }
     
     private func openAppSettings() {
@@ -85,7 +90,8 @@ class MusicViewModel: ObservableObject {
         }
         
         spotify.getWebToken(code: code)
+        updatePermissionStatus(.allowed)
         
-        UserDefaults.standard.set(true, forKey: "loggedIn")
+        
     }
 }

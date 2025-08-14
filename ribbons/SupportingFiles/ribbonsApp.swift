@@ -18,10 +18,7 @@ struct ribbonsApp: App {
 
     var body: some Scene {
         WindowGroup {
-            YoutubeLoginScreen(videoViewModel: videoViewModel)   
-                .onOpenURL { url in
-                    GIDSignIn.sharedInstance.handle(url)
-                }
+            PermissionsView()
         }
     }
 }

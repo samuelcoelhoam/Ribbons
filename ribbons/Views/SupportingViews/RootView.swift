@@ -8,21 +8,26 @@
 import SwiftUI
 
 struct RootView: View {
-    @StateObject private var musicViewModel = MusicViewModel()
-
+    @StateObject private var authViewModel = AuthViewModel()
+    
     var body: some View {
         Group {
-            if musicViewModel.isMusicAuthorized == .allowed{
-                ExploreView()
+            if authViewModel.isAuthenticated {
+                VStack {
+                    Text("Bem-vindo, \(authViewModel.userId ?? "Usuário")")
+                        .padding()
+                    
+                    Button("Sair") {
+                        authViewModel.signOut()
+                    }
+                    .foregroundColor(.red)
+                }
             } else {
-                MusicView(musicViewModel: musicViewModel)
+                AuthScreen(authViewModel: authViewModel)
             }
         }
-        .animation(.easeInOut, value: musicViewModel.isMusicAuthorized)
-        .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
-            if let url = notification.object as? URL {
-                musicViewModel.handleCallbackURL(url)
-            }
+        .onAppear {
+            authViewModel.checkAuth()
         }
     }
 }

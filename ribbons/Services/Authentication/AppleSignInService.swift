@@ -1,3 +1,11 @@
+//
+//  AppleSignInService.swift
+//  ribbons
+//
+//  Created by Jorge Samuel Silva Coelho on 13/08/25.
+//
+
+
 import Foundation
 import AuthenticationServices
 
@@ -9,7 +17,7 @@ final class AppleSignInService: NSObject {
         self.onSignInCompletion = completion
         
         let request = ASAuthorizationAppleIDProvider().createRequest()
-        request.requestedScopes = [.fullName, .email]
+        request.requestedScopes = [.email]
         
         let controller = ASAuthorizationController(authorizationRequests: [request])
         controller.delegate = self
@@ -19,6 +27,7 @@ final class AppleSignInService: NSObject {
     
     func checkExistingAccount(completion: @escaping (String?) -> Void) {
         let appleIDProvider = ASAuthorizationAppleIDProvider()
+        
         if let userIdData = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
            let userId = String(data: userIdData, encoding: .utf8) {
             
@@ -52,6 +61,11 @@ extension AppleSignInService: ASAuthorizationControllerDelegate {
 
 extension AppleSignInService: ASAuthorizationControllerPresentationContextProviding {
     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
-        return UIApplication.shared.windows.first ?? UIWindow()
+        // Pega a cena ativa em primeiro plano
+        return UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive })?
+            .windows
+            .first(where: { $0.isKeyWindow }) ?? UIWindow()
     }
 }

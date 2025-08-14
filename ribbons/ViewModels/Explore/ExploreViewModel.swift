@@ -17,9 +17,12 @@ class ExploreViewModel: ObservableObject {
     @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
     @Published var ISBNndBooks: [BookFromAPI] = []
     @Published var books: [Book] = []
+    @Published var channels: [Channel] = []
+    @Published var videos: [Video] = []
     @Published var isLoading = false
     @Published var errorMessage: String?
     private let statsService = MusicStatsService()
+    private let youtubeService = YoutubeViewModel()
     private let spotifyService = SpotifyManager.shared
     private let hardcoverService = HardcoverService.shared
     
@@ -146,6 +149,20 @@ class ExploreViewModel: ObservableObject {
                     print("Fetch error:", error.localizedDescription)
                 }
             }
+        }
+    }
+    
+    func loadChannels() {
+        youtubeService.fetchAllSubscriptions { fetchedChannels in
+            self.channels = fetchedChannels
+            print("Canais carregados:", self.channels)
+        }
+    }
+    
+    func loadLikedVideos() {
+        youtubeService.fetchLikedVideos { fetchedVideos in
+            self.videos = fetchedVideos
+            print("Videos carregados:", self.videos)
         }
     }
 }

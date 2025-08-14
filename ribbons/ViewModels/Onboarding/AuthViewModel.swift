@@ -12,16 +12,24 @@ import AuthenticationServices
 final class AuthViewModel: ObservableObject {
     @Published var isAuthenticated = false
     @Published var userId: String?
+    @Published var email: String?
+
     private var isSigningIn = false
     
     private let signInService = AppleSignInService()
     
     func checkAuth() {
-        // Apenas verifica se há conta salva
         signInService.checkExistingAccount { [weak self] existingUserId in
             guard let self = self else { return }
+            
             if let id = existingUserId {
                 self.userId = id
+                
+                if let emailData = KeychainHelper.shared.read(service: "appleSignIn", account: "email"),
+                   let savedEmail = String(data: emailData, encoding: .utf8) {
+                    self.email = savedEmail
+                }
+                
                 self.isAuthenticated = true
             } else {
                 self.isAuthenticated = false
@@ -35,10 +43,19 @@ final class AuthViewModel: ObservableObject {
         
         let userId = credential.user
         
+        // Salva o ID no Keychain
         if let data = userId.data(using: .utf8) {
             KeychainHelper.shared.save(data, service: "appleSignIn", account: "userId")
         }
         
+        // Captura o e-mail, se disponível
+        if let email = credential.email {
+            if let emailData = email.data(using: .utf8) {
+                KeychainHelper.shared.save(emailData, service: "appleSignIn", account: "email")
+            }
+        }
+        
+        // Atualiza dados do ViewModel
         self.userId = userId
         self.isAuthenticated = true
         self.isSigningIn = false

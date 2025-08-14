@@ -14,8 +14,10 @@ struct RootView: View {
         Group {
             if authViewModel.isAuthenticated {
                 VStack {
-                    Text("Bem-vindo, \(authViewModel.userId ?? "Usuário")")
-                        .padding()
+                    if let email = authViewModel.email {
+                        Text("Bem-vindo, \(email)")
+                    }
+
                     
                     Button("Sair") {
                         authViewModel.signOut()

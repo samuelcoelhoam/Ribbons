@@ -18,14 +18,14 @@ struct ExploreView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.horizontal)
                 
-                TopArtists()
+                TopArtists(exploreViewModel: exploreViewModel)
                 
                 Text("Top albums")
                     .font(.headline)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.horizontal)
                 
-                TopAlbums()
+                TopAlbums(exploreViewModel: exploreViewModel)
                 
                 Text("Livros")
                     .font(.headline)
@@ -33,6 +33,20 @@ struct ExploreView: View {
                     .padding(.horizontal)
                 
                 TopBooks()
+                
+                Text("Canais do Youtube")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal)
+                
+                TopChannels()
+                
+                Text("Videos")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal)
+                
+                TopVideos()
             }
             .padding(.vertical)
         }

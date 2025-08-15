@@ -7,26 +7,24 @@
 
 import SwiftUI
 
+import SwiftUI
+
 struct GameView: View {
     @ObservedObject var gameViewModel: GameViewModel
-    @State private var profileURL = ""
 
     var body: some View {
         VStack(spacing: 16) {
-            TextField("URL do seu perfil Steam", text: $profileURL)
-                .textFieldStyle(.roundedBorder)
-                .padding()
-
-            Button("Buscar Top 3 jogos") {
-                Task {
-                    do {
-                        try await gameViewModel.loadTop3SteamGames(from: profileURL)
-                    } catch {
-                        gameViewModel.errorMessage = error.localizedDescription
+            Button("Paste Steam profile URL") {
+                if let pastedURL = UIPasteboard.general.string {
+                    Task {
+                        await gameViewModel.connectUser(with: pastedURL)
                     }
+                } else {
+                    gameViewModel.errorMessage = "Nenhum link encontrado na área de transferência."
                 }
             }
             .buttonStyle(.borderedProminent)
+            .padding()
 
             if let error = gameViewModel.errorMessage {
                 Text(error)
@@ -41,10 +39,12 @@ struct GameView: View {
                                 .font(.subheadline)
                         }
                         Spacer()
-                        if let img = game.img_logo_url {
+                        if let img = game.img_icon_url {
                             AsyncImage(url: URL(string:
-                             "http://media.steampowered.com/steamcommunity/public/images/apps/\(game.appid)/\(img).jpg")) { img in
-                                img.resizable().frame(width: 50, height: 50)
+                             "https://media.steampowered.com/steamcommunity/public/images/apps/\(game.appid)/\(img).jpg")) { image in
+                                image
+                                    .resizable()
+                                    .frame(width: 50, height: 50)
                             } placeholder: {
                                 ProgressView()
                             }

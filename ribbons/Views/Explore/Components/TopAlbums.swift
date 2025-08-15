@@ -10,10 +10,10 @@ import SwiftUI
 import MusicKit
 
 struct TopAlbums: View {
-    @StateObject private var viewModel = ExploreViewModel()
+    @ObservedObject var exploreViewModel: ExploreViewModel
     
     var body: some View {
-        List(viewModel.topAlbums, id: \.id) { item in
+        List(exploreViewModel.topAlbums, id: \.id) { item in
             HStack(spacing: 12) {
                 AsyncImage(url: URL(string: item.imageUrl ?? "0000")) { image in
                     image.resizable().aspectRatio(contentMode: .fill)
@@ -40,7 +40,7 @@ struct TopAlbums: View {
 
         }
         .task {
-            await viewModel.loadTopAlbums()
+            await exploreViewModel.loadTopAlbums()
         }
     }
 }

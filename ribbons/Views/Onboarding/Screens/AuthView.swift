@@ -8,7 +8,7 @@
 import SwiftUI
 import AuthenticationServices
 
-struct AuthScreen: View {
+struct AuthView: View {
     @ObservedObject var authViewModel: AuthViewModel
     
     var body: some View {

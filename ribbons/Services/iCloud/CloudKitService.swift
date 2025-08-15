@@ -34,6 +34,7 @@ final class CloudKitService {
         }
     }
     
+    // MARK: - Busca Usuário
     func fetchUser(userId: String, completion: @escaping (CKRecord?) -> Void) {
         let predicate = NSPredicate(format: "userId == %@", userId)
         let query = CKQuery(recordType: "User", predicate: predicate)
@@ -55,5 +56,56 @@ final class CloudKitService {
                 }
             }
         }
+    }
+    
+    // MARK: - Função Genérica de Atualização
+    private func updateUserField(
+        userId: String,
+        modify: @escaping (CKRecord) -> Void,
+        completion: @escaping (Result<Void, Error>) -> Void
+    ) {
+        fetchUser(userId: userId) { [weak self] record in
+            guard let self = self else { return }
+            guard let record = record else {
+                completion(.failure(NSError(
+                    domain: "UserNotFound",
+                    code: 404,
+                    userInfo: [NSLocalizedDescriptionKey: "Usuário não encontrado."]
+                )))
+                return
+            }
+            
+            modify(record) // Aplica as mudanças específicas
+            
+            self.publicDB.save(record) { _, error in
+                DispatchQueue.main.async {
+                    if let error = error {
+                        completion(.failure(error))
+                    } else {
+                        completion(.success(()))
+                    }
+                }
+            }
+        }
+    }
+    
+    // MARK: - Atualiza Nome
+    func updateUserName(userId: String, name: String?, completion: @escaping (Result<Void, Error>) -> Void) {
+        updateUserField(userId: userId, modify: { record in
+            if let name = name {
+                record["name"] = name as CKRecordValue
+            }
+        }, completion: completion)
+    }
+    
+    // MARK: - Atualiza Foto
+    func updateUserPhoto(userId: String, profilePic: Data?, completion: @escaping (Result<Void, Error>) -> Void) {
+        updateUserField(userId: userId, modify: { record in
+            if let profilePic = profilePic {
+                let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".jpg")
+                try? profilePic.write(to: tempURL)
+                record["profilePic"] = CKAsset(fileURL: tempURL)
+            }
+        }, completion: completion)
     }
 }

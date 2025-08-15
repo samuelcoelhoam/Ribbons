@@ -7,16 +7,18 @@
 
 import SwiftUI
 import AuthenticationServices
+import AVFoundation
 
 @MainActor
 final class AuthViewModel: ObservableObject {
     @Published var isAuthenticated = false
     @Published var isLoading = true
+    @Published var hasUserRecord = false
     private var isSigningIn = false
-
+    
     @Published var userId: String?
     @Published var email: String?
-        
+    
     private let cloudKitService = CloudKitService.shared
     private let signInService = AppleSignInService()
     
@@ -86,10 +88,75 @@ final class AuthViewModel: ObservableObject {
             }
         }
     }
+    func saveNameAndProceed(_ name: String, completion: @escaping (Bool) -> Void) {
+        updateUserName(name: name) { success in
+            completion(success)
+        }
+    }
+    
+    func saveProfilePicAndProceed(_ profilePic: Data, completion: @escaping (Bool) -> Void) {
+        updateUserProfilePic(profilePic: profilePic) { success in
+            completion(success)
+        }
+    }
+    
+    func updateUserName(name: String?, completion: @escaping (Bool) -> Void) {
+        guard let userId = self.userId else {
+            completion(false)
+            return
+        }
+        
+        cloudKitService.updateUserName(userId: userId, name: name) { result in
+            switch result {
+            case .success:
+                print("Nome atualizado com sucesso!")
+                completion(true)
+            case .failure(let error):
+                print("Erro ao atualizar nome: \(error)")
+                completion(false)
+            }
+        }
+    }
+    
+    func updateUserProfilePic(profilePic: Data?, completion: @escaping (Bool) -> Void) {
+        guard let userId = self.userId else {
+            completion(false)
+            return
+        }
+        
+        cloudKitService.updateUserPhoto(userId: userId, profilePic: profilePic) { result in
+            switch result {
+            case .success:
+                print("Foto atualizada com sucesso!")
+                completion(true)
+            case .failure(let error):
+                print("Erro ao atualizar foto: \(error)")
+                completion(false)
+            }
+        }
+    }
     
     func signOut() {
         KeychainHelper.shared.delete(service: "appleSignIn", account: "userId")
         isAuthenticated = false
         userId = nil
+    }
+    
+    func requestCameraPermission(completion: @escaping (Bool) -> Void) {
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        switch status {
+        case .authorized:
+            completion(true)
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { granted in
+                DispatchQueue.main.async {
+                    completion(granted)
+                }
+            }
+        case .denied, .restricted:
+            completion(false)
+        @unknown default:
+            completion(false)
+        }
     }
 }

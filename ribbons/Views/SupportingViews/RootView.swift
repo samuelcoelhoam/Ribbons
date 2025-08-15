@@ -16,14 +16,15 @@ struct RootView: View {
                 ProgressView()
                     .progressViewStyle(CircularProgressViewStyle())
             } else {
-                if authViewModel.isAuthenticated {
+                if authViewModel.hasUserRecord {
                     PermissionsView()
                 } else {
-                    AuthScreen(authViewModel: authViewModel)
+                    ProfileSetupView(authViewModel: authViewModel)
                 }
             }
         }
-        .animation(.easeInOut, value: (authViewModel.isAuthenticated))
+        .animation(.easeInOut, value: (authViewModel.hasUserRecord))
+        .animation(.easeIn, value: (!authViewModel.isLoading))
         .onAppear {
             authViewModel.checkAuth()
         }

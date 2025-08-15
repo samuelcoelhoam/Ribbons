@@ -42,9 +42,5 @@ struct TopAlbums: View {
 
         }
         
-        .onAppear {
-                print(exploreViewModel.topAlbums)
-            
-        }
     }
 }

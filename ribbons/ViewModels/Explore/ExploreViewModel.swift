@@ -11,22 +11,19 @@ import HardcoverAPI
 
 @MainActor
 class ExploreViewModel: ObservableObject {
-    @Published var topAlbums: [AlbumData] = []
-    @Published var topArtists: [ArtistData] = []
-    @Published var tracks: [String] = []
     @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
-    @Published var ISBNndBooks: [BookFromAPI] = []
-    @Published var books: [Book] = []
     @Published var isLoading = false
     @Published var errorMessage: String?
+    @Published var media: [MediaItem] = []
     private let statsService = MusicStatsService()
+    private let youtubeService = YoutubeViewModel()
     private let spotifyService = SpotifyManager.shared
     private let userDefaultsMusicService = ConnectedServices.musicService
     private let hardcoverService = HardcoverService.shared
     
     func loadTopAlbumsFromAppleMusic() async {
         do {
-            topAlbums = try await statsService.fetchMostPlayedAlbums()            
+            self.media = try await statsService.fetchMostPlayedAlbums()
         } catch {
             print("Erro ao buscar álbuns mais ouvidos: \(error)")
         }
@@ -34,21 +31,22 @@ class ExploreViewModel: ObservableObject {
     
     func loadTopArtistsFromAppleMusic() async {
         do {
-            topArtists = try await statsService.fetchMostPlayedArtists()
+            self.media.append(contentsOf: try await statsService.fetchMostPlayedArtists())
         } catch {
             print("Erro ao buscar artistas mais ouvidos: \(error)")
         }
     }
     
-    func loadTopAlbumsFromSpotify() {
+    func loadTopAlbumsFromSpotify() async {
         isLoading = true
         errorMessage = nil
         
-        spotifyService.getRefreshToken()
+        await spotifyService.getRefreshToken()
         
         Task {
             do {
-                self.topAlbums = try await spotifyService.fetchAlbums()
+                
+                self.media.append(contentsOf: try await spotifyService.fetchAlbums())
                 print("cheguei simmm a fzr top albums")
             } catch {
                 self.errorMessage = "Erro ao buscar albums: \(error.localizedDescription)"
@@ -58,32 +56,16 @@ class ExploreViewModel: ObservableObject {
         }
     }
     
-    func loadRecentlyPlayedFromSpotify() {
+    func loadTopArtistsFromSpotify() async {
         isLoading = true
         errorMessage = nil
         
-        Task {
-            do {
-                let trackNames = try await spotifyService.fetchLatestTracks()
-                self.tracks = trackNames
-            } catch {
-                self.errorMessage = "Erro ao buscar músicas: \(error.localizedDescription)"
-            }
-            
-            isLoading = false
-        }
-    }
-    
-    func loadTopArtistsFromSpotify() {
-        isLoading = true
-        errorMessage = nil
-        
-        spotifyService.getRefreshToken()
+        await spotifyService.getRefreshToken()
         
         Task {
             do {
                 let topArtists = try await spotifyService.fetchTopArtists()
-                self.topArtists = topArtists
+                self.media.append(contentsOf: topArtists)
             } catch {
                 self.errorMessage = "Erro ao buscar artistas: \(error.localizedDescription)"
             }
@@ -104,7 +86,7 @@ class ExploreViewModel: ObservableObject {
         
         if streamingService == .spotify {
             print("Serviço: \(MusicService.spotify.rawValue)")
-            loadTopArtistsFromSpotify()
+            await loadTopArtistsFromSpotify()
         }
         
         if streamingService == .appleMusic {
@@ -126,7 +108,7 @@ class ExploreViewModel: ObservableObject {
         
         if streamingService == .spotify {
             print("Serviço: \(MusicService.spotify.rawValue)")
-            loadTopAlbumsFromSpotify()
+            await loadTopAlbumsFromSpotify()
         }
         
         if streamingService == .appleMusic {
@@ -142,7 +124,7 @@ class ExploreViewModel: ObservableObject {
                 case .success(let response):
                     if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
                         self?.hardcoverBooks = books
-                        self?.books = self?.hardcoverBooks.map { Book(from: $0) } ?? []
+                        self?.media.append(contentsOf: self?.hardcoverBooks.map { Book(from: $0) } ?? [])
                         print("Livros carregados:", books.count)
                     }
                 case .failure(let error):
@@ -150,5 +132,35 @@ class ExploreViewModel: ObservableObject {
                 }
             }
         }
+    }
+    
+    func loadChannels() {
+        youtubeService.fetchAllSubscriptions { fetchedChannels in
+            self.media.append(contentsOf: fetchedChannels)
+            print("Canais carregados:", self.media)
+        }
+    }
+    
+    func loadLikedVideos() {
+        youtubeService.fetchLikedVideos { fetchedVideos in
+            self.media.append(contentsOf: fetchedVideos)
+            print("Videos carregados:", self.media)
+        }
+    }
+    
+    func loadFeed() {
+        
+        Task {
+            do {
+                await loadTopAlbums()
+                await loadTopArtist()
+            }
+        }
+        
+        loadBooks()
+        loadChannels()
+        loadLikedVideos()
+        
+        media.shuffle()
     }
 }

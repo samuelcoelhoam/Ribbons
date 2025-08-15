@@ -92,7 +92,7 @@ class MusicStatsService {
         
         for (artistName, plays) in topEntries {
             if let artist = try await searchArtistByName(artistName) {
-                topArtists.append(ArtistData(id: UUID().uuidString, name: artistName, imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString, totalPlays: plays))
+                topArtists.append(ArtistData(id: UUID().uuidString, name: artistName, imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString, genre: artist.genres?.first?.name, totalPlays: plays))
             }
         }
         

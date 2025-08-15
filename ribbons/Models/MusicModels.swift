@@ -11,6 +11,7 @@ struct ArtistData {
     let id: String
     let name: String
     let imageUrl: String?
+    let genre: String?
     let totalPlays: Int
 }
 

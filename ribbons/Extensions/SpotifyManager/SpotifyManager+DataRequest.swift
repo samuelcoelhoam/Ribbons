@@ -110,7 +110,7 @@ extension SpotifyManager {
                 print("Resposta: \(String(data: data, encoding: .utf8) ?? "No body")")
                 
                 if httpResponse.statusCode == 401 {
-                    getRefreshToken()
+                    await getRefreshToken()
                 }
             }
         }
@@ -123,6 +123,7 @@ extension SpotifyManager {
                 id: artist.id ?? "",
                 name: artist.name ?? "",
                 imageUrl: artist.images?.first?.url,
+                genre: artist.genres?.first,
                 totalPlays: artist.popularity ?? 0
             )
         }
@@ -174,9 +175,15 @@ extension SpotifyManager {
             if httpResponse.statusCode != 200 {
                 print("Resposta: \(String(data: data, encoding: .utf8) ?? "No body")")
                 
-                if httpResponse.statusCode == 401 {
-                    getRefreshToken()
-                    print("chegou no refresh")
+                if let httpResponse = response as? HTTPURLResponse {
+                    if httpResponse.statusCode == 401 {
+                        let refreshSuccess = await getRefreshToken()
+                        if refreshSuccess {
+                            return try await fetchAlbums()
+                        } else {
+                            throw NetworkErrors.authenticationError
+                        }
+                    }
                 }
             }
         }

@@ -21,6 +21,7 @@ struct PermissionAccess {
     static let musicPermission = "musicPermission"
     static let gamePermission = "gamePermission"
     static let bookPermission = "bookPermission"
+    static let videoPermission = "videoPermission"
 }
 
 struct UserDefaultsKeys {

@@ -24,7 +24,11 @@ class StatusCodeOverrideInterceptor: ApolloInterceptor {
         response: HTTPResponse<Operation>?,
         completion: @escaping (Result<GraphQLResult<Operation.Data>, Error>) -> Void
     ) where Operation : GraphQLOperation {
-        chain.proceedAsync(request: request, response: response) { result in
+        chain.proceedAsync(
+            request: request,
+            response: response,
+            interceptor: self
+        ) { result in
             if case .success(let graphqlResult) = result,
                let data = graphqlResult.data,
                !data.__data._data.isEmpty {
@@ -73,7 +77,7 @@ class TokenInterceptor: ApolloInterceptor {
             request.addHeader(name: "Content-Type", value: "application/json")
             print("✅ Token adicionado:", "\(token)")
             print("🔍 Headers completos:", request.additionalHeaders)
-            chain.proceedAsync(request: request, response: response, completion: completion)
+            chain.proceedAsync(request: request, response: response, interceptor: self, completion: completion)
     }
     
 }
@@ -95,7 +99,7 @@ class RequestLoggingInterceptor: ApolloInterceptor {
         print("URL:", request.graphQLEndpoint)
         print("Headers:", request.additionalHeaders)
         print("Body:", request.operation)
-        chain.proceedAsync(request: request, response: response, completion: completion)
+        chain.proceedAsync(request: request, response: response, interceptor: self, completion: completion)
     }
 }
 

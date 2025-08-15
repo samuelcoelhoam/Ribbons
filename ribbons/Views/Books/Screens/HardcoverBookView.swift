@@ -11,16 +11,16 @@ struct HardcoverBookView: View {
     @StateObject var exploreVM = ExploreViewModel()
     
     var body: some View {
-        List(exploreVM.books, id: \.title) { book in
+        let onlyBooks = exploreVM.media.compactMap { $0 as? Book }
+        List(onlyBooks, id: \.title) { book in
             BookCard(book: book)
         }
         .refreshable {
             exploreVM.loadBooks()
         }
         .task {
-            if exploreVM.books.isEmpty {
-                exploreVM.loadBooks()
-            }
+            exploreVM.loadBooks()
+
         }
     }
 }

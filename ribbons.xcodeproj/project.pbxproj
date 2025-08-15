@@ -10,6 +10,8 @@
 		330662BF2E4968CD001BEF04 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 330662BE2E4968CD001BEF04 /* Apollo */; };
 		330662C12E4968CD001BEF04 /* ApolloWebSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 330662C02E4968CD001BEF04 /* ApolloWebSocket */; };
 		330662C92E496C91001BEF04 /* HardcoverAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 330662C82E496C91001BEF04 /* HardcoverAPI */; };
+		330663D62E4CE45D001BEF04 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 330663D52E4CE45D001BEF04 /* GoogleSignIn */; };
+		330663D82E4CE45D001BEF04 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 330663D72E4CE45D001BEF04 /* GoogleSignInSwift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -69,7 +71,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				330663D62E4CE45D001BEF04 /* GoogleSignIn in Frameworks */,
 				330662C92E496C91001BEF04 /* HardcoverAPI in Frameworks */,
+				330663D82E4CE45D001BEF04 /* GoogleSignInSwift in Frameworks */,
 				330662C12E4968CD001BEF04 /* ApolloWebSocket in Frameworks */,
 				330662BF2E4968CD001BEF04 /* Apollo in Frameworks */,
 			);
@@ -118,6 +122,8 @@
 				330662BE2E4968CD001BEF04 /* Apollo */,
 				330662C02E4968CD001BEF04 /* ApolloWebSocket */,
 				330662C82E496C91001BEF04 /* HardcoverAPI */,
+				330663D52E4CE45D001BEF04 /* GoogleSignIn */,
+				330663D72E4CE45D001BEF04 /* GoogleSignInSwift */,
 			);
 			productName = ribbons;
 			productReference = D37DFBFC2E3CE97E00F97C36 /* ribbons.app */;
@@ -150,6 +156,7 @@
 			packageReferences = (
 				330662BD2E4968CD001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */,
 				330662C72E496C91001BEF04 /* XCLocalSwiftPackageReference "HardcoverAPI" */,
+				330663D42E4CE45D001BEF04 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D37DFBFD2E3CE97E00F97C36 /* Products */;
@@ -320,6 +327,8 @@
 				INFOPLIST_FILE = ribbons/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -363,6 +372,8 @@
 				INFOPLIST_FILE = ribbons/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -426,6 +437,14 @@
 				minimumVersion = 1.23.0;
 			};
 		};
+		330663D42E4CE45D001BEF04 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -442,6 +461,16 @@
 		330662C82E496C91001BEF04 /* HardcoverAPI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = HardcoverAPI;
+		};
+		330663D52E4CE45D001BEF04 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 330663D42E4CE45D001BEF04 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		330663D72E4CE45D001BEF04 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 330663D42E4CE45D001BEF04 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

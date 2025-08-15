@@ -88,7 +88,7 @@ struct BookFromAPI: Decodable, Identifiable {
 
 
 struct Book: Identifiable {
-    var id = UUID()
+    var id = UUID().uuidString
     var title: String?
     var authors: [String]?
     var imageURL: String?

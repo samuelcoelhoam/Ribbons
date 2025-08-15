@@ -10,33 +10,36 @@ import MusicKit
 
 struct TopArtists: View {
     @ObservedObject var exploreViewModel: ExploreViewModel
+    
 
     var body: some View {
-        List(exploreViewModel.topArtists, id: \.id) { item in
+        let onlyArtists = exploreViewModel.media.compactMap { $0 as? ArtistData }
+
+        List(onlyArtists, id: \.id) { artist in
             HStack(spacing: 12) {
-                AsyncImage(url: URL(string: item.imageUrl ?? "0000")) { image in
+                AsyncImage(url: URL(string: artist.imageUrl ?? "")) { image in
                     image.resizable().aspectRatio(contentMode: .fill)
                 } placeholder: {
                     Color.gray
                 }
-            
                 .frame(width: 60, height: 60)
                 .cornerRadius(8)
                 
                 VStack(alignment: .leading) {
-                    Text(item.name)
+                    Text(artist.name)
                         .font(.headline)
-                    Text(item.name)
+                    Text(artist.genre ?? "Unknown genre")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
                 
                 Spacer()
-                Text("\(item.totalPlays) plays")
+                Text("\(artist.totalPlays) plays")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
         }
+
         .task {
             await exploreViewModel.loadTopArtist()
         }

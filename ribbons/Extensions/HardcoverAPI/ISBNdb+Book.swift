@@ -10,7 +10,7 @@ import HardcoverAPI
 
 extension Book {
     init(from apiBook: BookFromAPI) {
-        self.id = apiBook.id
+        self.id = apiBook.id.uuidString
         self.title = apiBook.title
         self.authors = apiBook.authors
         self.imageURL = apiBook.imageURL?.absoluteString

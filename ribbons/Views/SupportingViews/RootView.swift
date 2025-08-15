@@ -12,22 +12,18 @@ struct RootView: View {
     
     var body: some View {
         Group {
-            if authViewModel.isAuthenticated {
-                VStack {
-                    if let email = authViewModel.email {
-                        Text("Bem-vindo, \(email)")
-                    }
-
-                    
-                    Button("Sair") {
-                        authViewModel.signOut()
-                    }
-                    .foregroundColor(.red)
-                }
+            if authViewModel.isLoading {
+                ProgressView()
+                    .progressViewStyle(CircularProgressViewStyle())
             } else {
-                AuthScreen(authViewModel: authViewModel)
+                if authViewModel.isAuthenticated {
+                    PermissionsView()
+                } else {
+                    AuthScreen(authViewModel: authViewModel)
+                }
             }
         }
+        .animation(.easeInOut, value: (authViewModel.isAuthenticated))
         .onAppear {
             authViewModel.checkAuth()
         }

@@ -26,7 +26,7 @@ class ExploreViewModel: ObservableObject {
     
     func loadTopAlbumsFromAppleMusic() async {
         do {
-            topAlbums = try await statsService.fetchMostPlayedAlbums()
+            topAlbums = try await statsService.fetchMostPlayedAlbums()            
         } catch {
             print("Erro ao buscar álbuns mais ouvidos: \(error)")
         }

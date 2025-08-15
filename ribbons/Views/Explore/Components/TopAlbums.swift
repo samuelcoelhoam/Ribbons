@@ -39,8 +39,10 @@ struct TopAlbums: View {
             }
 
         }
-        .task {
-            await exploreViewModel.loadTopAlbums()
+        
+        .onAppear {
+                print(exploreViewModel.topAlbums)
+            
         }
     }
 }

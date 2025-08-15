@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ExploreView: View {
-    @ObservedObject var exploreViewModel = ExploreViewModel()
+    @StateObject var exploreViewModel = ExploreViewModel()
     
     var body: some View {
         ScrollView {
@@ -35,6 +35,9 @@ struct ExploreView: View {
                 TopBooks()
             }
             .padding(.vertical)
+            .task {
+                await exploreViewModel.loadTopAlbums()
+            }
         }
     }
 }

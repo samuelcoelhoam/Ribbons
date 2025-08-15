@@ -12,17 +12,18 @@ import MusicKit
 struct TopBooks: View {
     @StateObject var exploreVM = ExploreViewModel()
     
+    
     var body: some View {
+        let onlyBooks = exploreVM.media.compactMap { $0 as? Book }
         VStack(spacing: 12) {
-            ForEach(exploreVM.books, id: \.title) { book in
+            ForEach(onlyBooks, id: \.id) { book in
                 BookCard(book: book)
                     .padding(.horizontal)
             }
         }
         .task {
-            if exploreVM.books.isEmpty {
-                exploreVM.loadBooks()
-            }
+            exploreVM.loadBooks()
+            
         }
     }
 }

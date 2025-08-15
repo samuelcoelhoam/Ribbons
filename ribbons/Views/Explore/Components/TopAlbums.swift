@@ -13,7 +13,9 @@ struct TopAlbums: View {
     @ObservedObject var exploreViewModel: ExploreViewModel
     
     var body: some View {
-        List(exploreViewModel.topAlbums, id: \.id) { item in
+        let onlyAlbums = exploreViewModel.media.compactMap { $0 as? AlbumData }
+        
+        List(onlyAlbums, id: \.id) { item in
             HStack(spacing: 12) {
                 AsyncImage(url: URL(string: item.imageUrl ?? "0000")) { image in
                     image.resizable().aspectRatio(contentMode: .fill)

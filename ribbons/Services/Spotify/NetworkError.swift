@@ -11,4 +11,5 @@ enum NetworkErrors : Error {
     case invalidURL
     case invalidServiceResponse
     case generalError
+    case authenticationError
 }

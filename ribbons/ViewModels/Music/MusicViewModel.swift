@@ -31,7 +31,7 @@ class MusicViewModel: ObservableObject {
         updatePermissionStatus(newStatus)
     }
     
-    private func updatePermissionStatus(_ status: PermissionStatus) {
+    func updatePermissionStatus(_ status: PermissionStatus) {
         isMusicAuthorized = status
         UserDefaults.standard.setPermissionStatus(status, forKey: userDefaultsKey)
         statusMessage = (status == .allowed) ? "Acesso autorizado" : "Aguardando autorização"
@@ -89,8 +89,10 @@ class MusicViewModel: ObservableObject {
             return
         }
         
+        print("handleou o callback")
+        
         spotify.getWebToken(code: code)
-        updatePermissionStatus(.allowed)
+//        updatePermissionStatus(.allowed)
         
         
     }

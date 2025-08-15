@@ -8,7 +8,7 @@
 import Foundation
 
 struct Video: Codable, Identifiable {
-    var id = UUID()
+    var id = UUID().uuidString
     let title: String?
     let channel: Channel?
     let thumbnail: String?
@@ -16,7 +16,7 @@ struct Video: Codable, Identifiable {
 }
 
 struct Channel: Codable, Identifiable {
-    var id = UUID()
+    var id = UUID().uuidString
     let name: String?
     let icon: String?
 }

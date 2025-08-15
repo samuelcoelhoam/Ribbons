@@ -12,16 +12,15 @@ struct TopVideos: View {
     @StateObject var exploreVM = ExploreViewModel()
     
     var body: some View {
+        let onlyVideos = exploreVM.media.compactMap { $0 as? Video }
         VStack(spacing: 12) {
-            ForEach(exploreVM.videos, id: \.id) { video in
+            ForEach(onlyVideos, id: \.id) { video in
                 VideoCard(video: video)
                     .padding(.horizontal)
             }
         }
         .task {
-            if exploreVM.books.isEmpty {
-                exploreVM.loadLikedVideos()
-            }
+            exploreVM.loadLikedVideos()
         }
     }
 }

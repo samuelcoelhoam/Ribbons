@@ -18,14 +18,15 @@ struct PermissionsView: View {
             if musicViewModel.isMusicAuthorized == .undefined {
                 MusicView(musicViewModel: musicViewModel)
                     .transition(.move(edge: .trailing))
-
             } else if gameViewModel.isGameAuthorized == .undefined {
                 GameView(gameViewModel: gameViewModel)
                     .transition(.move(edge: .trailing))
-            } else if bookViewModel.isBookAuthorized == .undefined {
+            }
+            else if bookViewModel.isBookAuthorized == .undefined {
                 BookPermissionView(bookViewModel: bookViewModel)
                     .transition(.move(edge: .trailing))
-            } else if youtubeViewModel.isVideoAuthorized == .undefined {
+            }
+            else if youtubeViewModel.isVideoAuthorized == .undefined {
                 YoutubePermissionView(videoViewModel: youtubeViewModel)
                     .transition(.move(edge: .trailing))
             } else {
@@ -36,7 +37,13 @@ struct PermissionsView: View {
         .animation(
             .easeInOut,
             value: (musicViewModel.isMusicAuthorized != .undefined ||
-                    gameViewModel.isGameAuthorized != .undefined)
+                    gameViewModel.isGameAuthorized != .undefined || bookViewModel.isBookAuthorized != .undefined || youtubeViewModel.isVideoAuthorized != .undefined)
         )
+        .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
+            if let url = notification.object as? URL {
+                musicViewModel.handleCallbackURL(url)
+                musicViewModel.updatePermissionStatus(.allowed)
+            }
+        }
     }
 }

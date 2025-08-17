@@ -88,6 +88,7 @@ final class AuthViewModel: ObservableObject {
             }
         }
     }
+    
     func saveNameAndProceed(_ name: String, completion: @escaping (Bool) -> Void) {
         updateUserName(name: name) { success in
             completion(success)

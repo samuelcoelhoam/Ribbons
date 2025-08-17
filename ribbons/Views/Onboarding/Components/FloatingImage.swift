@@ -9,6 +9,7 @@ import SwiftUI
 
 
 struct FloatingImage: View {
+    
     let item: FloatingItem
     
     @State private var isVisible = false
@@ -20,7 +21,7 @@ struct FloatingImage: View {
         let baseHeight = geo.size.height
         
         if name.contains("book") {
-            return CGSize(width: baseWidth * (65/340), height: baseHeight * (94/804))
+            return CGSize(width: baseWidth * (65/340), height: baseHeight * (94/794))
         } else if name.contains("disco") {
             return CGSize(width: baseWidth * (100/340), height: baseWidth * (100/340))
         } else if name.contains("game") {

@@ -8,16 +8,11 @@
 import SwiftUI
 
 class AuthStyleViewModel: ObservableObject {
-    @Published var visibleItemIDs: Set<UUID> = []
     @Published var showText = false
     @Published var showSign = false
+    @Published var paddingBottomText = 112
     
     func startAnimations(items: [FloatingItem]) {
-        for item in items {
-            DispatchQueue.main.asyncAfter(deadline: .now() + item.delay) {
-                self.visibleItemIDs.insert(item.id)
-            }
-        }
         
         let maxDelay = (items.map { $0.delay }.max() ?? 0) + 0.5
         DispatchQueue.main.asyncAfter(deadline: .now() + maxDelay) {
@@ -26,9 +21,24 @@ class AuthStyleViewModel: ObservableObject {
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
                 withAnimation(.easeIn(duration: 0.6)) {
+                    self.paddingBottomText = 0
                     self.showSign = true
                 }
             }
+        }
+    }
+    
+    func imageSize(for geo: GeometryProxy, item: FloatingItem) -> CGSize {
+        let type = item.type
+        let baseWidth = geo.size.width
+        let baseHeight = geo.size.height
+        
+        if type == .book {
+            return CGSize(width: baseWidth * (65/340), height: baseHeight * (94/794))
+        } else if type == .disco {
+            return CGSize(width: baseWidth * (100/340), height: baseWidth * (100/340))
+        } else {
+            return CGSize(width: baseWidth * (70/340), height: baseWidth * (70/340))
         }
     }
 }

@@ -2,8 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>GIDClientID</key>
-    <string>763155928235-fvf69c171j91t3jo8ogd63m89n1slmj6.apps.googleusercontent.com</string>
+	<key>GIDClientID</key>
+	<string>763155928235-fvf69c171j91t3jo8ogd63m89n1slmj6.apps.googleusercontent.com</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -26,6 +26,12 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>spotify</string>
+	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Rowdies-Bold.ttf</string>
+		<string>Rowdies-Light.ttf</string>
+		<string>Rowdies-Regular.ttf</string>
 	</array>
 </dict>
 </plist>

@@ -325,10 +325,10 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ribbons/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -370,10 +370,10 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ribbons/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

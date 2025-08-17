@@ -36,8 +36,12 @@ struct PermissionsView: View {
         }
         .animation(
             .easeInOut,
-            value: (musicViewModel.isMusicAuthorized != .undefined ||
-                    gameViewModel.isGameAuthorized != .undefined || bookViewModel.isBookAuthorized != .undefined || youtubeViewModel.isVideoAuthorized != .undefined)
+            value: (
+                musicViewModel.isMusicAuthorized != .undefined ||
+                gameViewModel.isGameAuthorized != .undefined ||
+                bookViewModel.isBookAuthorized != .undefined ||
+                youtubeViewModel.isVideoAuthorized != .undefined
+            )
         )
         .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
             if let url = notification.object as? URL {

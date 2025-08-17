@@ -36,13 +36,16 @@ final class AuthViewModel: ObservableObject {
                 }
                 
                 self.userId = id
-                self.syncWithCloudKit(userId: id, email: savedEmail) // Passa o email aqui
-                self.isAuthenticated = true
+                syncWithCloudKit(userId: id, email: savedEmail) { [weak self] success in
+                    guard let self = self else { return }
+                    self.isAuthenticated = true
+                    self.isLoading = false
+
+                }
             } else {
                 self.isAuthenticated = false
+                self.isLoading = false
             }
-            
-            self.isLoading = false
         }
     }
     
@@ -57,34 +60,39 @@ final class AuthViewModel: ObservableObject {
             KeychainHelper.shared.save(data, service: "appleSignIn", account: "userId")
         }
         
-        
         // Captura o e-mail, se disponível
-        if let email = credential.email {
-            syncWithCloudKit(userId: userId, email: email)
-            if let emailData = email.data(using: .utf8) {
-                KeychainHelper.shared.save(emailData, service: "appleSignIn", account: "email")
-            }
+        let email = credential.email
+        if let email = email,
+           let emailData = email.data(using: .utf8) {
+            KeychainHelper.shared.save(emailData, service: "appleSignIn", account: "email")
         }
         
-        // Atualiza dados do ViewModel
-        self.userId = userId
-        self.isAuthenticated = true
-        self.isSigningIn = false
+        // Agora só marca autenticado depois do CloudKit
+        syncWithCloudKit(userId: userId, email: email) { [weak self] success in
+            guard let self = self else { return }
+            self.userId = userId
+            self.email = email
+            self.isAuthenticated = success
+            self.isSigningIn = false
+        }
     }
     
-    func syncWithCloudKit(userId: String, email: String?) {
+    func syncWithCloudKit(userId: String, email: String?, completion: @escaping (Bool) -> Void) {
         cloudKitService.fetchUser(userId: userId) { [weak self] record in
             if record == nil {
                 self?.cloudKitService.saveUser(userId: userId, email: email) { result in
                     switch result {
-                    case .success():
+                    case .success:
                         print("Usuário salvo no CloudKit")
+                        completion(true)
                     case .failure(let error):
                         print("Erro ao salvar no CloudKit: \(error)")
+                        completion(false)
                     }
                 }
             } else {
                 print("Usuário já existe no CloudKit")
+                completion(true)
             }
         }
     }

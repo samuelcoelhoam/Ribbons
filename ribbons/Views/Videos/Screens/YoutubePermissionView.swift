@@ -5,7 +5,6 @@
 //  Created by Jessica Rodrigues on 14/08/25.
 //
 
-import Foundation
 import SwiftUI
 import GoogleSignIn
 import UIKit
@@ -13,32 +12,39 @@ import UIKit
 struct YoutubePermissionView: View {
     @ObservedObject var videoViewModel: YoutubeViewModel
     
-    
     var body: some View {
         VStack(spacing: 20) {
-            Text("Login with Google (YouTube)")
+            Text("YouTube Login")
                 .font(.headline)
             
-            Button {
-                videoViewModel.handleSignIn()
-            } label: {
-                Text("Log in")
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                    .background(Color.red)
-                    .foregroundColor(.white)
-                    .cornerRadius(10)
-            }
-            
-            Button {
-                videoViewModel.logout()
-            } label: {
-                Text("Log out")
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                    .background(Color.red)
-                    .foregroundColor(.white)
-                    .cornerRadius(10)
+            if videoViewModel.isSignedIn {
+                Text("Você ta logado")
+                    .foregroundColor(.green)
+                
+                Button {
+                    videoViewModel.signOut()
+                } label: {
+                    Text("Log out")
+                        .padding()
+                        .frame(maxWidth: .infinity)
+                        .background(Color.red)
+                        .foregroundColor(.white)
+                        .cornerRadius(10)
+                }
+            } else {
+                Text("Você não ta logado")
+                    .foregroundColor(.secondary)
+                
+                Button {
+                    videoViewModel.signIn()
+                } label: {
+                    Text("Log in com Google")
+                        .padding()
+                        .frame(maxWidth: .infinity)
+                        .background(Color.red)
+                        .foregroundColor(.white)
+                        .cornerRadius(10)
+                }
             }
         }
         .padding()

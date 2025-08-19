@@ -14,6 +14,7 @@ extension Book {
         self.title = apiBook.title
         self.authors = apiBook.authors
         self.imageURL = apiBook.imageURL?.absoluteString
+        self.service = .hardcover
     }
 }
 
@@ -22,6 +23,7 @@ extension Book {
         self.title = hardcoverBook.title
         self.authors = hardcoverBook.contributions.compactMap { $0.author?.name }
         self.imageURL = hardcoverBook.image?.url
+        self.service = .hardcover
     }
 }
 

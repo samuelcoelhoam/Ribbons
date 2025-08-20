@@ -9,47 +9,41 @@ import SwiftUI
 
 struct ExploreView: View {
     @StateObject var exploreViewModel = ExploreViewModel()
+    @State private var selectedCategory: MediaCategory? = nil
     
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-//                Text("Top artistas")
-//                    .font(.headline)
-//                    .frame(maxWidth: .infinity, alignment: .center)
-//                    .padding(.horizontal)
-//                
-//                TopArtists(exploreViewModel: exploreViewModel)
-//                
-//                Text("Top albums")
-//                    .font(.headline)
-//                    .frame(maxWidth: .infinity, alignment: .center)
-//                    .padding(.horizontal)
-//                
-//                TopAlbums(exploreViewModel: exploreViewModel)
-//                
-//                Text("Livros")
-//                    .font(.headline)
-//                    .frame(maxWidth: .infinity, alignment: .center)
-//                    .padding(.horizontal)
-//                
-//                TopBooks()
-//                
-//                Text("Canais do Youtube")
-//                    .font(.headline)
-//                    .frame(maxWidth: .infinity, alignment: .center)
-//                    .padding(.horizontal)
-//                
-//                TopChannels()
-//                
-//                Text("Videos")
-//                    .font(.headline)
-//                    .frame(maxWidth: .infinity, alignment: .center)
-//                    .padding(.horizontal)
-//                
-//                TopVideos()
-                
-                FeedView()
-                
+        VStack {
+            ScrollView(.horizontal) {
+                HStack(spacing: 20) {
+                    ForEach(MediaCategory.allCases) { media in
+                        Button {
+                            if selectedCategory == media {
+                                selectedCategory = nil
+                                exploreViewModel.media.removeAll()
+                            } else {
+                                selectedCategory = media
+                                exploreViewModel.filter(category: media)
+                            }
+                        } label: {
+                            Text(media.label)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(selectedCategory == media ? Color.blue : Color.gray.opacity(0.2))
+                                )
+                                .foregroundColor(selectedCategory == media ? .white : .primary)
+                        }
+                    }
+                }
+            }
+            
+            ScrollView {
+                if let category = selectedCategory {
+                    FilterView(exploreVM: exploreViewModel, category: category)
+                } else {
+                    FeedView(exploreVM: exploreViewModel)
+                }
             }
             .padding(.vertical)
             .task {
@@ -57,8 +51,4 @@ struct ExploreView: View {
             }
         }
     }
-}
-
-#Preview {
-    ExploreView()
 }

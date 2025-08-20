@@ -6,6 +6,8 @@
 
 import Foundation
 
+//MARK: UI
+
 enum Service: String, Codable {
     case appleMusic = "Apple Music"
     case spotify = "Spotify"
@@ -15,56 +17,116 @@ enum Service: String, Codable {
     case googleBooks = "Google Books"
 }
 
+//MARK: CLOUDKIT
+
+enum MediaCategory: String, Codable, CaseIterable, Identifiable {
+    var id: String { rawValue }
+    case book
+    case album
+    case artist
+    case track
+    case video
+    case channel
+    
+    var label: String {
+        switch self {
+        case .book: "Books"
+        case .album: "Album"
+        case .artist: "Artist"
+        case .track: "Tracks"
+        case .video: "Videos"
+        case .channel: "Channels"
+        }
+    }
+}
+
+struct MediaRecord: Identifiable {
+    let id: String
+    let displayName: String
+    let details: [String]
+    let imageURL: String?
+    let service: Service
+    let category: MediaCategory
+    let date: Date
+}
+
+
+//MARK: UNIFYING
 
 protocol MediaItem {
     var id: String { get }
     var displayName: String? { get }
-    var author: [String]? { get }
+    var details: [String]? { get }
     var imageURL: String? { get }
     var service: Service? { get }
     var date: Date { get }
+    var category: MediaCategory {get}
+    
+    
+    func toMediaRecord() -> MediaRecord
+}
+
+extension MediaItem {
+    func toMediaRecord() -> MediaRecord {
+        MediaRecord(
+            id: self.id,
+            displayName: self.displayName ?? "Unknown",
+            details: self.details ?? ["Unknown"],
+            imageURL: self.imageURL,
+            service: self.service ?? .spotify,
+            category: self.category,
+            date: self.date
+        )
+    }
 }
 
 extension Book: MediaItem {
     var displayName: String? { title ?? "Unknown" }
-    var author: [String]? { authors ?? ["Unknown"] }
+    var details: [String]? { authors ?? ["Unknown"] }
     var date: Date {Date.init()}
+    var category: MediaCategory {.book}
+    
 }
 
 
 extension ArtistData: MediaItem {
     var displayName: String? { name }
-    var author: [String]? { [genre ?? "Unknown"] }
+    var details: [String]? { [genre ?? "Unknown"] }
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
+    var category: MediaCategory {.artist}
 }
 
 
 extension AlbumData: MediaItem {
     var displayName: String? { name }
-    var author: [String]? { [artist ?? "Unknown"] }
+    var details: [String]? { [artist ?? "Unknown"] }
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
+    var category: MediaCategory {.album}
 }
 
 extension TrackData: MediaItem {
     var displayName: String? { name }
-    var author: [String]? { [artist ?? "Unknown"] }
+    var details: [String]? { [artist ?? "Unknown"] }
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
+    var category: MediaCategory {.track}
 }
 
 
 extension Video: MediaItem {    
     var displayName: String? { title ?? "Unknown" }
-    var author: [String]? { [channel?.name ?? "Unknown"] }
+    var details: [String]? { [channel?.name ?? "Unknown"] }
     var imageURL: String? { thumbnail }
     var date: Date {Date.init()}
+    var category: MediaCategory {.video}
 }
 
 extension Channel: MediaItem {
     var displayName: String? {name ?? "Unknown" }
-    var author: [String]? { ["Unknown"] }
+    var details: [String]? { ["Unknown"] }
     var imageURL: String? { icon }
     var date: Date {Date.init()}
+    var category: MediaCategory {.channel}
 }

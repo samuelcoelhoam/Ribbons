@@ -10,11 +10,11 @@ import SwiftUI
 import MusicKit
 
 struct FeedView: View {
-    @StateObject var exploreVM = ExploreViewModel()
+    @ObservedObject var exploreVM : ExploreViewModel
     
     var body: some View {
         VStack(spacing: 12) {
-            ForEach(exploreVM.media, id: \.id) { item in
+            ForEach(exploreVM.allMedia, id: \.id) { item in
                 MediaCard(item: item)
                     .padding(.horizontal)
             }

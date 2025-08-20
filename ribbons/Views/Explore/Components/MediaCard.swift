@@ -13,7 +13,7 @@ struct MediaCard: View {
     var item: MediaItem
     
     private var detailText: String {
-        item.author?
+        item.details?
             .compactMap { $0 }
             .joined(separator: ", ") ?? ""
     }

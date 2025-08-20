@@ -36,8 +36,9 @@ struct AuthView: View {
                         
                         Text("Let’s start your new\njourney with your friends!")
                             .multilineTextAlignment(.center)
-                            .font(.rowdies(24, weight: .bold))
+                            .font(.rowdies(24))
                             .foregroundColor(.primaryText)
+                            .padding(.top, safeInsets.top)
                             .padding(.bottom, CGFloat(styleViewModel.paddingBottomText))
                     }
                     Spacer()

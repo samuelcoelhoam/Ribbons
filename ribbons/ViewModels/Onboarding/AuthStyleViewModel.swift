@@ -34,11 +34,11 @@ class AuthStyleViewModel: ObservableObject {
         let baseHeight = geo.size.height
         
         if type == .book {
-            return CGSize(width: baseWidth * (65/340), height: baseHeight * (94/794))
+            return CGSize(width: baseWidth * (70/300), height: baseHeight * (94/674))
         } else if type == .disco {
-            return CGSize(width: baseWidth * (100/340), height: baseWidth * (100/340))
+            return CGSize(width: baseWidth * (100/300), height: baseWidth * (100/300))
         } else {
-            return CGSize(width: baseWidth * (70/340), height: baseWidth * (70/340))
+            return CGSize(width: baseWidth * (70/300), height: baseWidth * (70/300))
         }
     }
 }

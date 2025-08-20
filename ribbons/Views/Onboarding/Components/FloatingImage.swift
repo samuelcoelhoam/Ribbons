@@ -30,6 +30,7 @@ struct FloatingImage: View {
             .opacity(isVisible ? 1 : 0)
             .scaleEffect(isVisible ? 1 : 0.8)
             .offset(y: floatUp ? -5 : 5)
+        
             .onAppear {
                 // Delay da entrada
                 DispatchQueue.main.asyncAfter(deadline: .now() + item.delay) {

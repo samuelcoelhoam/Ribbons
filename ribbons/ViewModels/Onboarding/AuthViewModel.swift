@@ -40,7 +40,6 @@ final class AuthViewModel: ObservableObject {
                     guard let self = self else { return }
                     self.isAuthenticated = true
                     self.isLoading = false
-
                 }
             } else {
                 self.isAuthenticated = false

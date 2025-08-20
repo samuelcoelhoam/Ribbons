@@ -17,24 +17,41 @@ struct CustomNameView: View {
     var body: some View {
         NavigationStack {
             
-            
-            VStack {
+            VStack(spacing: 52) {
+                
+                // Título
+                VStack(spacing: 8) {
+                    Text("What's your name?")
+                        .font(.rowdies(34, weight: .bold))
+                        .foregroundColor(.primaryText)
+                    Text("Feel free to use your nickname")
+                        .font(.archivo(14, weight: .medium))
+                        .foregroundColor(.terciaryText)
+                }
+                .multilineTextAlignment(.center)
+                .padding(.top, 74)
+                
+                // Campo de texto
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Nickname")
+                        .font(.archivo(16, weight: .medium))
+
+                        .foregroundColor(.secondaryText)
+                    
+                    TextField("Sam", text: $name)
+                        .font(.archivo(16, weight: .medium))
+                        .foregroundStyle(.terciaryText)
+                        .padding(12)
+                        .background(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .foregroundStyle(.white)
+                            )
+                }
+                .padding(.horizontal, 32)
+                
                 Spacer()
                 
-                Text("What's your name?")
-                    .font(.title)
-                    .bold()
-                    .padding(.bottom, 20)
-                
-                TextField("Enter your name", text: $name)
-                    .textFieldStyle(RoundedBorderTextFieldStyle())
-                    .padding(.horizontal, 24)
-                    .autocapitalization(.words)
-                    .disableAutocorrection(true)
-                
-                Spacer()
-                
-                
+                // Botão "Next"
                 Button(action: {
                     isLoading = true
                     authViewModel.saveNameAndProceed(name) { success in
@@ -55,7 +72,14 @@ struct CustomNameView: View {
                         .padding(.horizontal, 24)
                 }
                 .disabled(name.isEmpty || isLoading)
-                .padding(.bottom, 20)
+                .padding(.bottom)
+            }
+            
+            .background {
+                Image(.backgroundStandard)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
             }
             .navigationBarBackButtonHidden(true)
             .navigationDestination(isPresented: $navigateToPhoto) {
@@ -66,6 +90,8 @@ struct CustomNameView: View {
             } message: {
                 Text("Unable to save your name. Please try again.")
             }
+            
+            
         }
     }
 }

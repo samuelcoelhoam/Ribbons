@@ -36,6 +36,7 @@ struct SteamGame: Codable, Identifiable {
     let name: String
     let playtime_forever: Int
     let img_icon_url: String?
+    var service: Service?
     
     var id: Int { appid }
     

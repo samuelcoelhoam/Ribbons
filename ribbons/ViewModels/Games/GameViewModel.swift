@@ -26,6 +26,7 @@ class GameViewModel: ObservableObject {
             try await steamService.validateProfileURL(profileURL)
             saveValidProfileURL(profileURL)
             updatePermissionStatus(.allowed)
+            print("\(PermissionAccess.gamePermission)")
         } catch {
             errorMessage = steamService.errorMessage(from: error)
         }

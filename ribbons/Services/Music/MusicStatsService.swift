@@ -40,13 +40,13 @@ class MusicStatsService {
         var allAlbums: [AlbumData] = []
         for (albumKey, plays) in allAlbumEntries {
             if let album = try await searchAlbumByTitle(albumKey.title, artist: albumKey.artist) {
-                allAlbums.append(AlbumData(id: UUID().uuidString, name: album.title, artist: album.artistName, imageUrl: album.artwork?.url(width: 300, height: 300)?.absoluteString, totalPlays: plays))
+                allAlbums.append(AlbumData(id: UUID().uuidString, name: album.title, artist: album.artistName, imageUrl: album.artwork?.url(width: 300, height: 300)?.absoluteString, totalPlays: plays, service: .appleMusic))
             }
         }
         
         let topAlbums = Array(
             allAlbums
-                .sorted(by: { $0.totalPlays > $1.totalPlays })
+                .sorted(by: { $0.totalPlays ?? 0 > $1.totalPlays ?? 0 })
                 .prefix(5)
         )
         
@@ -92,7 +92,7 @@ class MusicStatsService {
         
         for (artistName, plays) in topEntries {
             if let artist = try await searchArtistByName(artistName) {
-                topArtists.append(ArtistData(id: UUID().uuidString, name: artistName, imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString, genre: artist.genres?.first?.name, totalPlays: plays))
+                topArtists.append(ArtistData(id: UUID().uuidString, name: artistName, imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString, genre: artist.genres?.first?.name, totalPlays: plays, service: .appleMusic))
             }
         }
         

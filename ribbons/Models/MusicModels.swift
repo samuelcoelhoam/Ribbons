@@ -13,6 +13,7 @@ struct ArtistData {
     let imageUrl: String?
     let genre: String?
     let totalPlays: Int
+    var service: Service?
 }
 
 struct AlbumData {
@@ -20,7 +21,18 @@ struct AlbumData {
     let name: String
     let artist: String?
     let imageUrl: String?
-    let totalPlays: Int
+    let totalPlays: Int?
+    var service: Service?
+}
+
+
+struct TrackData {
+    let id: String
+    let name: String
+    let artist: String?
+    let imageUrl: String?
+    let totalPlays: Int?
+    var service: Service?
 }
 
 struct AlbumKey: Hashable {

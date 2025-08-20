@@ -92,6 +92,7 @@ struct Book: Identifiable {
     var title: String?
     var authors: [String]?
     var imageURL: String?
+    var service: Service?
 }
 
 protocol BookProtocol {

@@ -13,10 +13,12 @@ struct Video: Codable, Identifiable {
     let channel: Channel?
     let thumbnail: String?
     let description: String?
+    var service: Service?
 }
 
 struct Channel: Codable, Identifiable {
     var id = UUID().uuidString
     let name: String?
     let icon: String?
+    var service: Service?
 }

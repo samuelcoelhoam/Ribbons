@@ -8,104 +8,96 @@
 import Foundation
 import GoogleSignIn
 
+@MainActor
 class YoutubeViewModel: ObservableObject {
-    @Published var channels: [Channel] = []
-    @Published var videos: [Video] = []
+    @Published var isSignedIn = false
+    @Published var accessToken: String?
     @Published var isVideoAuthorized: PermissionStatus
     private let userDefaultsKey = PermissionAccess.videoPermission
-    
-    init() {
-        isVideoAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
-    }
-    
-    
-    func handleSignIn() {
-        guard let rootVC = getRootViewController() else { return }
-        
-        let config = GIDConfiguration(
-            clientID: "763155928235-fvf69c171j91t3jo8ogd63m89n1slmj6.apps.googleusercontent.com"
-        )
-        GIDSignIn.sharedInstance.configuration = config
-        
-        GIDSignIn.sharedInstance.signIn(
-            withPresenting: rootVC,
-            hint: nil,
-            additionalScopes: ["https://www.googleapis.com/auth/youtube.readonly"]
-        ) { result, error in
-            guard let result = result else {
-                print("Erro no login:", error?.localizedDescription ?? "desconhecido")
-                return
-            }
-            
-            let user = result.user
-            let accessToken = user.accessToken.tokenString
-            let refreshToken = user.refreshToken.tokenString
-            
-            UserDefaults.standard.set(accessToken, forKey: "youtubeAccessToken")
-            UserDefaults.standard.set(refreshToken, forKey: "youtubeRefreshToken")
-            
-            
-            print("Access Token:", accessToken)
-            print("Refresh Token:", refreshToken)
-            
-            self.fetchYouTubeChannelInfo()
-            self.updatePermissionStatus(PermissionStatus.allowed)
-        }
-    }
-    
 
+    init() {
+        
+        isVideoAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
+        
+        attemptAutoLogin()
+    }
+    
     func attemptAutoLogin() {
-        GIDSignIn.sharedInstance.restorePreviousSignIn { user, error in
-            if let user = user {
-                print("Sessão restaurada:", user.profile?.name ?? "Desconhecido")
-                let accessToken = user.accessToken.tokenString
-                UserDefaults.standard.set(accessToken, forKey: "youtubeAccessToken")
-                self.fetchYouTubeChannelInfo()
-            } else {
-                print("Nenhuma sessão anterior. Tentando refresh token...")
-                self.refreshAccessToken { token in
-                    guard let token = token else {
-                        print("Nenhum refresh token válido, login necessário")
-                        return
-                    }
-                    print("Access token renovado:", token)
-                    self.fetchYouTubeChannelInfo()
+        if let user = GIDSignIn.sharedInstance.currentUser {
+            refreshToken(for: user)
+            isSignedIn = true
+        } else {
+            GIDSignIn.sharedInstance.restorePreviousSignIn { [weak self] user, error in
+                guard let self = self else { return }
+                if let user = user {
+                    self.refreshToken(for: user)
+                    self.isSignedIn = true
+                    updatePermissionStatus(.allowed)
+                } else {
+                    print("Nenhum usuário restaurado:", error?.localizedDescription ?? "desconhecido")
+                    self.isSignedIn = false
                 }
             }
         }
     }
-    
-    func refreshAccessToken(completion: @escaping (String?) -> Void) {
-        guard let refreshToken = UserDefaults.standard.string(forKey: "youtubeRefreshToken") else {
-            completion(nil)
+
+    func signIn() {
+        guard let rootViewController = UIApplication.shared.connectedScenes
+            .compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController })
+            .first else {
             return
         }
-        
-        let clientID = "763155928235-fvf69c171j91t3jo8ogd63m89n1slmj6.apps.googleusercontent.com"
-        let url = URL(string: "https://oauth2.googleapis.com/token")!
-        
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        
-        let body = "client_id=\(clientID)&grant_type=refresh_token&refresh_token=\(refreshToken)"
-        request.httpBody = body.data(using: .utf8)
-        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        
-        URLSession.shared.dataTask(with: request) { data, _, error in
-            guard let data = data, error == nil else {
-                completion(nil)
+
+        GIDSignIn.sharedInstance.signIn(
+                    withPresenting: rootViewController,
+                    hint: nil,
+                    additionalScopes: ["https://www.googleapis.com/auth/youtube.readonly"]
+                ) { [weak self] result, error in
+            guard let self = self else { return }
+            
+            if let error = error {
+                print("Erro ao fazer login:", error.localizedDescription)
                 return
             }
             
-            if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let newAccessToken = json["access_token"] as? String {
-                UserDefaults.standard.set(newAccessToken, forKey: "youtubeAccessToken")
-                completion(newAccessToken)
-            } else {
-                completion(nil)
+            guard let user = result?.user else {
+                print("Usuário não retornado")
+                return
             }
-        }.resume()
+            
+            self.refreshToken(for: user)
+            self.isSignedIn = true
+            updatePermissionStatus(.allowed)
+        }
     }
+
+    
+    private func refreshToken(for user: GIDGoogleUser) {
+        user.refreshTokensIfNeeded { [weak self] user, error in
+            guard let self = self else { return }
+            
+            if let error = error {
+                print("Erro ao atualizar token:", error.localizedDescription)
+                self.isSignedIn = false
+                return
+            }
+            
+            if let token = user?.accessToken.tokenString {
+                print("Token atualizado:", token)
+                self.accessToken = token
+                UserDefaults.standard.set(token, forKey: "youtubeAccessToken")
+            }
+        }
+    }
+    
+    func signOut() {
+        GIDSignIn.sharedInstance.signOut()
+        self.isSignedIn = false
+        self.accessToken = nil
+        UserDefaults.standard.removeObject(forKey: "youtubeAccessToken")
+    }
+
+
     
     func fetchYouTubeChannelInfo() {
         guard let token = UserDefaults.standard.string(forKey: "youtubeAccessToken") else {

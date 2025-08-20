@@ -212,17 +212,26 @@ extension SpotifyManager {
         
         do {
             let (data, _) = try await URLSession.shared.data(for: request)
+            
+            if let raw = String(data: data, encoding: .utf8) {
+                print("Resposta do refresh: \(raw)")
+            }
+            
             if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 if let accessToken = json["access_token"] as? String {
                     UserDefaults.standard.set(accessToken, forKey: "access_token")
-                    UserDefaults.standard.synchronize()
-                    print("Access token updated")
-                    return true
+                    print("Access token atualizado")
                 }
+                if let newRefresh = json["refresh_token"] as? String {
+                    UserDefaults.standard.set(newRefresh, forKey: "refresh_token")
+                    print("Refresh token atualizado")
+                }
+                return true
             }
         } catch {
             print("Refresh failed:", error)
         }
+
         return false
     }
     

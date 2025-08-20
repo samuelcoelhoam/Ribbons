@@ -134,6 +134,7 @@ class ExploreViewModel: ObservableObject {
         }
     }
     
+    @MainActor
     func loadChannels() {
         youtubeService.fetchAllSubscriptions { fetchedChannels in
             self.media.append(contentsOf: fetchedChannels)

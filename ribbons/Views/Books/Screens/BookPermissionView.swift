@@ -10,42 +10,34 @@ struct BookPermissionView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                VStack(spacing: 20) {
-                    Text("Enter your Hardcover API Key")
-                        .font(.headline)
-                    
-                    TextField("API Key", text: $bookViewModel.apiKey)
-                        .padding(.leading)
-                        .frame(height: 55)
-                        .font(.headline)
-                        .background(Color(.secondarySystemBackground))
-                        .cornerRadius(10)
-                        .padding(.horizontal, 30)
-                        .autocapitalization(.none)
-                        .disableAutocorrection(true)
-                    
-                    Button {
+            VStack(spacing: 20) {
+                Text("Save your Hardcover API Key")
+                    .font(.headline)
+                
+                Button {
+                    if let copiedKey = UIPasteboard.general.string {
+                        bookViewModel.apiKey = copiedKey
                         bookViewModel.saveApiKey()
-                    } label: {
-                        Text("Save API Key")
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(bookViewModel.apiKey.isEmpty ? Color.gray : Color.blue)
-                            .cornerRadius(10)
+                    } else {
+                        bookViewModel.savedMessage = "No text found in clipboard"
                     }
-                    .padding(.horizontal, 30)
-                    .disabled(bookViewModel.apiKey.isEmpty)
-                    
-                    if let message = bookViewModel.savedMessage {
-                        Text(message)
-                            .foregroundColor(.green)
-                            .font(.subheadline)
-                    }
-                    
-                    Spacer()
+                } label: {
+                    Text("Save from Clipboard")
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.blue)
+                        .cornerRadius(10)
                 }
+                .padding(.horizontal, 30)
+                
+                if let message = bookViewModel.savedMessage {
+                    Text(message)
+                        .foregroundColor(.green)
+                        .font(.subheadline)
+                }
+                
+                Spacer()
             }
             .onAppear {
                 if let storedKey = UserDefaults.standard.string(forKey: "HardcoverAPIKey") {

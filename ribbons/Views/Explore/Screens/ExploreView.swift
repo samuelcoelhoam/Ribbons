@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ExploreView: View {
-    @StateObject var exploreViewModel = ExploreViewModel()
+    @ObservedObject var exploreViewModel: ExploreViewModel
     @State private var selectedCategory: MediaCategory? = nil
     
     var body: some View {
@@ -46,9 +46,6 @@ struct ExploreView: View {
                 }
             }
             .padding(.vertical)
-            .task {
-                await exploreViewModel.loadTopAlbums()
-            }
         }
     }
 }

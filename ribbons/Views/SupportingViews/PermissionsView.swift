@@ -12,6 +12,7 @@ struct PermissionsView: View {
     @StateObject private var gameViewModel = GameViewModel()
     @StateObject var bookViewModel = HardcoverAPIViewModel()
     @StateObject var youtubeViewModel = YoutubeViewModel()
+    @StateObject var exploreViewModel = ExploreViewModel()
     
     var body: some View {
         Group {
@@ -29,8 +30,13 @@ struct PermissionsView: View {
             else if youtubeViewModel.isVideoAuthorized == .undefined {
                 YoutubePermissionView(videoViewModel: youtubeViewModel)
                     .transition(.move(edge: .trailing))
-            } else {
-                ExploreView()
+            } else if exploreViewModel.isLoading {
+                SuccessfulConnectionView(
+                    exploreViewModel: exploreViewModel
+                )
+            }
+            else {
+                ExploreView(exploreViewModel: exploreViewModel)
                     .transition(.move(edge: .trailing))
             }
         }

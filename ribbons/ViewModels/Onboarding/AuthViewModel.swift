@@ -8,6 +8,7 @@
 import SwiftUI
 import AuthenticationServices
 import AVFoundation
+import CloudKit
 
 @MainActor
 final class AuthViewModel: ObservableObject {
@@ -36,7 +37,7 @@ final class AuthViewModel: ObservableObject {
                 }
                 
                 self.userId = id
-                syncWithCloudKit(userId: id, email: savedEmail) { [weak self] success in
+                syncWithCloudKit(userId: id, email: savedEmail ?? "") { [weak self] success in
                     guard let self = self else { return }
                     self.isAuthenticated = true
                     self.isLoading = false
@@ -67,7 +68,7 @@ final class AuthViewModel: ObservableObject {
         }
         
         // Agora só marca autenticado depois do CloudKit
-        syncWithCloudKit(userId: userId, email: email) { [weak self] success in
+        syncWithCloudKit(userId: userId, email: email ?? "") { [weak self] success in
             guard let self = self else { return }
             self.userId = userId
             self.email = email
@@ -76,22 +77,42 @@ final class AuthViewModel: ObservableObject {
         }
     }
     
-    func syncWithCloudKit(userId: String, email: String?, completion: @escaping (Bool) -> Void) {
-        cloudKitService.fetchUser(userId: userId) { [weak self] record in
-            if record == nil {
-                self?.cloudKitService.saveUser(userId: userId, email: email) { result in
-                    switch result {
-                    case .success:
-                        print("Usuário salvo no CloudKit")
-                        completion(true)
-                    case .failure(let error):
-                        print("Erro ao salvar no CloudKit: \(error)")
-                        completion(false)
-                    }
+    func syncWithCloudKit(userId: String, email: String, completion: @escaping (Bool) -> Void) {
+        
+        CloudKitService.shared.fetch(
+            recordType: "User",
+            predicate: NSPredicate(format: "userId == %@", userId)
+        ) { result in
+            switch result {
+            case .success(let records):
+                if records.isEmpty {
+                    // Usuário não existe, salvar com recordID = userId
+                    let recordID = CKRecord.ID(recordName: userId)
+                                   let record = CKRecord(recordType: "User", recordID: recordID)
+                                   record["userId"] = userId as CKRecordValue
+                                   if !email.isEmpty {
+                                       record["email"] = email as CKRecordValue
+                                   }
+                    CloudKitService.shared.save(record: record) { result in
+                                        switch result {
+                                        case .success:
+                                            print("Usuário salvo no CloudKit com ID consistente")
+                                            completion(true)
+                                        case .failure(let error):
+                                            print("Erro ao salvar no CloudKit: \(error)")
+                                            completion(false)
+                                        }
+                                    }
+                    
+                    
+                } else {
+                    // Usuário já existe
+                    print("Usuário já existe no CloudKit")
+                    completion(true)
                 }
-            } else {
-                print("Usuário já existe no CloudKit")
-                completion(true)
+            case .failure(let error):
+                print("Erro ao buscar usuário: \(error)")
+                completion(false)
             }
         }
     }
@@ -113,8 +134,14 @@ final class AuthViewModel: ObservableObject {
             completion(false)
             return
         }
-        
-        cloudKitService.updateUserName(userId: userId, name: name) { result in
+
+        let recordID = CKRecord.ID(recordName: userId)
+
+        CloudKitService.shared.update(recordID: recordID, modify: { record in
+            if let name = name {
+                record["name"] = name as CKRecordValue
+            }
+        }) { result in
             switch result {
             case .success:
                 print("Nome atualizado com sucesso!")
@@ -131,19 +158,34 @@ final class AuthViewModel: ObservableObject {
             completion(false)
             return
         }
-        
-        cloudKitService.updateUserPhoto(userId: userId, profilePic: profilePic) { result in
+
+        let recordID = CKRecord.ID(recordName: userId)
+
+        CloudKitService.shared.update(recordID: recordID, modify: { record in
+            if let profilePic = profilePic {
+                // 1. Criar um arquivo temporário
+                let tempDir = FileManager.default.temporaryDirectory
+                let fileURL = tempDir.appendingPathComponent(UUID().uuidString + ".jpg") // ou ".png"
+
+                do {
+                    try profilePic.write(to: fileURL)
+                    let asset = CKAsset(fileURL: fileURL)
+                    record["profilePic"] = asset
+                } catch {
+                    print("Erro ao salvar arquivo temporário para o profilePic: \(error)")
+                }
+            }
+        }) { result in
             switch result {
             case .success:
-                print("Foto atualizada com sucesso!")
+                print("Foto de perfil atualizada com sucesso!")
                 completion(true)
             case .failure(let error):
-                print("Erro ao atualizar foto: \(error)")
+                print("Erro ao atualizar foto de perfil: \(error)")
                 completion(false)
             }
         }
     }
-    
     func signOut() {
         KeychainHelper.shared.delete(service: "appleSignIn", account: "userId")
         isAuthenticated = false

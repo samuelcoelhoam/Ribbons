@@ -15,6 +15,7 @@ enum Service: String, Codable {
     case steam = "Steam"
     case youtube = "Youtube"
     case googleBooks = "Google Books"
+    case unknown = "Unknown"
 }
 
 //MARK: CLOUDKIT
@@ -40,17 +41,6 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-struct MediaRecord: Identifiable {
-    let id: String
-    let displayName: String
-    let details: [String]
-    let imageURL: String?
-    let service: Service
-    let category: MediaCategory
-    let date: Date
-}
-
-
 //MARK: UNIFYING
 
 protocol MediaItem {
@@ -59,16 +49,15 @@ protocol MediaItem {
     var details: [String]? { get }
     var imageURL: String? { get }
     var service: Service? { get }
-    var date: Date { get }
     var category: MediaCategory {get}
+    var date: Date { get }
     
-    
-    func toMediaRecord() -> MediaRecord
+    func toInterest() -> Interest
 }
 
 extension MediaItem {
-    func toMediaRecord() -> MediaRecord {
-        MediaRecord(
+    func toInterest() -> Interest {
+        Interest(
             id: self.id,
             displayName: self.displayName ?? "Unknown",
             details: self.details ?? ["Unknown"],

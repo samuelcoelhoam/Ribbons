@@ -15,13 +15,6 @@ struct HardcoverBookView: View {
         List(onlyBooks, id: \.title) { book in
             BookCard(book: book)
         }
-        .refreshable {
-            exploreVM.loadBooks()
-        }
-        .task {
-            exploreVM.loadBooks()
-
-        }
     }
 }
 

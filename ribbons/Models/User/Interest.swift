@@ -1,0 +1,66 @@
+//
+//  Interest.swift
+//  ribbons
+//
+//  Created by Jorge Samuel Silva Coelho on 20/08/25.
+//
+import CloudKit
+
+struct Interest: Identifiable {
+    let recordID: CKRecord.ID
+    let id: String
+    let displayName: String
+    let details: [String]
+    let imageURL: String?
+    let service: Service
+    let category: MediaCategory
+    let date: Date
+    
+    init?(record: CKRecord) {
+        guard let id = record["id"] as? String,
+              let categoryString = record["category"] as? String,
+              let category = MediaCategory(rawValue: categoryString), 
+              let displayName = record["displayName"] as? String,
+              let date = record["date"] as? Date else { return nil }
+        
+        self.recordID = record.recordID
+        self.id = id
+        self.category = category
+        self.displayName = displayName
+        self.details = record["details"] as? [String] ?? []
+        self.service = Service(rawValue: record["service"] as? String ?? "") ?? .unknown
+        self.imageURL = record["imageURL"] as? String
+        self.date = date
+    }
+    
+    init(
+        id: String,
+        displayName: String,
+        details: [String],
+        imageURL: String?,
+        service: Service,
+        category: MediaCategory,
+        date: Date
+    ) {
+        self.recordID = CKRecord.ID(recordName: UUID().uuidString) // ou passe de fora se necessário
+        self.id = id
+        self.displayName = displayName
+        self.details = details
+        self.imageURL = imageURL
+        self.service = service
+        self.category = category
+        self.date = date
+    }
+    
+    func toCKRecord() -> CKRecord {
+        let record = CKRecord(recordType: "Interest", recordID: recordID)
+        record["id"] = id as CKRecordValue
+        record["category"] = category.rawValue as CKRecordValue
+        record["displayName"] = displayName as CKRecordValue
+        record["details"] = details as CKRecordValue
+        record["service"] = service.rawValue as CKRecordValue
+        if let imageURL = imageURL { record["imageURL"] = imageURL as CKRecordValue }
+        record["date"] = date as CKRecordValue
+        return record
+    }
+}

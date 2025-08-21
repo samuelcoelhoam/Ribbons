@@ -15,6 +15,7 @@ class ExploreViewModel: ObservableObject {
     @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
     @Published var allMedia: [MediaItem] = []
     @Published var media: [MediaItem] = []
+    @Published var isLoading = true
     
     private let statsService = MusicStatsService()
     private let youtubeService = YoutubeViewModel()
@@ -23,6 +24,29 @@ class ExploreViewModel: ObservableObject {
     private let hardcoverService = HardcoverService.shared
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")
+    
+    func saveAPIsInformations() async {
+        await fetchAllAPIsInformations()
+        
+        
+        
+        isLoading = false
+    }
+    
+    func fetchAllAPIsInformations() async {
+        allMedia.removeAll()
+        
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await self.loadTopArtist() }
+            group.addTask { await self.loadTopAlbums() }
+            group.addTask { await self.loadBooks() }
+            group.addTask { await self.loadChannels() }
+            group.addTask { await self.loadLikedVideos() }
+        }
+        
+        // É executado quando todas tasks acabarem
+        allMedia.shuffle()
+    }
     
     // MARK: - Apple Music
     
@@ -53,7 +77,7 @@ class ExploreViewModel: ObservableObject {
                 logger.debug("Top Albums do Spotify carregados com sucesso.")
             } catch {
                 logger.error("Erro ao buscar álbuns do Spotify: \(error.localizedDescription)")
-               
+                
             }
         }
     }
@@ -105,36 +129,45 @@ class ExploreViewModel: ObservableObject {
     }
     
     // MARK: - Livros / YouTube
-    
-    func loadBooks() {
-        HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
-            DispatchQueue.main.async {
-                switch result {
-                case .success(let response):
-                    if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
-                        self?.hardcoverBooks = books
-                        self?.allMedia.append(contentsOf: self?.hardcoverBooks.map { Book(from: $0) } ?? [])
-                        self?.logger.debug("Livros carregados: \(books.count)")
+    func loadBooks() async {
+        await withCheckedContinuation { continuation in
+            HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
+                DispatchQueue.main.async {
+                    switch result {
+                    case .success(let response):
+                        if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
+                            self?.hardcoverBooks = books
+                            self?.allMedia.append(contentsOf: self?.hardcoverBooks.map { Book(from: $0) } ?? [])
+                            self?.logger.debug("Livros carregados: \(books.count)")
+                        }
+                    case .failure(let error):
+                        self?.logger.error("Erro ao carregar livros: \(error.localizedDescription)")
                     }
-                case .failure(let error):
-                    self?.logger.error("Erro ao carregar livros: \(error.localizedDescription)")
+                    continuation.resume() // <- finaliza a espera
                 }
             }
         }
     }
     
-    @MainActor
-    func loadChannels() {
-        youtubeService.fetchAllSubscriptions { fetchedChannels in
-            self.allMedia.append(contentsOf: fetchedChannels)
-            self.logger.debug("Canais carregados: \(fetchedChannels.count)")
+    func loadChannels() async {
+        await withCheckedContinuation { continuation in
+            youtubeService.fetchAllSubscriptions { fetchedChannels in
+                self.allMedia.append(contentsOf: fetchedChannels)
+                self.logger.debug("Canais carregados: \(fetchedChannels.count)")
+                
+                continuation.resume() // ✅ finaliza a espera
+            }
         }
     }
     
-    func loadLikedVideos() {
-        youtubeService.fetchLikedVideos { fetchedVideos in
-            self.allMedia.append(contentsOf: fetchedVideos)
-            self.logger.debug("Vídeos curtidos carregados: \(fetchedVideos.count)")
+    func loadLikedVideos() async {
+        await withCheckedContinuation { continuation in
+            
+            youtubeService.fetchLikedVideos { fetchedVideos in
+                self.allMedia.append(contentsOf: fetchedVideos)
+                self.logger.debug("Vídeos curtidos carregados: \(fetchedVideos.count)")
+                continuation.resume() // ✅ finaliza a espera
+            }
         }
     }
     
@@ -146,11 +179,10 @@ class ExploreViewModel: ObservableObject {
         Task {
             await loadTopAlbums()
             await loadTopArtist()
+            await loadBooks()
+            await loadChannels()
+            await loadLikedVideos()
         }
-        
-        loadBooks()
-        loadChannels()
-        loadLikedVideos()
         
         allMedia.shuffle()
     }

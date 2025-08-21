@@ -136,58 +136,6 @@ extension SpotifyManager {
         print("chegou no fim no getwebtoken")
     }
     
-    
-//    func getRefreshToken() {
-//        guard let refreshToken = UserDefaults.standard.string(forKey: "refresh_token") else {
-//            print("No refresh token found.")
-//            return
-//        }
-//        
-//        let url = URL(string: "https://accounts.spotify.com/api/token")!
-//        var request = URLRequest(url: url)
-//        request.httpMethod = "POST"
-//        
-//        let clientId = APIConstants.clientID
-//        
-//        let bodyParams = [
-//            "grant_type": "refresh_token",
-//            "refresh_token": refreshToken,
-//            "client_id": clientId
-//        ]
-//        
-//        let bodyString = bodyParams
-//            .map { "\($0.key)=\($0.value)" }
-//            .joined(separator: "&")
-//        
-//        request.httpBody = bodyString.data(using: .utf8)
-//        request.addValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-//        
-//        let task = URLSession.shared.dataTask(with: request) { data, response, error in
-//            guard let data = data, error == nil else {
-//                print("Network error:", error ?? "Unknown error")
-//                return
-//            }
-//            
-//            do {
-//                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-//                    if let accessToken = json["access_token"] as? String {
-//                        UserDefaults.standard.set(accessToken, forKey: "access_token")
-//                        print("Access token updated.")
-//                    }
-//                    
-//                    if let newRefreshToken = json["refresh_token"] as? String {
-//                        UserDefaults.standard.set(newRefreshToken, forKey: "refresh_token")
-//                        print("Refresh token updated.")
-//                    }
-//                }
-//            } catch {
-//                print("JSON decode error:", error)
-//            }
-//        }
-//        
-//        task.resume()
-//    }
-    
     func getRefreshToken() async -> Bool {
         guard let refreshToken = UserDefaults.standard.string(forKey: "refresh_token") else {
             print("No refresh token found.")

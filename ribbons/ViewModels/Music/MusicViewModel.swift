@@ -88,12 +88,6 @@ class MusicViewModel: ObservableObject {
             print("No code found in callback URL")
             return
         }
-        
-        print("handleou o callback")
-        
         spotify.getWebToken(code: code)
-//        updatePermissionStatus(.allowed)
-        
-        
     }
 }

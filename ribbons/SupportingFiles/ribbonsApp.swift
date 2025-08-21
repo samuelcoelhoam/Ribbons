@@ -19,6 +19,13 @@ struct ribbonsApp: App {
     var body: some Scene {
         WindowGroup {
             PermissionsView()
+                .onOpenURL { url in
+                    if let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+                       components.host == "invite",
+                       let code = components.queryItems?.first(where: { $0.name == "code" })?.value {
+                        print("Convite recebido com código: \(code)")
+                    }
+                }
         }
     }
 }

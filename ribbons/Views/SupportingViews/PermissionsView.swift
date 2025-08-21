@@ -30,7 +30,7 @@ struct PermissionsView: View {
                 YoutubePermissionView(videoViewModel: youtubeViewModel)
                     .transition(.move(edge: .trailing))
             } else {
-                ExploreView()
+                AddFriendsView()
                     .transition(.move(edge: .trailing))
             }
         }

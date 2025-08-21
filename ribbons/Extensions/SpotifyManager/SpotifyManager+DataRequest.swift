@@ -74,7 +74,7 @@ extension SpotifyManager {
 
 
     
-    // MARK: Top Artist from Spotify
+
     
     func createURLRequestTopArtists() -> URLRequest? {
         var components = URLComponents()

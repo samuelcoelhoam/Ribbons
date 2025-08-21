@@ -83,7 +83,6 @@ class YoutubeViewModel: ObservableObject {
             }
             
             if let token = user?.accessToken.tokenString {
-                print("Token atualizado:", token)
                 self.accessToken = token
                 UserDefaults.standard.set(token, forKey: "youtubeAccessToken")
             }

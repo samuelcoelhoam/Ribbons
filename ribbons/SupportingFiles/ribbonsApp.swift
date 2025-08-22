@@ -20,12 +20,18 @@ struct ribbonsApp: App {
         WindowGroup {
             PermissionsView()
                 .onOpenURL { url in
-                    if let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-                       components.host == "invite",
-                       let code = components.queryItems?.first(where: { $0.name == "code" })?.value {
-                        print("Convite recebido com código: \(code)")
-                    }
+                    handleDeeplink(url: url)
                 }
+        }
+    }
+    
+    //TODO: ADJUST LATER TO INICIATE A FRIENDSHIP BASED ON THE USERNAME
+    func handleDeeplink(url: URL) {
+        print("Recebi Universal Link:", url.absoluteString)
+        
+        if url.pathComponents.contains("invite"),
+           let username = url.pathComponents.last {
+            print("Convite enviado por:", username)
         }
     }
 }

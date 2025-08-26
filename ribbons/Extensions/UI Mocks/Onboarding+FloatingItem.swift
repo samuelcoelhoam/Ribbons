@@ -17,3 +17,4 @@ extension FloatingItem {
         FloatingItem(type: .show, imageName: "show2",       xRatio: 0.63, yRatio: 0.82, delay: 2.1)
     ]
 }
+

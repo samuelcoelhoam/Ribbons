@@ -1,10 +1,3 @@
-//
-//  CustomProfilePicView.swift
-//  ribbons
-//
-//  Created by Jorge Samuel Silva Coelho on 15/08/25.
-//
-
 import SwiftUI
 import PhotosUI
 
@@ -17,49 +10,52 @@ struct CustomProfilePicView: View {
     @State private var showPermissionAlert = false
     @State private var navigateNext = false
     
-    // Controle de escolha de imagem
     @State private var showActionSheet = false
     @State private var showCamera = false
     @State private var showGallery = false
     
+    private let imageSize: CGFloat = 240
+    
     var body: some View {
         NavigationStack {
-            VStack {
-                Spacer()
+            VStack(spacing: 32) {
+                Spacer().frame(height: 40) // Subir tudo
                 
-                Text("Choose a profile picture")
-                    .font(.title)
-                    .bold()
-                    .padding(.bottom, 20)
-                
-                // Preview da imagem selecionada
-                if let data = selectedImageData, let uiImage = UIImage(data: data) {
-                    Image(uiImage: uiImage)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 200, height: 200)
-                        .clipShape(Circle())
-                        .shadow(radius: 5)
-                        .padding(.bottom, 20)
-                } else {
-                    Circle()
-                        .fill(Color.gray.opacity(0.3))
-                        .frame(width: 200, height: 200)
-                        .overlay(Text("No Image").foregroundColor(.gray))
-                        .padding(.bottom, 20)
+                // Título
+                VStack(spacing: 8) {
+                    Text("Pick a profile picture")
+                        .font(.rowdies(34, weight: .bold))
+                        .foregroundColor(.primaryText)
+                    Text("Select a photo that shows who you are.")
+                        .font(.archivo(14, weight: .medium))
+                        .foregroundColor(.terciaryText)
                 }
+                .multilineTextAlignment(.center)
+                .padding(.top, 20)
                 
-                // Botão para escolher imagem (câmera ou galeria)
+                // Preview da imagem
                 Button {
                     showActionSheet = true
                 } label: {
-                    Text("Choose Photo")
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.blue)
-                        .foregroundColor(.white)
-                        .cornerRadius(12)
-                        .padding(.horizontal, 24)
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 20)
+                            .fill(Color.white.opacity(0.6))
+                            .frame(width: imageSize, height: imageSize)
+                            .overlay {
+                                if let data = selectedImageData, let uiImage = UIImage(data: data) {
+                                    Image(uiImage: uiImage)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: imageSize, height: imageSize)
+                                        .clipShape(RoundedRectangle(cornerRadius: 20))
+                                } else {
+                                    Image(.galery)
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 50, height: 50)
+                                }
+                            }
+                    }
                 }
                 .confirmationDialog("Choose Photo", isPresented: $showActionSheet, titleVisibility: .visible) {
                     Button("Take Photo") {
@@ -74,13 +70,15 @@ struct CustomProfilePicView: View {
                     Button("Choose from Gallery") { showGallery = true }
                     Button("Cancel", role: .cancel) {}
                 }
+                .padding(.bottom, 40)
                 
                 Spacer()
                 
                 // Botão Next
                 Button(action: {
+                    guard let data = selectedImageData else { return }
                     isLoading = true
-                    authViewModel.saveProfilePicAndProceed(selectedImageData!) { success in
+                    authViewModel.saveProfilePicAndProceed(data) { success in
                         isLoading = false
                         if success {
                             authViewModel.hasUserRecord = true
@@ -90,15 +88,22 @@ struct CustomProfilePicView: View {
                     }
                 }) {
                     Text(isLoading ? "Saving..." : "Next")
+                        .font(.archivo(18, weight: .bold))
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(selectedImageData == nil || isLoading ? Color.gray.opacity(0.5) : Color.green)
-                        .foregroundColor(.white)
-                        .cornerRadius(12)
+                        .background(selectedImageData == nil || isLoading ? Color.gray.opacity(0.5) : Color.white)
+                        .foregroundColor(selectedImageData == nil || isLoading ? Color.white : .primaryText)
+                        .cornerRadius(20)
                         .padding(.horizontal, 24)
                 }
                 .disabled(selectedImageData == nil || isLoading)
-                .padding(.bottom, 20)
+                .padding(.bottom, 30)
+            }
+            .background {
+                Image(.backgroundStandard)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
             }
             .navigationBarBackButtonHidden(true)
             .navigationDestination(isPresented: $navigateNext) {
@@ -123,7 +128,6 @@ struct CustomProfilePicView: View {
 
             // Abre a câmera
             .sheet(isPresented: $showCamera) {
-                
                 CameraPicker { image in
                     selectedImageData = image.jpegData(compressionQuality: 0.8)
                 }

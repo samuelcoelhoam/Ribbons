@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct PermissionsView: View {
+    @State private var showIntro = true
+    
     @StateObject private var musicViewModel = MusicViewModel()
     @StateObject private var gameViewModel = GameViewModel()
     @StateObject var bookViewModel = HardcoverAPIViewModel()
@@ -15,9 +17,21 @@ struct PermissionsView: View {
     
     var body: some View {
         Group {
-            if musicViewModel.isMusicAuthorized == .undefined {
+            if showIntro {
+                ConnectYourPlatformsView()
+                    .transition(.move(edge: .bottom))
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                            withAnimation {
+                                showIntro = false
+                        }
+                    }
+                }
+            }
+            
+            else if musicViewModel.isMusicAuthorized == .undefined {
                 MusicView(musicViewModel: musicViewModel)
-                    .transition(.move(edge: .trailing))
+                    .transition(.move(edge: .bottom))
             } else if gameViewModel.isGameAuthorized == .undefined {
                 GameView(gameViewModel: gameViewModel)
                     .transition(.move(edge: .trailing))
@@ -30,7 +44,7 @@ struct PermissionsView: View {
                 YoutubePermissionView(videoViewModel: youtubeViewModel)
                     .transition(.move(edge: .trailing))
             } else {
-                AddFriendsView()
+                ExploreView()
                     .transition(.move(edge: .trailing))
             }
         }

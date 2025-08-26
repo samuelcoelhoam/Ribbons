@@ -111,89 +111,39 @@ extension SpotifyManager {
                 return
             }
             
-            do {
-                if let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
-                   let accessToken = json["access_token"] as? String {
-                    UserDefaults.standard.set(accessToken, forKey: "access_token")
-                    print("Access token saved: \(accessToken)")
-                    
-                    if let refreshToken = json["refresh_token"] as? String {
-                        UserDefaults.standard.set(refreshToken, forKey: "refresh_token")
-                        print("Refresh token saved: \(refreshToken)")
+            Task { @MainActor in
+                do {
+                    if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                        if let accessToken = json["access_token"] as? String {
+                            UserDefaults.standard.set(accessToken, forKey: "access_token")
+                            self.accessToken = accessToken
+                            print("Access token atualizado")
+                        }
+                        if let newRefresh = json["refresh_token"] as? String {
+                            UserDefaults.standard.set(newRefresh, forKey: "refresh_token")
+                            self.refreshToken = newRefresh
+                            print("Refresh token atualizado")
+                        }
+                    } else {
+                        print("Invalid response: \(String(data: data, encoding: .utf8) ?? "")")
                     }
-                    
-                } else {
-                    print("Invalid response: \(String(data: data, encoding: .utf8) ?? "")")
+                } catch {
+                    print("Failed to parse JSON: \(error)")
                 }
-            } catch {
-                print("Failed to parse JSON: \(error)")
             }
         }
-        
         task.resume()
         UserDefaults.standard.set(true, forKey: "isAuthenticated")
         
         print("chegou no fim no getwebtoken")
     }
     
-    
-//    func getRefreshToken() {
-//        guard let refreshToken = UserDefaults.standard.string(forKey: "refresh_token") else {
-//            print("No refresh token found.")
-//            return
-//        }
-//        
-//        let url = URL(string: "https://accounts.spotify.com/api/token")!
-//        var request = URLRequest(url: url)
-//        request.httpMethod = "POST"
-//        
-//        let clientId = APIConstants.clientID
-//        
-//        let bodyParams = [
-//            "grant_type": "refresh_token",
-//            "refresh_token": refreshToken,
-//            "client_id": clientId
-//        ]
-//        
-//        let bodyString = bodyParams
-//            .map { "\($0.key)=\($0.value)" }
-//            .joined(separator: "&")
-//        
-//        request.httpBody = bodyString.data(using: .utf8)
-//        request.addValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-//        
-//        let task = URLSession.shared.dataTask(with: request) { data, response, error in
-//            guard let data = data, error == nil else {
-//                print("Network error:", error ?? "Unknown error")
-//                return
-//            }
-//            
-//            do {
-//                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-//                    if let accessToken = json["access_token"] as? String {
-//                        UserDefaults.standard.set(accessToken, forKey: "access_token")
-//                        print("Access token updated.")
-//                    }
-//                    
-//                    if let newRefreshToken = json["refresh_token"] as? String {
-//                        UserDefaults.standard.set(newRefreshToken, forKey: "refresh_token")
-//                        print("Refresh token updated.")
-//                    }
-//                }
-//            } catch {
-//                print("JSON decode error:", error)
-//            }
-//        }
-//        
-//        task.resume()
-//    }
-    
     func getRefreshToken() async -> Bool {
         guard let refreshToken = UserDefaults.standard.string(forKey: "refresh_token") else {
             print("No refresh token found.")
             return false
         }
-
+        
         let url = URL(string: "https://accounts.spotify.com/api/token")!
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -220,10 +170,12 @@ extension SpotifyManager {
             if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 if let accessToken = json["access_token"] as? String {
                     UserDefaults.standard.set(accessToken, forKey: "access_token")
+                    self.accessToken = accessToken
                     print("Access token atualizado")
                 }
                 if let newRefresh = json["refresh_token"] as? String {
                     UserDefaults.standard.set(newRefresh, forKey: "refresh_token")
+                    self.refreshToken = accessToken
                     print("Refresh token atualizado")
                 }
                 return true
@@ -231,7 +183,7 @@ extension SpotifyManager {
         } catch {
             print("Refresh failed:", error)
         }
-
+        
         return false
     }
     

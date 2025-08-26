@@ -13,10 +13,12 @@ class GameViewModel: ObservableObject {
     @Published var errorMessage: String? = nil
     @Published var isGameAuthorized: PermissionStatus
     
+    private var userId: String?
     private let steamService = SteamService()
     private let userDefaultsKey = PermissionAccess.gamePermission
     
-    init() {
+    init(userId: String?) {
+        self.userId = userId
         isGameAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
     }
     

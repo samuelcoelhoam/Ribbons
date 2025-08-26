@@ -49,7 +49,3 @@ struct MusicView: View {
         .padding()
     }
 }
-
-#Preview {
-    MusicView(musicViewModel: MusicViewModel())
-}

@@ -17,7 +17,7 @@ struct RootView: View {
                     .progressViewStyle(CircularProgressViewStyle())
             } else {
                 if authViewModel.hasUserRecord {
-                    PermissionsView()
+                    PermissionsView(authViewModel: authViewModel)
                 } else {
                     ProfileSetupView(authViewModel: authViewModel)
                 }

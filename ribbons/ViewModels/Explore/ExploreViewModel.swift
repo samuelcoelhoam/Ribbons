@@ -28,8 +28,6 @@ class ExploreViewModel: ObservableObject {
     func saveAPIsInformations() async {
         await fetchAllAPIsInformations()
         
-        
-        
         isLoading = false
     }
     

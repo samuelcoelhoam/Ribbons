@@ -25,6 +25,7 @@ final class SpotifyManager: NSObject, ObservableObject, SPTAppRemoteDelegate {
     private var disconnectCancellable: AnyCancellable?
     
     var accessToken: String? = nil
+    var refreshToken: String? = nil
     
     lazy var configuration = SPTConfiguration(
         clientID: spotifyClientID,

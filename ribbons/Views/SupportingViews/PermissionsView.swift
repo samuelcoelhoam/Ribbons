@@ -8,11 +8,18 @@
 import SwiftUI
 
 struct PermissionsView: View {
-    @StateObject private var musicViewModel = MusicViewModel()
-    @StateObject private var gameViewModel = GameViewModel()
+    @ObservedObject var authViewModel: AuthViewModel
+    @StateObject private var musicViewModel: MusicViewModel
+    @StateObject private var gameViewModel: GameViewModel
     @StateObject var bookViewModel = HardcoverAPIViewModel()
     @StateObject var youtubeViewModel = YoutubeViewModel()
     @StateObject var exploreViewModel = ExploreViewModel()
+    
+    init(authViewModel: AuthViewModel) {
+        self.authViewModel = authViewModel
+        _musicViewModel = StateObject(wrappedValue: MusicViewModel(userId: authViewModel.userId))
+        _gameViewModel = StateObject(wrappedValue: GameViewModel(userId: authViewModel.userId))
+    }
     
     var body: some View {
         Group {

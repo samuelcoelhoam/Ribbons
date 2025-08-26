@@ -64,11 +64,12 @@ struct CustomNameView: View {
                     }
                 }) {
                     Text(isLoading ? "Saving..." : "Next")
+                        .font(.archivo(18, weight: .bold))
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(name.isEmpty || isLoading ? Color.gray.opacity(0.5) : Color.blue)
-                        .foregroundColor(.white)
-                        .cornerRadius(12)
+                        .background(name.isEmpty || isLoading ? Color.gray.opacity(0.5) : Color.white)
+                        .foregroundColor(name.isEmpty || isLoading ? Color.white : .primaryText)
+                        .cornerRadius(20)
                         .padding(.horizontal, 24)
                 }
                 .disabled(name.isEmpty || isLoading)

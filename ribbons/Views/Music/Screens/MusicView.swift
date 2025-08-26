@@ -10,42 +10,113 @@ import SwiftUI
 struct MusicView: View {
     @ObservedObject var musicViewModel: MusicViewModel
     
+    @State private var offsetX: CGFloat = 0
+    
     var body: some View {
-        VStack (spacing: 16) {
-            Text("Conecte sua música")
-                .font(.title)
-            
-            Text("Texto breve de como funciona, texto breve de como funciona, texto breve de como funciona")
-                .font(.headline)
-            
-            HStack (spacing: 32) {
-                VStack {
+        NavigationStack {
+            VStack(spacing: 12) {
+                // Header com progresso e Skip
+                HStack {
+                    Spacer()
+                    
+                    ProgressView(value: 1, total: 5)
+                        .frame(width: 100)
+                        .tint(.primaryText)
+                        .padding(.leading, 50)
+                    
+                    Spacer()
+                    
                     Button {
-                        musicViewModel.loginWithSpotify()
+                        musicViewModel.updatePermissionStatus(.denied)
                     } label: {
-                        Rectangle()
-                            .fill(.gray)
-                            .frame(width: 100, height: 80)
+                        Text("Skip")
+                            .font(.archivo(14, weight: .bold))
+                            .foregroundStyle(.terciaryText)
                     }
-                    Text("Spotify")
+                    .padding(.trailing, 25)
                 }
+                .frame(maxWidth: .infinity)
+                
+                // Título
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Connect Your Music")
+                        .font(.rowdies(34, weight: .bold))
+                        .foregroundColor(.primaryText)
+                        .padding(.horizontal, 70)
+                    
+                    Text("Connect your music service with just one tap, automatic updates to your shelf, no hassle.")
+                        .font(.archivo(16, weight: .medium))
+                        .foregroundColor(.terciaryText)
+                        .padding(.horizontal, 70)
+                }
+                .multilineTextAlignment(.leading)
+                .padding(.top, 20)
+                .padding()
+                
+                TrackView()
+                    .padding(.top, 70)
+                
                 VStack {
-                    Button {
-                        
-                        Task {
-                            await musicViewModel.requestAppleMusicAuthorization()
+                    // Botões Spotify e Apple Music
+                    HStack {
+                        Button {
+                            musicViewModel.loginWithSpotify()
+                        } label: {
+                            ConnectButton(platform: "spotify", size: 20)
                         }
-                    } label: {
-                        Rectangle()
-                            .fill(.gray)
-                            .frame(width: 100, height: 80)
+                        
+                        Button {
+                            Task {
+                                await musicViewModel.requestAppleMusicAuthorization()
+                            }
+                        } label: {
+                            ConnectButton(platform: "appleMusic", size: 30)
+                        }
                     }
-                    Text("Apple Music")
+                    
+                    Button {
+                        musicViewModel.updatePermissionStatus(.denied)
+                    } label: {
+                        Text("I don't use either")
+                            .font(.archivo(16, weight: .bold))
+                            .foregroundStyle(.secondaryText)
+                    }
+                    .padding()
+                    
+                    HStack {
+                        Button {
+                            print("ir pro termos de uso")
+                        } label: {
+                            Text("Terms of use")
+                                .font(.archivo(16, weight: .bold))
+                                .foregroundStyle(.accent)
+                        }
+                        
+                        Text("e")
+                            .font(.archivo(16, weight: .bold))
+                            .foregroundStyle(.terciaryText)
+                        
+                        Button {
+                            print("ir pro termos de privacidade")
+                        } label: {
+                            Text("Privacy Policy")
+                                .font(.archivo(16, weight: .bold))
+                                .foregroundStyle(.accent)
+                        }
+                    }
                 }
             }
-
-            Text(musicViewModel.statusMessage)
+            .background {
+                Image(.backgrounSecondary)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            }
         }
-        .padding()
     }
+}
+
+
+#Preview {
+    MusicView(musicViewModel: MusicViewModel())
 }

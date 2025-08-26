@@ -10,8 +10,8 @@ import SwiftUI
 struct PermissionsView: View {
     @State private var showIntro = true
     @ObservedObject var authViewModel: AuthViewModel
-    @StateObject private var musicViewModel = MusicViewModel()
-    @StateObject private var gameViewModel = GameViewModel()
+    @StateObject private var musicViewModel: MusicViewModel
+    @StateObject private var gameViewModel: GameViewModel
     @StateObject var bookViewModel = HardcoverAPIViewModel()
     @StateObject var youtubeViewModel = YoutubeViewModel()
     @StateObject var exploreViewModel = ExploreViewModel()

@@ -116,7 +116,3 @@ struct MusicView: View {
     }
 }
 
-
-#Preview {
-    MusicView(musicViewModel: MusicViewModel())
-}

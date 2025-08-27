@@ -9,21 +9,28 @@ import Foundation
 import MusicKit
 import HardcoverAPI
 import os
+import SwiftUI
 
 @MainActor
 class ExploreViewModel: ObservableObject {
+    @ObservedObject var authViewModel: AuthViewModel
     @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
     @Published var allMedia: [MediaItem] = []
     @Published var media: [MediaItem] = []
     @Published var isLoading = true
     
     private let statsService = MusicStatsService()
-    private let youtubeService = YoutubeViewModel()
+    let youtubeService: YoutubeViewModel
     private let spotifyService = SpotifyManager.shared
     private let userDefaultsMusicService = ConnectedServices.musicService
     private let hardcoverService = HardcoverService.shared
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")
+    
+    init(authViewModel: AuthViewModel) {
+        self.authViewModel = authViewModel
+        youtubeService = YoutubeViewModel(userId: authViewModel.userId ?? "")
+    }
     
     func saveAPIsInformations() async {
         await fetchAllAPIsInformations()

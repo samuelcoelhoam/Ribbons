@@ -63,7 +63,7 @@ class GameViewModel: ObservableObject {
     private func saveValidProfileURL(_ urlString: String) {
         
         if let data = urlString.data(using: .utf8) {
-            KeychainHelper.shared.save(data, service: "steam", account: "userId")
+            KeychainHelper.shared.save(data, service: "steam", account: "userURL")
         }
         
         let recordID = CKRecord.ID(recordName: userId)

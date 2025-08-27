@@ -15,10 +15,6 @@ struct SteamService {
         return top3Games(from: games)
     }
     
-    func validateProfileURL(_ urlString: String) async throws {
-        _ = try await extractSteamID(from: urlString) // apenas valida se dá para extrair o SteamID
-    }
-    
     
     func extractSteamID(from urlString: String) async throws -> String {
         guard let url = URL(string: urlString) else {

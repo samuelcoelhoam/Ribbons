@@ -12,14 +12,16 @@ struct PermissionsView: View {
     @ObservedObject var authViewModel: AuthViewModel
     @StateObject private var musicViewModel: MusicViewModel
     @StateObject private var gameViewModel: GameViewModel
-    @StateObject var bookViewModel = HardcoverAPIViewModel()
+    @StateObject var bookViewModel: HardcoverAPIViewModel
     @StateObject var youtubeViewModel = YoutubeViewModel()
     @StateObject var exploreViewModel = ExploreViewModel()
     
     init(authViewModel: AuthViewModel) {
         self.authViewModel = authViewModel
         _musicViewModel = StateObject(wrappedValue: MusicViewModel(userId: authViewModel.userId))
-        _gameViewModel = StateObject(wrappedValue: GameViewModel(userId: authViewModel.userId))
+        _gameViewModel = StateObject(wrappedValue: GameViewModel(userId: authViewModel.userId ?? ""))
+        _bookViewModel = StateObject(wrappedValue: HardcoverAPIViewModel(userId: authViewModel.userId ?? ""))
+
     }
     
     var body: some View {

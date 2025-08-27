@@ -48,6 +48,3 @@ struct BookPermissionView: View {
     }
 }
 
-#Preview {
-    BookPermissionView(bookViewModel: HardcoverAPIViewModel())
-}

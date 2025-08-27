@@ -6,15 +6,19 @@
 import SwiftUI
 import Apollo
 import HardcoverAPI
+import CloudKit
 
 class HardcoverAPIViewModel: ObservableObject {
     @Published var books: [BookQuery.Data.Me.User_book.Book] = []
     @Published var apiKey: String = ""
     @Published var savedMessage: String?
     @Published var isBookAuthorized: PermissionStatus
+    
+    private var userId: String
     private let userDefaultsKey = PermissionAccess.bookPermission
     
-    init() {
+    init(userId: String) {
+        self.userId = userId
         isBookAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
     }
     
@@ -41,8 +45,29 @@ class HardcoverAPIViewModel: ObservableObject {
     
     func saveApiKey() {
         guard !apiKey.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-        UserDefaults.standard.set(apiKey, forKey: "HardcoverAPIKey")
         savedMessage = "API Key saved successfully!"
         updatePermissionStatus(.allowed)
+        
+        if let data = apiKey.data(using: .utf8) {
+            KeychainHelper.shared.save(data, service: "hardCover", account: "userId")
+            if let userIdData = KeychainHelper.shared.read(service: "hardCover", account: "userId"),
+               let userId = String(data: userIdData, encoding: .utf8) {
+                print(userId)
+            }
+        }
+        let recordID = CKRecord.ID(recordName: userId)
+        
+        CloudKitService.shared.update(recordID: recordID, modify: { record in
+            record["hardcoverKey"] = self.apiKey as CKRecordValue
+            
+        }) { result in
+            switch result {
+            case .success:
+                print("Key do HardCover salvo com sucesso!")
+            case .failure(let error):
+                print("Erro ao salvar Key do HardCover: \(error)")
+            }
+        }
+        
     }
 }

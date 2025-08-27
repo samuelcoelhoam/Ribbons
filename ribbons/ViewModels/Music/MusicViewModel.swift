@@ -86,29 +86,29 @@ class MusicViewModel: ObservableObject {
         
     }
     
-        func updateSpotifyToken(token: String?, completion: @escaping (Bool) -> Void) {
-            guard let userId = self.userId else {
-                completion(false)
-                return
+    func updateSpotifyToken(token: String?, completion: @escaping (Bool) -> Void) {
+        guard let userId = self.userId else {
+            completion(false)
+            return
+        }
+        
+        let recordID = CKRecord.ID(recordName: userId)
+        
+        CloudKitService.shared.update(recordID: recordID, modify: { record in
+            if let token = token {
+                record["spotifyToken"] = token as CKRecordValue
             }
-            
-            let recordID = CKRecord.ID(recordName: userId)
-            
-            CloudKitService.shared.update(recordID: recordID, modify: { record in
-                if let token = token {
-                    record["spotifyToken"] = token as CKRecordValue
-                }
-            }) { result in
-                switch result {
-                case .success:
-                    print("Token do Spotify atualizado com sucesso!")
-                    completion(true)
-                case .failure(let error):
-                    print("Erro ao atualizar token do Spotify: \(error)")
-                    completion(false)
-                }
+        }) { result in
+            switch result {
+            case .success:
+                print("Token do Spotify atualizado com sucesso!")
+                completion(true)
+            case .failure(let error):
+                print("Erro ao atualizar token do Spotify: \(error)")
+                completion(false)
             }
         }
+    }
     func updateSpotifyRefreshToken(token: String?, refreshToken: String?, completion: @escaping (Bool) -> Void) {
         guard let userId = self.userId else {
             completion(false)
@@ -135,18 +135,18 @@ class MusicViewModel: ObservableObject {
             }
         }
     }
-        func handleCallbackURL(_ url: URL) {
-            guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-                  let code = components.queryItems?.first(where: { $0.name == "code" })?.value else {
-                print("No code found in callback URL")
-                return
-            }
-            
-            print("handleou o callback")
-            
-            spotify.getWebToken(code: code)
-            //        updatePermissionStatus(.allowed)
-            
-            
+    func handleCallbackURL(_ url: URL) {
+        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let code = components.queryItems?.first(where: { $0.name == "code" })?.value else {
+            print("No code found in callback URL")
+            return
         }
+        
+        print("handleou o callback")
+        
+        spotify.getWebToken(code: code)
+        //        updatePermissionStatus(.allowed)
+        
+        
     }
+}

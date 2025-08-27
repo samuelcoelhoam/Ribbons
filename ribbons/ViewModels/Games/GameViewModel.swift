@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import CloudKit
 
 @MainActor
 class GameViewModel: ObservableObject {
@@ -13,11 +14,11 @@ class GameViewModel: ObservableObject {
     @Published var errorMessage: String? = nil
     @Published var isGameAuthorized: PermissionStatus
     
-    private var userId: String?
+    private var userId: String
     private let steamService = SteamService()
     private let userDefaultsKey = PermissionAccess.gamePermission
     
-    init(userId: String?) {
+    init(userId: String) {
         self.userId = userId
         isGameAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
     }
@@ -25,8 +26,9 @@ class GameViewModel: ObservableObject {
     func connectUser(with profileURL: String) async {
         errorMessage = nil
         do {
-            try await steamService.validateProfileURL(profileURL)
-            saveValidProfileURL(profileURL)
+            let steamid = try await steamService.extractSteamID(from: profileURL)
+            let normalizedURL = "https://steamcommunity.com/profiles/\(steamid)"
+            saveValidProfileURL(normalizedURL)
             updatePermissionStatus(.allowed)
             print("\(PermissionAccess.gamePermission)")
         } catch {
@@ -59,7 +61,25 @@ class GameViewModel: ObservableObject {
     }
     
     private func saveValidProfileURL(_ urlString: String) {
-        UserDefaults.standard.set(urlString, forKey: UserDefaultsKeys.steamProfileURL)
+        
+        if let data = urlString.data(using: .utf8) {
+            KeychainHelper.shared.save(data, service: "steam", account: "userId")
+        }
+        
+        let recordID = CKRecord.ID(recordName: userId)
+        
+        CloudKitService.shared.update(recordID: recordID, modify: { record in
+            record["steamURL"] = urlString as CKRecordValue
+            
+        }) { result in
+            switch result {
+            case .success:
+                print("URL da Steam salvo com sucesso!")
+            case .failure(let error):
+                print("Erro ao salvar URL da Steam: \(error)")
+            }
+        }
+        
     }
     
     private func updatePermissionStatus(_ status: PermissionStatus) {

@@ -38,7 +38,7 @@ class HardcoverAPIViewModel: ObservableObject {
         }
     }
     
-    private func updatePermissionStatus(_ status: PermissionStatus) {
+    func updatePermissionStatus(_ status: PermissionStatus) {
         isBookAuthorized = status
         UserDefaults.standard.setPermissionStatus(status, forKey: userDefaultsKey)
     }

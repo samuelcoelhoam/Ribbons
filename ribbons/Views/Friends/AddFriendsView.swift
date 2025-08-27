@@ -10,7 +10,13 @@ import Contacts
 import MessageUI
 
 struct AddFriendsView: View {
-    let inviteURL = URL(string: "https://ribbonsdeeplink.vercel.app/invite/jedissica")!
+    @ObservedObject var authViewModel: AuthViewModel
+    let inviteURL : URL
+    
+    init(authViewModel: AuthViewModel) {
+        self.authViewModel = authViewModel
+        self.inviteURL = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(String(describing: authViewModel.userId))")!
+    }
     
     var body: some View {
         NavigationView {
@@ -31,8 +37,4 @@ struct AddFriendsView: View {
             .navigationTitle("Contacts")
         }
     }
-}
-
-#Preview {
-    AddFriendsView()
 }

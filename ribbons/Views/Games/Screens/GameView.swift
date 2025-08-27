@@ -14,6 +14,29 @@ struct GameView: View {
 
     var body: some View {
         VStack(spacing: 16) {
+            
+            HStack {
+                Spacer()
+                
+                ProgressView(value: 2, total: 4)
+                    .frame(width: 100)
+                    .tint(.primaryText)
+                    .padding(.leading, 50)
+                
+                Spacer()
+                
+                Button {
+                    gameViewModel.updatePermissionStatus(.skipped)
+                } label: {
+                    Text("Skip")
+                        .font(.archivo(14, weight: .bold))
+                        .foregroundStyle(.terciaryText)
+                }
+                .padding(.trailing, 25)
+            }
+            .frame(maxWidth: .infinity)
+            
+            
             Button("Paste Steam profile URL") {
                 if let pastedURL = UIPasteboard.general.string {
                     Task {

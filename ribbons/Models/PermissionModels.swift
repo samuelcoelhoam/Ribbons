@@ -9,6 +9,7 @@ enum PermissionStatus: String {
     case denied
     case undefined
     case allowed
+    case skipped
 }
 
 enum MusicService: String {

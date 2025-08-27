@@ -60,8 +60,7 @@ struct PermissionsView: View {
                 )
             }
             else {
-                ExploreView(exploreViewModel: exploreViewModel)
-                    .transition(.move(edge: .trailing))
+                FriendsView()
             }
         }
         .animation(

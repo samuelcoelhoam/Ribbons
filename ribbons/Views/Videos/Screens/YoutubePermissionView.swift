@@ -14,6 +14,29 @@ struct YoutubePermissionView: View {
     
     var body: some View {
         VStack(spacing: 20) {
+            
+            HStack {
+                Spacer()
+                
+                ProgressView(value: 4, total: 4)
+                    .frame(width: 100)
+                    .tint(.primaryText)
+                    .padding(.leading, 50)
+                
+                Spacer()
+                
+                Button {
+                    videoViewModel.updatePermissionStatus(.skipped)
+                } label: {
+                    Text("Skip")
+                        .font(.archivo(14, weight: .bold))
+                        .foregroundStyle(.terciaryText)
+                }
+                .padding(.trailing, 25)
+            }
+            .frame(maxWidth: .infinity)
+            
+            
             Text("YouTube Login")
                 .font(.headline)
             

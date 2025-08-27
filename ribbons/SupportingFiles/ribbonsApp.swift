@@ -30,6 +30,8 @@ struct ribbonsApp: App {
         if url.pathComponents.contains("invite"),
            let username = url.pathComponents.last {
             print("Convite enviado por:", username)
+            UserDefaults.standard.set(true, forKey: "isInvitedByFriend")
+            UserDefaults.standard.set(username, forKey: "invitingFriend")
         }
     }
 }

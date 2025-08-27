@@ -293,7 +293,7 @@ class YoutubeViewModel: ObservableObject {
         print("Usuário desconectado do YouTube e tokens removidos")
     }
     
-    private func updatePermissionStatus(_ status: PermissionStatus) {
+    func updatePermissionStatus(_ status: PermissionStatus) {
         isVideoAuthorized = status
         UserDefaults.standard.setPermissionStatus(status, forKey: userDefaultsKey)
     }

@@ -12,31 +12,50 @@ import MessageUI
 
 struct ContactList: View {
     @ObservedObject var addFriendsVM = AddFriendsViewModel()
+    @State private var showingAlert = false
+    @State private var alertMessage = ""
     
     var body: some View {
         NavigationView {
-                List(addFriendsVM.contacts, id: \.identifier) { contact in
-                    Button {
-                        if addFriendsVM.selectedContact == nil {
-                            addFriendsVM.selectedContact = contact
-                        } else {
-                            addFriendsVM.selectedContact = nil
+            List {
+                if !addFriendsVM.registeredContacts.isEmpty {
+                    Section("Já estão no ribbons") {
+                        ForEach(addFriendsVM.registeredContacts, id: \.userRecordID) { registeredContact in
+                            Button {
+                                addFriendsVM.sendFriendRequest(to: registeredContact.userRecordID)
+                            } label: {
+                                ContactCard(contact: registeredContact.contact)
+                            }
                         }
-                    } label: {
-                        ContactCard(contact: contact)
                     }
                 }
-                .frame(maxWidth: .infinity)
-                .frame(maxHeight: 300)
-        }
-        .sheet(item: $addFriendsVM.selectedContact) { contact in
-            if let phone = contact.phoneNumbers.first?.value.stringValue {
-                SMSView(recipients: [phone], bodyText: "Oi, tudo bem?")
+                
+                if !addFriendsVM.unregisteredContacts.isEmpty {
+                    Section("Convide para o ribbons") {
+                        ForEach(addFriendsVM.unregisteredContacts, id: \.identifier) { contact in
+                            Button {
+                                addFriendsVM.selectedContact = contact
+                            } label: {
+                                ContactCard(contact: contact)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Adicionar Amigos")
+            .alert("Solicitação Enviada", isPresented: $showingAlert) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text(alertMessage)
+            }
+            .sheet(item: $addFriendsVM.selectedContact) { contact in
+                if let phone = contact.phoneNumbers.first?.value.stringValue {
+                    SMSView(
+                        recipients: [phone],
+                        bodyText: "Oi, tudo bem? Vem pro ribbons comigo! ✨"
+                    )
+                }
             }
         }
     }
-}
-
-#Preview {
-    AddFriendsView()
 }

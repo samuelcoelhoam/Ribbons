@@ -54,6 +54,7 @@ struct CustomNameView: View {
                 // Botão "Next"
                 Button(action: {
                     isLoading = true
+                    authViewModel.saveUsernameToDefault(name: name)
                     authViewModel.saveNameAndProceed(name) { success in
                         isLoading = false
                         if success {

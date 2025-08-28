@@ -54,13 +54,9 @@ struct PermissionsView: View {
             else if youtubeViewModel.isVideoAuthorized == .undefined {
                 YoutubePermissionView(videoViewModel: youtubeViewModel)
                     .transition(.move(edge: .trailing))
-            } else if exploreViewModel.isLoading {
-                SuccessfulConnectionView(
-                    exploreViewModel: exploreViewModel
-                )
-            }
-            else {
-                FriendsView()
+            } else {
+                SuccessfulConnectionView(authViewModel: authViewModel, exploreViewModel: exploreViewModel)
+                .transition(.move(edge: .trailing))
             }
         }
         .animation(

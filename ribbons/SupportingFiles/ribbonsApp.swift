@@ -34,4 +34,14 @@ struct ribbonsApp: App {
             UserDefaults.standard.set(username, forKey: "invitingFriend")
         }
     }
+    
+    private func registerForPushNotifications() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+            print("Permissão: \(granted)")
+            guard granted else { return }
+            DispatchQueue.main.async {
+                UIApplication.shared.registerForRemoteNotifications()
+            }
+        }
+    }
 }

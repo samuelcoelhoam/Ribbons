@@ -15,7 +15,12 @@ final class AuthViewModel: ObservableObject {
     @Published var isAuthenticated = false
     @Published var isLoading = true
     @Published var hasUserRecord = false
+    @Published var hasAllowedPermissions = false
+    @Published var wasInvitedByFriend = false
+    @Published var didFinishPermissions = false
     private var isSigningIn = false
+    @Published var currentUserRecordID: CKRecord.ID? = nil
+    
     
     @Published var userId: String?
     @Published var email: String?
@@ -23,6 +28,59 @@ final class AuthViewModel: ObservableObject {
     private let cloudKitService = CloudKitService.shared
     private let signInService = AppleSignInService()
     
+    init() {
+        checkLoginStatus()
+    }
+    
+    func checkProfile() -> Bool{
+        if isAuthenticated && hasUserRecord {
+            return true
+        } else {
+            return false
+        }
+    }
+    
+    func checkLoginStatus() {
+        checkAuth()
+        checkPermissions()
+        checkUserRecordStatus()
+    }
+    
+    func saveRecordStatus(status: Bool) {
+        hasUserRecord = status
+        UserDefaults.standard.set(status, forKey: "hasUserRecord")
+    }
+
+    func saveUsernameToDefault(name: String) {
+        UserDefaults.standard.set(name, forKey: "username")
+    }
+
+    func returnUsername() -> String {
+        return UserDefaults.standard.string(forKey: "username") ?? ""
+    }
+
+    func checkUserRecordStatus() {
+        hasUserRecord = UserDefaults.standard.bool(forKey: "hasUserRecord")
+    }
+
+    func allowPermissions() {
+        hasAllowedPermissions = true
+        UserDefaults.standard.set(true, forKey: "hasAllowedPermissions")
+    }
+    
+    func finishedPermission() {
+        didFinishPermissions = true
+        UserDefaults.standard.set(true, forKey: "didFinishPermissions")
+    }
+    
+    func checkStatusOfPermission() {
+        didFinishPermissions = UserDefaults.standard.bool(forKey: "didFinishPermissions")
+    }
+
+    func checkPermissions() {
+        hasAllowedPermissions = UserDefaults.standard.bool(forKey: "hasAllowedPermissions")
+    }
+
     func checkAuth() {
         signInService.checkExistingAccount { [weak self] existingUserId in
             guard let self = self else { return }

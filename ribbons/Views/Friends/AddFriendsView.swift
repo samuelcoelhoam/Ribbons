@@ -10,12 +10,12 @@ import Contacts
 import MessageUI
 
 struct AddFriendsView: View {
-    @ObservedObject var authViewModel: AuthViewModel
-    let inviteURL : URL
+    var addFriendsViewModel = AddFriendsViewModel()
+    var inviteURL : URL
     
-    init(authViewModel: AuthViewModel) {
-        self.authViewModel = authViewModel
-        self.inviteURL = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(String(describing: authViewModel.userId))")!
+    init() {
+        let username = addFriendsViewModel.returnUsername()
+        self.inviteURL = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(username)")!
     }
     
     var body: some View {

@@ -81,7 +81,8 @@ struct CustomProfilePicView: View {
                     authViewModel.saveProfilePicAndProceed(data) { success in
                         isLoading = false
                         if success {
-                            authViewModel.hasUserRecord = true
+                            authViewModel.saveRecordStatus(status: true)
+                            
                         } else {
                             showErrorAlert = true
                         }

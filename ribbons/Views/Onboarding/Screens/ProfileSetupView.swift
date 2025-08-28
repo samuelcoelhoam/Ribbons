@@ -24,3 +24,4 @@ struct ProfileSetupView: View {
         }
     }
 }
+

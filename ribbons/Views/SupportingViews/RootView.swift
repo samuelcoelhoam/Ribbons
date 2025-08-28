@@ -16,11 +16,11 @@ struct RootView: View {
                 ProgressView()
                     .progressViewStyle(CircularProgressViewStyle())
             } else {
-                if authViewModel.hasUserRecord {
+//                if authViewModel.hasUserRecord {
                     PermissionsView(authViewModel: authViewModel)
-                } else {
-                    ProfileSetupView(authViewModel: authViewModel)
-                }
+//                } else {
+//                    ProfileSetupView(authViewModel: authViewModel)
+//                }
             }
         }
         .animation(.easeInOut, value: (authViewModel.hasUserRecord))

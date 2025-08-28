@@ -21,6 +21,11 @@ struct SuccessfulConnectionView: View {
                 .foregroundColor(.primaryText)
                 .multilineTextAlignment(.center)
         }
+        .onAppear {
+            Task {
+                await exploreViewModel.saveAPIsInformations()
+            }
+        }
     }
 }
 

@@ -34,6 +34,28 @@ class ExploreViewModel: ObservableObject {
     
     func saveAPIsInformations() async {
         await fetchAllAPIsInformations()
+        await withTaskGroup(of: Void.self) { group in
+            for mediaItem in allMedia {
+                group.addTask {
+                    let interest = mediaItem.toInterest()
+                    let record = interest.toCKRecord()
+                    
+                    await withCheckedContinuation { continuation in
+                        CloudKitService.shared.save(record: record) { result in
+                            switch result {
+                            case .success:
+                                self.logger.debug("Interest salvo: \(interest.displayName)")
+                            case .failure(let error):
+                                self.logger.error("Erro ao salvar Interest: \(error.localizedDescription)")
+                            }
+                            continuation.resume()
+                        }
+                    }
+                }
+            }
+        }
+        print("All Media")
+        print(allMedia)
         
         isLoading = false
     }
@@ -42,11 +64,11 @@ class ExploreViewModel: ObservableObject {
         allMedia.removeAll()
         
         await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.loadTopArtist() }
-            group.addTask { await self.loadTopAlbums() }
+//            group.addTask { await self.loadTopArtist() }
+//            group.addTask { await self.loadTopAlbums() }
             group.addTask { await self.loadBooks() }
-            group.addTask { await self.loadChannels() }
-            group.addTask { await self.loadLikedVideos() }
+//            group.addTask { await self.loadChannels() }
+//            group.addTask { await self.loadLikedVideos() }
         }
         
         // É executado quando todas tasks acabarem
@@ -133,9 +155,10 @@ class ExploreViewModel: ObservableObject {
         }
     }
     
-    // MARK: - Livros / YouTube
+    // MARK: - Livros
     func loadBooks() async {
         await withCheckedContinuation { continuation in
+            print("entrou aqui")
             HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
                 DispatchQueue.main.async {
                     switch result {
@@ -154,6 +177,7 @@ class ExploreViewModel: ObservableObject {
         }
     }
     
+    // MARK: - Youtube
     func loadChannels() async {
         await withCheckedContinuation { continuation in
             youtubeService.fetchAllSubscriptions { fetchedChannels in

@@ -22,10 +22,10 @@ struct SuccessfulConnectionView: View {
                 .multilineTextAlignment(.center)
         }
         .onAppear {
-//            Task {
-//                await exploreViewModel.saveAPIsInformations()
-//            }
-            exploreViewModel.isLoading = false
+            Task {
+                await exploreViewModel.saveAPIsInformations()
+            }
+            
         }
     }
 }

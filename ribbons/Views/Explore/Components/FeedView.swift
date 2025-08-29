@@ -19,8 +19,5 @@ struct FeedView: View {
                     .padding(.horizontal)
             }
         }
-        .task {
-            await exploreVM.saveAPIsInformations()
-        }
     }
 }

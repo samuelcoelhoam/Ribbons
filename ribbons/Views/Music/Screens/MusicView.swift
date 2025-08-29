@@ -27,7 +27,7 @@ struct MusicView: View {
                     Spacer()
                     
                     Button {
-                        musicViewModel.updatePermissionStatus(.denied)
+                        musicViewModel.updatePermissionStatus(.skipped)
                     } label: {
                         Text("Skip")
                             .font(.archivo(14, weight: .bold))

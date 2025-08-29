@@ -82,7 +82,7 @@ class GameViewModel: ObservableObject {
         
     }
     
-    private func updatePermissionStatus(_ status: PermissionStatus) {
+    func updatePermissionStatus(_ status: PermissionStatus) {
         isGameAuthorized = status
         UserDefaults.standard.setPermissionStatus(status, forKey: userDefaultsKey)
     }

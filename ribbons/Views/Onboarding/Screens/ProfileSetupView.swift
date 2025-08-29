@@ -13,7 +13,7 @@ struct ProfileSetupView: View {
     var body: some View {
         Group {
             if authViewModel.isAuthenticated {
-                CustomNameView(authViewModel: authViewModel)
+                PhoneNumberView(authViewModel: authViewModel)
             } else {
                 AuthView(authViewModel: authViewModel)
             }

@@ -1,5 +1,5 @@
 //
-//  	SuccessfulConnectionView.swift
+//  SuccessfulConnectionView.swift
 //  ribbons
 //
 //  Created by Jorge Samuel Silva Coelho on 20/08/25.
@@ -20,6 +20,10 @@ struct SuccessfulConnectionView: View {
                 .font(.rowdies(34, weight: .bold))
                 .foregroundColor(.primaryText)
                 .multilineTextAlignment(.center)
+        }.onAppear {
+            Task {
+                await exploreViewModel.fetchAllAPIsInformations()
+            }
         }
         .onAppear {
             Task {

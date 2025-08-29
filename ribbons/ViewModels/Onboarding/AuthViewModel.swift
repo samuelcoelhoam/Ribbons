@@ -129,6 +129,12 @@ final class AuthViewModel: ObservableObject {
         }
     }
     
+    func savePhoneNumberAndProceed(_ phone: String, completion: @escaping (Bool) -> Void) {
+        updatePhoneNumber(phone: phone) { success in
+            completion(success)
+        }
+    }
+    
     func updateUserName(name: String?, completion: @escaping (Bool) -> Void) {
         guard let userId = self.userId else {
             completion(false)
@@ -186,6 +192,31 @@ final class AuthViewModel: ObservableObject {
             }
         }
     }
+    
+    func updatePhoneNumber(phone: String?, completion: @escaping (Bool) -> Void) {
+        guard let userId = self.userId else {
+            completion(false)
+            return
+        }
+
+        let recordID = CKRecord.ID(recordName: userId)
+
+        CloudKitService.shared.update(recordID: recordID, modify: { record in
+            if let phoneNumber = phone {
+                record["phoneNumber"] = phoneNumber as CKRecordValue
+            }
+        }) { result in
+            switch result {
+            case .success:
+                print("Número de celular atualizado com sucesso!")
+                completion(true)
+            case .failure(let error):
+                print("Erro ao atualizar número de celular: \(error)")
+                completion(false)
+            }
+        }
+    }
+    
     func signOut() {
         KeychainHelper.shared.delete(service: "appleSignIn", account: "userId")
         isAuthenticated = false

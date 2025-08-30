@@ -32,11 +32,6 @@ struct SuccessfulConnectionView: View {
                 await exploreViewModel.fetchAllAPIsInformations()
             }
         }
-        .navigationDestination(isPresented: $shouldNavigate) {
-            AddFriendsView(
-                
-            )
-        }
         .onChange(of: exploreViewModel.isLoading) {oldValue, newValue in
             if newValue == false {
                 shouldNavigate = true

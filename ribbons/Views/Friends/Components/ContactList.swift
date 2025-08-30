@@ -23,8 +23,8 @@ struct ContactList: View {
                     Section("Já estão no ribbons") {
                         ForEach(addFriendsVM.registeredContacts, id: \.userRecordID) { registeredContact in
                             Button {
-                                if let currentUser = addFriendsVM.currentUser {
-                                    addFriendsVM.createFriendRequest(to: registeredContact.userRecordID, from: currentUser.recordID)
+                                if let currentUser = FriendRequestService.shared.currentUser {
+                                    FriendRequestService.shared.createFriendRequest(to: registeredContact.userRecordID, from: currentUser.recordID)
                                 }
                             } label: {
                                 ContactCard(contact: registeredContact.contact)
@@ -36,7 +36,7 @@ struct ContactList: View {
                 if !addFriendsVM.unregisteredContacts.isEmpty {
                     ForEach(addFriendsVM.unregisteredContacts, id: \.id) { contact in
                         Button {
-                            addFriendsVM.createOpenFriendRequest { token in
+                            FriendRequestService.shared.createOpenFriendRequest { token in
                                 if let token {
                                     addFriendsVM.selectedContact = contact
                                     alertMessage = "Convite criado com token: \(token)"
@@ -64,7 +64,7 @@ struct ContactList: View {
                         recipients: [phone],
                         bodyText: "Oi, tudo bem? Vem pro ribbons comigo! ✨"
                     ).onAppear {
-                        addFriendsVM.createOpenFriendRequest { token in
+                        FriendRequestService.shared.createOpenFriendRequest { token in
                             guard let token else { return }
                             inviteURL = "https://ribbonsdeeplink.vercel.app/invite/\(token)"
                         }

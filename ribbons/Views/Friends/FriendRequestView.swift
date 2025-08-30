@@ -8,67 +8,56 @@
 import SwiftUI
 
 struct FriendRequestView: View {
-    @StateObject private var viewModel = AddFriendsViewModel()
+    @StateObject var addFriendsViewModel: AddFriendsViewModel
+    @ObservedObject var friendRequestService = FriendRequestService.shared
+    
+    @State var url: URL
     
     var body: some View {
         NavigationStack {
             
             Button {
-                viewModel.fetchFriendRequest()
+                friendRequestService.fetchFriendRequest()
             } label: {
                 Text("reload")
             }
 
             
             List {
-                if viewModel.friendRequests.isEmpty {
+                if friendRequestService.friendRequests.isEmpty {
                     Text("Nenhum pedido de amizade no momento")
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding()
                 } else {
-                    ForEach(viewModel.friendRequests, id: \.id) { request in
+                    ForEach(Array(friendRequestService.requests), id: \.key) { request, user in
+                        VStack(alignment: .leading) {
+                            Text("Pedido de amizade")
+                                .font(.headline)
+                            Text("De: \(user.name ?? "Usuário desconhecido")")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+
                         HStack {
-                            VStack(alignment: .leading) {
-                                Text("Pedido de amizade")
-                                    .font(.headline)
-                                Text("De: \(request.fromUser.recordName)")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                            }
-                            
-                            Spacer()
-                            
-                            HStack {
-                                Button {
-                                    viewModel.acceptFriendRequest(request)
-                                } label: {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundColor(.green)
-                                        .font(.title2)
-                                }
-                                
-                                Button {
-                                    viewModel.denyFriendRequest(request)
-                                } label: {
-                                    Image(systemName: "xmark.circle.fill")
-                                        .foregroundColor(.red)
-                                        .font(.title2)
-                                }
+                            Button {
+                                friendRequestService.updateFriendRequest(request, status: .accepted)
+                            } label: {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundColor(.green)
+                                    .font(.title2)
                             }
                         }
-                        .padding(.vertical, 4)
                     }
+
+
                 }
             }
             .navigationTitle("Pedidos de Amizade")
             .onAppear {
-                viewModel.fetchFriendRequest()
+                friendRequestService.handleDeeplink(url: url)
+                friendRequestService.fetchFriendRequest()
             }
         }
     }
-}
-
-#Preview {
-    FriendRequestView()
 }

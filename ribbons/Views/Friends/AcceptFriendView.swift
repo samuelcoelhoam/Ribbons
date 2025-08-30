@@ -8,41 +8,38 @@
 import SwiftUI
 
 struct AcceptFriendView: View {
-    @ObservedObject var authViewModel: AuthViewModel
-    @ObservedObject var exploreViewModel: ExploreViewModel
+    @StateObject var addFriendsViewModel: AddFriendsViewModel
+    @ObservedObject var friendRequestService = FriendRequestService.shared
     
-    @State private var navigateToPermissions = false
-    @State private var navigateToExplore = false
+    @State var url: URL
     
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                Text("🎉 Você foi convidado por um amigo!")
-                    .font(.title2)
-                    .multilineTextAlignment(.center)
-                    .padding()
-                
-                Button("Continuar") {
-                    if authViewModel.hasAllowedPermissions {
-                        navigateToExplore = true
-                    } else {
-                        navigateToPermissions = true
+                if let user = friendRequestService.currentSender, let request = friendRequestService.currentInvite {
+                    Text("🎉 Você foi convidado por \(user)")
+                        .font(.title2)
+                        .multilineTextAlignment(.center)
+                        .padding()
+                    
+                    
+                    
+                    HStack {
+                        Button {
+                            friendRequestService.updateFriendRequest(request, status: .accepted)
+                        } label: {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundColor(.green)
+                                .font(.title2)
+                        }
                     }
                 }
-                .buttonStyle(.borderedProminent)
-                .padding()
-
-                .navigationDestination(isPresented: $navigateToExplore) {
-                    ExploreView(exploreViewModel: exploreViewModel)
-                }
-                
-                .navigationDestination(isPresented: $navigateToPermissions) {
-                    PermissionsView(authViewModel: authViewModel)
-                }
-                
             }
             .navigationTitle("Convite")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                friendRequestService.handleDeeplink(url: url)
+            }
         }
     }
 }

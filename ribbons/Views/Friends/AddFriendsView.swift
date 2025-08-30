@@ -3,12 +3,13 @@ import Contacts
 import MessageUI
 
 struct AddFriendsView: View {
-    var addFriendsViewModel = AddFriendsViewModel()
+    @StateObject var addFriendsViewModel = AddFriendsViewModel()
     @State private var inviteURL: URL? = nil
     @State private var isPresentingShareSheet = false
+    @State private var IsReceveingInvite = false
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack {
                 ContactList()
                     .clipShape(RoundedRectangle(cornerRadius: 50))
@@ -16,7 +17,7 @@ struct AddFriendsView: View {
                 Spacer()
                 
                 Button("Share with friends") {
-                    addFriendsViewModel.createOpenFriendRequest { token in
+                    FriendRequestService.shared.createOpenFriendRequest { token in
                         if let token,
                            let url = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(token)") {
                             inviteURL = url
@@ -31,8 +32,19 @@ struct AddFriendsView: View {
                         ShareSheet(activityItems: [inviteURL])
                     }
                 }
+                .navigationDestination(isPresented: $IsReceveingInvite, destination: {
+                    
+                    if let url = inviteURL {
+                        AcceptFriendView(addFriendsViewModel: addFriendsViewModel, url: url)
+                    } else {
+                        ProgressView()
+                    }
+                })
                 .onOpenURL { url in
-                    addFriendsViewModel.handleDeeplink(url: url)
+                    self.inviteURL = url
+                    DispatchQueue.main.async {
+                        IsReceveingInvite = true
+                    }
                 }
                 
                 Spacer()

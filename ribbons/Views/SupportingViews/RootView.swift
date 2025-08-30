@@ -23,11 +23,11 @@ struct RootView: View {
                     .progressViewStyle(CircularProgressViewStyle())
             } else {
                 let hasProfile = authViewModel.checkProfile()
-
-                if hasProfile && authViewModel.wasInvitedByFriend {
-                    AcceptFriendView(authViewModel: authViewModel, exploreViewModel: exploreViewModel)
-                }
-                else if hasProfile && !authViewModel.hasAllowedPermissions {
+//
+//                if hasProfile && authViewModel.wasInvitedByFriend {
+//                    AcceptFriendView(authViewModel: authViewModel, exploreViewModel: exploreViewModel)
+//                }
+                if hasProfile && !authViewModel.hasAllowedPermissions {
                     PermissionsView(authViewModel: authViewModel)
                 }
                 else if hasProfile && authViewModel.didFinishPermissions {

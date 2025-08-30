@@ -1,22 +1,11 @@
-//
-//  AddFriendsView.swift
-//  ribbons
-//
-//  Created by Jessica Rodrigues on 20/08/25.
-//
-
 import SwiftUI
 import Contacts
 import MessageUI
 
 struct AddFriendsView: View {
     var addFriendsViewModel = AddFriendsViewModel()
-    var inviteURL : URL
-    
-    init() {
-        let username = addFriendsViewModel.returnUsername()
-        self.inviteURL = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(username)")!
-    }
+    @State private var inviteURL: URL? = nil
+    @State private var isPresentingShareSheet = false
     
     var body: some View {
         NavigationView {
@@ -25,16 +14,42 @@ struct AddFriendsView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 50))
                 
                 Spacer()
-                                                                     
-                ShareLink(item: inviteURL) {
-                    Label("Share with friends", systemImage: "person.2")
+                
+                Button("Share with friends") {
+                    addFriendsViewModel.createOpenFriendRequest { token in
+                        if let token,
+                           let url = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(token)") {
+                            inviteURL = url
+                            isPresentingShareSheet = true
+                        }
+                    }
                 }
                 .buttonStyle(.borderedProminent)
                 .padding(.bottom, 50)
+                .sheet(isPresented: $isPresentingShareSheet) {
+                    if let inviteURL {
+                        ShareSheet(activityItems: [inviteURL])
+                    }
+                }
+                .onOpenURL { url in
+                    addFriendsViewModel.handleDeeplink(url: url)
+                }
                 
                 Spacer()
             }
             .navigationTitle("Contacts")
         }
     }
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    var activityItems: [Any]
+    var applicationActivities: [UIActivity]? = nil
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: activityItems,
+                                 applicationActivities: applicationActivities)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

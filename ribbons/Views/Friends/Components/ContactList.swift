@@ -14,6 +14,7 @@ struct ContactList: View {
     @ObservedObject var addFriendsVM = AddFriendsViewModel()
     @State private var showingAlert = false
     @State private var alertMessage = ""
+    @State var inviteURL = ""
     
     var body: some View {
         NavigationView {
@@ -22,7 +23,9 @@ struct ContactList: View {
                     Section("Já estão no ribbons") {
                         ForEach(addFriendsVM.registeredContacts, id: \.userRecordID) { registeredContact in
                             Button {
-                                addFriendsVM.sendFriendRequest(to: registeredContact.userRecordID)
+                                if let currentUser = addFriendsVM.currentUser {
+                                    addFriendsVM.createFriendRequest(to: registeredContact.userRecordID, from: currentUser.recordID)
+                                }
                             } label: {
                                 ContactCard(contact: registeredContact.contact)
                             }
@@ -31,13 +34,20 @@ struct ContactList: View {
                 }
                 
                 if !addFriendsVM.unregisteredContacts.isEmpty {
-                    Section("Convide para o ribbons") {
-                        ForEach(addFriendsVM.unregisteredContacts, id: \.identifier) { contact in
-                            Button {
-                                addFriendsVM.selectedContact = contact
-                            } label: {
-                                ContactCard(contact: contact)
+                    ForEach(addFriendsVM.unregisteredContacts, id: \.id) { contact in
+                        Button {
+                            addFriendsVM.createOpenFriendRequest { token in
+                                if let token {
+                                    addFriendsVM.selectedContact = contact
+                                    alertMessage = "Convite criado com token: \(token)"
+                                    showingAlert = true
+                                } else {
+                                    alertMessage = "Erro ao criar convite"
+                                    showingAlert = true
+                                }
                             }
+                        } label: {
+                            ContactCard(contact: contact)
                         }
                     }
                 }
@@ -53,7 +63,12 @@ struct ContactList: View {
                     SMSView(
                         recipients: [phone],
                         bodyText: "Oi, tudo bem? Vem pro ribbons comigo! ✨"
-                    )
+                    ).onAppear {
+                        addFriendsVM.createOpenFriendRequest { token in
+                            guard let token else { return }
+                            inviteURL = "https://ribbonsdeeplink.vercel.app/invite/\(token)"
+                        }
+                    }
                 }
             }
         }

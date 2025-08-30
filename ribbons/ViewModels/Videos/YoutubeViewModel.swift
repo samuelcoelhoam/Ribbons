@@ -284,8 +284,21 @@ class YoutubeViewModel: ObservableObject {
                 }
             }.resume()
         }
-
-
+//        let recordID = CKRecord.ID(recordName: userId)
+//        
+//        CloudKitService.shared.update(recordID: recordID, modify: { record in
+//            record["youtubeToken"] = youtubeToken as CKRecordValue
+//            
+//        }) { result in
+//            switch result {
+//            case .success:
+//                print("Token do Youtube salvo com sucesso!")
+//            case .failure(let error):
+//                print("Erro ao salvar Token do Youtube: \(error)")
+//            }
+//        }
+        
+    }
     
 
     func logout() {

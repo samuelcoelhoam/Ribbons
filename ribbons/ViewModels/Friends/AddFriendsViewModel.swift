@@ -10,33 +10,15 @@ import Contacts
 import OSLog
 import CloudKit
 
-enum FriendRequestStatus: String {
-    case pending = "pending"
-    case accepted = "accepted"
-    case denied = "denied"
-}
-
-struct RegisteredContact {
-    let contact: CNContact
-    let userRecordID: CKRecord.ID
-}
-
-struct FriendRequest {
-    let id: CKRecord.ID
-    let fromUser: CKRecord.ID
-    let toUser: CKRecord.ID
-    let date: Date
-    let status: FriendRequestStatus
-}
-
 
 class AddFriendsViewModel: ObservableObject {
     @Published var contacts: [CNContact] = []
     @Published var registeredContacts: [RegisteredContact] = []
     @Published var unregisteredContacts: [CNContact] = []
+    private var registeredUsersByPhone: [String: CKRecord.ID] = [:]
     @Published var friendRequests: [FriendRequest] = []
     @Published var selectedContact: CNContact? = nil
-    @Published var currentUser: CKRecord.ID? = nil
+    @Published var currentUser: CKRecord? = nil
   
     
     private var registeredPhones: Set<String> = []
@@ -44,14 +26,16 @@ class AddFriendsViewModel: ObservableObject {
     
     init() {
         Task {
-            returnUser { result in
-                print("result")
+            await withCheckedContinuation { continuation in
+                returnUser { _ in continuation.resume() }
             }
             fetchAllContacts()
-            fetchRegisteredPhones()
+//            fetchRegisteredPhones()
         }
     }
     
+    
+    //puxar contatos do usuário -> ja fiz pedido a permissão antes
     func fetchAllContacts() {
         let store = CNContactStore()
         
@@ -62,6 +46,7 @@ class AddFriendsViewModel: ObservableObject {
             CNContactPhoneNumbersKey,
             CNContactEmailAddressesKey,
             CNContactThumbnailImageDataKey
+            
         ] as [CNKeyDescriptor]
         
         let request = CNContactFetchRequest(keysToFetch: keyArray)
@@ -88,7 +73,8 @@ class AddFriendsViewModel: ObservableObject {
     }
     
     
-    func returnUser(completion: @escaping (CKRecord.ID?) -> Void) {
+    //voltar o usuário dele no CloudKit para eventuais pedidos de amizade que vão ser criados
+    func returnUser(completion: @escaping (CKRecord?) -> Void) {
         if let userIdData = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
            let userId = String(data: userIdData, encoding: .utf8) {
             
@@ -101,8 +87,8 @@ class AddFriendsViewModel: ObservableObject {
                 case .success(let records):
                     if let record = records.first {
                         DispatchQueue.main.async {
-                            self.currentUser = record.recordID
-                            completion(record.recordID)
+                            self.currentUser = record
+                            completion(record)
                         }
                     } else {
                         print("error: usuário não existe")
@@ -118,31 +104,27 @@ class AddFriendsViewModel: ObservableObject {
         }
     }
 
+    // ver quais dos seus contatos já ta na app (CloudKit)
+//    func fetchRegisteredPhones() {
+//        let phones = contacts.compactMap { $0.phoneNumbers.first?.value.stringValue.digitsOnly() }
+//        let predicate = NSPredicate(format: "phoneNumber IN %@", phones)
+//        CloudKitService.shared.fetch(recordType: "User", predicate: predicate) { result in
+//            switch result {
+//            case .success(let records):
+//                self.registeredUsersByPhone = Dictionary(uniqueKeysWithValues: records.compactMap { record in
+//                    if let phone = record["phoneNumber"] as? String {
+//                        return (phone, record.recordID)
+//                    }
+//                    return nil
+//                })
+//                self.splitContacts()
+//            case .failure(let error):
+//                print("Erro ao buscar usuários:", error)
+//            }
+//        }
+//    }
     
-    func returnUsername() -> String {
-        return UserDefaults.standard.string(forKey: "username") ?? ""
-    }
-        
-    private var registeredUsersByPhone: [String: CKRecord.ID] = [:]
-
-    func fetchRegisteredPhones() {
-        let predicate = NSPredicate(value: true)
-        CloudKitService.shared.fetch(recordType: "User", predicate: predicate, resultsLimit: 100) { result in
-            switch result {
-            case .success(let records):
-                self.registeredUsersByPhone = Dictionary(uniqueKeysWithValues: records.compactMap { record in
-                    if let phone = record["phoneNumber"] as? String {
-                        return (phone, record.recordID)
-                    }
-                    return nil
-                })
-                self.splitContacts()
-            case .failure(let error):
-                print("Erro ao buscar usuários:", error)
-            }
-        }
-    }
-
+    //separar os contatos de quem já ta no app e de quem não tá
     func splitContacts() {
         var registered: [RegisteredContact] = []
         var unregistered: [CNContact] = []
@@ -161,17 +143,18 @@ class AddFriendsViewModel: ObservableObject {
     }
 
     
-    func sendFriendRequest(to toUserRecordID: CKRecord.ID) {
+    // criar pedidos de amizade no Cloudkit -> pode ser com remente (pedidos dentro app entre usuários que já existem) e sem remetente (pedidos abertos cujo token vai ser enviado por deeplink por whatsapp para usuários que ainda não foram cadastrados -> assim, ao terminar o cadastro eles podem acessar o inviteToken to convite e ser atualizados como os rementes.
+    func createFriendRequest(to toUserRecordID: CKRecord.ID, from fromUserRecordID: CKRecord.ID) {
         let requestRecord = CKRecord(recordType: "FriendRequests")
         
-        let requests : [CKRecord.ID] = []
-        
-        checkFriendshipRequest { isAvailable in
+        checkFriendshipRequest(toUser: toUserRecordID) { isAvailable in
             if isAvailable {
                 if self.currentUser != nil {
-                    requestRecord["fromUser"] = CKRecord.Reference(recordID: self.currentUser!, action: .none)
-                    requestRecord["toUser"] = CKRecord.Reference(recordID: toUserRecordID, action: .none)
+                    requestRecord["fromUser"] = CKRecord.Reference(recordID: fromUserRecordID, action: .deleteSelf)
+                    requestRecord["toUser"] = CKRecord.Reference(recordID: toUserRecordID, action: .deleteSelf)
+                    
                     requestRecord["status"] = "pending" as CKRecordValue
+                    requestRecord["inviteToken"] = UUID().uuidString as CKRecordValue
                     
                     CloudKitService.shared.save(record: requestRecord) { result in
                         switch result {
@@ -190,6 +173,32 @@ class AddFriendsViewModel: ObservableObject {
         }
     }
     
+    //função para pedidos abertos
+    func createOpenFriendRequest(completion: @escaping (String?) -> Void) {
+        guard let currentUser else {
+            log.error("createOpenFriendRequest() -> usuário atual não existe")
+            completion(nil)
+            return
+        }
+        
+        let requestRecord = CKRecord(recordType: "FriendRequests")
+        requestRecord["fromUser"] = CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        requestRecord["status"] = "pending" as CKRecordValue
+        let token = UUID().uuidString
+        requestRecord["inviteToken"] = token as CKRecordValue
+        
+        CloudKitService.shared.save(record: requestRecord) { result in
+            switch result {
+            case .success:
+                completion(token)
+            case .failure(let error):
+                print("Erro ao criar convite aberto: \(error.localizedDescription)")
+                completion(nil)
+            }
+        }
+    }
+    
+    // função de buscar pedidos de amizade para UI
     func fetchFriendRequest() {
         returnUser { userID in
             guard let userID else {
@@ -197,7 +206,7 @@ class AddFriendsViewModel: ObservableObject {
                 return
             }
             
-            let userRef = CKRecord.Reference(recordID: userID, action: .none)
+            let userRef = CKRecord.Reference(recordID: userID.recordID, action: .deleteSelf)
             let predicate = NSPredicate(format: "toUser == %@", userRef)
             
             CloudKitService.shared.fetch(
@@ -217,6 +226,7 @@ class AddFriendsViewModel: ObservableObject {
                                 let fromRef = record["fromUser"] as? CKRecord.Reference,
                                 let toRef = record["toUser"] as? CKRecord.Reference,
                                 let statusStr = record["status"] as? String,
+                                let token = record["inviteToken"] as? String,
                                 let status = FriendRequestStatus(rawValue: statusStr)
                             else { return nil }
                             
@@ -225,7 +235,8 @@ class AddFriendsViewModel: ObservableObject {
                                 fromUser: fromRef.recordID,
                                 toUser: toRef.recordID,
                                 date: record.creationDate ?? Date(),
-                                status: status
+                                status: status,
+                                inviteToken: token
                             )
                         }
                         
@@ -241,33 +252,88 @@ class AddFriendsViewModel: ObservableObject {
         }
     }
     
-    func checkFriendshipRequest(completion: @escaping (Bool) -> Void) {
-        returnUser { userID in
-            guard let userID else {
-                print("⚠️ Usuário não encontrado no CloudKit")
-                completion(false)
-                return
-            }
-            
-            let userRef = CKRecord.Reference(recordID: userID, action: .none)
-            let predicate = NSPredicate(format: "fromUser == %@", userRef)
-            
-            CloudKitService.shared.fetch(
-                recordType: "FriendRequests",
-                predicate: predicate
-            ) { result in
-                switch result {
-                case .success(let records):
-                    completion(records.isEmpty)
-                case .failure(let error):
-                    print("Erro ao buscar convites: \(error.localizedDescription)")
+    //acha pedidos com o invite token do link
+    func handleOpenFriendshipRequest(inviteToken: String, completion: @escaping (Bool) -> Void) {
+        guard let currentUser = currentUser else {
+            log.error("error: handleOpenFriendshipRequest() -> usuário atual não existe")
+            completion(false)
+            return
+        }
+        
+        let predicate = NSPredicate(format: "inviteToken == %@", inviteToken)
+        
+        CloudKitService.shared.fetch(
+            recordType: "FriendRequests",
+            predicate: predicate
+        ) { result in
+            switch result {
+            case .success(let records):
+                guard let requestRecord = records.first else {
+                    self.log.warning("Nenhum pedido encontrado para o token \(inviteToken)")
                     completion(false)
+                    return
                 }
+                
+                CloudKitService.shared.update(
+                    recordID: requestRecord.recordID,
+                    modify: { record in
+                        record["toUser"] = CKRecord.Reference(recordID: currentUser.recordID,
+                                                              action: .deleteSelf)
+                    },
+                    completion: { result in
+                        switch result {
+                        case .success:
+                            self.log.info("success: usuário atualizado")
+                            completion(true)
+                        case .failure(let error):
+                            self.log.error("error: handleOpenFriendshipRequest() -> \(error.localizedDescription)")
+                            completion(false)
+                        }
+                    }
+                )
+                
+            case .failure(let error):
+                self.log.error("Erro ao buscar convites: \(error.localizedDescription)")
+                completion(false)
+            }
+        }
+    }
+
+
+    
+    //pedido para checar se amizade ja existe e evitar pedidos duplicados e spam
+    func checkFriendshipRequest(toUser: CKRecord.ID, completion: @escaping (Bool) -> Void) {
+        guard let currentUser = currentUser else {
+            log.error("error: checkFriendshipRequest() -> usuário atual não existe")
+            completion(false)
+            return
+        }
+        
+        let fromRef = CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        
+        let toRef = CKRecord.Reference(recordID: toUser, action: .none)
+        let predicate = NSPredicate(
+            format: "fromUser == %@ AND toUser == %@ AND status IN {'pending','accepted'}",
+            fromRef, toRef
+        )
+        
+        CloudKitService.shared.fetch(
+            recordType: "FriendRequests",
+            predicate: predicate
+        ) { result in
+            switch result {
+            case .success(let records):
+                completion(records.isEmpty)
+            case .failure(let error):
+                print("Erro ao buscar convites: \(error.localizedDescription)")
+                completion(false)
             }
         }
     }
 
     
+
+    //aceitar o pedido de alguem
     func acceptFriendRequest(_ request: FriendRequest) {
 
         CloudKitService.shared.update(recordID: request.id, modify: { record in
@@ -300,7 +366,7 @@ class AddFriendsViewModel: ObservableObject {
                     record["friends"] = friends as CKRecordValue
                 }) { result in
                     if case .failure(let error) = result {
-                        print("❌ Erro ao atualizar toUser: \(error.localizedDescription)")
+                        print("Erro ao atualizar toUser: \(error.localizedDescription)")
                     }
                 }
                 
@@ -314,6 +380,7 @@ class AddFriendsViewModel: ObservableObject {
         }
     }
     
+    // recusar o pedido de alguem
     func denyFriendRequest(_ request: FriendRequest) {
         CloudKitService.shared.update(recordID: request.id, modify: { record in
             record["status"] = FriendRequestStatus.denied.rawValue as CKRecordValue
@@ -330,7 +397,20 @@ class AddFriendsViewModel: ObservableObject {
         }
     }
 
-
+    func handleDeeplink(url: URL) {
+        print("Recebi Universal Link:", url.absoluteString)
+        
+        if url.pathComponents.contains("invite"),
+           let token = url.pathComponents.last {
+            handleOpenFriendshipRequest(inviteToken: token) { result in
+                if result {
+                    print("ebaaaa")
+                } else {
+                    print("aaa :(")
+                }
+            }
+        }
+    }
 
 
 }

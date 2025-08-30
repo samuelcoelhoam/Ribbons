@@ -11,8 +11,6 @@ struct FriendRequestView: View {
     @StateObject var addFriendsViewModel: AddFriendsViewModel
     @ObservedObject var friendRequestService = FriendRequestService.shared
     
-    @State var url: URL
-    
     var body: some View {
         NavigationStack {
             
@@ -54,10 +52,6 @@ struct FriendRequestView: View {
                 }
             }
             .navigationTitle("Pedidos de Amizade")
-            .onAppear {
-                friendRequestService.handleDeeplink(url: url)
-                friendRequestService.fetchFriendRequest()
-            }
         }
     }
 }

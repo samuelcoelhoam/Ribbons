@@ -1,0 +1,32 @@
+//
+//  GameViewModel.swift
+//  ribbons
+//
+//  Created by Jorge Samuel Silva Coelho on 13/08/25.
+//
+
+import SwiftUI
+import AuthenticationServices
+import AVFoundation
+import CloudKit
+
+@MainActor
+final class CasualViewModel: ObservableObject {
+    @Published var hasAllowedPermissions = UserDefaults.standard.bool(forKey: "hasAllowedPermissions")
+    @Published var hasFinishedOnBoarding = UserDefaults.standard.bool(forKey: "hasFinishedOnBoarding")
+    @Published var wasInvitedByFriend = false
+
+    func allowPermissions() {
+        hasAllowedPermissions = true
+        UserDefaults.standard.set(true, forKey: "hasAllowedPermissions")
+    }
+
+    func finishOnboarding() {
+        hasFinishedOnBoarding = true
+        UserDefaults.standard.set(true, forKey: "hasFinishedOnBoarding")
+    }
+    
+    func inviteByFriend() {
+        wasInvitedByFriend = true
+    }
+}

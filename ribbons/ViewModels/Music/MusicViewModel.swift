@@ -28,6 +28,10 @@ class MusicViewModel: ObservableObject {
         
     }
     
+    func updateUserId(_ id: String) {
+        self.userId = id
+    }
+    
     func checkAppleMusicAuthorizationStatus() {
         appleMusicAuthorizationStatus =  MusicAuthorization.currentStatus
         let newStatus: PermissionStatus = (appleMusicAuthorizationStatus == .authorized) ? .allowed : .denied

@@ -8,44 +8,59 @@
 import SwiftUI
 
 struct ExploreView: View {
-    @ObservedObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
     @State private var selectedCategory: MediaCategory? = nil
+    @State var shouldOpenInviteFriends = false
     
     var body: some View {
-        VStack {
-            ScrollView(.horizontal) {
-                HStack(spacing: 20) {
-                    ForEach(MediaCategory.allCases) { media in
-                        Button {
-                            if selectedCategory == media {
-                                selectedCategory = nil
-                                exploreViewModel.media.removeAll()
-                            } else {
-                                selectedCategory = media
-                                exploreViewModel.filter(category: media)
+        NavigationStack {
+            VStack {
+                Button {
+                    shouldOpenInviteFriends = true
+                } label: {
+                    Text("Add Friends")
+                }
+                .buttonStyle(.automatic)
+
+                
+                ScrollView(.horizontal) {
+                    HStack(spacing: 20) {
+                        ForEach(MediaCategory.allCases) { media in
+                            Button {
+                                if selectedCategory == media {
+                                    selectedCategory = nil
+                                    exploreViewModel.media.removeAll()
+                                } else {
+                                    selectedCategory = media
+                                    exploreViewModel.filter(category: media)
+                                }
+                            } label: {
+                                Text(media.label)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .fill(selectedCategory == media ? Color.blue : Color.gray.opacity(0.2))
+                                    )
+                                    .foregroundColor(selectedCategory == media ? .white : .primary)
                             }
-                        } label: {
-                            Text(media.label)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 8)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 12)
-                                        .fill(selectedCategory == media ? Color.blue : Color.gray.opacity(0.2))
-                                )
-                                .foregroundColor(selectedCategory == media ? .white : .primary)
                         }
                     }
                 }
-            }
-            
-            ScrollView {
-                if let category = selectedCategory {
-                    FilterView(exploreVM: exploreViewModel, category: category)
-                } else {
-                    FeedView(exploreVM: exploreViewModel)
+                
+                ScrollView {
+                    if let category = selectedCategory {
+                        FilterView(category: category)
+                    } else {
+                        FeedView()
+                    }
                 }
+                .padding(.vertical)
+                
             }
-            .padding(.vertical)
+        }
+        .navigationDestination(isPresented: $shouldOpenInviteFriends) {
+            AddFriendsView()
         }
     }
 }

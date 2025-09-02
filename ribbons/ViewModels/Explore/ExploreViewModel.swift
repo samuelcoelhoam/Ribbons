@@ -39,7 +39,7 @@ class ExploreViewModel: ObservableObject {
     func saveAPIsInformations() async {
         await fetchAllAPIsInformations()
 
-        var newReferences = await saveInterests()
+        let newReferences = await saveInterests()
 
 //         Se não salvou nada, não faz update no usuário
         guard !newReferences.isEmpty else {

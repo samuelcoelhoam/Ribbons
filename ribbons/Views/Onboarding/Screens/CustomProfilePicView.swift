@@ -2,7 +2,7 @@ import SwiftUI
 import PhotosUI
 
 struct CustomProfilePicView: View {
-    @ObservedObject var authViewModel: AuthViewModel
+    @EnvironmentObject var authViewModel: AuthViewModel
     @State private var selectedItem: PhotosPickerItem? = nil
     @State private var selectedImageData: Data? = nil
     @State private var isLoading = false
@@ -144,8 +144,4 @@ struct CustomProfilePicView: View {
             }
         }
     }
-}
-
-#Preview {
-    CustomProfilePicView(authViewModel: AuthViewModel())
 }

@@ -10,7 +10,7 @@ import SwiftUI
 import MusicKit
 
 struct FeedView: View {
-    @ObservedObject var exploreVM : ExploreViewModel
+    @EnvironmentObject var exploreVM : ExploreViewModel
     
     var body: some View {
         VStack(spacing: 12) {

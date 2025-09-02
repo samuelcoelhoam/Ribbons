@@ -22,8 +22,10 @@ final class CasualViewModel: ObservableObject {
     }
 
     func finishOnboarding() {
-        hasFinishedOnBoarding = true
-        UserDefaults.standard.set(true, forKey: "hasFinishedOnBoarding")
+        if !UserDefaults.standard.bool(forKey: "hasFinishedOnBoarding") {
+            hasFinishedOnBoarding = true
+            UserDefaults.standard.set(true, forKey: "hasFinishedOnBoarding")
+        }
     }
     
     func inviteByFriend() {

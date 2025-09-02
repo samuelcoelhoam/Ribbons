@@ -8,21 +8,19 @@
 import SwiftUI
 
 struct AcceptFriendView: View {
-    @StateObject var addFriendsViewModel: AddFriendsViewModel
+    @StateObject var addFriendsViewModel = AddFriendsViewModel()
     @ObservedObject var friendRequestService = FriendRequestService.shared
-    
-    @State var url: URL
     
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                if let user = friendRequestService.currentSender, let request = friendRequestService.currentInvite {
+                if let user = friendRequestService.currentSender,
+                   let request = friendRequestService.currentInvite {
+                    
                     Text("🎉 Você foi convidado por \(user)")
                         .font(.title2)
                         .multilineTextAlignment(.center)
                         .padding()
-                    
-                    
                     
                     HStack {
                         Button {
@@ -33,13 +31,12 @@ struct AcceptFriendView: View {
                                 .font(.title2)
                         }
                     }
+                } else {
+                    ProgressView("Carregando convite…")
                 }
             }
             .navigationTitle("Convite")
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear {
-                friendRequestService.handleDeeplink(url: url)
-            }
         }
     }
 }

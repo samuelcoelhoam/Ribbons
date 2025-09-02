@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct PhoneNumberView: View {
-    @ObservedObject var authViewModel: AuthViewModel
+    @EnvironmentObject var authViewModel: AuthViewModel
     @State private var phone: String = ""
     @State private var isLoading = false
     @State private var navigateToName = false
@@ -91,7 +91,7 @@ struct PhoneNumberView: View {
             }
             .navigationBarBackButtonHidden(true)
             .navigationDestination(isPresented: $navigateToName) {
-                CustomNameView(authViewModel: authViewModel)
+                CustomNameView()
             }
             .alert("Error", isPresented: $showErrorAlert) {
                 Button("OK", role: .cancel) {}
@@ -99,11 +99,5 @@ struct PhoneNumberView: View {
                 Text("Unable to save your phone number. Please try again.")
             }
         }
-    }
-}
-
-#Preview {
-    NavigationView {
-        PhoneNumberView(authViewModel: AuthViewModel())
     }
 }

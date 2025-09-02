@@ -10,7 +10,7 @@ import SwiftUI
 import MusicKit
 
 struct FilterView: View {
-    @ObservedObject var exploreVM : ExploreViewModel
+    @EnvironmentObject var exploreVM : ExploreViewModel
     var category: MediaCategory
     
     var body: some View {

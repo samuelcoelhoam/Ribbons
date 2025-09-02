@@ -6,9 +6,12 @@
 //
 
 import SwiftUI
+
 struct RootView: View {
     @StateObject private var authViewModel: AuthViewModel
     @StateObject private var exploreViewModel: ExploreViewModel
+    @StateObject private var casualViewModel = CasualViewModel()
+    @StateObject private var deepLinkManager = DeepLinkManager()
 
     init() {
         let authVM = AuthViewModel()
@@ -16,30 +19,17 @@ struct RootView: View {
         _exploreViewModel = StateObject(wrappedValue: ExploreViewModel(authViewModel: authVM))
     }
 
-    var body: some View {
+    var body: some View {        
         Group {
             if authViewModel.isLoading {
                 ProgressView()
                     .progressViewStyle(CircularProgressViewStyle())
             } else {
-                let hasProfile = authViewModel.checkProfile()
-//
-//                if hasProfile && authViewModel.wasInvitedByFriend {
-//                    AcceptFriendView(authViewModel: authViewModel, exploreViewModel: exploreViewModel)
-//                }
-                if hasProfile && !authViewModel.hasAllowedPermissions {
-                    PermissionsView(authViewModel: authViewModel)
+                if !authViewModel.hasProfile {
+                    ProfileSetupView()
+                } else {
+                    UsualView()
                 }
-                else if hasProfile && authViewModel.didFinishPermissions {
-                    SuccessfulConnectionView(authViewModel: authViewModel, exploreViewModel: exploreViewModel)
-                }
-                else if hasProfile && authViewModel.hasAllowedPermissions{
-                    ExploreView(exploreViewModel: exploreViewModel)
-                }
-                else {
-                    ProfileSetupView(authViewModel: authViewModel)
-                }
-
             }
         }
         .animation(.easeInOut, value: authViewModel.hasUserRecord)
@@ -47,5 +37,12 @@ struct RootView: View {
         .onAppear {
             authViewModel.checkAuth()
         }
+        .onOpenURL { url in
+            FriendRequestService.shared.handleDeeplink(url: url)
+        }
+        .environmentObject(authViewModel)
+        .environmentObject(exploreViewModel)
+        .environmentObject(casualViewModel)
+        .environmentObject(deepLinkManager)
     }
 }

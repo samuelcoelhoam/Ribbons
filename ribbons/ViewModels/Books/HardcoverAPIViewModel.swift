@@ -21,6 +21,10 @@ class HardcoverAPIViewModel: ObservableObject {
         isBookAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
     }
     
+    func updateUserId(_ id: String) {
+        self.userId = id
+    }
+    
     func fetchBooks() {
         HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
             DispatchQueue.main.async {

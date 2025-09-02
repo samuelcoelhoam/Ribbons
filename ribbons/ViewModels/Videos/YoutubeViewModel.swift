@@ -8,6 +8,7 @@
 import Foundation
 import GoogleSignIn
 import CloudKit
+import os
 
 @MainActor
 class YoutubeViewModel: ObservableObject {
@@ -17,11 +18,17 @@ class YoutubeViewModel: ObservableObject {
     private let userDefaultsKey = PermissionAccess.videoPermission
     private var userId: String
     
+    var log = Logger()
+    
     init(userId: String) {
         self.userId = userId
         isVideoAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
         
         attemptAutoLogin()
+    }
+    
+    func updateUserId(_ id: String) {
+        self.userId = id
     }
     
     func attemptAutoLogin() {
@@ -80,6 +87,11 @@ class YoutubeViewModel: ObservableObject {
                let userId = String(data: userIdData, encoding: .utf8) {
                 print(userId)
             }
+        }
+        
+        guard !userId.isEmpty else {
+            log.error("error: userID vazio")
+            return
         }
         
         let recordID = CKRecord.ID(recordName: userId)
@@ -298,7 +310,7 @@ class YoutubeViewModel: ObservableObject {
 //            }
 //        }
         
-    }
+    
     
 
     func logout() {

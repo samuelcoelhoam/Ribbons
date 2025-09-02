@@ -1,18 +1,23 @@
 //
-//  CasualView.swift
+//  ContentView.swift
 //  ribbons
 //
-//  Created by Jessica Rodrigues on 31/08/25.
+//  Created by Jorge Samuel Silva Coelho on 05/08/25.
 //
 
 import SwiftUI
-
 struct CasualView: View {
+    @EnvironmentObject var authViewModel: AuthViewModel
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var casualViewModel: CasualViewModel
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Group {
+            if (casualViewModel.hasAllowedPermissions && casualViewModel.hasFinishedOnBoarding) {
+                ExploreView()
+                } else {
+                PermissionsView()
+                }
+            }
     }
-}
-
-#Preview {
-    CasualView()
 }

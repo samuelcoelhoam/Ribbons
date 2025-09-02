@@ -353,9 +353,9 @@ class FriendRequestService: ObservableObject{
            let token = url.pathComponents.last {
             handleOpenFriendshipRequest(inviteToken: token) { result in
                 if result {
-                    print("ebaaaa")
+                    self.log.info("info: handleDeeplink() -> result")
                 } else {
-                    print("aaa :(")
+                    self.log.error("error: handleDeeplink() -> erro ao criar openFriendshipRequest")
                 }
             }
         }

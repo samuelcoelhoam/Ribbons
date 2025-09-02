@@ -20,6 +20,7 @@ import CloudKit
 
 struct FriendListView: View {
     @EnvironmentObject var friendRequestService: FriendRequestService
+    @EnvironmentObject var userRepository: UserRepository
     @State private var friendList: [User] = []
     @State private var selectedFriend: User? = nil
     @State private var showingActions = false
@@ -37,7 +38,7 @@ struct FriendListView: View {
                 } else {
                     List(friendList, id: \.recordID) { friend in
                         FriendLongCard(friend: friend)
-                            .onLongPressGesture(minimumDuration: 1.0) {
+                            .onLongPressGesture() {
                                 selectedFriend = friend
                                 showingActions = true
                             }
@@ -45,12 +46,14 @@ struct FriendListView: View {
                 }
             }
             .onAppear {
-                if let currentUserID = friendRequestService.currentUser?.recordID {
-                    friendRequestService.fetchFriends(of: currentUserID) { users in
+                if friendList.isEmpty, let currentUserID = userRepository.currentUser?.recordID {
+                    userRepository.fetchFriends(of: currentUserID) { users in
                         self.friendList = users
+                        userRepository.mockPrintOfFriendsInterests()
                     }
                 }
             }
+            
             .confirmationDialog("Ações para \(selectedFriend?.name ?? "Amigo")", isPresented: $showingActions) {
                 Button("Bloquear", role: .destructive) {
                     if let friend = selectedFriend {
@@ -64,7 +67,7 @@ struct FriendListView: View {
     
     private func blockFriend(_ friend: User) {
         friendList.removeAll { $0.recordID == friend.recordID }
-        if let currentUser = friendRequestService.currentUser {
+        if let currentUser = userRepository.currentUser {
             friendRequestService.removeFriend(userID: currentUser.recordID, friendID: friend.recordID)
         }
     }

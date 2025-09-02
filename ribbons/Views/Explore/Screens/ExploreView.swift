@@ -8,10 +8,12 @@
 import SwiftUI
 
 struct ExploreView: View {
+    @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @State private var selectedCategory: MediaCategory? = nil
     @State var shouldOpenInviteFriends = false
     @State var shouldOpenFriendList = false
+    @State private var didLoadFeed = false
     
     var body: some View {
         NavigationStack {
@@ -71,8 +73,11 @@ struct ExploreView: View {
                 .padding(.vertical)
                 
             }
-            .onAppear() {
-                exploreViewModel.loadFeed()
+            .onAppear {
+                if !didLoadFeed {
+                    exploreViewModel.loadFeed()
+                    didLoadFeed = true
+                }
             }
         }
         .navigationDestination(isPresented: $shouldOpenInviteFriends) {

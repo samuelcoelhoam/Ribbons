@@ -14,7 +14,7 @@ extension FriendRequestService {
     //acha pedidos com o invite token do link
     func handleOpenFriendshipRequest(inviteToken: String, completion: @escaping (Bool) -> Void) {
         
-        ensureUser { user in
+        userRepository.ensureUser { user in
             guard let user else {
                 self.friendRequests = []
                 return
@@ -45,7 +45,7 @@ extension FriendRequestService {
                             case .success(let updatedRecord):
                                 self?.log.info("success: usuário atualizado")
                                 self?.currentInvite = FriendRequest(record: updatedRecord)
-                                self?.fetchUserInfo(userRef: updatedRecord["fromUser"] as! CKRecord.Reference) { user in
+                                self?.userRepository.fetchUserInfo(userRef: updatedRecord["fromUser"] as! CKRecord.Reference) { user in
                                     guard let user else { return }
                                     DispatchQueue.main.async {
                                         self?.currentSender = user

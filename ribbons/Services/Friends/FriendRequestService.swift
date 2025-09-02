@@ -10,27 +10,17 @@ import CloudKit
 import os
 
 class FriendRequestService: ObservableObject{
-    @Published var currentUser: CKRecord? = nil
+    
+    @Published var userRepository = UserRepository.shared
+    
     @Published var currentInvite: FriendRequest? = nil
     @Published var currentSender: User? = nil
     @Published var friendRequests: [FriendRequest] = []
     @Published var requests: [FriendRequest : User] = [:]
-    @Published var friends: [User] = []
     
     static let shared = FriendRequestService()
     
     public let log = Logger()
-    
-    init() {
-        Task {
-            returnUser { _ in }
-            
-            
-            if let user = currentUser {
-                fetchFriends(of: user.recordID) { result in }
-            }
-        }
-    }
     
     //MARK: FRIEND REQUEST RELATED BASIC OPERATIONS
     
@@ -40,7 +30,7 @@ class FriendRequestService: ObservableObject{
         
         checkFriendshipRequest(toUser: toUserRecordID) { [weak self] isAvailable in
             if isAvailable {
-                if self?.currentUser != nil {
+                if self?.userRepository.currentUser != nil {
                     requestRecord["fromUser"] = CKRecord.Reference(recordID: fromUserRecordID, action: .deleteSelf)
                     requestRecord["toUser"] = CKRecord.Reference(recordID: toUserRecordID, action: .deleteSelf)
                     
@@ -66,7 +56,7 @@ class FriendRequestService: ObservableObject{
     
     //função para pedidos abertos
     func createOpenFriendRequest(completion: @escaping (String?) -> Void) {
-        guard let currentUser else {
+        guard let currentUser = userRepository.currentUser else {
             log.error("createOpenFriendRequest() -> usuário atual não existe")
             completion(nil)
             return
@@ -92,7 +82,7 @@ class FriendRequestService: ObservableObject{
     
     //pedido para checar se amizade ja existe e evitar pedidos duplicados e spam
     func checkFriendshipRequest(toUser: CKRecord.ID, completion: @escaping (Bool) -> Void) {
-        ensureUser { user in
+        userRepository.ensureUser { user in
             guard let user else {
                 completion(false)
                 return
@@ -206,7 +196,7 @@ class FriendRequestService: ObservableObject{
         self.requests = [:] // limpa antes
 
         for req in friendRequests {
-            fetchUserInfo(userRef: req.fromUser) { user in
+            userRepository.fetchUserInfo(userRef: req.fromUser) { user in
                 guard let user else { return }
                 DispatchQueue.main.async {
                     self.requests[req] = user
@@ -218,7 +208,7 @@ class FriendRequestService: ObservableObject{
     
     // função de buscar pedidos de amizade para UI
     func fetchFriendRequest() {
-        ensureUser { user in
+        userRepository.ensureUser { user in
             guard let user else {
                 self.friendRequests = []
                 return

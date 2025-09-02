@@ -30,6 +30,7 @@ struct SuccessfulConnectionView: View {
             casualViewModel.allowPermissions()
             
             Task {
+                await exploreViewModel.fetchAllAPIsInformations()
                 await exploreViewModel.saveAPIsInformations()
                 shouldNavigate = true
             }

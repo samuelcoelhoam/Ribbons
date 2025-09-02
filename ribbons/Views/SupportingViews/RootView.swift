@@ -13,6 +13,7 @@ struct RootView: View {
     @StateObject private var casualViewModel = CasualViewModel()
     @StateObject private var deepLinkManager = DeepLinkManager()
     @StateObject private var friendRequestService = FriendRequestService.shared
+    @StateObject private var userRepository = UserRepository.shared
 
     init() {
         let authVM = AuthViewModel()
@@ -46,5 +47,6 @@ struct RootView: View {
         .environmentObject(casualViewModel)
         .environmentObject(deepLinkManager)
         .environmentObject(friendRequestService)
+        .environmentObject(userRepository)
     }
 }

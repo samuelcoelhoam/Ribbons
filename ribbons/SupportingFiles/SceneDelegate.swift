@@ -20,8 +20,8 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
         guard let url = URLContexts.first?.url else { return }
 
         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        let code = components?.queryItems?.first(where: { $0.name == "code" })?.value
-        let error = components?.queryItems?.first(where: { $0.name == "error" })?.value
+        let _ = components?.queryItems?.first(where: { $0.name == "code" })?.value
+        let _ = components?.queryItems?.first(where: { $0.name == "error" })?.value
         
         NotificationCenter.default.post(name: .spotifyCallback, object: url)
     }

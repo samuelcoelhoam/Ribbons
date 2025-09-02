@@ -5,6 +5,7 @@
 
 
 import Foundation
+import CloudKit
 
 //MARK: UI
 
@@ -42,6 +43,7 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
 }
 
 struct InterestItem: MediaItem {
+    let user: User
     let id: String
     let displayName: String?
     let details: [String]?
@@ -49,8 +51,9 @@ struct InterestItem: MediaItem {
     let service: Service?
     let category: MediaCategory
     let date: Date
-
-    init(from interest: Interest) {
+    
+    init(from interest: Interest, user: User) {
+        self.user = user
         self.id = interest.id
         self.displayName = interest.displayName
         self.details = interest.details
@@ -58,6 +61,23 @@ struct InterestItem: MediaItem {
         self.service = interest.service
         self.category = interest.category
         self.date = interest.date
+    }
+    
+    init?(record: CKRecord, user: User) {
+        guard let id = record["recordName"] as? String,
+              let categoryString = record["category"] as? String,
+              let category = MediaCategory(rawValue: categoryString),
+              let displayName = record["displayName"] as? String,
+              let date = record["date"] as? Date else { return nil }
+        
+        self.user = user
+        self.id = id
+        self.category = category
+        self.displayName = displayName
+        self.details = record["details"] as? [String] ?? []
+        self.service = Service(rawValue: record["service"] as? String ?? "") ?? .unknown
+        self.imageURL = record["imageURL"] as? String
+        self.date = date
     }
 }
 

@@ -12,12 +12,10 @@ import os
 import SwiftUI
 import CloudKit
 
-typealias Bookish = BookQuery.Data.Me.User_book.Book
-
 @MainActor
 class ExploreViewModel: ObservableObject {
     @ObservedObject var authViewModel: AuthViewModel
-    @Published var hardcoverBooks: [Bookish] = []
+    @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
     @Published var allMedia: [MediaItem] = []
     @Published var media: [MediaItem] = []
     @Published var isLoading = true
@@ -41,7 +39,7 @@ class ExploreViewModel: ObservableObject {
     func saveAPIsInformations() async {
         await fetchAllAPIsInformations()
 
-        let newReferences = await saveInterests()
+        var newReferences = await saveInterests()
 
 //         Se não salvou nada, não faz update no usuário
         guard !newReferences.isEmpty else {
@@ -60,6 +58,7 @@ class ExploreViewModel: ObservableObject {
     }
     
     func saveInterests() async -> [CKRecord.Reference] {
+        print("ao menos chega em save interests")
         var newReferences: [CKRecord.Reference] = []
 
         await withTaskGroup(of: CKRecord.Reference?.self) { group in

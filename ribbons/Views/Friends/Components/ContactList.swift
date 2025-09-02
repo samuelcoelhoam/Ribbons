@@ -12,6 +12,8 @@ import MessageUI
 
 struct ContactList: View {
     @ObservedObject var addFriendsVM = AddFriendsViewModel()
+    @EnvironmentObject var friendRequestService: FriendRequestService
+    @EnvironmentObject var userRepository: UserRepository
     @State private var showingAlert = false
     @State private var alertMessage = ""
     @State var inviteURL = ""
@@ -23,8 +25,8 @@ struct ContactList: View {
                     Section("Já estão no ribbons") {
                         ForEach(addFriendsVM.registeredContacts, id: \.userRecordID) { registeredContact in
                             Button {
-                                if let currentUser = FriendRequestService.shared.currentUser {
-                                    FriendRequestService.shared.createFriendRequest(to: registeredContact.userRecordID, from: currentUser.recordID)
+                                if let currentUser = userRepository.currentUser {
+                                    friendRequestService.createFriendRequest(to: registeredContact.userRecordID, from: currentUser.recordID)
                                 }
                             } label: {
                                 ContactCard(contact: registeredContact.contact)
@@ -36,7 +38,7 @@ struct ContactList: View {
                 if !addFriendsVM.unregisteredContacts.isEmpty {
                     ForEach(addFriendsVM.unregisteredContacts, id: \.id) { contact in
                         Button {
-                            FriendRequestService.shared.createOpenFriendRequest { token in
+                            friendRequestService.createOpenFriendRequest { token in
                                 if let token {
                                     addFriendsVM.selectedContact = contact
                                     alertMessage = "Convite criado com token: \(token)"

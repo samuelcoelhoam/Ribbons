@@ -11,6 +11,7 @@ import Combine
 struct UsualView: View {
     @State private var path = NavigationPath()
     @EnvironmentObject var casualViewModel: CasualViewModel
+    @EnvironmentObject var friendRequestService: FriendRequestService
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -22,6 +23,8 @@ struct UsualView: View {
                                 path.append("friends")
                             }
                         }
+                } else if friendRequestService.currentInvite != nil {
+                    AcceptFriendView()
                 } else {
                     ExploreView()
                 }

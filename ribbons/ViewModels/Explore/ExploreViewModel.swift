@@ -12,10 +12,12 @@ import os
 import SwiftUI
 import CloudKit
 
+typealias Bookish = BookQuery.Data.Me.User_book.Book
+
 @MainActor
 class ExploreViewModel: ObservableObject {
     @ObservedObject var authViewModel: AuthViewModel
-    @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
+    @Published var hardcoverBooks: [Bookish] = []
     @Published var allMedia: [MediaItem] = []
     @Published var media: [MediaItem] = []
     @Published var isLoading = true

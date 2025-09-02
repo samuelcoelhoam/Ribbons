@@ -12,6 +12,7 @@ struct RootView: View {
     @StateObject private var exploreViewModel: ExploreViewModel
     @StateObject private var casualViewModel = CasualViewModel()
     @StateObject private var deepLinkManager = DeepLinkManager()
+    @StateObject private var friendRequestService = FriendRequestService.shared
 
     init() {
         let authVM = AuthViewModel()
@@ -38,11 +39,12 @@ struct RootView: View {
             authViewModel.checkAuth()
         }
         .onOpenURL { url in
-            FriendRequestService.shared.handleDeeplink(url: url)
+            friendRequestService.handleDeeplink(url: url)
         }
         .environmentObject(authViewModel)
         .environmentObject(exploreViewModel)
         .environmentObject(casualViewModel)
         .environmentObject(deepLinkManager)
+        .environmentObject(friendRequestService)
     }
 }

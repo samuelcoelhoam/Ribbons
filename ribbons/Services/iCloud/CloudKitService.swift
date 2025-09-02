@@ -78,4 +78,18 @@ final class CloudKitService {
             }
         }
     }
+    
+    //MARK: Buscar por ID
+    func fetch(recordID: CKRecord.ID, completion: @escaping (Result<CKRecord, Error>) -> Void) {
+        publicDB.fetch(withRecordID: recordID) { record, error in
+            DispatchQueue.main.async {
+                if let record = record {
+                    completion(.success(record))
+                } else if let error = error {
+                    completion(.failure(error))
+                }
+            }
+        }
+    }
+
 }

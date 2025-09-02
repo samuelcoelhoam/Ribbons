@@ -11,16 +11,29 @@ struct ExploreView: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @State private var selectedCategory: MediaCategory? = nil
     @State var shouldOpenInviteFriends = false
+    @State var shouldOpenFriendList = false
     
     var body: some View {
         NavigationStack {
             VStack {
-                Button {
-                    shouldOpenInviteFriends = true
-                } label: {
-                    Text("Add Friends")
+                
+                HStack {
+                    Button {
+                        shouldOpenInviteFriends = true
+                    } label: {
+                        Text("Add Friends")
+                    }
+                    .buttonStyle(.automatic)
+                    
+                    
+                    Button {
+                        shouldOpenFriendList = true
+                    } label: {
+                        Text("See Friends")
+                    }
+                    .buttonStyle(.automatic)
+                    
                 }
-                .buttonStyle(.automatic)
 
                 
                 ScrollView(.horizontal) {
@@ -58,9 +71,15 @@ struct ExploreView: View {
                 .padding(.vertical)
                 
             }
+            .onAppear() {
+                exploreViewModel.loadFeed()
+            }
         }
         .navigationDestination(isPresented: $shouldOpenInviteFriends) {
             AddFriendsView()
+        }
+        .navigationDestination(isPresented: $shouldOpenFriendList) {
+            FriendListView()
         }
     }
 }

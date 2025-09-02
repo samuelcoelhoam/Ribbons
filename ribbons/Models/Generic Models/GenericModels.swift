@@ -41,6 +41,27 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+struct InterestItem: MediaItem {
+    let id: String
+    let displayName: String?
+    let details: [String]?
+    let imageURL: String?
+    let service: Service?
+    let category: MediaCategory
+    let date: Date
+
+    init(from interest: Interest) {
+        self.id = interest.id
+        self.displayName = interest.displayName
+        self.details = interest.details
+        self.imageURL = interest.imageURL
+        self.service = interest.service
+        self.category = interest.category
+        self.date = interest.date
+    }
+}
+
+
 //MARK: UNIFYING
 
 protocol MediaItem {

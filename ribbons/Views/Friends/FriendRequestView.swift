@@ -9,7 +9,7 @@ import SwiftUI
 
 struct FriendRequestView: View {
     @StateObject var addFriendsViewModel: AddFriendsViewModel
-    @ObservedObject var friendRequestService = FriendRequestService.shared
+    @EnvironmentObject var friendRequestService: FriendRequestService
     
     var body: some View {
         NavigationStack {

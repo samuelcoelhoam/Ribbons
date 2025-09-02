@@ -15,60 +15,20 @@ class FriendRequestService: ObservableObject{
     @Published var currentSender: User? = nil
     @Published var friendRequests: [FriendRequest] = []
     @Published var requests: [FriendRequest : User] = [:]
+    @Published var friends: [User] = []
     
     static let shared = FriendRequestService()
     
-    private let log = Logger()
+    public let log = Logger()
     
     init() {
         Task {
             returnUser { _ in }
-        }
-    }
-    
-    //MARK: USER RELATED OPERATIONS
-    
-    //voltar o usuário dele no CloudKit para eventuais pedidos de amizade que vão ser criados
-    
-    func returnUser(completion: @escaping (CKRecord?) -> Void) {
-        if let userIdData = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
-           let userId = String(data: userIdData, encoding: .utf8) {
             
-            let predicate = NSPredicate(format: "userId == %@", userId)
-            CloudKitService.shared.fetch(
-                recordType: "User",
-                predicate: predicate
-            ) { [weak self] result in
-                switch result {
-                case .success(let records):
-                    if let record = records.first {
-                        DispatchQueue.main.async {
-                            self?.currentUser = record
-                            completion(record)
-                        }
-                    } else {
-                        self?.log.error("error: returnUser() -> usuario nao existe")
-                        completion(nil)
-                    }
-                case .failure(let error):
-                    self?.log.error("error: returnUser() -> \(error.localizedDescription)")
-                    completion(nil)
-                }
+            
+            if let user = currentUser {
+                fetchFriends(of: user.recordID) { result in }
             }
-        } else {
-            completion(nil)
-        }
-    }
-    
-    //helper para garantir a existentencia do user
-    func ensureUser(completion: @escaping (CKRecord?) -> Void) {
-        if let currentUser {
-            completion(currentUser)
-            return
-        }
-        
-        returnUser { record in
-            completion(record)
         }
     }
     
@@ -208,25 +168,38 @@ class FriendRequestService: ObservableObject{
         }
     }
     
-    //retorna info de um usuário
-    
-    func fetchUserInfo(userRef: CKRecord.Reference, completion: @escaping (User?) -> Void) {
-        let predicate = NSPredicate(format: "recordID == %@", userRef.recordID)
-        CloudKitService.shared.fetch(recordType: "User", predicate: predicate) { [weak self] result
-            in switch result
-            { case .success(let records):
-                if let record = records.first, let user = User(record: record) {
-                    completion(user)
-                    self?.log.info("info: fetchUserInfo() -> achou user \(user.name ?? "error na string")")
+    //tira amigo do banco
+    func removeFriend(userID: CKRecord.ID, friendID: CKRecord.ID) {
+        
+        CloudKitService.shared.update(recordID: userID) { record in
+            if var friends = record["friends"] as? [CKRecord.Reference] {
+                friends.removeAll { $0.recordID == friendID }
+                record["friends"] = friends as CKRecordValue
+            }
+        } completion: { result in
+            switch result {
+            case .success(let updatedUser):
+                self.log.info("info: removeFriend() -> Removido \(friendID.recordName) da lista de \(updatedUser.recordID.recordName)")
+                CloudKitService.shared.update(recordID: friendID) { friendRecord in
+                    if var friends = friendRecord["friends"] as? [CKRecord.Reference] {
+                        friends.removeAll { $0.recordID == userID }
+                        friendRecord["friends"] = friends as CKRecordValue
+                    }
+                } completion: { friendResult in
+                    switch friendResult {
+                    case .success(let updatedFriend):
+                        self.log.info("info: removeFriend() -> Removido \(userID.recordName) da lista de \(updatedFriend.recordID.recordName)")
+                    case .failure(let error):
+                        self.log.error("error: removeFriend() -> Falha ao atualizar amigo: \(error.localizedDescription)")
+                    }
                 }
-                else {
-                    self?.log.info("info: fetchUserInfo() -> nao achou o user")
-                    completion(nil)
-                } case .failure(let error): self?.log.error("error: fetchUserInfo() -> \(error.localizedDescription)")
-                completion(nil)
+                
+            case .failure(let error):
+                self.log.error("error: removeFriend() -> Falha ao atualizar usuário: \(error.localizedDescription)")
             }
         }
     }
+
     
     //preencher o dicionario para acesso a info do usuário
     func userAndRequestInfo() {
@@ -281,83 +254,6 @@ class FriendRequestService: ObservableObject{
             }
             
             self.userAndRequestInfo()
-        }
-    }
-    
-    //MARK: FRIEND REQUEST FROM DEEPLINK RELATED OPERATIONS
-    
-    //acha pedidos com o invite token do link
-    func handleOpenFriendshipRequest(inviteToken: String, completion: @escaping (Bool) -> Void) {
-        
-        ensureUser { user in
-            guard let user else {
-                self.friendRequests = []
-                return
-            }
-            
-            let predicate = NSPredicate(format: "inviteToken == %@", inviteToken)
-            
-            CloudKitService.shared.fetch(
-                recordType: "FriendRequests",
-                predicate: predicate
-            ) { [weak self] result in
-                switch result {
-                case .success(let records):
-                    guard let requestRecord = records.first else {
-                        self?.log.warning("Nenhum pedido encontrado para o token \(inviteToken)")
-                        completion(false)
-                        return
-                    }
-                    
-                    CloudKitService.shared.update(
-                        recordID: requestRecord.recordID,
-                        modify: { record in
-                            record["toUser"] = CKRecord.Reference(recordID: user.recordID,
-                                                                  action: .deleteSelf)
-                        },
-                        completion: { result in
-                            switch result {
-                            case .success(let updatedRecord):
-                                self?.log.info("success: usuário atualizado")
-                                self?.currentInvite = FriendRequest(record: updatedRecord)
-                                self?.fetchUserInfo(userRef: updatedRecord["fromUser"] as! CKRecord.Reference) { user in
-                                    guard let user else { return }
-                                    DispatchQueue.main.async {
-                                        self?.currentSender = user
-                                    }
-                                }
-                                completion(true)
-                                
-                            case .failure(let error):
-                                self?.log.error("error: handleOpenFriendshipRequest() -> \(error.localizedDescription)")
-                                completion(false)
-                            }
-                        }
-                    )
-                    
-                case .failure(let error):
-                    self?.log.error("Erro ao buscar convites: \(error.localizedDescription)")
-                    completion(false)
-                }
-            }
-        }
-    }
-
-    //lidar com o deep link 
-    //TODO: UTILIZAR ESSES RESULTS PARA ALGO
-    func handleDeeplink(url: URL) {
-        
-        print("Recebi Universal Link:", url.absoluteString)
-        
-        if url.pathComponents.contains("invite"),
-           let token = url.pathComponents.last {
-            handleOpenFriendshipRequest(inviteToken: token) { result in
-                if result {
-                    self.log.info("info: handleDeeplink() -> result")
-                } else {
-                    self.log.error("error: handleDeeplink() -> erro ao criar openFriendshipRequest")
-                }
-            }
         }
     }
 }

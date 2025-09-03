@@ -10,7 +10,7 @@ import SwiftUI
 struct SuccessfulConnectionView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
     @EnvironmentObject var casualViewModel: CasualViewModel
-    @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var interestService: InterestService
     @State private var shouldNavigate = false
     
     var body: some View {
@@ -25,15 +25,11 @@ struct SuccessfulConnectionView: View {
                 .font(.rowdies(34, weight: .bold))
                 .foregroundColor(.primaryText)
                 .multilineTextAlignment(.center)
-        }.onAppear {
-            Task {
-                await exploreViewModel.fetchAllAPIsInformations()
-            }
         }
         .onAppear {
             casualViewModel.allowPermissions()
             Task {
-                await exploreViewModel.saveAPIsInformations()
+                await interestService.saveAPIsInformations()
                 shouldNavigate = true
             }
             

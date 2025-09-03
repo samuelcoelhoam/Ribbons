@@ -8,17 +8,18 @@
 import SwiftUI
 
 struct RootView: View {
-    @StateObject private var authViewModel: AuthViewModel
-    @StateObject private var exploreViewModel: ExploreViewModel
+    @StateObject private var authViewModel = AuthViewModel()
+    @StateObject private var exploreViewModel = ExploreViewModel()
     @StateObject private var casualViewModel = CasualViewModel()
     @StateObject private var deepLinkManager = DeepLinkManager()
     @StateObject private var friendRequestService = FriendRequestService.shared
     @StateObject private var userRepository = UserRepository.shared
+    @StateObject private var interestService = InterestService.shared
 
     init() {
-        let authVM = AuthViewModel()
-        _authViewModel = StateObject(wrappedValue: authVM)
-        _exploreViewModel = StateObject(wrappedValue: ExploreViewModel(authViewModel: authVM))
+//        let authVM = AuthViewModel()
+//        _authViewModel = StateObject(wrappedValue: authVM)
+//        _exploreViewModel = StateObject(wrappedValue: ExploreViewModel(authViewModel: authVM))
     }
 
     var body: some View {        
@@ -48,5 +49,6 @@ struct RootView: View {
         .environmentObject(deepLinkManager)
         .environmentObject(friendRequestService)
         .environmentObject(userRepository)
+        .environmentObject(interestService)
     }
 }

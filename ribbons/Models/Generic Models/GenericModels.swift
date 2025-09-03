@@ -43,7 +43,7 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
 }
 
 struct InterestItem: MediaItem {
-    let user: User
+    var owner: User?
     let id: String
     let displayName: String?
     let details: [String]?
@@ -52,8 +52,8 @@ struct InterestItem: MediaItem {
     let category: MediaCategory
     let date: Date
     
-    init(from interest: Interest, user: User) {
-        self.user = user
+    init(from interest: Interest, owner: User) {
+        self.owner = owner
         self.id = interest.id
         self.displayName = interest.displayName
         self.details = interest.details
@@ -73,7 +73,7 @@ struct InterestItem: MediaItem {
             return nil
         }
         
-        self.user = user
+        self.owner = user
         self.id = id
         self.category = category
         self.displayName = displayName
@@ -89,6 +89,7 @@ struct InterestItem: MediaItem {
 //MARK: UNIFYING
 
 protocol MediaItem {
+    var owner: User? { get }
     var id: String { get }
     var displayName: String? { get }
     var details: [String]? { get }
@@ -115,6 +116,7 @@ extension MediaItem {
 }
 
 extension Book: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { title ?? "Unknown" }
     var details: [String]? { authors ?? ["Unknown"] }
     var date: Date {Date.init()}
@@ -124,6 +126,7 @@ extension Book: MediaItem {
 
 
 extension ArtistData: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { name }
     var details: [String]? { [genre ?? "Unknown"] }
     var imageURL: String? { imageUrl }
@@ -133,6 +136,7 @@ extension ArtistData: MediaItem {
 
 
 extension AlbumData: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { name }
     var details: [String]? { [artist ?? "Unknown"] }
     var imageURL: String? { imageUrl }
@@ -141,6 +145,7 @@ extension AlbumData: MediaItem {
 }
 
 extension TrackData: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { name }
     var details: [String]? { [artist ?? "Unknown"] }
     var imageURL: String? { imageUrl }
@@ -149,7 +154,8 @@ extension TrackData: MediaItem {
 }
 
 
-extension Video: MediaItem {    
+extension Video: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { title ?? "Unknown" }
     var details: [String]? { [channel?.name ?? "Unknown"] }
     var imageURL: String? { thumbnail }
@@ -158,6 +164,7 @@ extension Video: MediaItem {
 }
 
 extension Channel: MediaItem {
+    var owner: User? { nil }
     var displayName: String? {name ?? "Unknown" }
     var details: [String]? { ["Unknown"] }
     var imageURL: String? { icon }

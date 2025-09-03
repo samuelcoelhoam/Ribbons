@@ -6,6 +6,9 @@
 //
 
 import Foundation
+import HardcoverAPI
+
+typealias Bookish = BookQuery.Data.Me.User_book.Book
 
 struct OpenLibraryResponse: Decodable {
     let docs: [BookDoc]

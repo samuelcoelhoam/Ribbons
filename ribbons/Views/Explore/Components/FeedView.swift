@@ -13,7 +13,7 @@ struct FeedView: View {
     @EnvironmentObject var exploreVM : ExploreViewModel
     
     var body: some View {
-        VStack(spacing: 12) {
+        LazyVStack(spacing: 12) {
             ForEach(exploreVM.allMedia, id: \.id) { item in
                 MediaCard(item: item)
                     .padding(.horizontal)

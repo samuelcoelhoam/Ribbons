@@ -200,45 +200,27 @@ class UserRepository: ObservableObject {
 
 
     func fetchAllFriendsInterests(completion: @escaping ([InterestItem]) -> Void) {
-        var allInterests: [InterestItem] = []
+        var allFriendsInterests: [InterestItem] = []
         let group = DispatchGroup()
         
-        for friend in self.friends {
+        for friend in friends {
             group.enter()
             fetchFriendInterest(of: friend) { interests in
-                allInterests.append(contentsOf: interests)
-                
-                // prints babados ✨
-                print("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-                print("💎 AMIGO: \(friend.name ?? "Sem nome")")
-                print("📧 EMAIL: \(friend.email ?? "Sem email")")
-                
-                if !interests.isEmpty {
-                    print("⭐ INTERESSES (\(interests.count)):")
-                    for (index, interest) in interests.enumerated() {
-                        print("   \(index+1). \(interest.displayName ?? "Sem nome")")
-                        if let details = interest.details, !details.isEmpty {
-                            print("      ✍️ \(details.joined(separator: ", "))")
-                        }
-                        if let service = interest.service {
-                            print("      🔗 Serviço: \(service.rawValue)")
-                        }
-                    }
-                } else {
-                    print("⚠️ Nenhum interesse encontrado para este amigo.")
+                let itemsWithOwner = interests.map { interest -> InterestItem in
+                    var newInterest = interest
+                    newInterest.owner = friend
+                    return newInterest
                 }
-                
-                print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
-                
+                allFriendsInterests.append(contentsOf: itemsWithOwner)
                 group.leave()
             }
         }
         
         group.notify(queue: .main) {
-            print("✅ Fetch de interesses dos amigos finalizado. Total geral: \(allInterests.count)\n")
-            completion(allInterests)
+            completion(allFriendsInterests)
         }
     }
+
 
     
     

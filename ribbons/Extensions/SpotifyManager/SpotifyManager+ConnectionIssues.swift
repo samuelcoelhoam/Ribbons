@@ -8,6 +8,7 @@
 import Foundation
 import SpotifyiOS
 
+@MainActor
 extension SpotifyManager {
 
     func appRemote(_ appRemote: SPTAppRemote, didFailConnectionAttemptWithError error: Error?) {

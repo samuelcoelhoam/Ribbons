@@ -10,6 +10,7 @@ import SwiftUI
 struct ExploreView: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var interestService: InterestService
     @State private var selectedCategory: MediaCategory? = nil
     @State var shouldOpenInviteFriends = false
     @State var shouldOpenFriendList = false
@@ -19,60 +20,30 @@ struct ExploreView: View {
         NavigationStack {
             VStack {
                 
-                ScrollView(.horizontal) {
-                    
-                    HStack {
-                        Button {
-                            shouldOpenInviteFriends = true
-                        } label: {
-                            Text("Add Friends")
-                        }
-                        .buttonStyle(.automatic)
-                        
-                        
-                        Button {
-                            shouldOpenFriendList = true
-                        } label: {
-                            Text("See Friends")
-                        }
-                        .buttonStyle(.automatic)
-                        
-                        Button {
-                            Task {
-                                await exploreViewModel.saveAPIsInformations()
-                            }
-                            
-                        } label: {
-                            Text("Save Info")
-                        }
-                        .buttonStyle(.automatic)
-                        
-                        Button {
-                            Task {
-                                    print("entrouu")
-                                    userRepository.fetchAllFriendsInterests { interests in print(interests)}
-                            }
-                            
-                        } label: {
-                            Text("See friend interest")
-                        }
-                        .buttonStyle(.automatic)
-                        
-                        Button {
-                            Task {
-                                print("botaoo")
-                                userRepository.fetchMyInterests {result in print(result)}
-                                print("botaoo 2")
-                            }
-                            
-                        } label: {
-                            Text("See my interest")
-                        }
-                        .buttonStyle(.automatic)
-                        
+                HStack {
+                    Button {
+                        shouldOpenInviteFriends = true
+                    } label: {
+                        Text("Add Friends")
+                            .foregroundStyle(.pink)
                     }
+                    .buttonStyle(.bordered)
+                    
+                    
+                    Button {
+                        shouldOpenFriendList = true
+                    } label: {
+                        Text("See Friends")
+                            .foregroundStyle(.pink)
+                    }
+                    .buttonStyle(.bordered)
+                    
                 }
-
+                
+                
+                .padding()
+                
+                Spacer()
                 
                 ScrollView(.horizontal) {
                     HStack(spacing: 20) {
@@ -87,11 +58,12 @@ struct ExploreView: View {
                                 }
                             } label: {
                                 Text(media.label)
+                                    .foregroundStyle(selectedCategory == media ? Color.white : Color.gray.opacity(0.9))
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 8)
                                     .background(
                                         RoundedRectangle(cornerRadius: 12)
-                                            .fill(selectedCategory == media ? Color.blue : Color.gray.opacity(0.2))
+                                            .fill(selectedCategory == media ? Color.pink : Color.gray.opacity(0.2))
                                     )
                                     .foregroundColor(selectedCategory == media ? .white : .primary)
                             }
@@ -99,22 +71,55 @@ struct ExploreView: View {
                     }
                 }
                 
-                ScrollView {
-                    if let category = selectedCategory {
-                        FilterView(category: category)
-                    } else {
-                        FeedView()
+                if exploreViewModel.isLoading {
+                    ProgressView("Carregando feed…")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    
+                    ScrollView {
+                        VStack {
+                            
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                LazyHStack(spacing: 20) {
+                                    ForEach(exploreViewModel.matches, id: \.id) { match in
+                                        MatchCard(match: match)
+                                    }
+                                }
+                            }
+                            
+                            .padding()
+                            
+                            ScrollView {
+                                if let category = selectedCategory {
+                                    FilterView(category: category)
+                                } else {
+                                    FeedView()
+                                }
+                            }
+                            
+                        }
                     }
-                }
-                .padding(.vertical)
-                
-            }
-            .onAppear {
-                if !didLoadFeed {
-                    Task {
-                        await exploreViewModel.loadFeed()
+                    .padding(.vertical)
+                    .refreshable {
+                        Task {
+                            exploreViewModel.media.removeAll()
+                            
+                            if let category = selectedCategory {
+                                exploreViewModel.filter(category: category)
+                            } else {
+                                exploreViewModel.loadFeed()
+                            }
+                        }
+                        
                     }
-                    didLoadFeed = true
+                    .onAppear {
+                        if !didLoadFeed {
+                            Task {
+                                exploreViewModel.loadFeed()
+                            }
+                            didLoadFeed = true
+                        }
+                    }
                 }
             }
         }

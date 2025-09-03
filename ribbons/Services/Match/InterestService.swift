@@ -91,7 +91,6 @@ class InterestService: ObservableObject {
         
     func saveInterestReferencesInUser(referencesToAdd: [CKRecord.Reference]) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            print("entrou aq")
             CloudKitService.shared.fetch(
                 recordType: "User",
                 predicate: NSPredicate(format: "userId == %@", userId)
@@ -220,7 +219,6 @@ class InterestService: ObservableObject {
     // MARK: Jogos
 
     func loadGames() async {
-        print("entrou")
         let steamService = SteamService()
         
         guard let data = KeychainHelper.shared.read(service: "steam", account: "userURL"),

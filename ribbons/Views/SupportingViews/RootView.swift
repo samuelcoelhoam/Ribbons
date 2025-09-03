@@ -16,13 +16,8 @@ struct RootView: View {
     @StateObject private var userRepository = UserRepository.shared
     @StateObject private var interestService = InterestService.shared
 
-    init() {
-//        let authVM = AuthViewModel()
-//        _authViewModel = StateObject(wrappedValue: authVM)
-//        _exploreViewModel = StateObject(wrappedValue: ExploreViewModel(authViewModel: authVM))
-    }
-
-    var body: some View {        
+    var body: some View {
+//        PhoneNumberView()
         Group {
             if authViewModel.isLoading {
                 ProgressView()

@@ -46,6 +46,28 @@ struct SteamGame: Codable, Identifiable {
     }
 }
 
+extension SteamGame {
+    func toGameData() -> GameData {
+        GameData(
+            id: String(appid),
+            name: name,
+            imageUrl: iconURL?.absoluteString,
+            detail: "",
+            totalPlaytime: playtime_forever,
+            service: .steam
+        )
+    }
+}
+
+
+struct GameData {
+    let id: String
+    let name: String
+    let imageUrl: String?
+    let detail: String?
+    let totalPlaytime: Int
+    var service: Service?
+}
 enum SteamError: Error {
     case invalidURL
     case profileNotFound

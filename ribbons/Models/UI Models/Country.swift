@@ -6,7 +6,7 @@
 //
 
 
-struct Country: Codable, Identifiable {
+struct Country: Codable, Identifiable, Equatable {
     var id = UUID()
     let name_pt: String
     let name_en: String
@@ -25,6 +25,5 @@ struct Country: Codable, Identifiable {
         case name_en
         case dial_code
         case flag
-        // NÃO incluímos 'id' aqui
     }
 }

@@ -13,6 +13,7 @@ struct PhoneNumberView: View {
     @State private var isLoading = false
     @State private var navigateToName = false
     @State private var showErrorAlert = false
+    @StateObject var countryViewModel = CountrySelectorViewModel()
     
     var body: some View {
         NavigationStack {
@@ -37,22 +38,47 @@ struct PhoneNumberView: View {
                         .font(.archivo(16, weight: .medium))
                         .foregroundColor(.secondaryText)
                     
-                    TextField("+55 11 98765-4321", text: $phone)
-                        .keyboardType(.phonePad)
-                        .textContentType(.telephoneNumber)
-                        .font(.archivo(16, weight: .medium))
-                        .foregroundStyle(.terciaryText)
+                    HStack(spacing: 8) {
+                        NavigationLink(destination: CountrySelectorView()
+                            .environmentObject(countryViewModel)
+                        ) {
+                            HStack(spacing: 4) {
+                                Text(countryViewModel.selectedCountry?.flag ?? "🌍")
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .foregroundStyle(.white)
+                            )
+                        }
+                        
+                        HStack(spacing: 4) {
+                            Text(countryViewModel.selectedCountry?.dial_code ?? "+")
+                                .font(.archivo(16, weight: .medium))
+                                .foregroundColor(.secondaryText)
+                            
+                            TextField("11 98765-4321",
+                                      text: Binding(
+                                        get: {
+                                            phone
+                                        },
+                                        set: { newValue in
+                                            // Permite apenas dígitos no número
+                                            phone = newValue.filter { "0123456789".contains($0) }
+                                        })
+                            )
+                            .keyboardType(.phonePad)
+                            .textContentType(.telephoneNumber)
+                            .font(.archivo(16, weight: .medium))
+                            .foregroundStyle(.terciaryText)
+                        }
                         .padding(12)
                         .background(
                             RoundedRectangle(cornerRadius: 8)
                                 .foregroundStyle(.white)
                         )
-                        .onChange(of: phone) { oldValue, newValue in
-                            let filtered = newValue.filter { "0123456789+".contains($0) }
-                            if filtered != newValue {
-                                phone = filtered
-                            }
-                        }
+                    }
                 }
                 .padding(.horizontal, 32)
                 
@@ -61,7 +87,9 @@ struct PhoneNumberView: View {
                 // Botão "Next"
                 Button(action: {
                     isLoading = true
-                    authViewModel.savePhoneNumberAndProceed(phone) { success in
+                    let fullPhone = (countryViewModel.selectedCountry?.dial_code ?? "+") + phone
+                    
+                    authViewModel.savePhoneNumberAndProceed(fullPhone) { success in
                         isLoading = false
                         if success {
                             navigateToName = true

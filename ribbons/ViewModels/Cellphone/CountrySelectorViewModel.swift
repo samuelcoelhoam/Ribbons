@@ -21,21 +21,8 @@ class CountrySelectorViewModel: ObservableObject {
             do {
                 let data = try Data(contentsOf: url)
                 let decoded = try JSONDecoder().decode([Country].self, from: data)
-                self.countries = decoded.sorted { country1, country2 in
-                    // Get the user's preferred locale from their language settings
-                    let preferredLocale: Locale
-                    if let firstPreferredLanguage = Locale.preferredLanguages.first {
-                        preferredLocale = Locale(identifier: firstPreferredLanguage)
-                    } else {
-                        preferredLocale = Locale.current // Fallback to current locale if no preferences are found
-                    }
-
-                    // Fold the names to remove diacritics based on the preferred locale
-                    let foldedName1 = country1.localizedName.folding(options: .diacriticInsensitive, locale: preferredLocale)
-                    let foldedName2 = country2.localizedName.folding(options: .diacriticInsensitive, locale: preferredLocale)
-
-                    // Compare the folded strings
-                    return foldedName1.compare(foldedName2, options: .caseInsensitive) == .orderedAscending
+                self.countries = decoded.sorted {
+                    $0.localizedName.localizedCaseInsensitiveCompare($1.localizedName) == .orderedAscending
                 }
             } catch {
                 print("Failed to decode JSON: \(error)")

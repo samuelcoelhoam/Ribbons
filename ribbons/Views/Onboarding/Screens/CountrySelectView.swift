@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct CountrySelectorView: View {
-    @StateObject private var viewModel = CountrySelectorViewModel()
+    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject var viewModel: CountrySelectorViewModel
     @State private var searchText = ""
     
     var filteredCountries: [Country] {
@@ -17,23 +18,19 @@ struct CountrySelectorView: View {
         if query.isEmpty {
             return countries
         } else {
-            return countries.filter { country in
-                country.localizedName.lowercased().contains(query)
-            }
+            return countries.filter { $0.localizedName.lowercased().contains(query) }
         }
     }
     
     var body: some View {
         NavigationView {
             VStack {
-                // Componente de busca
                 TextField("Search country...", text: $searchText)
                     .padding(8)
                     .background(Color(.systemGray6))
                     .cornerRadius(10)
                     .padding(.horizontal)
                 
-                // Lista de países
                 List(filteredCountries, id: \.dial_code) { country in
                     HStack {
                         Text(country.flag)
@@ -46,6 +43,7 @@ struct CountrySelectorView: View {
                     .contentShape(Rectangle())
                     .onTapGesture {
                         viewModel.selectedCountry = country
+                        dismiss() 
                     }
                 }
             }

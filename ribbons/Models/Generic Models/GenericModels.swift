@@ -29,6 +29,7 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
     case track
     case video
     case channel
+    case game
     
     var label: String {
         switch self {
@@ -38,6 +39,7 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
         case .track: "Tracks"
         case .video: "Videos"
         case .channel: "Channels"
+        case .game: "Games"
         }
     }
 }
@@ -124,6 +126,14 @@ extension Book: MediaItem {
     
 }
 
+extension GameData: MediaItem {
+    var imageURL: String? { imageUrl }
+    var owner: User? { nil }
+    var displayName: String? { name }
+    var details: [String]? { ["Tempo jogado: \(totalPlaytime / 60) horas"] }
+    var date: Date { Date() }
+    var category: MediaCategory { .game }
+}
 
 extension ArtistData: MediaItem {
     var owner: User? { nil }

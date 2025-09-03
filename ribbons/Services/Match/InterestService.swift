@@ -130,6 +130,7 @@ class InterestService: ObservableObject {
             group.addTask { await self.loadTopArtist() }
             group.addTask { await self.loadTopAlbums() }
             group.addTask { await self.loadBooks() }
+            group.addTask { await self.loadGames() }
             group.addTask { await self.loadChannels() }
             group.addTask { await self.loadLikedVideos() }
         }
@@ -213,6 +214,31 @@ class InterestService: ObservableObject {
         case .appleMusic:
             logger.debug("Carregando álbuns do Apple Music…")
             await loadTopAlbumsFromAppleMusic()
+        }
+    }
+    
+    // MARK: Jogos
+
+    func loadGames() async {
+        print("entrou")
+        let steamService = SteamService()
+        
+        guard let data = KeychainHelper.shared.read(service: "steam", account: "userURL"),
+                  let savedURL = String(data: data, encoding: .utf8) else {
+                logger.warning("Nenhuma URL de perfil da Steam salva no Keychain.")
+                return
+            }
+        
+        do {
+            let steamid = try await steamService.extractSteamID(from: savedURL)
+            let games = try await steamService.fetchOwnedGames(for: steamid)
+            let topGames = steamService.top3Games(from: games)
+            
+            let gameDataList = topGames.map { $0.toGameData() }
+            self.allMedia.append(contentsOf: gameDataList)
+            logger.debug("Top Games da Steam carregados com sucesso: \(gameDataList.count)")
+        } catch {
+            logger.error("Erro ao carregar jogos da Steam: \(error.localizedDescription)")
         }
     }
     

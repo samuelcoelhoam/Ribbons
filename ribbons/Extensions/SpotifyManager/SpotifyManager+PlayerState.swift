@@ -7,6 +7,7 @@
 import Foundation
 import SpotifyiOS
 
+@MainActor
 extension SpotifyManager: SPTAppRemotePlayerStateDelegate {
     
     func appRemoteDidEstablishConnection(_ appRemote: SPTAppRemote) {

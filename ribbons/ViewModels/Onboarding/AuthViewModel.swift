@@ -14,7 +14,18 @@ import CloudKit
 final class AuthViewModel: ObservableObject {
     @Published var isAuthenticated = false
     @Published var isLoading = true
-    @Published var hasUserRecord = false
+    @Published var hasUserRecord = UserDefaults.standard.bool(forKey: "hasUserRecord")
+    @Published var hasAllowedPermissions = false
+    @Published var wasInvitedByFriend = false
+    @Published var didFinishPermissions = false
+    @Published var currentUserRecordID: CKRecord.ID? = nil
+    
+    var hasProfile: Bool {
+        return isAuthenticated && hasUserRecord
+    }
+    
+//    @Published private(set) var hasProfile = false
+    
     private var isSigningIn = false
     
     @Published var userId: String?
@@ -23,6 +34,32 @@ final class AuthViewModel: ObservableObject {
     private let cloudKitService = CloudKitService.shared
     private let signInService = AppleSignInService()
     
+    init() {
+        checkAuth()
+    }
+    
+    func checkProfile() -> Bool{
+        if isAuthenticated && hasUserRecord {
+            return true
+        } else {
+            return false
+        }
+    }
+    
+    func checkLoginStatus() {
+        checkAuth()
+        checkUserRecordStatus()
+    }
+    
+    func saveRecordStatus(status: Bool) {
+        hasUserRecord = status
+        UserDefaults.standard.set(status, forKey: "hasUserRecord")
+    }
+
+    func checkUserRecordStatus() {
+        hasUserRecord = UserDefaults.standard.bool(forKey: "hasUserRecord")
+    }
+
     func checkAuth() {
         signInService.checkExistingAccount { [weak self] existingUserId in
             guard let self = self else { return }

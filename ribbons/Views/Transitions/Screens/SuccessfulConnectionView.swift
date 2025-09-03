@@ -8,28 +8,34 @@
 import SwiftUI
 
 struct SuccessfulConnectionView: View {
-    @ObservedObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var authViewModel: AuthViewModel
+    @EnvironmentObject var casualViewModel: CasualViewModel
+    @EnvironmentObject var interestService: InterestService
+    @State private var shouldNavigate = false
     
     var body: some View {
+        
         ZStack {
             Image(.backgroundStandard)
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-            Text("Apps connected successfull!")
+            
+            Text("Apps connected successfully!")
                 .font(.rowdies(34, weight: .bold))
                 .foregroundColor(.primaryText)
                 .multilineTextAlignment(.center)
-        }.onAppear {
-            Task {
-                await exploreViewModel.fetchAllAPIsInformations()
-            }
         }
         .onAppear {
+            casualViewModel.allowPermissions()
             Task {
-                await exploreViewModel.saveAPIsInformations()
+                await interestService.saveAPIsInformations()
+                shouldNavigate = true
             }
             
+        }
+        .navigationDestination(isPresented: $shouldNavigate) {
+            AddFriendsView()
         }
     }
 }

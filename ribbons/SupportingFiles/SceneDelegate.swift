@@ -14,21 +14,14 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let _ = (scene as? UIWindowScene) else { return }
-        print("SceneDelegate is connected!")
     }
     
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         guard let url = URLContexts.first?.url else { return }
 
         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        let code = components?.queryItems?.first(where: { $0.name == "code" })?.value
-        let error = components?.queryItems?.first(where: { $0.name == "error" })?.value
-
-        if let code = code {
-            print("Authorization code: \(code)")
-        } else if let error = error {
-            print("Authorization failed with error: \(error)")
-        }
+        let _ = components?.queryItems?.first(where: { $0.name == "code" })?.value
+        let _ = components?.queryItems?.first(where: { $0.name == "error" })?.value
         
         NotificationCenter.default.post(name: .spotifyCallback, object: url)
     }

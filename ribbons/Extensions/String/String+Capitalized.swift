@@ -17,3 +17,9 @@ extension String {
             .joined(separator: " ")
     }
 }
+
+extension String {
+    func digitsOnly() -> String {
+        return self.filter("0123456789".contains)
+    }
+}

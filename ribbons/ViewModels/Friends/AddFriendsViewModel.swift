@@ -8,18 +8,29 @@
 import Foundation
 import Contacts
 import OSLog
+import CloudKit
+
 
 class AddFriendsViewModel: ObservableObject {
     @Published var contacts: [CNContact] = []
+    @Published var registeredContacts: [RegisteredContact] = []
+    @Published var unregisteredContacts: [CNContact] = []
+    private var registeredUsersByPhone: [String: CKRecord.ID] = [:]
     @Published var selectedContact: CNContact? = nil
+  
+    
+    private var registeredPhones: Set<String> = []
     private let log = Logger()
     
     init() {
         Task {
             fetchAllContacts()
+            fetchRegisteredPhones()
         }
     }
     
+    
+    //puxar contatos do usuário -> ja fiz pedido a permissão antes
     func fetchAllContacts() {
         let store = CNContactStore()
         
@@ -30,6 +41,7 @@ class AddFriendsViewModel: ObservableObject {
             CNContactPhoneNumbersKey,
             CNContactEmailAddressesKey,
             CNContactThumbnailImageDataKey
+            
         ] as [CNKeyDescriptor]
         
         let request = CNContactFetchRequest(keysToFetch: keyArray)
@@ -54,4 +66,44 @@ class AddFriendsViewModel: ObservableObject {
             log.error("\(error.localizedDescription)")
         }
     }
+
+
+     //ver quais dos seus contatos já ta na app (CloudKit)
+    func fetchRegisteredPhones() {
+        let phones = contacts.compactMap { $0.phoneNumbers.first?.value.stringValue.digitsOnly() }
+        let predicate = NSPredicate(format: "phoneNumber IN %@", phones)
+        CloudKitService.shared.fetch(recordType: "User", predicate: predicate) { result in
+            switch result {
+            case .success(let records):
+                self.registeredUsersByPhone = Dictionary(uniqueKeysWithValues: records.compactMap { record in
+                    if let phone = record["phoneNumber"] as? String {
+                        return (phone, record.recordID)
+                    }
+                    return nil
+                })
+                self.splitContacts()
+            case .failure(let error):
+                print("Erro ao buscar usuários:", error)
+            }
+        }
+    }
+    
+    //separar os contatos de quem já ta no app e de quem não tá
+    func splitContacts() {
+        var registered: [RegisteredContact] = []
+        var unregistered: [CNContact] = []
+        
+        for contact in contacts {
+            if let phone = contact.phoneNumbers.first?.value.stringValue.digitsOnly(),
+               let recordID = registeredUsersByPhone[phone] {
+                registered.append(RegisteredContact(contact: contact, userRecordID: recordID))
+            } else {
+                unregistered.append(contact)
+            }
+        }
+        
+        self.registeredContacts = registered
+        self.unregisteredContacts = unregistered
+    }
+
 }

@@ -133,7 +133,7 @@ extension SpotifyManager {
             }
         }
         task.resume()
-        UserDefaults.standard.set(true, forKey: "isAuthenticated")
+        UserDefaults.standard.set(true, forKey: "isAuthenticatedSpotify")
         
         print("chegou no fim no getwebtoken")
     }

@@ -7,10 +7,12 @@
 
 import SwiftUI
 import AuthenticationServices
+import os
 
 struct AuthView: View {
-    @ObservedObject var authViewModel: AuthViewModel
+    @EnvironmentObject var authViewModel: AuthViewModel
     @StateObject var styleViewModel = AuthStyleViewModel()
+    var log = Logger()
     
     var body: some View {
         GeometryReader { geo in
@@ -72,6 +74,7 @@ struct AuthView: View {
             .ignoresSafeArea()
             .onAppear {
                 styleViewModel.startAnimations(items: FloatingItem.authItems)
+                log.info("ao menos chegou no AuthView")
             }
         }
     }

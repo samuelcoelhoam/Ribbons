@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 extension SpotifyManager {
     
     func playerStateDidChange(_ playerState: SPTAppRemotePlayerState) {

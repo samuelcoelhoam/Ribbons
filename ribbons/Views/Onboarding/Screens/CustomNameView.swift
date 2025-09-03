@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct CustomNameView: View {
-    @ObservedObject var authViewModel: AuthViewModel
+    @EnvironmentObject var authViewModel: AuthViewModel
     @State private var name: String = ""
     @State private var isLoading = false
     @State private var navigateToPhoto = false
@@ -84,7 +84,7 @@ struct CustomNameView: View {
             }
             .navigationBarBackButtonHidden(true)
             .navigationDestination(isPresented: $navigateToPhoto) {
-                CustomProfilePicView(authViewModel: authViewModel)
+                CustomProfilePicView()
             }
             .alert("Error", isPresented: $showErrorAlert) {
                 Button("OK", role: .cancel) {}
@@ -94,11 +94,5 @@ struct CustomNameView: View {
             
             
         }
-    }
-}
-
-#Preview {
-    NavigationView {
-        CustomNameView(authViewModel: AuthViewModel())
     }
 }

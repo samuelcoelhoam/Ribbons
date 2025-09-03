@@ -5,7 +5,7 @@
 //  Created by Jorge Samuel Silva Coelho on 20/08/25.
 //
 import CloudKit
-
+ 
 struct Interest: Identifiable {
     let recordID: CKRecord.ID
     let id: String

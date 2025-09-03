@@ -6,6 +6,9 @@
 //
 
 import Foundation
+import HardcoverAPI
+
+typealias Bookish = BookQuery.Data.Me.User_book.Book
 
 struct OpenLibraryResponse: Decodable {
     let docs: [BookDoc]
@@ -60,7 +63,6 @@ struct ImageLinks: Codable {
     var secureThumbnailURL: URL? {
         guard let urlString = thumbnail else { return nil }
         let httpsString = urlString.replacingOccurrences(of: "http://", with: "https://")
-        print("NOVAAA URL: \(httpsString)")
         return URL(string: httpsString)
     }
 }

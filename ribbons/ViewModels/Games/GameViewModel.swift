@@ -23,6 +23,10 @@ class GameViewModel: ObservableObject {
         isGameAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
     }
     
+    func updateUserId(_ id: String) {
+        self.userId = id
+    }
+    
     func connectUser(with profileURL: String) async {
         errorMessage = nil
         do {

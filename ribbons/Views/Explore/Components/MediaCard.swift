@@ -19,14 +19,50 @@ struct MediaCard: View {
     }
     
     var body: some View {
-        HStack(spacing: 12) {
-            image
-            
-            details
         
+        
+        VStack(alignment: .leading, spacing: 12) {
+            
+            // MARK: - Header com owner + ícone discreto
+            if let ownerName = item.owner?.name {
+                HStack(spacing: 6) {
+                    if let profilePic = item.owner?.profilePic {
+                        Image(uiImage: profilePic)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 20, height: 20)
+                            .clipShape(Circle())
+                    } else {
+                        Image(systemName: "person.circle.fill")
+                            .foregroundStyle(.pink)
+                            .frame(width: 20, height: 20)
+                            .clipShape(Circle())
+                    }
+                    
+                    Text(ownerName)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    
+                    Spacer()
+                }
+                .padding(.top, 15)
+                .padding(.horizontal, 8)
+            }
+            
+            // MARK: - Conteúdo principal
+            HStack(spacing: 12) {
+                image
+                details
+            }
+            .frame(height: 150)
+            .padding(.horizontal, 15)
+            .padding(.bottom, 15)
         }
-        .frame(height: 150)
-        .padding(.vertical, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 25)
+                .fill(.ultraThinMaterial)
+                .shadow(color: .black.opacity(0.15), radius: 5, x: 0, y: 4)
+        )
     }
     
     @ViewBuilder
@@ -39,7 +75,8 @@ struct MediaCard: View {
                 case .success(let image):
                     image
                         .resizable()
-                        .scaledToFit()
+                        .scaledToFill()
+                        .clipped()
                 case .failure:
                     defaultImage
                 @unknown default:
@@ -47,6 +84,7 @@ struct MediaCard: View {
                 }
             }
             .frame(width: 124, height: 124)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
         } else {
             defaultImage
         }
@@ -58,6 +96,7 @@ struct MediaCard: View {
             .scaledToFit()
             .frame(width: 124, height: 124)
             .foregroundColor(.gray)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
     }
     
     private var details: some View {
@@ -71,6 +110,13 @@ struct MediaCard: View {
                     .font(.subheadline)
                     .foregroundColor(.secondary)
                     .lineLimit(2)
+            }
+            
+            if let service = item.service, service != .unknown {
+                Text(service.rawValue.capitalized)
+                    .font(.caption)
+                    .foregroundColor(.blue)
+                    .padding(.top, 4)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

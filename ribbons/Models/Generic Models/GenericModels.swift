@@ -5,6 +5,7 @@
 
 
 import Foundation
+import CloudKit
 
 //MARK: UI
 
@@ -41,9 +42,54 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+struct InterestItem: MediaItem {
+    var owner: User?
+    let id: String
+    let displayName: String?
+    let details: [String]?
+    let imageURL: String?
+    let service: Service?
+    let category: MediaCategory
+    let date: Date
+    
+    init(from interest: Interest, owner: User) {
+        self.owner = owner
+        self.id = interest.id
+        self.displayName = interest.displayName
+        self.details = interest.details
+        self.imageURL = interest.imageURL
+        self.service = interest.service
+        self.category = interest.category
+        self.date = interest.date
+    }
+    
+    init?(record: CKRecord, user: User) {
+        let id = record.recordID.recordName
+        
+        guard let categoryString = record["category"] as? String,
+              let category = MediaCategory(rawValue: categoryString),
+              let displayName = record["displayName"] as? String,
+              let date = record["date"] as? Date else {
+            return nil
+        }
+        
+        self.owner = user
+        self.id = id
+        self.category = category
+        self.displayName = displayName
+        self.details = record["details"] as? [String] ?? []
+        self.service = Service(rawValue: record["service"] as? String ?? "") ?? .unknown
+        self.imageURL = record["imageURL"] as? String
+        self.date = date
+    }
+
+}
+
+
 //MARK: UNIFYING
 
 protocol MediaItem {
+    var owner: User? { get }
     var id: String { get }
     var displayName: String? { get }
     var details: [String]? { get }
@@ -70,6 +116,7 @@ extension MediaItem {
 }
 
 extension Book: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { title ?? "Unknown" }
     var details: [String]? { authors ?? ["Unknown"] }
     var date: Date {Date.init()}
@@ -79,6 +126,7 @@ extension Book: MediaItem {
 
 
 extension ArtistData: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { name }
     var details: [String]? { [genre ?? "Unknown"] }
     var imageURL: String? { imageUrl }
@@ -88,6 +136,7 @@ extension ArtistData: MediaItem {
 
 
 extension AlbumData: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { name }
     var details: [String]? { [artist ?? "Unknown"] }
     var imageURL: String? { imageUrl }
@@ -96,6 +145,7 @@ extension AlbumData: MediaItem {
 }
 
 extension TrackData: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { name }
     var details: [String]? { [artist ?? "Unknown"] }
     var imageURL: String? { imageUrl }
@@ -104,7 +154,8 @@ extension TrackData: MediaItem {
 }
 
 
-extension Video: MediaItem {    
+extension Video: MediaItem {
+    var owner: User? { nil }
     var displayName: String? { title ?? "Unknown" }
     var details: [String]? { [channel?.name ?? "Unknown"] }
     var imageURL: String? { thumbnail }
@@ -113,6 +164,7 @@ extension Video: MediaItem {
 }
 
 extension Channel: MediaItem {
+    var owner: User? { nil }
     var displayName: String? {name ?? "Unknown" }
     var details: [String]? { ["Unknown"] }
     var imageURL: String? { icon }

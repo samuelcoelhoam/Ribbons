@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct ProfileSetupView: View {
-    @ObservedObject var authViewModel: AuthViewModel
+    @EnvironmentObject var authViewModel: AuthViewModel
     
     var body: some View {
         Group {
             if authViewModel.isAuthenticated {
-                PhoneNumberView(authViewModel: authViewModel)
+                PhoneNumberView()
             } else {
-                AuthView(authViewModel: authViewModel)
+                AuthView()
             }
         }
         .animation(.easeInOut, value: (authViewModel.isAuthenticated))
@@ -24,3 +24,4 @@ struct ProfileSetupView: View {
         }
     }
 }
+

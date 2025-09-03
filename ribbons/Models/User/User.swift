@@ -8,7 +8,7 @@
 import CloudKit
 import UIKit
 
-struct User {
+struct User : Hashable {
     let recordID: CKRecord.ID
     var userId: String
     var email: String?

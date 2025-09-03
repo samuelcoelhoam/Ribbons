@@ -10,6 +10,7 @@ import Apollo
 import ApolloAPI
 import ApolloWebSocket
 import HardcoverAPI
+import os
 
 class StatusCodeOverrideInterceptor: ApolloInterceptor {
     var id: String
@@ -75,8 +76,6 @@ class TokenInterceptor: ApolloInterceptor {
         completion: @escaping (Result<GraphQLResult<Operation.Data>, Error>) -> Void) where Operation : GraphQLOperation {
             request.addHeader(name: "Authorization", value: "\(token)")
             request.addHeader(name: "Content-Type", value: "application/json")
-            print("✅ Token adicionado:", "\(token)")
-            print("🔍 Headers completos:", request.additionalHeaders)
             chain.proceedAsync(request: request, response: response, interceptor: self, completion: completion)
     }
     
@@ -95,10 +94,7 @@ class RequestLoggingInterceptor: ApolloInterceptor {
         response: HTTPResponse<Operation>?,
         completion: @escaping (Result<GraphQLResult<Operation.Data>, Error>) -> Void
     ) where Operation : GraphQLOperation {
-        print("🌐 Requisição enviada:")
-        print("URL:", request.graphQLEndpoint)
-        print("Headers:", request.additionalHeaders)
-        print("Body:", request.operation)
+        print("Requisição enviada:")
         chain.proceedAsync(request: request, response: response, interceptor: self, completion: completion)
     }
 }
@@ -107,6 +103,9 @@ class RequestLoggingInterceptor: ApolloInterceptor {
 class HardcoverService {
     
     static let shared = HardcoverService()
+    
+    
+    var log = Logger()
     
     private init() {}
     
@@ -148,14 +147,13 @@ class HardcoverService {
                 }
                 
                 if let errors = graphqlResult.errors, !errors.isEmpty {
-                    print("GraphQL errors:")
                     errors.forEach {
-                        print($0.localizedDescription)
+                        self.log.error("erro: getBooks() -> \($0.localizedDescription)")
                     }
                 }
             case .failure(let error):
                 completion(nil)
-                print(error.localizedDescription)
+                self.log.error("erro: getBooks() -> \(error.localizedDescription)")
             }
         }
     }
@@ -181,19 +179,6 @@ class HardcoverService {
 
         request.httpBody = try! JSONSerialization.data(withJSONObject: ["query": query])
 
-        URLSession.shared.dataTask(with: request) { data, response, error in
-            if let error = error {
-                print("Erro:", error)
-                return
-            }
-            
-            if let httpResponse = response as? HTTPURLResponse {
-                print("Status Code:", httpResponse.statusCode)
-            }
-            
-            if let data = data {
-                print("Resposta:", String(data: data, encoding: .utf8) ?? "")
-            }
-        }.resume()
+        URLSession.shared.dataTask(with: request) { data, response, error in  }.resume()
     }
 }

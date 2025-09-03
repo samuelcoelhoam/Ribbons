@@ -43,9 +43,9 @@ struct PermissionsView: View {
             else if musicViewModel.isMusicAuthorized == .undefined {
                 MusicView(musicViewModel: musicViewModel)
                     .transition(.move(edge: .bottom))
-            } else if gameViewModel.isGameAuthorized == .undefined {
-                GameView(gameViewModel: gameViewModel)
-                    .transition(.move(edge: .trailing))
+//            } else if gameViewModel.isGameAuthorized == .undefined {
+//                GameView(gameViewModel: gameViewModel)
+//                    .transition(.move(edge: .trailing))
             }
             else if bookViewModel.isBookAuthorized == .undefined {
                 BookPermissionView(bookViewModel: bookViewModel)

@@ -11,22 +11,23 @@ struct RootView: View {
     @StateObject private var authViewModel = AuthViewModel()
     
     var body: some View {
-        Group {
-            if authViewModel.isLoading {
-                ProgressView()
-                    .progressViewStyle(CircularProgressViewStyle())
-            } else {
-                if authViewModel.hasUserRecord {
-                    PermissionsView(authViewModel: authViewModel)
-                } else {
-                    ProfileSetupView(authViewModel: authViewModel)
-                }
-            }
-        }
-        .animation(.easeInOut, value: (authViewModel.hasUserRecord))
-        .animation(.easeIn, value: (!authViewModel.isLoading))
-        .onAppear {
-            authViewModel.checkAuth()
-        }
+        CountrySelectorView()
+//        Group {
+//            if authViewModel.isLoading {
+//                ProgressView()
+//                    .progressViewStyle(CircularProgressViewStyle())
+//            } else {
+//                if authViewModel.hasUserRecord {
+//                    PermissionsView(authViewModel: authViewModel)
+//                } else {
+//                    ProfileSetupView(authViewModel: authViewModel)
+//                }
+//            }
+//        }
+//        .animation(.easeInOut, value: (authViewModel.hasUserRecord))
+//        .animation(.easeIn, value: (!authViewModel.isLoading))
+//        .onAppear {
+//            authViewModel.checkAuth()
+//        }
     }
 }

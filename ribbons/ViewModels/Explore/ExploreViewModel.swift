@@ -28,18 +28,24 @@ class ExploreViewModel: ObservableObject {
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")
     private var userId: String
+    private var steamURL: String?
     
     init(authViewModel: AuthViewModel) {
         self.authViewModel = authViewModel
         self.userId = authViewModel.userId ?? " "
         youtubeService = YoutubeViewModel(userId: authViewModel.userId ?? "")
+        if let steamURL = KeychainHelper.shared.read(service: "steam", account: "userURL"),
+           let steamId = String(data: steamURL, encoding: .utf8) {
+            self.steamURL = steamId
+        }
     }
     
+    // MARK: Save de todas APIs
     
     func saveAPIsInformations() async {
         await fetchAllAPIsInformations()
 
-        var newReferences = await saveInterests()
+        let newReferences = await saveInterests()
 
 //         Se não salvou nada, não faz update no usuário
         guard !newReferences.isEmpty else {

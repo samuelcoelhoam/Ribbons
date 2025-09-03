@@ -1,0 +1,1178 @@
+[
+  {
+    "name_en": "Brazil",
+    "name_pt": "Brasil",
+    "dial_code": "+55",
+    "flag": "🇧🇷"
+  },
+  {
+    "name_en": "United States",
+    "name_pt": "Estados Unidos",
+    "dial_code": "+1",
+    "flag": "🇺🇸"
+  },
+  {
+    "name_en": "Canada",
+    "name_pt": "Canadá",
+    "dial_code": "+1",
+    "flag": "🇨🇦"
+  },
+  {
+    "name_en": "United Kingdom",
+    "name_pt": "Reino Unido",
+    "dial_code": "+44",
+    "flag": "🇬🇧"
+  },
+  {
+    "name_en": "Germany",
+    "name_pt": "Alemanha",
+    "dial_code": "+49",
+    "flag": "🇩🇪"
+  },
+  {
+    "name_en": "France",
+    "name_pt": "França",
+    "dial_code": "+33",
+    "flag": "🇫🇷"
+  },
+  {
+    "name_en": "Italy",
+    "name_pt": "Itália",
+    "dial_code": "+39",
+    "flag": "🇮🇹"
+  },
+  {
+    "name_en": "Spain",
+    "name_pt": "Espanha",
+    "dial_code": "+34",
+    "flag": "🇪🇸"
+  },
+  {
+    "name_en": "Portugal",
+    "name_pt": "Portugal",
+    "dial_code": "+351",
+    "flag": "🇵🇹"
+  },
+  {
+    "name_en": "Japan",
+    "name_pt": "Japão",
+    "dial_code": "+81",
+    "flag": "🇯🇵"
+  },
+  {
+    "name_en": "China",
+    "name_pt": "China",
+    "dial_code": "+86",
+    "flag": "🇨🇳"
+  },
+  {
+    "name_en": "India",
+    "name_pt": "Índia",
+    "dial_code": "+91",
+    "flag": "🇮🇳"
+  },
+  {
+    "name_en": "Australia",
+    "name_pt": "Austrália",
+    "dial_code": "+61",
+    "flag": "🇦🇺"
+  },
+  {
+    "name_en": "Mexico",
+    "name_pt": "México",
+    "dial_code": "+52",
+    "flag": "🇲🇽"
+  },
+  {
+    "name_en": "Argentina",
+    "name_pt": "Argentina",
+    "dial_code": "+54",
+    "flag": "🇦🇷"
+  },
+  {
+    "name_en": "Afghanistan",
+    "name_pt": "Afeganistão",
+    "dial_code": "+93",
+    "flag": "🇦🇫"
+  },
+  {
+    "name_en": "Albania",
+    "name_pt": "Albânia",
+    "dial_code": "+355",
+    "flag": "🇦🇱"
+  },
+  {
+    "name_en": "Algeria",
+    "name_pt": "Argélia",
+    "dial_code": "+213",
+    "flag": "🇩🇿"
+  },
+  {
+    "name_en": "Andorra",
+    "name_pt": "Andorra",
+    "dial_code": "+376",
+    "flag": "🇦🇩"
+  },
+  {
+    "name_en": "Angola",
+    "name_pt": "Angola",
+    "dial_code": "+244",
+    "flag": "🇦🇴"
+  },
+  {
+    "name_en": "Antigua and Barbuda",
+    "name_pt": "Antígua e Barbuda",
+    "dial_code": "+1",
+    "flag": "🇦🇬"
+  },
+  {
+    "name_en": "Armenia",
+    "name_pt": "Armênia",
+    "dial_code": "+374",
+    "flag": "🇦🇲"
+  },
+  {
+    "name_en": "Austria",
+    "name_pt": "Áustria",
+    "dial_code": "+43",
+    "flag": "🇦🇹"
+  },
+  {
+    "name_en": "Azerbaijan",
+    "name_pt": "Azerbaijão",
+    "dial_code": "+994",
+    "flag": "🇦🇿"
+  },
+  {
+    "name_en": "Bahamas",
+    "name_pt": "Bahamas",
+    "dial_code": "+1",
+    "flag": "🇧🇸"
+  },
+  {
+    "name_en": "Bahrain",
+    "name_pt": "Bahrein",
+    "dial_code": "+973",
+    "flag": "🇧🇭"
+  },
+  {
+    "name_en": "Bangladesh",
+    "name_pt": "Bangladesh",
+    "dial_code": "+880",
+    "flag": "🇧🇩"
+  },
+  {
+    "name_en": "Barbados",
+    "name_pt": "Barbados",
+    "dial_code": "+1",
+    "flag": "🇧🇧"
+  },
+  {
+    "name_en": "Belarus",
+    "name_pt": "Bielorrússia",
+    "dial_code": "+375",
+    "flag": "🇧🇾"
+  },
+  {
+    "name_en": "Belgium",
+    "name_pt": "Bélgica",
+    "dial_code": "+32",
+    "flag": "🇧🇪"
+  },
+  {
+    "name_en": "Belize",
+    "name_pt": "Belize",
+    "dial_code": "+501",
+    "flag": "🇧🇿"
+  },
+  {
+    "name_en": "Benin",
+    "name_pt": "Benim",
+    "dial_code": "+229",
+    "flag": "🇧🇯"
+  },
+  {
+    "name_en": "Bhutan",
+    "name_pt": "Butão",
+    "dial_code": "+975",
+    "flag": "🇧🇹"
+  },
+  {
+    "name_en": "Bolivia",
+    "name_pt": "Bolívia",
+    "dial_code": "+591",
+    "flag": "🇧🇴"
+  },
+  {
+    "name_en": "Bosnia and Herzegovina",
+    "name_pt": "Bósnia e Herzegovina",
+    "dial_code": "+387",
+    "flag": "🇧🇦"
+  },
+  {
+    "name_en": "Botswana",
+    "name_pt": "Botsuana",
+    "dial_code": "+267",
+    "flag": "🇧🇼"
+  },
+  {
+    "name_en": "Brunei Darussalam",
+    "name_pt": "Brunei Darussalam",
+    "dial_code": "+673",
+    "flag": "🇧🇳"
+  },
+  {
+    "name_en": "Bulgaria",
+    "name_pt": "Bulgária",
+    "dial_code": "+359",
+    "flag": "🇧🇬"
+  },
+  {
+    "name_en": "Burkina Faso",
+    "name_pt": "Burquina Faso",
+    "dial_code": "+226",
+    "flag": "🇧🇫"
+  },
+  {
+    "name_en": "Burundi",
+    "name_pt": "Burundi",
+    "dial_code": "+257",
+    "flag": "🇧🇮"
+  },
+  {
+    "name_en": "Cabo Verde",
+    "name_pt": "Cabo Verde",
+    "dial_code": "+238",
+    "flag": "🇨🇻"
+  },
+  {
+    "name_en": "Cambodia",
+    "name_pt": "Camboja",
+    "dial_code": "+855",
+    "flag": "🇰🇭"
+  },
+  {
+    "name_en": "Cameroon",
+    "name_pt": "Camarões",
+    "dial_code": "+237",
+    "flag": "🇨🇲"
+  },
+  {
+    "name_en": "Central African Republic",
+    "name_pt": "República Centro-Africana",
+    "dial_code": "+236",
+    "flag": "🇨🇫"
+  },
+  {
+    "name_en": "Chad",
+    "name_pt": "Chade",
+    "dial_code": "+235",
+    "flag": "🇹🇩"
+  },
+  {
+    "name_en": "Chile",
+    "name_pt": "Chile",
+    "dial_code": "+56",
+    "flag": "🇨🇱"
+  },
+  {
+    "name_en": "Colombia",
+    "name_pt": "Colômbia",
+    "dial_code": "+57",
+    "flag": "🇨🇴"
+  },
+  {
+    "name_en": "Comoros",
+    "name_pt": "Comores",
+    "dial_code": "+269",
+    "flag": "🇰🇲"
+  },
+  {
+    "name_en": "Congo (Congo-Brazzaville)",
+    "name_pt": "Congo (Congo-Brazzaville)",
+    "dial_code": "+242",
+    "flag": "🇨🇬"
+  },
+  {
+    "name_en": "Congo (Democratic Republic)",
+    "name_pt": "Congo (República Democrática)",
+    "dial_code": "+243",
+    "flag": "🇨🇩"
+  },
+  {
+    "name_en": "Costa Rica",
+    "name_pt": "Costa Rica",
+    "dial_code": "+506",
+    "flag": "🇨🇷"
+  },
+  {
+    "name_en": "Côte d'Ivoire",
+    "name_pt": "Costa do Marfim",
+    "dial_code": "+225",
+    "flag": "🇨🇮"
+  },
+  {
+    "name_en": "Croatia",
+    "name_pt": "Croácia",
+    "dial_code": "+385",
+    "flag": "🇭🇷"
+  },
+  {
+    "name_en": "Cuba",
+    "name_pt": "Cuba",
+    "dial_code": "+53",
+    "flag": "🇨🇺"
+  },
+  {
+    "name_en": "Cyprus",
+    "name_pt": "Chipre",
+    "dial_code": "+357",
+    "flag": "🇨🇾"
+  },
+  {
+    "name_en": "Czech Republic",
+    "name_pt": "República Tcheca",
+    "dial_code": "+420",
+    "flag": "🇨🇿"
+  },
+  {
+    "name_en": "Denmark",
+    "name_pt": "Dinamarca",
+    "dial_code": "+45",
+    "flag": "🇩🇰"
+  },
+  {
+    "name_en": "Djibouti",
+    "name_pt": "Djibuti",
+    "dial_code": "+253",
+    "flag": "🇩🇯"
+  },
+  {
+    "name_en": "Dominica",
+    "name_pt": "Dominica",
+    "dial_code": "+1",
+    "flag": "🇩🇲"
+  },
+  {
+    "name_en": "Dominican Republic",
+    "name_pt": "República Dominicana",
+    "dial_code": "+1",
+    "flag": "🇩🇴"
+  },
+  {
+    "name_en": "Ecuador",
+    "name_pt": "Equador",
+    "dial_code": "+593",
+    "flag": "🇪🇨"
+  },
+  {
+    "name_en": "Egypt",
+    "name_pt": "Egito",
+    "dial_code": "+20",
+    "flag": "🇪🇬"
+  },
+  {
+    "name_en": "El Salvador",
+    "name_pt": "El Salvador",
+    "dial_code": "+503",
+    "flag": "🇸🇻"
+  },
+  {
+    "name_en": "Equatorial Guinea",
+    "name_pt": "Guiné Equatorial",
+    "dial_code": "+240",
+    "flag": "🇬🇶"
+  },
+  {
+    "name_en": "Eritrea",
+    "name_pt": "Eritreia",
+    "dial_code": "+291",
+    "flag": "🇪🇷"
+  },
+  {
+    "name_en": "Estonia",
+    "name_pt": "Estônia",
+    "dial_code": "+372",
+    "flag": "🇪🇪"
+  },
+  {
+    "name_en": "Eswatini",
+    "name_pt": "Eswatini",
+    "dial_code": "+268",
+    "flag": "🇸🇿"
+  },
+  {
+    "name_en": "Ethiopia",
+    "name_pt": "Etiópia",
+    "dial_code": "+251",
+    "flag": "🇪🇹"
+  },
+  {
+    "name_en": "Fiji",
+    "name_pt": "Fiji",
+    "dial_code": "+679",
+    "flag": "🇫🇯"
+  },
+  {
+    "name_en": "Finland",
+    "name_pt": "Finlândia",
+    "dial_code": "+358",
+    "flag": "🇫🇮"
+  },
+  {
+    "name_en": "Gabon",
+    "name_pt": "Gabão",
+    "dial_code": "+241",
+    "flag": "🇬🇦"
+  },
+  {
+    "name_en": "Gambia",
+    "name_pt": "Gâmbia",
+    "dial_code": "+220",
+    "flag": "🇬🇲"
+  },
+  {
+    "name_en": "Georgia",
+    "name_pt": "Geórgia",
+    "dial_code": "+995",
+    "flag": "🇬🇪"
+  },
+  {
+    "name_en": "Ghana",
+    "name_pt": "Gana",
+    "dial_code": "+233",
+    "flag": "🇬🇭"
+  },
+  {
+    "name_en": "Greece",
+    "name_pt": "Grécia",
+    "dial_code": "+30",
+    "flag": "🇬🇷"
+  },
+  {
+    "name_en": "Grenada",
+    "name_pt": "Granada",
+    "dial_code": "+1",
+    "flag": "🇬🇩"
+  },
+  {
+    "name_en": "Guatemala",
+    "name_pt": "Guatemala",
+    "dial_code": "+502",
+    "flag": "🇬🇹"
+  },
+  {
+    "name_en": "Guinea",
+    "name_pt": "Guiné",
+    "dial_code": "+224",
+    "flag": "🇬🇳"
+  },
+  {
+    "name_en": "Guinea-Bissau",
+    "name_pt": "Guiné-Bissau",
+    "dial_code": "+245",
+    "flag": "🇬🇼"
+  },
+  {
+    "name_en": "Guyana",
+    "name_pt": "Guiana",
+    "dial_code": "+592",
+    "flag": "🇬🇾"
+  },
+  {
+    "name_en": "Haiti",
+    "name_pt": "Haiti",
+    "dial_code": "+509",
+    "flag": "🇭🇹"
+  },
+  {
+    "name_en": "Honduras",
+    "name_pt": "Honduras",
+    "dial_code": "+504",
+    "flag": "🇭🇳"
+  },
+  {
+    "name_en": "Hungary",
+    "name_pt": "Hungria",
+    "dial_code": "+36",
+    "flag": "🇭🇺"
+  },
+  {
+    "name_en": "Iceland",
+    "name_pt": "Islândia",
+    "dial_code": "+354",
+    "flag": "🇮🇸"
+  },
+  {
+    "name_en": "Indonesia",
+    "name_pt": "Indonésia",
+    "dial_code": "+62",
+    "flag": "🇮🇩"
+  },
+  {
+    "name_en": "Iran",
+    "name_pt": "Irã",
+    "dial_code": "+98",
+    "flag": "🇮🇷"
+  },
+  {
+    "name_en": "Iraq",
+    "name_pt": "Iraque",
+    "dial_code": "+964",
+    "flag": "🇮🇶"
+  },
+  {
+    "name_en": "Ireland",
+    "name_pt": "Irlanda",
+    "dial_code": "+353",
+    "flag": "🇮🇪"
+  },
+  {
+    "name_en": "Israel",
+    "name_pt": "Israel",
+    "dial_code": "+972",
+    "flag": "🇮🇱"
+  },
+  {
+    "name_en": "Jamaica",
+    "name_pt": "Jamaica",
+    "dial_code": "+1",
+    "flag": "🇯🇲"
+  },
+  {
+    "name_en": "Jordan",
+    "name_pt": "Jordânia",
+    "dial_code": "+962",
+    "flag": "🇯🇴"
+  },
+  {
+    "name_en": "Kazakhstan",
+    "name_pt": "Cazaquistão",
+    "dial_code": "+7",
+    "flag": "🇰🇿"
+  },
+  {
+    "name_en": "Kenya",
+    "name_pt": "Quênia",
+    "dial_code": "+254",
+    "flag": "🇰🇪"
+  },
+  {
+    "name_en": "Kiribati",
+    "name_pt": "Kiribati",
+    "dial_code": "+686",
+    "flag": "🇰🇮"
+  },
+  {
+    "name_en": "Kuwait",
+    "name_pt": "Kuwait",
+    "dial_code": "+965",
+    "flag": "🇰🇼"
+  },
+  {
+    "name_en": "Kyrgyzstan",
+    "name_pt": "Quirguistão",
+    "dial_code": "+996",
+    "flag": "🇰🇬"
+  },
+  {
+    "name_en": "Laos",
+    "name_pt": "Laos",
+    "dial_code": "+856",
+    "flag": "🇱🇦"
+  },
+  {
+    "name_en": "Latvia",
+    "name_pt": "Letônia",
+    "dial_code": "+371",
+    "flag": "🇱🇻"
+  },
+  {
+    "name_en": "Lebanon",
+    "name_pt": "Líbano",
+    "dial_code": "+961",
+    "flag": "🇱🇧"
+  },
+  {
+    "name_en": "Lesotho",
+    "name_pt": "Lesoto",
+    "dial_code": "+266",
+    "flag": "🇱🇸"
+  },
+  {
+    "name_en": "Liberia",
+    "name_pt": "Libéria",
+    "dial_code": "+231",
+    "flag": "🇱🇷"
+  },
+  {
+    "name_en": "Libya",
+    "name_pt": "Líbia",
+    "dial_code": "+218",
+    "flag": "🇱🇾"
+  },
+  {
+    "name_en": "Liechtenstein",
+    "name_pt": "Liechtenstein",
+    "dial_code": "+423",
+    "flag": "🇱🇮"
+  },
+  {
+    "name_en": "Lithuania",
+    "name_pt": "Lituânia",
+    "dial_code": "+370",
+    "flag": "🇱🇹"
+  },
+  {
+    "name_en": "Luxembourg",
+    "name_pt": "Luxemburgo",
+    "dial_code": "+352",
+    "flag": "🇱🇺"
+  },
+  {
+    "name_en": "Madagascar",
+    "name_pt": "Madagascar",
+    "dial_code": "+261",
+    "flag": "🇲🇬"
+  },
+  {
+    "name_en": "Malawi",
+    "name_pt": "Malaui",
+    "dial_code": "+265",
+    "flag": "🇲🇼"
+  },
+  {
+    "name_en": "Malaysia",
+    "name_pt": "Malásia",
+    "dial_code": "+60",
+    "flag": "🇲🇾"
+  },
+  {
+    "name_en": "Maldives",
+    "name_pt": "Maldivas",
+    "dial_code": "+960",
+    "flag": "🇲🇻"
+  },
+  {
+    "name_en": "Mali",
+    "name_pt": "Mali",
+    "dial_code": "+223",
+    "flag": "🇲🇱"
+  },
+  {
+    "name_en": "Malta",
+    "name_pt": "Malta",
+    "dial_code": "+356",
+    "flag": "🇲🇹"
+  },
+  {
+    "name_en": "Marshall Islands",
+    "name_pt": "Ilhas Marshall",
+    "dial_code": "+692",
+    "flag": "🇲🇭"
+  },
+  {
+    "name_en": "Mauritania",
+    "name_pt": "Mauritânia",
+    "dial_code": "+222",
+    "flag": "🇲🇷"
+  },
+  {
+    "name_en": "Mauritius",
+    "name_pt": "Maurício",
+    "dial_code": "+230",
+    "flag": "🇲🇺"
+  },
+  {
+    "name_en": "Micronesia",
+    "name_pt": "Micronésia",
+    "dial_code": "+691",
+    "flag": "🇫🇲"
+  },
+  {
+    "name_en": "Moldova",
+    "name_pt": "Moldávia",
+    "dial_code": "+373",
+    "flag": "🇲🇩"
+  },
+  {
+    "name_en": "Monaco",
+    "name_pt": "Mônaco",
+    "dial_code": "+377",
+    "flag": "🇲🇨"
+  },
+  {
+    "name_en": "Mongolia",
+    "name_pt": "Mongólia",
+    "dial_code": "+976",
+    "flag": "🇲🇳"
+  },
+  {
+    "name_en": "Montenegro",
+    "name_pt": "Montenegro",
+    "dial_code": "+382",
+    "flag": "🇲🇪"
+  },
+  {
+    "name_en": "Morocco",
+    "name_pt": "Marrocos",
+    "dial_code": "+212",
+    "flag": "🇲🇦"
+  },
+  {
+    "name_en": "Mozambique",
+    "name_pt": "Moçambique",
+    "dial_code": "+258",
+    "flag": "🇲🇿"
+  },
+  {
+    "name_en": "Myanmar",
+    "name_pt": "Mianmar",
+    "dial_code": "+95",
+    "flag": "🇲🇲"
+  },
+  {
+    "name_en": "Namibia",
+    "name_pt": "Namíbia",
+    "dial_code": "+264",
+    "flag": "🇳🇦"
+  },
+  {
+    "name_en": "Nauru",
+    "name_pt": "Nauru",
+    "dial_code": "+674",
+    "flag": "🇳🇷"
+  },
+  {
+    "name_en": "Nepal",
+    "name_pt": "Nepal",
+    "dial_code": "+977",
+    "flag": "🇳🇵"
+  },
+  {
+    "name_en": "Netherlands",
+    "name_pt": "Holanda",
+    "dial_code": "+31",
+    "flag": "🇳🇱"
+  },
+  {
+    "name_en": "New Zealand",
+    "name_pt": "Nova Zelândia",
+    "dial_code": "+64",
+    "flag": "🇳🇿"
+  },
+  {
+    "name_en": "Nicaragua",
+    "name_pt": "Nicarágua",
+    "dial_code": "+505",
+    "flag": "🇳🇮"
+  },
+  {
+    "name_en": "Niger",
+    "name_pt": "Níger",
+    "dial_code": "+227",
+    "flag": "🇳🇪"
+  },
+  {
+    "name_en": "Nigeria",
+    "name_pt": "Nigéria",
+    "dial_code": "+234",
+    "flag": "🇳🇬"
+  },
+  {
+    "name_en": "North Korea",
+    "name_pt": "Coreia do Norte",
+    "dial_code": "+850",
+    "flag": "🇰🇵"
+  },
+  {
+    "name_en": "North Macedonia",
+    "name_pt": "Macedônia do Norte",
+    "dial_code": "+389",
+    "flag": "🇲🇰"
+  },
+  {
+    "name_en": "Norway",
+    "name_pt": "Noruega",
+    "dial_code": "+47",
+    "flag": "🇳🇴"
+  },
+  {
+    "name_en": "Oman",
+    "name_pt": "Omã",
+    "dial_code": "+968",
+    "flag": "🇴🇲"
+  },
+  {
+    "name_en": "Pakistan",
+    "name_pt": "Paquistão",
+    "dial_code": "+92",
+    "flag": "🇵🇰"
+  },
+  {
+    "name_en": "Palau",
+    "name_pt": "Palau",
+    "dial_code": "+680",
+    "flag": "🇵🇼"
+  },
+  {
+    "name_en": "Palestine",
+    "name_pt": "Palestina",
+    "dial_code": "+970",
+    "flag": "🇵🇸"
+  },
+  {
+    "name_en": "Panama",
+    "name_pt": "Panamá",
+    "dial_code": "+507",
+    "flag": "🇵🇦"
+  },
+  {
+    "name_en": "Papua New Guinea",
+    "name_pt": "Papua-Nova Guiné",
+    "dial_code": "+675",
+    "flag": "🇵🇬"
+  },
+  {
+    "name_en": "Paraguay",
+    "name_pt": "Paraguai",
+    "dial_code": "+595",
+    "flag": "🇵🇾"
+  },
+  {
+    "name_en": "Peru",
+    "name_pt": "Peru",
+    "dial_code": "+51",
+    "flag": "🇵🇪"
+  },
+  {
+    "name_en": "Philippines",
+    "name_pt": "Filipinas",
+    "dial_code": "+63",
+    "flag": "🇵🇭"
+  },
+  {
+    "name_en": "Poland",
+    "name_pt": "Polônia",
+    "dial_code": "+48",
+    "flag": "🇵🇱"
+  },
+  {
+    "name_en": "Qatar",
+    "name_pt": "Catar",
+    "dial_code": "+974",
+    "flag": "🇶🇦"
+  },
+  {
+    "name_en": "Romania",
+    "name_pt": "Romênia",
+    "dial_code": "+40",
+    "flag": "🇷🇴"
+  },
+  {
+    "name_en": "Russia",
+    "name_pt": "Rússia",
+    "dial_code": "+7",
+    "flag": "🇷🇺"
+  },
+  {
+    "name_en": "Rwanda",
+    "name_pt": "Ruanda",
+    "dial_code": "+250",
+    "flag": "🇷🇼"
+  },
+  {
+    "name_en": "Saint Kitts and Nevis",
+    "name_pt": "São Cristóvão e Neves",
+    "dial_code": "+1",
+    "flag": "🇰🇳"
+  },
+  {
+    "name_en": "Saint Lucia",
+    "name_pt": "Santa Lúcia",
+    "dial_code": "+1",
+    "flag": "🇱🇨"
+  },
+  {
+    "name_en": "Saint Vincent and the Grenadines",
+    "name_pt": "São Vicente e Granadinas",
+    "dial_code": "+1",
+    "flag": "🇻🇨"
+  },
+  {
+    "name_en": "Samoa",
+    "name_pt": "Samoa",
+    "dial_code": "+685",
+    "flag": "🇼🇸"
+  },
+  {
+    "name_en": "San Marino",
+    "name_pt": "San Marino",
+    "dial_code": "+378",
+    "flag": "🇸🇲"
+  },
+  {
+    "name_en": "Sao Tome and Principe",
+    "name_pt": "São Tomé e Príncipe",
+    "dial_code": "+239",
+    "flag": "🇸🇹"
+  },
+  {
+    "name_en": "Saudi Arabia",
+    "name_pt": "Arábia Saudita",
+    "dial_code": "+966",
+    "flag": "🇸🇦"
+  },
+  {
+    "name_en": "Senegal",
+    "name_pt": "Senegal",
+    "dial_code": "+221",
+    "flag": "🇸🇳"
+  },
+  {
+    "name_en": "Serbia",
+    "name_pt": "Sérvia",
+    "dial_code": "+381",
+    "flag": "🇷🇸"
+  },
+  {
+    "name_en": "Seychelles",
+    "name_pt": "Seicheles",
+    "dial_code": "+248",
+    "flag": "🇸🇨"
+  },
+  {
+    "name_en": "Sierra Leone",
+    "name_pt": "Serra Leoa",
+    "dial_code": "+232",
+    "flag": "🇸🇱"
+  },
+  {
+    "name_en": "Singapore",
+    "name_pt": "Singapura",
+    "dial_code": "+65",
+    "flag": "🇸🇬"
+  },
+  {
+    "name_en": "Slovakia",
+    "name_pt": "Eslováquia",
+    "dial_code": "+421",
+    "flag": "🇸🇰"
+  },
+  {
+    "name_en": "Slovenia",
+    "name_pt": "Eslovênia",
+    "dial_code": "+386",
+    "flag": "🇸🇮"
+  },
+  {
+    "name_en": "Solomon Islands",
+    "name_pt": "Ilhas Salomão",
+    "dial_code": "+677",
+    "flag": "🇸🇧"
+  },
+  {
+    "name_en": "Somalia",
+    "name_pt": "Somália",
+    "dial_code": "+252",
+    "flag": "🇸🇴"
+  },
+  {
+    "name_en": "South Africa",
+    "name_pt": "África do Sul",
+    "dial_code": "+27",
+    "flag": "🇿🇦"
+  },
+  {
+    "name_en": "South Korea",
+    "name_pt": "Coreia do Sul",
+    "dial_code": "+82",
+    "flag": "🇰🇷"
+  },
+  {
+    "name_en": "South Sudan",
+    "name_pt": "Sudão do Sul",
+    "dial_code": "+211",
+    "flag": "🇸🇸"
+  },
+  {
+    "name_en": "Sri Lanka",
+    "name_pt": "Sri Lanka",
+    "dial_code": "+94",
+    "flag": "🇱🇰"
+  },
+  {
+    "name_en": "Sudan",
+    "name_pt": "Sudão",
+    "dial_code": "+249",
+    "flag": "🇸🇩"
+  },
+  {
+    "name_en": "Suriname",
+    "name_pt": "Suriname",
+    "dial_code": "+597",
+    "flag": "🇸🇷"
+  },
+  {
+    "name_en": "Sweden",
+    "name_pt": "Suécia",
+    "dial_code": "+46",
+    "flag": "🇸🇪"
+  },
+  {
+    "name_en": "Switzerland",
+    "name_pt": "Suíça",
+    "dial_code": "+41",
+    "flag": "🇨🇭"
+  },
+  {
+    "name_en": "Syria",
+    "name_pt": "Síria",
+    "dial_code": "+963",
+    "flag": "🇸🇾"
+  },
+  {
+    "name_en": "Taiwan",
+    "name_pt": "Taiwan",
+    "dial_code": "+886",
+    "flag": "🇹🇼"
+  },
+  {
+    "name_en": "Tajikistan",
+    "name_pt": "Tajiquistão",
+    "dial_code": "+992",
+    "flag": "🇹🇯"
+  },
+  {
+    "name_en": "Tanzania",
+    "name_pt": "Tanzânia",
+    "dial_code": "+255",
+    "flag": "🇹🇿"
+  },
+  {
+    "name_en": "Thailand",
+    "name_pt": "Tailândia",
+    "dial_code": "+66",
+    "flag": "🇹🇭"
+  },
+  {
+    "name_en": "Timor-Leste",
+    "name_pt": "Timor-Leste",
+    "dial_code": "+670",
+    "flag": "🇹🇱"
+  },
+  {
+    "name_en": "Togo",
+    "name_pt": "Togo",
+    "dial_code": "+228",
+    "flag": "🇹🇬"
+  },
+  {
+    "name_en": "Tonga",
+    "name_pt": "Tonga",
+    "dial_code": "+676",
+    "flag": "🇹🇴"
+  },
+  {
+    "name_en": "Trinidad and Tobago",
+    "name_pt": "Trindade e Tobago",
+    "dial_code": "+1",
+    "flag": "🇹🇹"
+  },
+  {
+    "name_en": "Tunisia",
+    "name_pt": "Tunísia",
+    "dial_code": "+216",
+    "flag": "🇹🇳"
+  },
+  {
+    "name_en": "Turkey",
+    "name_pt": "Turquia",
+    "dial_code": "+90",
+    "flag": "🇹🇷"
+  },
+  {
+    "name_en": "Turkmenistan",
+    "name_pt": "Turcomenistão",
+    "dial_code": "+993",
+    "flag": "🇹🇲"
+  },
+  {
+    "name_en": "Tuvalu",
+    "name_pt": "Tuvalu",
+    "dial_code": "+688",
+    "flag": "🇹🇻"
+  },
+  {
+    "name_en": "Uganda",
+    "name_pt": "Uganda",
+    "dial_code": "+256",
+    "flag": "🇺🇬"
+  },
+  {
+    "name_en": "Ukraine",
+    "name_pt": "Ucrânia",
+    "dial_code": "+380",
+    "flag": "🇺🇦"
+  },
+  {
+    "name_en": "United Arab Emirates",
+    "name_pt": "Emirados Árabes Unidos",
+    "dial_code": "+971",
+    "flag": "🇦🇪"
+  },
+  {
+    "name_en": "Uruguay",
+    "name_pt": "Uruguai",
+    "dial_code": "+598",
+    "flag": "🇺🇾"
+  },
+  {
+    "name_en": "Uzbekistan",
+    "name_pt": "Uzbequistão",
+    "dial_code": "+998",
+    "flag": "🇺🇿"
+  },
+  {
+    "name_en": "Vanuatu",
+    "name_pt": "Vanuatu",
+    "dial_code": "+678",
+    "flag": "🇻🇺"
+  },
+  {
+    "name_en": "Vatican City",
+    "name_pt": "Cidade do Vaticano",
+    "dial_code": "+379",
+    "flag": "🇻🇦"
+  },
+  {
+    "name_en": "Venezuela",
+    "name_pt": "Venezuela",
+    "dial_code": "+58",
+    "flag": "🇻🇪"
+  },
+  {
+    "name_en": "Vietnam",
+    "name_pt": "Vietnã",
+    "dial_code": "+84",
+    "flag": "🇻🇳"
+  },
+  {
+    "name_en": "Yemen",
+    "name_pt": "Iêmen",
+    "dial_code": "+967",
+    "flag": "🇾🇪"
+  },
+  {
+    "name_en": "Zambia",
+    "name_pt": "Zâmbia",
+    "dial_code": "+260",
+    "flag": "🇿🇲"
+  },
+  {
+    "name_en": "Zimbabwe",
+    "name_pt": "Zimbábue",
+    "dial_code": "+263",
+    "flag": "🇿🇼"
+  }
+]

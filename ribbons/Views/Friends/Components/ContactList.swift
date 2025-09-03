@@ -36,7 +36,3 @@ struct ContactList: View {
         }
     }
 }
-
-#Preview {
-    AddFriendsView()
-}

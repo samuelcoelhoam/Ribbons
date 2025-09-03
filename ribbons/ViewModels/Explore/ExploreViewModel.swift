@@ -11,9 +11,11 @@ import HardcoverAPI
 import os
 import SwiftUI
 import CloudKit
+import Combine
 
 @MainActor
 class ExploreViewModel: ObservableObject {
+
     @ObservedObject var authViewModel: AuthViewModel
     @Published var hardcoverBooks: [BookQuery.Data.Me.User_book.Book] = []
     @Published var allMedia: [MediaItem] = []
@@ -21,25 +23,27 @@ class ExploreViewModel: ObservableObject {
     @Published var isLoading = true
     
     private let statsService = MusicStatsService()
-    let youtubeService: YoutubeViewModel
     private let spotifyService = SpotifyManager.shared
     private let userDefaultsMusicService = ConnectedServices.musicService
     private let hardcoverService = HardcoverService.shared
+    private let youtubeService = YoutubeService.shared
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")
-    private var userId: String
-    
+    @Published var userId: String
+
     init(authViewModel: AuthViewModel) {
         self.authViewModel = authViewModel
-        self.userId = authViewModel.userId ?? " "
-        youtubeService = YoutubeViewModel(userId: authViewModel.userId ?? "")
+        let userId = UserRepository.shared.returnUserID() ?? ""
+        self.userId = userId
     }
+
+
     
     
     func saveAPIsInformations() async {
         await fetchAllAPIsInformations()
 
-        var newReferences = await saveInterests()
+        let newReferences = await saveInterests()
 
 //         Se não salvou nada, não faz update no usuário
         guard !newReferences.isEmpty else {
@@ -58,7 +62,6 @@ class ExploreViewModel: ObservableObject {
     }
     
     func saveInterests() async -> [CKRecord.Reference] {
-        print("ao menos chega em save interests")
         var newReferences: [CKRecord.Reference] = []
 
         await withTaskGroup(of: CKRecord.Reference?.self) { group in
@@ -223,18 +226,39 @@ class ExploreViewModel: ObservableObject {
     
     // MARK: - Livros / YouTube
     
-    func loadBooks() {
-        HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
-            DispatchQueue.main.async {
-                switch result {
-                case .success(let response):
-                    if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
-                        self?.hardcoverBooks = books
-                        self?.allMedia.append(contentsOf: self?.hardcoverBooks.map { Book(from: $0) } ?? [])
-                        self?.logger.debug("Livros carregados: \(books.count)")
+//    func loadBooks() {
+//        HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
+//            DispatchQueue.main.async {
+//                switch result {
+//                case .success(let response):
+//                    if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
+//                        self?.hardcoverBooks = books
+//                        self?.allMedia.append(contentsOf: self?.hardcoverBooks.map { Book(from: $0) } ?? [])
+//                        self?.logger.debug("Livros carregados: \(books.count)")
+//                    }
+//                case .failure(let error):
+//                    self?.logger.error("Erro ao carregar livros: \(error.localizedDescription)")
+//                }
+//            }
+//        }
+//    }
+    
+    @MainActor
+    func loadBooks() async {
+        await withCheckedContinuation { continuation in
+            HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
+                DispatchQueue.main.async {
+                    switch result {
+                    case .success(let response):
+                        if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
+                            self?.hardcoverBooks = books
+                            self?.allMedia.append(contentsOf: self?.hardcoverBooks.map { Book(from: $0) } ?? [])
+                            self?.logger.debug("Livros carregados: \(books.count)")
+                        }
+                    case .failure(let error):
+                        self?.logger.error("Erro ao carregar livros: \(error.localizedDescription)")
                     }
-                case .failure(let error):
-                    self?.logger.error("Erro ao carregar livros: \(error.localizedDescription)")
+                    continuation.resume()
                 }
             }
         }
@@ -260,12 +284,12 @@ class ExploreViewModel: ObservableObject {
     func loadFeed() {
         allMedia.removeAll()
         
-//        Task {
-//            await loadTopAlbums()
-//            await loadTopArtist()
-//        }
-        
-        loadBooks()
+        Task {
+            await loadTopAlbums()
+            await loadTopArtist()
+            await loadBooks()
+        }
+    
         loadChannels()
         loadLikedVideos()
         

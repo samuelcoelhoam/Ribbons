@@ -49,7 +49,6 @@ struct FriendListView: View {
                 if friendList.isEmpty, let currentUserID = userRepository.currentUser?.recordID {
                     userRepository.fetchFriends(of: currentUserID) { users in
                         self.friendList = users
-                        userRepository.mockPrintOfFriendsInterests()
                     }
                 }
             }

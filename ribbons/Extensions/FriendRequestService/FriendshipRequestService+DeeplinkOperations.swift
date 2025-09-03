@@ -72,8 +72,6 @@ extension FriendRequestService {
     //TODO: UTILIZAR ESSES RESULTS PARA ALGO
     func handleDeeplink(url: URL) {
         
-        print("Recebi Universal Link:", url.absoluteString)
-        
         if url.pathComponents.contains("invite"),
            let token = url.pathComponents.last {
             handleOpenFriendshipRequest(inviteToken: token) { result in

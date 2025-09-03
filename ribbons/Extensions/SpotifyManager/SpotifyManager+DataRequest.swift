@@ -33,7 +33,6 @@ extension SpotifyManager {
         ]
         
         guard let url = components.url else {
-            print("URL inválida")
             return nil
         }
         
@@ -43,8 +42,6 @@ extension SpotifyManager {
         request.httpMethod = "GET"
         request.addValue("Bearer " + (token ?? "00"), forHTTPHeaderField: "Authorization")
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        
-        print("Corpo do request: \(request)")
         
         return request
     }
@@ -57,7 +54,6 @@ extension SpotifyManager {
         let (data, response) = try await URLSession.shared.data(for: urlRequest)
         
         if let httpResponse = response as? HTTPURLResponse {
-            print("Status code: \(httpResponse.statusCode)")
             if httpResponse.statusCode != 200 {
                 print("Resposta: \(String(data: data, encoding: .utf8) ?? "No body")")
             }

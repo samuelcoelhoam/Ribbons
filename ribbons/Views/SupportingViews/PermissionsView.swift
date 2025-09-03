@@ -9,7 +9,7 @@ struct PermissionsView: View {
     @StateObject private var musicViewModel = MusicViewModel(userId: "")
     @StateObject private var gameViewModel = GameViewModel(userId: "")
     @StateObject private var bookViewModel = HardcoverAPIViewModel(userId: "")
-    @StateObject private var youtubeViewModel = YoutubeViewModel(userId: "")
+    @StateObject private var youtubeViewModel = YoutubeViewModel()
 
     var body: some View {
         Group {

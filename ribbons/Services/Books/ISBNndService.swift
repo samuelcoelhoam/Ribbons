@@ -21,7 +21,6 @@ class ISBNdbService: BookServiceProtocol {
         return URLSession.shared.dataTaskPublisher(for: request)
             .tryMap { output in
                 if let response = output.response as? HTTPURLResponse {
-                    print("Status code:", response.statusCode)
                     guard 200..<300 ~= response.statusCode else {
                         throw URLError(.badServerResponse)
                     }

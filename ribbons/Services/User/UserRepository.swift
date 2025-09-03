@@ -11,6 +11,7 @@ import os
 
 class UserRepository: ObservableObject {
     @Published var currentUser: CKRecord? = nil
+    @Published var currentUserID: String? = nil
     @Published var friends: [User] = []
     
     public var log = Logger()
@@ -19,13 +20,26 @@ class UserRepository: ObservableObject {
     
     init() {
         Task {
-            returnUser { _ in }
-            
-            
-            if let user = currentUser {
-                fetchFriends(of: user.recordID) { result in }
-                print("amigos no init: \(self.friends))")
+            returnUser { [weak self] record in
+                guard let self = self, let userRecord = record else { return }
+                
+                self.currentUserID = self.returnUserID()
+                
+                self.fetchFriends(of: userRecord.recordID) { friends in
+                    self.friends = friends
+                    self.log.info("Friends carregados: \(friends.count)")
+                }
             }
+        }
+    }
+
+    
+    func returnUserID() -> String? {
+        if let userIdData = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
+           let userId = String(data: userIdData, encoding: .utf8) {
+            return userId
+        } else {
+            return nil
         }
     }
     
@@ -131,7 +145,7 @@ class UserRepository: ObservableObject {
                         completion([])
                         return
                     }
-
+                    
                     
                     let predicate = NSPredicate(format: "recordID IN %@", friendIDs)
                     CloudKitService.shared.fetch(recordType: "User", predicate: predicate, resultsLimit: friendIDs.count) { result in
@@ -155,46 +169,113 @@ class UserRepository: ObservableObject {
     }
     
     func fetchFriendInterest(of user: User, completion: @escaping ([InterestItem]) -> Void) {
+        guard let interests = user.interests else {
+            completion([])
+            return
+        }
         
-        if let interests = user.interests {
+        var interestItems: [InterestItem] = []
+        let group = DispatchGroup()
+        
+        for interest in interests {
+            group.enter()
+            let predicate = NSPredicate(format: "recordID == %@", interest.recordID)
+            
+            CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { result in
+                switch result {
+                case .success(let interestRecords):
+                    let items = interestRecords.compactMap { InterestItem(record: $0, user: user) }
+                    interestItems.append(contentsOf: items)
+                case .failure(let error):
+                    self.log.error("error: fetchFriendInterest() -> \(error.localizedDescription)")
+                }
+                group.leave()
+            }
+        }
+        
+        group.notify(queue: .main) {
+            completion(interestItems)
+        }
+    }
+
+
+    func fetchAllFriendsInterests(completion: @escaping ([InterestItem]) -> Void) {
+        var allInterests: [InterestItem] = []
+        let group = DispatchGroup()
+        
+        for friend in self.friends {
+            group.enter()
+            fetchFriendInterest(of: friend) { interests in
+                allInterests.append(contentsOf: interests)
+                
+                // prints babados ✨
+                print("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+                print("💎 AMIGO: \(friend.name ?? "Sem nome")")
+                print("📧 EMAIL: \(friend.email ?? "Sem email")")
+                
+                if !interests.isEmpty {
+                    print("⭐ INTERESSES (\(interests.count)):")
+                    for (index, interest) in interests.enumerated() {
+                        print("   \(index+1). \(interest.displayName ?? "Sem nome")")
+                        if let details = interest.details, !details.isEmpty {
+                            print("      ✍️ \(details.joined(separator: ", "))")
+                        }
+                        if let service = interest.service {
+                            print("      🔗 Serviço: \(service.rawValue)")
+                        }
+                    }
+                } else {
+                    print("⚠️ Nenhum interesse encontrado para este amigo.")
+                }
+                
+                print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
+                
+                group.leave()
+            }
+        }
+        
+        group.notify(queue: .main) {
+            print("✅ Fetch de interesses dos amigos finalizado. Total geral: \(allInterests.count)\n")
+            completion(allInterests)
+        }
+    }
+
+    
+    
+    func fetchMyInterests(completion: @escaping ([InterestItem]) -> Void) {
+        ensureUser { [weak self] record in
+            guard let self, let record = record, let user = User(record: record) else {
+                completion([])
+                return
+            }
+            
+            guard let interests = user.interests else {
+                completion([])
+                return
+            }
+            
+            var interestItems: [InterestItem] = []
+            let group = DispatchGroup()
+            
             for interest in interests {
+                group.enter()
                 let predicate = NSPredicate(format: "recordID == %@", interest.recordID)
                 
                 CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { result in
                     switch result {
-                    case .success(let interestRecord):
-                        let newInterest = interestRecord.compactMap { record in
-                            InterestItem(record: record, user: user)
-                        }
-                        completion(newInterest)
-                        
+                    case .success(let interestRecords):
+                        let items = interestRecords.compactMap { InterestItem(record: $0, user: user) }
+                        interestItems.append(contentsOf: items)
                     case .failure(let error):
-                        self.log.error("error: fetchFriendInterest() -> \(error.localizedDescription)")
+                        self.log.error("error: fetchMyInterests() -> \(error.localizedDescription)")
                     }
+                    group.leave()
                 }
+            }
+            
+            group.notify(queue: .main) {
+                completion(interestItems)
             }
         }
     }
-    
-    func mockPrintOfFriendsInterests() {
-        
-        print("chegou aqui")
-        print("amigos: \(self.friends)")
-        
-        if let friend = self.friends.first {
-            print("interesses do \(friend.name ?? "??"): \(String(describing: friend.interests))")
-
-            fetchFriendInterest(of: friend) { result in
-                
-                for interest in result {
-                    print("new interest: \(interest.displayName ?? "error fetching") - owner: \(interest.user.name ?? "unknown")")
-                }
-                
-                
-            }
-        }
-        
-        print("chegou aqui no final")
-    }
-
 }

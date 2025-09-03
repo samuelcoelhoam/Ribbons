@@ -22,11 +22,6 @@ class GoogleBooksService {
         
         return URLSession.shared.dataTaskPublisher(for: url)
             .map(\.data)
-            .handleEvents(receiveOutput: { data in
-                if let jsonString = String(data: data, encoding: .utf8) {
-                    print("JSON recebido: \(jsonString)")
-                }
-            })
             .decode(type: GoogleBookResponse.self, decoder: JSONDecoder())
             .map { $0.items ?? [] }
             .eraseToAnyPublisher()

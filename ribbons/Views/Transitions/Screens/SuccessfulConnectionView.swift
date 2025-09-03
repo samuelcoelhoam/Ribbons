@@ -25,15 +25,18 @@ struct SuccessfulConnectionView: View {
                 .font(.rowdies(34, weight: .bold))
                 .foregroundColor(.primaryText)
                 .multilineTextAlignment(.center)
+        }.onAppear {
+            Task {
+                await exploreViewModel.fetchAllAPIsInformations()
+            }
         }
         .onAppear {
             casualViewModel.allowPermissions()
-            
             Task {
-                await exploreViewModel.fetchAllAPIsInformations()
                 await exploreViewModel.saveAPIsInformations()
                 shouldNavigate = true
             }
+            
         }
         .navigationDestination(isPresented: $shouldNavigate) {
             AddFriendsView()

@@ -19,22 +19,58 @@ struct ExploreView: View {
         NavigationStack {
             VStack {
                 
-                HStack {
-                    Button {
-                        shouldOpenInviteFriends = true
-                    } label: {
-                        Text("Add Friends")
+                ScrollView(.horizontal) {
+                    
+                    HStack {
+                        Button {
+                            shouldOpenInviteFriends = true
+                        } label: {
+                            Text("Add Friends")
+                        }
+                        .buttonStyle(.automatic)
+                        
+                        
+                        Button {
+                            shouldOpenFriendList = true
+                        } label: {
+                            Text("See Friends")
+                        }
+                        .buttonStyle(.automatic)
+                        
+                        Button {
+                            Task {
+                                await exploreViewModel.saveAPIsInformations()
+                            }
+                            
+                        } label: {
+                            Text("Save Info")
+                        }
+                        .buttonStyle(.automatic)
+                        
+                        Button {
+                            Task {
+                                    print("entrouu")
+                                    userRepository.fetchAllFriendsInterests { interests in print(interests)}
+                            }
+                            
+                        } label: {
+                            Text("See friend interest")
+                        }
+                        .buttonStyle(.automatic)
+                        
+                        Button {
+                            Task {
+                                print("botaoo")
+                                userRepository.fetchMyInterests {result in print(result)}
+                                print("botaoo 2")
+                            }
+                            
+                        } label: {
+                            Text("See my interest")
+                        }
+                        .buttonStyle(.automatic)
+                        
                     }
-                    .buttonStyle(.automatic)
-                    
-                    
-                    Button {
-                        shouldOpenFriendList = true
-                    } label: {
-                        Text("See Friends")
-                    }
-                    .buttonStyle(.automatic)
-                    
                 }
 
                 
@@ -75,7 +111,9 @@ struct ExploreView: View {
             }
             .onAppear {
                 if !didLoadFeed {
-                    exploreViewModel.loadFeed()
+                    Task {
+                        await exploreViewModel.loadFeed()
+                    }
                     didLoadFeed = true
                 }
             }

@@ -64,11 +64,14 @@ struct InterestItem: MediaItem {
     }
     
     init?(record: CKRecord, user: User) {
-        guard let id = record["recordName"] as? String,
-              let categoryString = record["category"] as? String,
+        let id = record.recordID.recordName
+        
+        guard let categoryString = record["category"] as? String,
               let category = MediaCategory(rawValue: categoryString),
               let displayName = record["displayName"] as? String,
-              let date = record["date"] as? Date else { return nil }
+              let date = record["date"] as? Date else {
+            return nil
+        }
         
         self.user = user
         self.id = id
@@ -79,6 +82,7 @@ struct InterestItem: MediaItem {
         self.imageURL = record["imageURL"] as? String
         self.date = date
     }
+
 }
 
 

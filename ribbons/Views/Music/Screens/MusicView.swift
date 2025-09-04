@@ -30,7 +30,7 @@ struct MusicView: View {
                         musicViewModel.updatePermissionStatus(.skipped)
                     } label: {
                         Text("Skip")
-                            .font(.archivo(14, weight: .bold))
+                            .font(.archivo(16, weight: .medium))
                             .foregroundStyle(.terciaryText)
                     }
                     .padding(.trailing, 25)
@@ -42,15 +42,14 @@ struct MusicView: View {
                     Text("Connect Your Music")
                         .font(.rowdies(34, weight: .bold))
                         .foregroundColor(.primaryText)
-                        .padding(.horizontal, 70)
                     
                     Text("Connect your music service with just one tap, automatic updates to your shelf, no hassle.")
                         .font(.archivo(16, weight: .medium))
                         .foregroundColor(.terciaryText)
-                        .padding(.horizontal, 70)
                 }
                 .multilineTextAlignment(.leading)
                 .padding(.top, 20)
+                .padding(.horizontal)
                 .padding()
                 
                 TrackView()

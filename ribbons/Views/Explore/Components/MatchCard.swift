@@ -86,6 +86,9 @@ struct MatchCard: View {
                 .fill(.thickMaterial)
         )
         .padding(.horizontal)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Match")
+        .accessibilityHint"Match between you and \(String(reflecting: match.friend.name))")
     }
     
     private var defaultImage: some View {

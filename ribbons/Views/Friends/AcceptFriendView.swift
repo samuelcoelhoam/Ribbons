@@ -22,7 +22,7 @@ struct AcceptFriendView: View {
                             .frame(width: 70, height: 70)
                             .clipShape(Circle())
                     }
-                    Text("🎉 Você foi convidado por \(String(describing: user.name))")
+                    Text("🎉 You were invited by \(String(describing: user.name))")
                         .font(.title2)
                         .multilineTextAlignment(.center)
                         .padding()
@@ -49,10 +49,10 @@ struct AcceptFriendView: View {
                         }
                     }
                 } else {
-                    ProgressView("Carregando convite…")
+                    ProgressView()
                 }
             }
-            .navigationTitle("Convite")
+            .navigationTitle("Invite")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(isPresented: $shouldNavigate) {
                 ExploreView()

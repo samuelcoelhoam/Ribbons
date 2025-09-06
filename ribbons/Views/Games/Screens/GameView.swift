@@ -58,7 +58,7 @@ struct GameView: View {
                     HStack {
                         VStack(alignment: .leading) {
                             Text(game.name).font(.headline)
-                            Text("Tempo total: \(game.playtime_forever) minutos")
+                            Text("Time total: \(game.playtime_forever) minutes")
                                 .font(.subheadline)
                         }
                         Spacer()

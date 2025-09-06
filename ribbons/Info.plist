@@ -32,6 +32,10 @@
 		<string>Rowdies-Bold.ttf</string>
 		<string>Rowdies-Light.ttf</string>
 		<string>Rowdies-Regular.ttf</string>
+		<string>Archivo-Regular.ttf</string>
+		<string>Archivo-Bold.ttf</string>
+		<string>Archivo-SemiBold.ttf</string>
+		<string>Archivo-Medium.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

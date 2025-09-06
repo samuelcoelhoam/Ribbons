@@ -23,14 +23,14 @@ struct FriendRequestView: View {
             
             List {
                 if friendRequestService.friendRequests.isEmpty {
-                    Text("Nenhum pedido de amizade no momento")
+                    Text("No Friend Requests yet.")
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding()
                 } else {
                     ForEach(Array(friendRequestService.requests), id: \.key) { request, user in
                         VStack(alignment: .leading) {
-                            Text("Pedido de amizade")
+                            Text("Friend Requests")
                                 .font(.headline)
                             Text("De: \(user.name ?? "Usuário desconhecido")")
                                 .font(.subheadline)
@@ -51,7 +51,7 @@ struct FriendRequestView: View {
 
                 }
             }
-            .navigationTitle("Pedidos de Amizade")
+            .navigationTitle("Friend Requests")
         }
     }
 }

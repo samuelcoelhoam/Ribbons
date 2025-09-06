@@ -47,6 +47,7 @@ struct MediaCard: View {
                 }
                 .padding(.top, 15)
                 .padding(.horizontal, 8)
+                .accessibilityElement(children: .combine)
             }
             
             // MARK: - Conteúdo principal
@@ -60,10 +61,12 @@ struct MediaCard: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 25)
-                .fill(.ultraThinMaterial)
+                .fill(.thinMaterial)
                 .shadow(color: .black.opacity(0.15), radius: 5, x: 0, y: 4)
         )
+        .accessibilityElement(children: .combine)
     }
+        
     
     @ViewBuilder
     private var image: some View {

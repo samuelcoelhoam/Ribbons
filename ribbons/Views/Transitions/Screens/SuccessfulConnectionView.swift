@@ -11,6 +11,7 @@ struct SuccessfulConnectionView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
     @EnvironmentObject var casualViewModel: CasualViewModel
     @EnvironmentObject var interestService: InterestService
+    @EnvironmentObject var userRepo: UserRepository
     @State private var shouldNavigate = false
     
     var body: some View {

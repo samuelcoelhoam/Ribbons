@@ -72,7 +72,8 @@ struct ExploreView: View {
                 }
                 
                 if exploreViewModel.isLoading {
-                    ProgressView("Carregando feed…")
+                    ProgressView()
+                        .progressViewStyle(.circular)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     
@@ -129,5 +130,6 @@ struct ExploreView: View {
         .navigationDestination(isPresented: $shouldOpenFriendList) {
             FriendListView()
         }
+        .navigationBarBackButtonHidden(true)
     }
 }

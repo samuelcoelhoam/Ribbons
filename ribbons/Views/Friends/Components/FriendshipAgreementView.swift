@@ -1,0 +1,66 @@
+//
+//  FriendshipAgreementView.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 06/09/25.
+//
+
+import SwiftUI
+
+struct FriendshipAgreementView: View {
+    
+    @EnvironmentObject var friendRequestService: FriendRequestService
+    
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                VStack {
+                    VStack(alignment: .leading) {
+                        
+                        if let user = friendRequestService.currentSender{
+                            
+                            if let name = user.name {
+                                Text("Friendship Agreement")
+                                    .font(.rowdies(26, weight: .bold))
+                                    .foregroundColor(.primaryText)
+                                    .padding(.bottom)
+                                
+                                
+                                Text("I, \(name), promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
+                                    .font(.archivo(16, weight: .medium))
+                                    .foregroundColor(.secondaryText)
+                            }
+                            
+                        }
+                        
+                        Spacer()
+                    }
+                    .padding(.horizontal, 30)
+                    .padding(.vertical, 200)
+                    
+                    
+                Text("Tap and hold your fingerprint to confirm")
+                        .font(.archivo(16, weight: .regular))
+                        .foregroundColor(.terciaryText)
+                        .padding()
+                }
+                .overlay(
+                    ZStack {
+                        DigitalButton()
+                            .offset(y: UIScreen.main.bounds.midY - 230)
+                    }
+                )
+            }
+            .background(
+                Image(.backgroundStandard)
+                    .resizable()
+                    .ignoresSafeArea()
+                    .scaledToFill()
+            )
+        }
+    }
+}
+
+#Preview {
+    FriendshipAgreementView()
+}

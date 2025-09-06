@@ -41,8 +41,8 @@ struct AddFriendsView: View {
                 
                 ShareLinkButton(inviteURL: $inviteURL, user: userRepo.currentUserModel)
                     .accessibilityLabel("Share Link with Friends")
-                    .accessibilityHint("You can send an URL invite to your friends in toher apps.")
-
+                    .accessibilityHint("You can send an URL invite to your friends in ther apps.")
+                    .padding(.horizontal, 20)
                     .padding(.vertical, 30)
                     .task {
                         FriendRequestService.shared.createOpenFriendRequest { token in
@@ -64,7 +64,7 @@ struct AddFriendsView: View {
                     .background(Color.white)
                     .foregroundColor(.primaryText)
                     .cornerRadius(20)
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, 20)
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 60)

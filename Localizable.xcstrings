@@ -28,6 +28,7 @@
       }
     },
     "🎉 You were invited by %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -42,6 +43,9 @@
           }
         }
       }
+    },
+    "Accept %@'s invite?" : {
+
     },
     "Actions to %@" : {
       "localizations" : {
@@ -384,6 +388,7 @@
       }
     },
     "Invite" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -521,6 +526,9 @@
         }
       }
     },
+    "Match" : {
+
+    },
     "Next" : {
       "localizations" : {
         "pt-BR" : {
@@ -560,6 +568,9 @@
           }
         }
       }
+    },
+    "Not" : {
+
     },
     "OK" : {
       "localizations" : {
@@ -721,6 +732,9 @@
         }
       }
     },
+    "Share Link with Friends" : {
+
+    },
     "Skip" : {
       "localizations" : {
         "pt-BR" : {
@@ -831,6 +845,9 @@
         }
       }
     },
+    "Yes" : {
+
+    },
     "You are not logged in." : {
       "localizations" : {
         "pt-BR" : {
@@ -840,6 +857,9 @@
           }
         }
       }
+    },
+    "You can send an URL invite to your friends in ther apps." : {
+
     },
     "You will receive a verification code" : {
       "localizations" : {
@@ -860,6 +880,9 @@
           }
         }
       }
+    },
+    "Your friend wants to share some of their favorites with you. Dive into %@’s world and have fun together!" : {
+
     },
     "YouTube Login" : {
       "localizations" : {

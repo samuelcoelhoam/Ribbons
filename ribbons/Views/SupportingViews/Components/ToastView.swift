@@ -14,12 +14,14 @@ struct ToastView: View {
   var width = CGFloat.infinity
   var onCancelTapped: (() -> Void)
   
+  @State private var triggerFeedback = false
+  
   var body: some View {
     HStack(alignment: .center, spacing: 12) {
       Image(systemName: style.iconFileName)
         .foregroundColor(style.themeColor)
       Text(message)
-            .font(.archivo(18, weight: .semiBold))
+        .font(.archivo(18, weight: .semiBold))
         .foregroundColor(Color.secondaryText)
       
       Spacer(minLength: 10)
@@ -38,5 +40,9 @@ struct ToastView: View {
     .shadow(color: Color.gray.opacity(0.5), radius: 5)
     .padding(.horizontal, 16)
     .padding(.bottom, 40)
+    .sensoryFeedback(style.feedbackType, trigger: triggerFeedback)
+    .onAppear {
+        triggerFeedback.toggle()
+    }
   }
 }

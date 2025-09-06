@@ -42,50 +42,52 @@ private struct ShareLinkCard: View {
     let isLoading: Bool
     
     var body: some View {
-        HStack {
-            if let profilePic = user.profilePic {
-                Image(uiImage: profilePic)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 60, height: 60)
-                    .clipShape(Circle())
-            } else {
-                Image(systemName: "person.circle.fill")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 60, height: 60)
-                    .foregroundStyle(.gray)
-            }
+        
+        ZStack {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(.thinMaterial)
             
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Invite friends")
-                    .font(.archivo(20, weight: .bold))
-                    .foregroundStyle(.accent)
+            HStack {
+                if let profilePic = user.profilePic {
+                    Image(uiImage: profilePic)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 60, height: 60)
+                        .clipShape(Circle())
+                } else {
+                    Image(systemName: "person.circle.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 60, height: 60)
+                        .foregroundStyle(.gray)
+                }
                 
-                if isLoading {
-                    HStack(spacing: 6) {
-                        ProgressView()
-                            .progressViewStyle(.circular)
-                        Text("Generating invite...")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Invite friends")
+                        .font(.archivo(20, weight: .bold))
+                        .foregroundStyle(.accent)
+                    
+                    if isLoading {
+                        HStack(spacing: 6) {
+                            ProgressView()
+                                .progressViewStyle(.circular)
+                            Text("Generating invite...")
+                                .font(.archivo(14, weight:.regular))
+                                .foregroundStyle(.terciaryText)
+                        }
+                    } else {
+                        Text("Tap to share with your friends.")
                             .font(.archivo(14, weight:.regular))
                             .foregroundStyle(.terciaryText)
                     }
-                } else {
-                    Text("Tap to share with your friends.")
-                        .font(.archivo(14, weight:.regular))
-                        .foregroundStyle(.terciaryText)
                 }
+                .padding(.horizontal)
+                
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 30))
+                    .foregroundStyle(.accent)
             }
-            .padding(.horizontal)
-            
-            Image(systemName: "square.and.arrow.up")
-                .font(.system(size: 30))
-                .foregroundStyle(.accent)
         }
         .padding()
-        .background(
-            RoundedRectangle(cornerRadius: 20)
-                .fill(.thinMaterial)
-        )
     }
 }

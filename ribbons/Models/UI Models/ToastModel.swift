@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUICore
+import SwiftUI
 
 struct Toast: Equatable {
   var style: ToastStyle
@@ -41,4 +42,19 @@ extension ToastStyle {
     case .error: return "xmark.circle.fill"
     }
   }
+}
+
+extension ToastStyle {
+    var feedbackType: SensoryFeedback {
+        switch self {
+        case .success:
+            .success
+        case .error:
+            .error
+        case .warning:
+            .warning
+        case .info:
+            .warning
+        }
+    }
 }

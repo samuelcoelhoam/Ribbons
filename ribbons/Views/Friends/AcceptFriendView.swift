@@ -6,57 +6,71 @@
 //
 
 import SwiftUI
+import CloudKit
 
 struct AcceptFriendView: View {
-    @StateObject var addFriendsViewModel = AddFriendsViewModel()
     @EnvironmentObject var friendRequestService: FriendRequestService
+    @State var shouldTransition = false
     @State var shouldNavigate = false
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                if let user = friendRequestService.currentSender,
-                   let request = friendRequestService.currentInvite {
-                    if let profilePic = user.profilePic {
-                        Image(uiImage: profilePic)
-                            .frame(width: 70, height: 70)
-                            .clipShape(Circle())
-                    }
-                    Text("🎉 You were invited by \(String(describing: user.name))")
-                        .font(.title2)
-                        .multilineTextAlignment(.center)
-                        .padding()
-                    
-                    HStack {
-                        Button {
-                            friendRequestService.updateFriendRequest(request, status: .accepted)
-                            shouldNavigate = true
-                        } label: {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
-                                .font(.title2)
+            ZStack {
+                VStack {
+                    VStack(alignment: .leading) {
+                        
+                        if let user = friendRequestService.currentSender{
+                            
+                            if let name = user.name {
+                                Text("Friendship Agreement")
+                                    .font(.rowdies(26, weight: .bold))
+                                    .foregroundColor(.primaryText)
+                                    .padding(.bottom)
+                                
+                                
+                                Text("I, \(name), promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
+                                    .font(.archivo(16, weight: .medium))
+                                    .foregroundColor(.secondaryText)
+                            }
+                            
                         }
                         
                         Spacer()
-                        
-                        Button {
-                            friendRequestService.updateFriendRequest(request, status: .denied)
-                            shouldNavigate = true
-                        } label: {
-                            Image(systemName: "x.circle.fill")
-                                .foregroundColor(.red)
-                                .font(.title2)
-                        }
                     }
-                } else {
-                    ProgressView()
+                    .padding(.horizontal, 30)
+                    .padding(.vertical, 200)
+                    
+                    
+                Text("Tap and hold your fingerprint to confirm")
+                        .font(.archivo(16, weight: .regular))
+                        .foregroundColor(.terciaryText)
+                        .padding()
                 }
+                .overlay(
+                    ZStack {
+                        DigitalButton {
+                            if let request = friendRequestService.currentInvite {
+                                   friendRequestService.updateFriendRequest(request, status: .accepted)
+                                shouldTransition = true
+                               }
+                        }
+                            .offset(y: UIScreen.main.bounds.midY - 230)
+                    }
+                )
             }
-            .navigationTitle("Invite")
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(isPresented: $shouldNavigate) {
-                ExploreView()
-            }
+            .background(
+                Image(.backgroundStandard)
+                    .resizable()
+                    .ignoresSafeArea()
+                    .scaledToFill()
+            )
+        }
+        .navigationDestination(isPresented: $shouldTransition) {
+            EmptyView()
+        }
+        
+        .navigationDestination(isPresented: $shouldNavigate) {
+            ExploreView()
         }
     }
 }

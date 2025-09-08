@@ -10,66 +10,92 @@ import CloudKit
 
 struct AcceptFriendView: View {
     @EnvironmentObject var friendRequestService: FriendRequestService
-    @State var shouldTransition = false
     @State var shouldNavigate = false
+    @State var shouldGoToExplore = false
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                VStack {
+            VStack(spacing: 12) {
+                if let user = friendRequestService.currentSender,
+                   let request = friendRequestService.currentInvite{
+                    
                     VStack(alignment: .leading) {
                         
-                        if let user = friendRequestService.currentSender{
+                        if let name = user.name{
+                            Text("Accept \(name)'s invite?")
+                                .font(.rowdies(38, weight: .bold))
+                                .foregroundColor(.primaryText)
+                                .padding(.bottom)
                             
-                            if let name = user.name {
-                                Text("Friendship Agreement")
-                                    .font(.rowdies(26, weight: .bold))
-                                    .foregroundColor(.primaryText)
-                                    .padding(.bottom)
-                                
-                                
-                                Text("I, \(name), promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
-                                    .font(.archivo(16, weight: .medium))
-                                    .foregroundColor(.secondaryText)
-                            }
-                            
+                            Text("Your friend wants to share some of their favorites with you. Dive into \(name)’s world and have fun together!")
+                                .font(.archivo(16, weight: .regular))
+                                .foregroundColor(.terciaryText)
                         }
-                        
-                        Spacer()
                     }
                     .padding(.horizontal, 30)
-                    .padding(.vertical, 200)
-                    
-                    
-                Text("Tap and hold your fingerprint to confirm")
-                        .font(.archivo(16, weight: .regular))
-                        .foregroundColor(.terciaryText)
-                        .padding()
-                }
-                .overlay(
-                    ZStack {
-                        DigitalButton {
-                            if let request = friendRequestService.currentInvite {
-                                   friendRequestService.updateFriendRequest(request, status: .accepted)
-                                shouldTransition = true
-                               }
-                        }
-                            .offset(y: UIScreen.main.bounds.midY - 230)
+                
+                
+                    if let profilePic = user.profilePic {
+                        Image(uiImage: profilePic)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 150, height: 150)
+                            .clipShape(RoundedRectangle(cornerRadius: 20))
+                            .padding(120)
                     }
-                )
+                    
+
+                    
+                    HStack {
+                        Button {
+                            friendRequestService.updateFriendRequest(request, status: .denied)
+                            shouldGoToExplore = true
+                        } label: {
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 20)
+                                    .fill(.thickMaterial)
+                                Text("Not")
+                                    .font(.archivo(16, weight: .bold))
+                                    .foregroundStyle(.primaryText)
+                                    .padding()
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: 52)
+                        
+
+                        
+                        Button {
+                                shouldNavigate = true
+                            
+                        } label: {
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 20)
+                                    .fill(.white)
+                                Text("Yes")
+                                    .font(.archivo(16, weight: .bold))
+                                    .foregroundStyle(.primaryText)
+                                    .padding()
+                                                                 
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: 52)
+                    }
+                    .padding(.horizontal, 30)
+                    .background(
+                        Image(.backgroundStandard)
+                            .resizable()
+                            .ignoresSafeArea()
+                            .scaledToFill())
+                    
+                } else {
+                    ProgressView()
+                }
             }
-            .background(
-                Image(.backgroundStandard)
-                    .resizable()
-                    .ignoresSafeArea()
-                    .scaledToFill()
-            )
         }
-        .navigationDestination(isPresented: $shouldTransition) {
-            EmptyView()
-        }
-        
         .navigationDestination(isPresented: $shouldNavigate) {
+            FriendshipAgreementView()
+        }
+        .navigationDestination(isPresented: $shouldGoToExplore) {
             ExploreView()
         }
     }

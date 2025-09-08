@@ -20,7 +20,9 @@ struct AddFriendsView: View {
                         .font(.rowdies(38, weight: .bold))
                         .foregroundColor(.primaryText)
                         .multilineTextAlignment(.leading)
+                        
                 }
+                .lineLimit(2)
                 .multilineTextAlignment(.leading)
                 .padding(.top, 60)
                 .padding()

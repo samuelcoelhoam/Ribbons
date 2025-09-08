@@ -40,9 +40,6 @@ struct ContactList: View {
             } else {
                 ScrollView {
                     ZStack {
-        
-                        RoundedRectangle(cornerRadius: 20)
-                            .fill(.thinMaterial)
                         
                         VStack(alignment: .leading) {
                             if !addFriendsViewModel.registeredContacts.isEmpty {

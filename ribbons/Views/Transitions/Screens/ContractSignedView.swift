@@ -29,6 +29,7 @@ struct ContractSignedView: View {
                         .font(.rowdies(34, weight: .bold))
                         .foregroundColor(.primaryText)
                         .multilineTextAlignment(.center)
+                        
                     
                 }
             }
@@ -36,13 +37,15 @@ struct ContractSignedView: View {
         }
         .onAppear {
             
-            DispatchQueue.main.asyncAfter(deadline: .now()+10) {
+            DispatchQueue.main.asyncAfter(deadline: .now()+2) {
                 shouldNavigate = true
             }
             
         }
         .navigationDestination(isPresented: $shouldNavigate) {
             ExploreView()
+                .transition(.blurReplace())
+                .navigationBarBackButtonHidden()
         }
         .navigationBarBackButtonHidden()
         

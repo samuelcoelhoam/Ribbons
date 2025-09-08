@@ -8,8 +8,9 @@
 import SwiftUI
 
 struct FriendshipAgreementView: View {
-    
     @EnvironmentObject var friendRequestService: FriendRequestService
+    @State var shouldTransition = false
+    @State var shouldNavigate = false
     
     var body: some View {
         NavigationStack {
@@ -46,7 +47,12 @@ struct FriendshipAgreementView: View {
                 }
                 .overlay(
                     ZStack {
-                        DigitalButton()
+                        DigitalButton {
+                            if let request = friendRequestService.currentInvite {
+                                   friendRequestService.updateFriendRequest(request, status: .accepted)
+                                shouldTransition = true
+                               }
+                        }
                             .offset(y: UIScreen.main.bounds.midY - 230)
                     }
                 )
@@ -57,6 +63,15 @@ struct FriendshipAgreementView: View {
                     .ignoresSafeArea()
                     .scaledToFill()
             )
+        }
+        .navigationDestination(isPresented: $shouldTransition) {
+            ContractSignedView()
+                .transition(.blurReplace())
+                .navigationBarBackButtonHidden()
+        }
+        
+        .navigationDestination(isPresented: $shouldNavigate) {
+            ExploreView()
         }
     }
 }

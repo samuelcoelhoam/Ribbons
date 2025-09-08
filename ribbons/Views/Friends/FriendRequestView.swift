@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct FriendRequestView: View {
-    @StateObject var addFriendsViewModel: AddFriendsViewModel
+    @EnvironmentObject var addFriendsViewModel: AddFriendsViewModel
     @EnvironmentObject var friendRequestService: FriendRequestService
     
     var body: some View {

@@ -249,6 +249,9 @@
         }
       }
     },
+    "Contract Signed!" : {
+
+    },
     "De: %@" : {
       "localizations" : {
         "en" : {
@@ -355,6 +358,9 @@
         }
       }
     },
+    "Friendship Agreement" : {
+
+    },
     "Generating invite..." : {
       "localizations" : {
         "en" : {
@@ -386,6 +392,9 @@
           }
         }
       }
+    },
+    "I, %@, promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together." : {
+
     },
     "Invite" : {
       "extractionState" : "stale",
@@ -764,6 +773,9 @@
           }
         }
       }
+    },
+    "Tap and hold your fingerprint to confirm" : {
+
     },
     "Tap to share with your friends." : {
       "localizations" : {

@@ -22,106 +22,116 @@ struct MediaCard: View {
         
         
         VStack(alignment: .leading, spacing: 12) {
-            
-            // MARK: - Header com owner + ícone discreto
             if let ownerName = item.owner?.name {
                 HStack(spacing: 6) {
                     if let profilePic = item.owner?.profilePic {
                         Image(uiImage: profilePic)
                             .resizable()
-                            .scaledToFill()
-                            .frame(width: 20, height: 20)
+                            .scaledToFit()
+                            .frame(width: 25, height: 25)
                             .clipShape(Circle())
+                            .padding(.leading)
                     } else {
                         Image(systemName: "person.circle.fill")
                             .foregroundStyle(.pink)
-                            .frame(width: 20, height: 20)
+                            .frame(width: 25, height: 25)
                             .clipShape(Circle())
+                            .padding(.leading)
                     }
                     
-                    Text(ownerName)
-                        .font(.caption)
+                    Text("**\(ownerName)** \(item.category.action)")
+                        .font(.archivo(14, weight: .medium))
                         .foregroundColor(.secondary)
                     
                     Spacer()
+                    
+                    if let service = item.service {
+                        Image("\(service)")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20, height: 20)
+                            .padding(.horizontal)
+                    }
                 }
                 .padding(.top, 15)
                 .padding(.horizontal, 8)
-                .accessibilityElement(children: .combine)
             }
             
             // MARK: - Conteúdo principal
-            HStack(spacing: 12) {
-                image
-                details
+            HStack(alignment: .center) {
+                GeometryReader { geometry in
+                    CoverView(size: 200, item: item)
+                        .position(x: geometry.frame(in: .local).midX, y: geometry.frame(in: .local).midY)
+                        .scaleEffect(geometry.size.height / 210)
+
+                }
+                .frame(width: 120, height: 120)
+                .padding()
+                
+                    
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(item.displayName ?? "Unknown Title")
+                        .font(.archivo(18, weight: .medium))
+                        .foregroundStyle(.secondaryText)
+                        .lineLimit(2)
+                    
+                    if !detailText.isEmpty {
+                        Text(detailText)
+                            .font(.archivo(14, weight: .regular))
+                            .foregroundColor(.secondary)
+                            .lineLimit(2)
+                    }
+                    //TODO: INSERIR PLAYS NO DATABASE
+                    HStack {
+                        Image(systemName: "triangle.fill")
+                            .rotationEffect(Angle(degrees: 90))
+                            .font(.archivo(12, weight: .regular))
+                            .foregroundStyle(.primaryText)
+                        Text("16 plays this week")
+                            .font(.archivo(12, weight: .regular))
+                            .foregroundStyle(.primaryText)
+                    }
+                    .padding(.top, 5)
+                    
+                    //TODO: MODIFICAR QUANDO TIVER REAÇÃO DE VDD
+                    HStack(spacing: 8) {
+                        ForEach(["🤩", "😭", "👀"], id: \.self) { emoji in
+                            Button {
+                                print(emoji)
+                            } label: {
+                                Text(emoji)
+                                    .font(.body)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        
+                        Button {
+                            print("Abrir emojis")
+                        } label: {
+                            Image(systemName: "plus")
+                                .foregroundStyle(.secondaryText)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 10)
+                    .background(
+                        Capsule()
+                            .foregroundStyle(.accent)
+                            .opacity(0.3)
+                    )
+                }
+                .padding(.bottom)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .frame(height: 150)
             .padding(.horizontal, 15)
             .padding(.bottom, 15)
         }
         .background(
-            RoundedRectangle(cornerRadius: 25)
+            RoundedRectangle(cornerRadius: 20)
                 .fill(.thinMaterial)
-                .shadow(color: .black.opacity(0.15), radius: 5, x: 0, y: 4)
+            
         )
-        .accessibilityElement(children: .combine)
-    }
-        
-    
-    @ViewBuilder
-    private var image: some View {
-        if let urlString = item.imageURL, let url = URL(string: urlString) {
-            AsyncImage(url: url) { phase in
-                switch phase {
-                case .empty:
-                    ProgressView()
-                case .success(let image):
-                    image
-                        .resizable()
-                        .scaledToFill()
-                        .clipped()
-                case .failure:
-                    defaultImage
-                @unknown default:
-                    defaultImage
-                }
-            }
-            .frame(width: 124, height: 124)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-        } else {
-            defaultImage
-        }
-    }
-    
-    private var defaultImage: some View {
-        Image(systemName: "slash.circle")
-            .resizable()
-            .scaledToFit()
-            .frame(width: 124, height: 124)
-            .foregroundColor(.gray)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-    
-    private var details: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(item.displayName ?? "Unknown Title")
-                .font(.headline)
-                .lineLimit(2)
-            
-            if !detailText.isEmpty {
-                Text(detailText)
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
-                    .lineLimit(2)
-            }
-            
-            if let service = item.service, service != .unknown {
-                Text(service.rawValue.capitalized)
-                    .font(.caption)
-                    .foregroundColor(.blue)
-                    .padding(.top, 4)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

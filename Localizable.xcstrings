@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "**%@** %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "**%1$@** %2$@"
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "localizations" : {
         "en" : {
@@ -43,6 +53,9 @@
           }
         }
       }
+    },
+    "16 plays this week" : {
+
     },
     "Accept %@'s invite?" : {
 
@@ -88,6 +101,9 @@
           }
         }
       }
+    },
+    "All" : {
+
     },
     "Apps connected successfully!" : {
       "localizations" : {
@@ -396,6 +412,9 @@
     "I, %@, promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together." : {
 
     },
+    "Interest" : {
+
+    },
     "Invite" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -536,6 +555,9 @@
       }
     },
     "Match" : {
+
+    },
+    "Matches" : {
 
     },
     "Next" : {
@@ -856,6 +878,9 @@
           }
         }
       }
+    },
+    "When someone has an affinity with you, matches will appear here" : {
+
     },
     "Yes" : {
 

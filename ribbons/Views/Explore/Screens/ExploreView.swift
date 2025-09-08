@@ -18,111 +18,150 @@ struct ExploreView: View {
     
     var body: some View {
         NavigationStack {
-            VStack {
-                
-                HStack {
-                    Button {
-                        shouldOpenInviteFriends = true
-                    } label: {
-                        Text("Add Friends")
-                            .foregroundStyle(.pink)
-                    }
-                    .buttonStyle(.bordered)
+            ZStack {
+                VStack(alignment: .leading) {
                     
-                    
-                    Button {
-                        shouldOpenFriendList = true
-                    } label: {
-                        Text("See Friends")
-                            .foregroundStyle(.pink)
-                    }
-                    .buttonStyle(.bordered)
-                    
-                }
-                
-                
-                .padding()
-                
-                Spacer()
-                
-                ScrollView(.horizontal) {
-                    HStack(spacing: 20) {
-                        ForEach(MediaCategory.allCases) { media in
-                            Button {
-                                if selectedCategory == media {
-                                    selectedCategory = nil
-                                    exploreViewModel.media.removeAll()
-                                } else {
-                                    selectedCategory = media
-                                    exploreViewModel.filter(category: media)
-                                }
-                            } label: {
-                                Text(media.label)
-                                    .foregroundStyle(selectedCategory == media ? Color.white : Color.gray.opacity(0.9))
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 8)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 12)
-                                            .fill(selectedCategory == media ? Color.pink : Color.gray.opacity(0.2))
-                                    )
-                                    .foregroundColor(selectedCategory == media ? .white : .primary)
-                            }
+                    HStack {
+                        Button {
+                            shouldOpenInviteFriends = true
+                        } label: {
+                            Text("Add Friends")
+                                .foregroundStyle(.pink)
                         }
+                        .buttonStyle(.bordered)
+                        
+                        
+                        Button {
+                            shouldOpenFriendList = true
+                        } label: {
+                            Text("See Friends")
+                                .foregroundStyle(.pink)
+                        }
+                        .buttonStyle(.bordered)
+                        
                     }
-                }
-                
-                if exploreViewModel.isLoading {
-                    ProgressView()
-                        .progressViewStyle(.circular)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
                     
-                    ScrollView {
-                        VStack {
-                            
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                LazyHStack(spacing: 20) {
-                                    ForEach(exploreViewModel.matches, id: \.id) { match in
-                                        MatchCard(match: match)
+                    
+                    .padding()
+                    
+                    Spacer()
+
+                    
+                    if exploreViewModel.isLoading {
+                        ProgressView()
+                            .progressViewStyle(.circular)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 16) {
+                                
+
+                                Text("Matches")
+                                    .font(.archivo(24, weight: .bold))
+                                    .foregroundStyle(.terciaryText.opacity(0.4))
+                                    .padding(.horizontal)
+                                
+                                if !exploreViewModel.matches.isEmpty {
+                                    ScrollView(.horizontal, showsIndicators: false) {
+                                        LazyHStack(spacing: 20) {
+                                            ForEach(exploreViewModel.matches, id: \.id) { match in
+                                                MatchCard(match: match)
+                                            }
+                                        }
+                                        .padding(.horizontal)
+                                    }
+                                } else {
+                                    Text("When someone has an affinity with you, matches will appear here")
+                                        .font(.archivo(14, weight: .regular))
+                                        .foregroundStyle(.terciaryText)
+                                        .multilineTextAlignment(.center)
+                                        .padding(.horizontal, 50)
+                                        .padding(.vertical)
+                                }
+            
+                                
+                                Text("Interest")
+                                    .font(.archivo(24, weight: .bold))
+                                    .foregroundStyle(.terciaryText.opacity(0.4))
+                                    .padding(.horizontal)
+                                    .padding(.top)
+                                
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 20) {
+
+                                        Button { selectedCategory = nil } label: {
+                                            Text("All")
+                                                .font(.archivo(16, weight: .regular))
+                                                .foregroundStyle(selectedCategory == nil ? Color.white : Color.gray.opacity(0.9))
+                                                .padding(.horizontal, 15)
+                                                .padding(.vertical, 8)
+                                                .background(
+                                                    Capsule()
+                                                        .fill(selectedCategory == nil ? Color.primaryText : Color.gray.opacity(0.1))
+                                                )
+                                        }
+                                        
+                                        ForEach(MediaCategory.allCases) { media in
+                                            Button {
+                                                selectedCategory = media
+                                                exploreViewModel.filter(category: media)
+                                            } label: {
+                                                Text(media.label)
+                                                    .font(.archivo(16, weight: .regular))
+                                                    .foregroundStyle(selectedCategory == media ? Color.white : Color.gray.opacity(0.9))
+                                                    .padding(.horizontal, 8)
+                                                    .padding(.vertical, 8)
+                                                    .background(
+                                                        Capsule()
+                                                            .fill(selectedCategory == media ? Color.primaryText : Color.gray.opacity(0.1))
+                                                    )
+                                            }
+                                        }
+                                    }
+                                    .padding(.horizontal)
+                                }
+                                
+                                ScrollView {
+                                    if let category = selectedCategory {
+                                        FilterView(category: category)
+                                    } else {
+                                        FeedView()
                                     }
                                 }
                             }
-                            
-                            .padding()
-                            
-                            ScrollView {
+
+                        }
+                        .padding(.vertical)
+                        .refreshable {
+                            Task {
+                                exploreViewModel.media.removeAll()
+                                
                                 if let category = selectedCategory {
-                                    FilterView(category: category)
+                                    exploreViewModel.filter(category: category)
                                 } else {
-                                    FeedView()
+                                    exploreViewModel.loadFeed()
                                 }
                             }
                             
                         }
-                    }
-                    .padding(.vertical)
-                    .refreshable {
-                        Task {
-                            exploreViewModel.media.removeAll()
-                            
-                            if let category = selectedCategory {
-                                exploreViewModel.filter(category: category)
-                            } else {
-                                exploreViewModel.loadFeed()
+                        .onAppear {
+                            if !didLoadFeed {
+                                Task {
+                                    exploreViewModel.loadFeed()
+                                }
+                                didLoadFeed = true
                             }
-                        }
-                        
-                    }
-                    .onAppear {
-                        if !didLoadFeed {
-                            Task {
-                                exploreViewModel.loadFeed()
-                            }
-                            didLoadFeed = true
                         }
                     }
                 }
             }
+            .background(
+                Image(.backgroundStandard)
+                    .ignoresSafeArea()
+                    .scaledToFill()
+                    
+            )
         }
         .navigationDestination(isPresented: $shouldOpenInviteFriends) {
             AddFriendsView()

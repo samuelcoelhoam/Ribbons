@@ -1,0 +1,61 @@
+//
+//  BookCoverView.swift
+//  kanban
+//
+//  Created by Jessica Rodrigues on 07/09/25.
+//
+
+import SwiftUI
+
+struct BookCoverView: View {
+    var size: CGFloat
+    var imageURL: String?
+
+    var body: some View {
+        ZStack {
+
+            Image(.bookMockPages)
+                .resizable()
+                .scaledToFit()
+                .frame(width: size*0.8, height: size)
+                .offset(x: 10)
+
+            if let urlString = imageURL,
+               let url = URL(string: urlString) {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .empty:
+                        Color.gray.opacity(0.3)
+                            .frame(width: size * 0.6, height: size)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: size * 0.6, height: size)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                    case .failure:
+                        Image(systemName: "book.closed.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: size * 0.4, height: size * 0.4)
+                            .foregroundColor(.gray)
+                    @unknown default:
+                        EmptyView()
+                    }
+                }
+                .mask {
+                    RoundedRectangle(cornerRadius: 10)
+                        .frame(width: size * 0.8, height: size)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    BookCoverView(
+        size: 230,
+        imageURL: "https://assets.hardcover.app/external_data/41528500/299508f5a4c3d4c93d708b107a45f5573e530804.jpeg"
+    )
+}

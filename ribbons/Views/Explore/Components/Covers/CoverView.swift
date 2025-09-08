@@ -1,0 +1,27 @@
+//
+//  CoverView.swift
+//  kanban
+//
+//  Created by Jessica Rodrigues on 07/09/25.
+//
+
+import SwiftUI
+
+struct CoverView: View {
+    var size: CGFloat
+    var item: MediaItem
+    var body: some View {
+        ZStack {
+            switch item.category {
+            case .book:
+                BookCoverView(size: size, imageURL: item.imageURL)
+            case .album:
+                AlbumCoverView(size: size, imageURL: item.imageURL)
+            case .artist:
+                ArtistCoverView(size: size, imageURL: item.imageURL)
+            case .track, .video, .channel:
+                DefaultCoverView(size: 200, imageURL: item.imageURL)
+            }
+        }
+    }
+}

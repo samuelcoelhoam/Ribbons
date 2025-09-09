@@ -15,25 +15,23 @@ struct ConnectButton: View {
         ZStack {
             RoundedRectangle(cornerRadius: 20)
                 .foregroundStyle(.white.opacity(0.7))
-                .frame(width: 152, height: 50)
+                .frame(maxWidth: .infinity, maxHeight: 50)
             
-            HStack {
+            HStack (spacing: 15) {
                 Image(platform)
                     .resizable()
                     .frame(width: size, height: size)
                     .background {
                         if platform.lowercased() == "spotify" {
                             RoundedRectangle(cornerRadius: 10)
-                                .frame(width: 30, height: 30)
+                                .frame(width: 32, height: 32)
                                 .foregroundStyle(Color.black)
                         }
                     }
-                    .padding()
                 
                 Text("Connect")
                     .font(.archivo(16, weight: .bold))
                     .foregroundStyle(.primaryText)
-                    .padding(.trailing, 30)
             }
         }
     }

@@ -51,6 +51,7 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
         case .track: "listened"
         case .video: "watched"
         case .channel: "watched"
+        case .game: "played"
         }
     }
 }

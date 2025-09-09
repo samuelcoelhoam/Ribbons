@@ -22,6 +22,7 @@
       }
     },
     "+55 11 98765-4321" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -53,6 +54,9 @@
           }
         }
       }
+    },
+    "11 98765-4321" : {
+
     },
     "16 plays this week" : {
 
@@ -740,6 +744,9 @@
         }
       }
     },
+    "Search country..." : {
+
+    },
     "See Friends" : {
       "localizations" : {
         "pt-BR" : {
@@ -759,6 +766,9 @@
           }
         }
       }
+    },
+    "Select Country" : {
+
     },
     "Share Link with Friends" : {
 

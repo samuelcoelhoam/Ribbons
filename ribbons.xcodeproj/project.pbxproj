@@ -12,6 +12,7 @@
 		330662C92E496C91001BEF04 /* HardcoverAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 330662C82E496C91001BEF04 /* HardcoverAPI */; };
 		330663D62E4CE45D001BEF04 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 330663D52E4CE45D001BEF04 /* GoogleSignIn */; };
 		330663D82E4CE45D001BEF04 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 330663D72E4CE45D001BEF04 /* GoogleSignInSwift */; };
+		33393C702E6BDA8900F9ED6B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 33393C6F2E6BDA8900F9ED6B /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -28,6 +29,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		33393C6F2E6BDA8900F9ED6B /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		D37DFBFC2E3CE97E00F97C36 /* ribbons.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ribbons.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -85,6 +87,7 @@
 		D37DFBF32E3CE97E00F97C36 = {
 			isa = PBXGroup;
 			children = (
+				33393C6F2E6BDA8900F9ED6B /* Localizable.xcstrings */,
 				D37DFBFE2E3CE97E00F97C36 /* ribbons */,
 				D37DFBFD2E3CE97E00F97C36 /* Products */,
 			);
@@ -150,6 +153,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
 			);
 			mainGroup = D37DFBF32E3CE97E00F97C36;
 			minimizedProjectReferenceProxies = 1;
@@ -173,6 +177,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				33393C702E6BDA8900F9ED6B /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,6 +253,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -304,6 +310,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

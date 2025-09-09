@@ -41,7 +41,7 @@ struct YoutubePermissionView: View {
                 .font(.headline)
             
             if videoViewModel.isSignedIn {
-                Text("Você ta logado")
+                Text("You're logged in")
                     .foregroundColor(.green)
                 
                 Button {
@@ -55,13 +55,13 @@ struct YoutubePermissionView: View {
                         .cornerRadius(10)
                 }
             } else {
-                Text("Você não ta logado")
+                Text("You are not logged in.")
                     .foregroundColor(.secondary)
                 
                 Button {
                     videoViewModel.signIn()
                 } label: {
-                    Text("Log in com Google")
+                    Text("Login with Google")
                         .padding()
                         .frame(maxWidth: .infinity)
                         .background(Color.red)

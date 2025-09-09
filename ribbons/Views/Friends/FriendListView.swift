@@ -31,9 +31,9 @@ struct FriendListView: View {
             Group {
                 if friendList.isEmpty {
                     ContentUnavailableView(
-                        "Nenhum amigo ainda",
+                        "No friends yet.",
                         systemImage: "person.crop.circle.badge.questionmark",
-                        description: Text("Adicione amigos para vê-los aqui.")
+                        description: Text("Add friends so you can see them here!")
                     )
                 } else {
                     List(friendList, id: \.recordID) { friend in
@@ -53,13 +53,13 @@ struct FriendListView: View {
                 }
             }
             
-            .confirmationDialog("Ações para \(selectedFriend?.name ?? "Amigo")", isPresented: $showingActions) {
-                Button("Bloquear", role: .destructive) {
+            .confirmationDialog("Actions to \(selectedFriend?.name ?? "Friend")", isPresented: $showingActions) {
+                Button("Block", role: .destructive) {
                     if let friend = selectedFriend {
                         blockFriend(friend)
                     }
                 }
-                Button("Cancelar", role: .cancel) {}
+                Button("Cancel", role: .cancel) {}
             }
         }
     }

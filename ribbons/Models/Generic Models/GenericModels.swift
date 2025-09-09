@@ -42,6 +42,18 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
         case .game: "Games"
         }
     }
+    
+    var action: String {
+        switch self {
+        case .book: "read"
+        case .album: "listened"
+        case .artist: "listened"
+        case .track: "listened"
+        case .video: "watched"
+        case .channel: "watched"
+        case .game: "played"
+        }
+    }
 }
 
 struct InterestItem: MediaItem {

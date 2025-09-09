@@ -14,7 +14,8 @@ struct SMSView: UIViewControllerRepresentable {
     
     var recipients: [String]
     var bodyText: String
-
+    var onSend: (() -> Void)? = nil   // ← novo
+    
     func makeUIViewController(context: Context) -> MFMessageComposeViewController {
         let vc = MFMessageComposeViewController()
         vc.messageComposeDelegate = context.coordinator
@@ -35,6 +36,9 @@ struct SMSView: UIViewControllerRepresentable {
         
         func messageComposeViewController(_ controller: MFMessageComposeViewController,
                                           didFinishWith result: MessageComposeResult) {
+            if result == .sent {
+                parent.onSend?()
+            }
             parent.presentation.wrappedValue.dismiss()
         }
     }

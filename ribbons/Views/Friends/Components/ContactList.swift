@@ -11,68 +11,97 @@ import MessageUI
 
 
 struct ContactList: View {
-    @ObservedObject var addFriendsVM = AddFriendsViewModel()
+    @EnvironmentObject var addFriendsViewModel: AddFriendsViewModel
     @EnvironmentObject var friendRequestService: FriendRequestService
     @EnvironmentObject var userRepository: UserRepository
     @State private var showingAlert = false
     @State private var alertMessage = ""
     @State var inviteURL = ""
     
+    @Binding var toast: Toast?
+    
     var body: some View {
-        NavigationView {
-            List {
-                if !addFriendsVM.registeredContacts.isEmpty {
-                    Section("Já estão no ribbons") {
-                        ForEach(addFriendsVM.registeredContacts, id: \.userRecordID) { registeredContact in
-                            Button {
-                                if let currentUser = userRepository.currentUser {
-                                    friendRequestService.createFriendRequest(to: registeredContact.userRecordID, from: currentUser.recordID)
-                                }
-                            } label: {
-                                ContactCard(contact: registeredContact.contact)
-                            }
-                        }
-                    }
-                }
+        ZStack {
+            
+            RoundedRectangle(cornerRadius: 20)
+                .fill(.thinMaterial)
+            
+            if addFriendsViewModel.registeredContacts.isEmpty &&
+               addFriendsViewModel.unregisteredContacts.isEmpty {
                 
-                if !addFriendsVM.unregisteredContacts.isEmpty {
-                    ForEach(addFriendsVM.unregisteredContacts, id: \.id) { contact in
-                        Button {
-                            friendRequestService.createOpenFriendRequest { token in
-                                if let token {
-                                    addFriendsVM.selectedContact = contact
-                                    alertMessage = "Convite criado com token: \(token)"
-                                    showingAlert = true
-                                } else {
-                                    alertMessage = "Erro ao criar convite"
-                                    showingAlert = true
+                VStack(spacing: 12) {
+                    ProgressView()
+                        .progressViewStyle(.circular)
+                        .scaleEffect(1.4)
+                        .foregroundStyle(.primaryText)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                
+            } else {
+                ScrollView {
+                    ZStack {
+                        
+                        VStack(alignment: .leading) {
+                            if !addFriendsViewModel.registeredContacts.isEmpty {
+                                Text("Friends on Ribbons")
+                                    .font(.archivo(18, weight: .semiBold))
+                                    .foregroundStyle(.accent)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                
+                                ForEach(addFriendsViewModel.registeredContacts, id: \.userRecordID) { contact in
+                                    ContactCard(contact: contact.contact) {
+                                        if let currentUser = userRepository.currentUser {
+                                            friendRequestService.createFriendRequest(
+                                                to: contact.userRecordID,
+                                                from: currentUser.recordID
+                                            )
+
+                                            toast = Toast(
+                                                style: .success,
+                                                message: "You sent \(contact.contact.givenName) an invite!",
+                                                width: 260
+                                            )
+                                        }
+                                    }
+                                }
+
+                            }
+                            
+                            if !addFriendsViewModel.unregisteredContacts.isEmpty {
+                                Text("Invite new friends")
+                                    .font(.archivo(18, weight: .semiBold))
+                                    .foregroundStyle(.accent)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                
+                                ForEach(addFriendsViewModel.unregisteredContacts, id: \.id) { contact in
+                                    ContactCard(contact: contact) {
+                                        addFriendsViewModel.selectedContact = contact  // ← adicione isto
+                                        friendRequestService.createOpenFriendRequest { token in
+                                            if token != nil {
+                                                toast = Toast(
+                                                    style: .success,
+                                                    message: "You sent \(contact.givenName) an invite!",
+                                                    width: 250
+                                                )
+                                            } else {
+                                                toast = Toast(
+                                                    style: .error,
+                                                    message: "Sorry! Could not create invite",
+                                                    width: 260
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
-                        } label: {
-                            ContactCard(contact: contact)
                         }
                     }
-                }
-            }
-            .navigationTitle("Adicionar Amigos")
-            .alert("Solicitação Enviada", isPresented: $showingAlert) {
-                Button("OK", role: .cancel) { }
-            } message: {
-                Text(alertMessage)
-            }
-            .sheet(item: $addFriendsVM.selectedContact) { contact in
-                if let phone = contact.phoneNumbers.first?.value.stringValue {
-                    SMSView(
-                        recipients: [phone],
-                        bodyText: "Oi, tudo bem? Vem pro ribbons comigo! ✨"
-                    ).onAppear {
-                        FriendRequestService.shared.createOpenFriendRequest { token in
-                            guard let token else { return }
-                            inviteURL = "https://ribbonsdeeplink.vercel.app/invite/\(token)"
-                        }
-                    }
+                    .padding()
                 }
             }
         }
+        .frame(height: UIScreen.main.bounds.height * 0.3)
     }
 }

@@ -12,6 +12,7 @@ import os
 class UserRepository: ObservableObject {
     @Published var currentUser: CKRecord? = nil
     @Published var currentUserID: String? = nil
+    @Published var currentUserModel: User? = nil
     @Published var friends: [User] = []
     
     public var log = Logger()
@@ -24,7 +25,7 @@ class UserRepository: ObservableObject {
                 guard let self = self, let userRecord = record else { return }
                 
                 self.currentUserID = self.returnUserID()
-                
+                self.currentUserModel = User(record: userRecord)
                 self.fetchFriends(of: userRecord.recordID) { friends in
                     self.friends = friends
                     self.log.info("Friends carregados: \(friends.count)")
@@ -87,7 +88,6 @@ class UserRepository: ObservableObject {
     
     
     //retorna info de um usuário
-    
     func fetchUserInfo(userRef: CKRecord.Reference, completion: @escaping (User?) -> Void) {
         let predicate = NSPredicate(format: "recordID == %@", userRef.recordID)
         CloudKitService.shared.fetch(recordType: "User", predicate: predicate) { [weak self] result
@@ -107,7 +107,6 @@ class UserRepository: ObservableObject {
     }
     
     //retorna info de interesse
-    
     func fetchInterestInfo(userRef: CKRecord.Reference, completion: @escaping (Interest?) -> Void) {
         let predicate = NSPredicate(format: "recordID == %@", userRef.recordID)
         CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result
@@ -222,8 +221,7 @@ class UserRepository: ObservableObject {
     }
 
 
-    
-    
+
     func fetchMyInterests(completion: @escaping ([InterestItem]) -> Void) {
         ensureUser { [weak self] record in
             guard let self, let record = record, let user = User(record: record) else {

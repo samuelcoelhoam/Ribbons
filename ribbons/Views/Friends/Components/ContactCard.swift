@@ -11,44 +11,54 @@ import MessageUI
 
 struct ContactCard: View {
     let contact: CNContact
-    
+    var onSendInvite: (() -> Void)?
     
     var body: some View {
-        HStack {
-            if let imageData = contact.thumbnailImageData,
-               let uiImage = UIImage(data: imageData) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .frame(width: 40, height: 40)
-                    .clipShape(Circle())
-            } else {
-                Image(systemName: symbolForContactLetter(contact))
-                    .resizable()
-                    .frame(width: 40, height: 40)
-                    .foregroundColor(.gray)
-            }
+        ZStack {
+            HStack {
 
-            VStack(alignment: .leading) {
-                Text("\(contact.givenName) \(contact.familyName)")
-                    .font(.headline)
-                if let phone = contact.phoneNumbers.first?.value.stringValue {
-                    Text(phone)
-                        .foregroundColor(.gray)
-                        .font(.caption)
+                if let imageData = contact.imageData,
+                   let uiImage = UIImage(data: imageData) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .frame(width: 40, height: 40)
+                        .clipShape(Circle())
+                } else {
+                    Image(systemName: symbolForContactLetter(contact))
+                        .resizable()
+                        .frame(width: 40, height: 40)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.secondaryText, .white)
                 }
+                
+                VStack(alignment: .leading) {
+                    Text("\(contact.givenName) \(contact.familyName)")
+                        .font(.archivo(18, weight: .medium))
+                        .foregroundColor(.secondaryText)
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(1)
+                }
+                Spacer()
+                
+
+                Button {
+                    onSendInvite?()
+                } label: {
+                    Image(systemName: "paperplane.fill")
+                        .font(.system(size: 24))
+                        .foregroundStyle(.accent)
+                }
+                .padding(.trailing)
             }
-            Spacer()
+            .padding()
         }
     }
-    
     
     func symbolForContactLetter(_ contact: CNContact) -> String {
         guard let firstChar = contact.givenName.lowercased().first else {
             return "person.crop.circle.fill"
         }
-        
         let letter = String(firstChar)
-        
         if ("a"..."z").contains(letter) {
             return "\(letter).circle.fill"
         } else {
@@ -56,4 +66,3 @@ struct ContactCard: View {
         }
     }
 }
-

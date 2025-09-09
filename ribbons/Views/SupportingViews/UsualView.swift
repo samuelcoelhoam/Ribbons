@@ -25,6 +25,7 @@ struct UsualView: View {
                         }
                 } else if friendRequestService.currentInvite != nil {
                     AcceptFriendView()
+                        .environmentObject(friendRequestService)
                 } else {
                     ExploreView()
                 }

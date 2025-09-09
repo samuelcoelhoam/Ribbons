@@ -9,7 +9,7 @@ import Foundation
 import Contacts
 import OSLog
 import CloudKit
-
+ 
 
 class AddFriendsViewModel: ObservableObject {
     @Published var contacts: [CNContact] = []
@@ -25,12 +25,10 @@ class AddFriendsViewModel: ObservableObject {
     init() {
         Task {
             fetchAllContacts()
-            fetchRegisteredPhones()
+            fetchRegisteredPhones() 
         }
     }
-    
-    
-    //puxar contatos do usuário -> ja fiz pedido a permissão antes
+
     func fetchAllContacts() {
         let store = CNContactStore()
         
@@ -40,7 +38,8 @@ class AddFriendsViewModel: ObservableObject {
             CNContactFamilyNameKey,
             CNContactPhoneNumbersKey,
             CNContactEmailAddressesKey,
-            CNContactThumbnailImageDataKey
+            CNContactThumbnailImageDataKey,
+            CNContactImageDataKey
             
         ] as [CNKeyDescriptor]
         
@@ -94,8 +93,13 @@ class AddFriendsViewModel: ObservableObject {
         var unregistered: [CNContact] = []
         
         for contact in contacts {
-            if let phone = contact.phoneNumbers.first?.value.stringValue.digitsOnly(),
-               let recordID = registeredUsersByPhone[phone] {
+
+            let phones = contact.phoneNumbers
+                .map { $0.value.stringValue.normalizePhone() }
+            
+
+            if let match = phones.first(where: { registeredUsersByPhone[$0] != nil }),
+               let recordID = registeredUsersByPhone[match] {
                 registered.append(RegisteredContact(contact: contact, userRecordID: recordID))
             } else {
                 unregistered.append(contact)
@@ -105,5 +109,6 @@ class AddFriendsViewModel: ObservableObject {
         self.registeredContacts = registered
         self.unregisteredContacts = unregistered
     }
+
 
 }

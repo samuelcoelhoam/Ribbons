@@ -113,6 +113,7 @@ class MusicViewModel: ObservableObject {
             }
         }
     }
+    
     func updateSpotifyRefreshToken(token: String?, refreshToken: String?, completion: @escaping (Bool) -> Void) {
         guard let userId = self.userId else {
             completion(false)

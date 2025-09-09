@@ -61,15 +61,75 @@ extension SpotifyManager {
         
         let decoder = JSONDecoder()
         let results = try decoder.decode(RecentlyPlayedResponse.self, from: data)
-        
-        // pega só as músicas
+
         let tracks = results.items?.compactMap { $0.track } ?? []
+        
+        print(tracks)
+        
+        return tracks
+    }
+    
+    func createURLRequestRecentlyPlayed() -> URLRequest? {
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = APIConstants.apiHost
+        components.path = "/v1/me/player/recently-played"
+        
+        components.queryItems = [
+            URLQueryItem(name: "limit", value: "50")
+        ]
+        
+        guard let url = components.url else {
+            return nil
+        }
+        
+        let token = UserDefaults.standard.string(forKey: "access_token")
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.addValue("Bearer " + (token ?? ""), forHTTPHeaderField: "Authorization")
+        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        return request
+    }
+
+    
+    
+    func fetchTracks() async throws -> [TrackData] {
+        guard let request = createURLRequestRecentlyPlayed() else {
+            throw NetworkErrors.invalidURL
+        }
+        
+        let data = try await performRequest(request)
+        let results = try JSONDecoder().decode(RecentlyPlayedResponse.self, from: data)
+        
+        let tracks = results.items?.compactMap { item -> TrackData? in
+            guard let track = item.track else { return nil }
+            
+            return TrackData(
+                id: track.id ?? "",
+                name: track.name ?? "",
+                artist: track.artists?.first.map { ArtistData(data: $0) },
+                album: track.album.map { AlbumData(data: $0) },
+                imageUrl: track.album?.images?.first?.url,
+                totalPlays: nil
+            )
+        } ?? []
+        
+        if tracks.isEmpty {
+            print("🎵 Nenhuma track recente encontrada.")
+        } else {
+            print("🎵 Tracks recentes carregadas (\(tracks.count)):")
+            for (index, track) in tracks.enumerated() {
+                let artistName = track.artist?.name ?? "Desconhecido"
+                let albumName = track.album?.name ?? "Desconhecido"
+                print("\(index + 1). \(track.name) – \(artistName) [Álbum: \(albumName)]")
+            }
+        }
         
         return tracks
     }
 
-
-    
 
     
     func createURLRequestTopArtists() -> URLRequest? {
@@ -107,7 +167,7 @@ extension SpotifyManager {
             
             if let httpResponse = response as? HTTPURLResponse {
                 if httpResponse.statusCode == 401 {
-                    print("⚠️ Token expirado, tentando refresh...")
+                    print("Token expirado, tentando refresh...")
                     let refreshed = await getRefreshToken()
                     if refreshed {
                         var retriedRequest = request
@@ -142,14 +202,7 @@ extension SpotifyManager {
         let results = try JSONDecoder().decode(TopArtistResponse.self, from: data)
         
         return results.items.map { artist in
-            ArtistData(
-                id: artist.id ?? "",
-                name: artist.name ?? "",
-                imageUrl: artist.images?.first?.url,
-                genre: artist.genres?.first,
-                totalPlays: artist.popularity ?? 0,
-                service: .spotify
-            )
+            ArtistData(data: artist)
         }
     }
 
@@ -196,14 +249,7 @@ extension SpotifyManager {
         let results = try decoder.decode(SavedAlbumResponse.self, from: data)
         
         let simplified = results.items.map { savedAlbum in
-            AlbumData(
-                id: UUID().uuidString,
-                name: savedAlbum.album.name ?? "",
-                artist: savedAlbum.album.artists?.first?.name,
-                imageUrl: savedAlbum.album.images?.first?.url,
-                totalPlays: savedAlbum.album.popularity ?? 0,
-                service: .spotify
-            )
+            AlbumData(data: savedAlbum.album)
         }
         
         return simplified

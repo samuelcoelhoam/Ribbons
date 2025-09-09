@@ -42,7 +42,7 @@ struct Interest: Identifiable {
         category: MediaCategory,
         date: Date
     ) {
-        self.recordID = CKRecord.ID(recordName: UUID().uuidString) // ou passe de fora se necessário
+        self.recordID = CKRecord.ID(recordName: UUID().uuidString) 
         self.id = id
         self.displayName = displayName
         self.details = details

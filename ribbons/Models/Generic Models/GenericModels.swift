@@ -169,7 +169,7 @@ extension AlbumData: MediaItem {
 extension TrackData: MediaItem {
     var owner: User? { nil }
     var displayName: String? { name }
-    var details: [String]? { [artist ?? "Unknown"] }
+    var details: [String]? { [artist?.name ?? "Unknown"] }
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
     var category: MediaCategory {.track}

@@ -91,5 +91,22 @@ final class CloudKitService {
             }
         }
     }
+    
+    //MARK: Checa se existe
+    func fetchIfExists(recordID: CKRecord.ID, completion: @escaping (CKRecord?) -> Void) {
+        publicDB.fetch(withRecordID: recordID) { record, error in
+            DispatchQueue.main.async {
+                if let newRecord = record {
+                    completion(newRecord)
+                } else {
+                    if let ckError = error as? CKError, ckError.code == .unknownItem {
+                        completion(nil)
+                    } else {
+                        completion(nil)
+                    }
+                }
+            }
+        }
+    }
 
 }

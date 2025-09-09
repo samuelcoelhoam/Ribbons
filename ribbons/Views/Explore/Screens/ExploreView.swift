@@ -39,6 +39,15 @@ struct ExploreView: View {
                         }
                         .buttonStyle(.bordered)
                         
+                        Button {
+                            Task {
+                                await interestService.syncWithAPIS()
+                            }
+                        } label: {
+                            Text("Update")
+                                .foregroundStyle(.pink)
+                        }
+                        .buttonStyle(.bordered)
                     }
                     
                     

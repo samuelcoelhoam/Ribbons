@@ -23,6 +23,7 @@ struct MediaCard: View {
         
         VStack(alignment: .leading, spacing: 12) {
             if let ownerName = item.owner?.name {
+            // MARK: - Cabeçalho
                 HStack(spacing: 6) {
                     if let profilePic = item.owner?.profilePic {
                         Image(uiImage: profilePic)
@@ -103,6 +104,7 @@ struct MediaCard: View {
                                     .font(.body)
                             }
                             .buttonStyle(.plain)
+                            .padding(.horizontal, 14)
                         }
                         
                         Button {
@@ -125,7 +127,8 @@ struct MediaCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .frame(height: 150)
-            .padding(.horizontal, 15)
+            .padding(.leading, 15)
+            .padding(.trailing, 5)
             .padding(.bottom, 15)
         }
         .background(

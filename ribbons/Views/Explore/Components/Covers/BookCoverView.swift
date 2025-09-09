@@ -18,7 +18,7 @@ struct BookCoverView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: size*0.8, height: size)
-                .offset(x: 10)
+                .offset(x: 5)
 
             if let urlString = imageURL,
                let url = URL(string: urlString) {

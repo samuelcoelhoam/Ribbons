@@ -43,7 +43,7 @@ final class CloudKitService {
     }
     
     // MARK: - Buscar genérico
-    func fetch(recordType: String, predicate: NSPredicate, resultsLimit: Int = 10, completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+    func fetch(recordType: String, predicate: NSPredicate, resultsLimit: Int = 100, completion: @escaping (Result<[CKRecord], Error>) -> Void) {
         let query = CKQuery(recordType: recordType, predicate: predicate)
         
         publicDB.fetch(withQuery: query, inZoneWith: nil, desiredKeys: nil, resultsLimit: resultsLimit) { result in

@@ -116,6 +116,7 @@ protocol MediaItem {
 }
 
 extension MediaItem {
+    
     func toInterest() -> Interest {
         Interest(
             id: self.id,

@@ -30,7 +30,7 @@ struct SuccessfulConnectionView: View {
         .onAppear {
             casualViewModel.allowPermissions()
             Task {
-                await interestService.saveAPIsInformations()
+                await interestService.addFromAPIS()
                 shouldNavigate = true
             }
             

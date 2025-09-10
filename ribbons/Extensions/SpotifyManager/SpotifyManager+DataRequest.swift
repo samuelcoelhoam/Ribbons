@@ -76,7 +76,7 @@ extension SpotifyManager {
         components.path = "/v1/me/player/recently-played"
         
         components.queryItems = [
-            URLQueryItem(name: "limit", value: "50")
+            URLQueryItem(name: "limit", value: "5")
         ]
         
         guard let url = components.url else {
@@ -94,7 +94,6 @@ extension SpotifyManager {
     }
 
     
-    
     func fetchTracks() async throws -> [TrackData] {
         guard let request = createURLRequestRecentlyPlayed() else {
             throw NetworkErrors.invalidURL
@@ -103,31 +102,59 @@ extension SpotifyManager {
         let data = try await performRequest(request)
         let results = try JSONDecoder().decode(RecentlyPlayedResponse.self, from: data)
         
-        let tracks = results.items?.compactMap { item -> TrackData? in
-            guard let track = item.track else { return nil }
+        var tracks: [TrackData] = []
+        
+        for item in results.items ?? [] {
+            guard let track = item.track else { continue }
             
-            return TrackData(
-                id: track.id ?? "",
-                name: track.name ?? "",
-                artist: track.artists?.first.map { ArtistData(data: $0) },
+            // Fetch artist details to get the image
+            var artistData: ArtistData?
+            if let firstArtist = track.artists?.first, let artistId = firstArtist.id {
+                do {
+                    let artistDetails = try await fetchArtistDetails(artistId: artistId)
+                    artistData = ArtistData(data: artistDetails)
+                } catch {
+                    print("Erro ao buscar detalhes do artista: \(error)")
+                    artistData = ArtistData(
+                        id: artistId,
+                        name: firstArtist.name ?? "Unknown",
+                        imageUrl: nil,
+                        genre: nil,
+                        totalPlays: 1,
+                        service: .spotify
+                    )
+                }
+            }
+            
+            let trackData = TrackData(
+                id: track.id ?? UUID().uuidString,
+                name: track.name ?? "Unknown",
+                artist: artistData,
                 album: track.album.map { AlbumData(data: $0) },
                 imageUrl: track.album?.images?.first?.url,
-                totalPlays: nil
+                totalPlays: nil,
+                service: .spotify
             )
-        } ?? []
-        
-        if tracks.isEmpty {
-            print("🎵 Nenhuma track recente encontrada.")
-        } else {
-            print("🎵 Tracks recentes carregadas (\(tracks.count)):")
-            for (index, track) in tracks.enumerated() {
-                let artistName = track.artist?.name ?? "Desconhecido"
-                let albumName = track.album?.name ?? "Desconhecido"
-                print("\(index + 1). \(track.name) – \(artistName) [Álbum: \(albumName)]")
-            }
+            
+            tracks.append(trackData)
         }
         
         return tracks
+    }
+
+    func fetchArtistDetails(artistId: String) async throws -> SpotifyArtist {
+        guard let url = URL(string: "https://api.spotify.com/v1/artists/\(artistId)") else {
+            throw NetworkErrors.invalidURL
+        }
+        
+        var request = URLRequest(url: url)
+        
+        let token = UserDefaults.standard.string(forKey: "access_token")
+        
+        request.setValue("Bearer " + (token ?? "00"), forHTTPHeaderField: "Authorization")
+        
+        let data = try await performRequest(request)
+        return try JSONDecoder().decode(SpotifyArtist.self, from: data)
     }
 
 

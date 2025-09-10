@@ -15,7 +15,6 @@ class InterestService: ObservableObject {
     let userRepository = UserRepository.shared
     
     @Published var allMedia: [MediaItem] = []
-//    @Published var newMedia: [MediaItem] = []
     @Published var hardcoverBooks: [Bookish] = []
     private let statsService = MusicStatsService()
     private let spotifyService = SpotifyManager.shared
@@ -38,7 +37,7 @@ class InterestService: ObservableObject {
     
     
     func saveAPIsInformations() async {
-        await fetchAllAPIsInformations()
+        let _ = await fetchAllAPIsInformations()
 
         let newReferences = await saveInterests()
 
@@ -98,8 +97,6 @@ class InterestService: ObservableObject {
         }
         return newReferences
     }
-
-
         
     func saveInterestReferencesInUser(referencesToAdd: [CKRecord.Reference]) async {
         await withCheckedContinuation { continuation in
@@ -131,7 +128,7 @@ class InterestService: ObservableObject {
         }
     }
     
-    func fetchAllAPIsInformations() async {
+    func fetchAllAPIsInformations() async -> [MediaItem]{
         allMedia.removeAll()
         
         await withTaskGroup(of: Void.self) { group in
@@ -143,18 +140,55 @@ class InterestService: ObservableObject {
             group.addTask { await self.loadLikedVideos() }
         }
         
-        allMedia.shuffle()
+        return allMedia
     }
     
     // MARK: Save new interests periodially
     
-    func syncWithAPIS() async {
-        let newInterests = await updateAPIsInfo()
+    func addFromAPIS() async {
         
-        await saveNewInterests(newMedia: newInterests) { records in
-            print("Adicionando \(records.count) novos interesses")
+        let newInterests = await fetchAllAPIsInformations()
+        self.logger.info("addFromAPIS() -> Encontrados \(newInterests.count) novos itens da API")
+        
+
+        await withCheckedContinuation { continuation in
+            Task {
+                saveNewInterests(newMedia: newInterests) { savedInterestRefs in
+                    self.logger.info("addFromAPIS() -> Adicionados \(savedInterestRefs.count) novos interesses no banco")
+                    
+
+                    Task {
+                        await  self.saveNewUserInterest(refs: savedInterestRefs) { savedUserInterestRefs in
+                            self.logger.info("addFromAPIS() -> Criados \(savedUserInterestRefs.count) UserInterests para o usuário atual")
+                            continuation.resume()
+                        }
+                    }
+                }
+            }
         }
     }
+    
+    func syncWithAPIS() async {
+        let newInterests = await updateAPIsInfo()
+        self.logger.info("syncWithAPIS() -> Encontrados \(newInterests.count) itens da API")
+
+        await withCheckedContinuation { continuation in
+            Task {
+                saveNewInterests(newMedia: newInterests) { savedInterestRefs in
+                    self.logger.info("syncWithAPIS() -> \(savedInterestRefs.count) Interests salvos/atualizados")
+
+                    Task {
+                        await self.saveNewUserInterest(refs: savedInterestRefs) { savedUserInterestRefs in
+                            self.logger.info("syncWithAPIS() -> \(savedUserInterestRefs.count) UserInterests salvos/atualizados")
+                            continuation.resume()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
 
     func updateAPIsInfo() async -> [MediaItem] {
         
@@ -167,69 +201,66 @@ class InterestService: ObservableObject {
         return newInterests
     }
     
-    func checkExistenceInDatabase(media: MediaItem, completion: @escaping (Bool) -> Void) async {
-        
-        if let displayName = media.displayName {
-            let predicate = NSPredicate(format: "displayName == %@ AND category == %@", displayName, media.category.rawValue)
-            CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result
-                in switch result
-                { case .success(let records):
-                    if let record = records.first {
-                        completion(true)
-                        self?.logger.info("info: checkExistenceInDatabase() -> achou interesse no database \(record["displayName"] ?? "error na string")")
-                    }
-                    else {
-                        self?.logger.info("info: checkExistenceInDatabase() -> nao achou o interesse \(displayName) - \(media.category.rawValue)")
-                        completion(false)
-                    } case .failure(let error):
-                    self?.logger.error("error: checkExistenceInDatabase() -> \(error.localizedDescription)")
-                    completion(false)
-                }
-            }
+    func checkExistenceInDatabase(media: MediaItem, completion: @escaping (CKRecord?) -> Void) {
+        guard let displayName = media.displayName else {
+            completion(nil)
+            return
         }
-    }
-    
-    func checkUserInterestExistence(media: MediaItem, user: CKRecord, completion: @escaping (Bool) -> Void) async {
-        let newInterest = media.toInterest()
-        let recordRef = newInterest.toCKRecord()
-        let userRef = CKRecord.Reference(record: user, action: .none)
-        let interestRef = CKRecord.Reference(record: recordRef, action: .none)
 
-        let predicate = NSPredicate(format: "user == %@ AND interest == %@", userRef, interestRef)
+        let predicate = NSPredicate(
+            format: "displayName == %@ AND category == %@",
+            displayName,
+            media.category.rawValue
+        )
 
-        CloudKitService.shared.fetch(recordType: "UserInterest", predicate: predicate) { [weak self] result in
+        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
             switch result {
             case .success(let records):
                 if let record = records.first {
-                    completion(true)
-                    self?.logger.info("info: checkUserInterestExistence() -> achou userInterest \(record.recordID.recordName)")
+                    self?.logger.info("checkExistenceInDatabase() -> Encontrado Interest: \(displayName)")
+                    completion(record) // retorna o CKRecord achado
                 } else {
-                    self?.logger.info("info: checkUserInterestExistence() -> nao achou userInterest para \(media.displayName ?? "nil") (\(media.category.rawValue)) do user \(user.recordID.recordName)")
-                    completion(false)
+                    self?.logger.info("checkExistenceInDatabase() -> Não encontrado Interest: \(displayName)")
+                    completion(nil)
                 }
             case .failure(let error):
-                self?.logger.error("error: checkUserInterestExistence() -> \(error.localizedDescription)")
-                completion(false)
+                self?.logger.error("checkExistenceInDatabase() -> Erro: \(error.localizedDescription)")
+                completion(nil)
             }
         }
     }
+
     
-    func saveNewInterests(newMedia: [MediaItem], completion: @escaping ([CKRecord.Reference]) -> Void) async {
+    func saveNewInterests(newMedia: [MediaItem], completion: @escaping ([CKRecord.Reference]) -> Void) {
         var savedReferences: [CKRecord.Reference] = []
         let group = DispatchGroup()
 
         for media in newMedia {
             group.enter()
-            
-            await checkExistenceInDatabase(media: media) { exists in
-                if !exists {
+            checkExistenceInDatabase(media: media) { existingRecord in
+                if let existingRecord = existingRecord {
+                    CloudKitService.shared.update(recordID: existingRecord.recordID, modify: { record in
+                        let currentCount = record["PlayCount"] as? Int ?? 0
+                        record["PlayCount"] = currentCount + 1 as CKRecordValue
+                        
+                    }) { result in
+                        switch result {
+                        case .success(let updatedRecord):
+                            let ref = CKRecord.Reference(recordID: updatedRecord.recordID, action: .none)
+                            savedReferences.append(ref)
+                        case .failure(let error):
+                            self.logger.error("Erro ao atualizar Interest: \(error.localizedDescription)")
+                        }
+                        group.leave()
+                    }
+                } else {
+                    self.logger.debug("DEBUG URL saveNewInterests: a nmedia tem \(media.imageURL ?? "ERROR ")")
                     let interest = media.toInterest()
+                    self.logger.debug("DEBUG URL saveNewInterests: o interest tem \(interest.imageURL ?? "ERROR ")")
                     let record = interest.toCKRecord()
-                    
                     CloudKitService.shared.save(record: record) { result in
                         switch result {
                         case .success(let savedRecord):
-                            self.logger.debug("Novo Interest salvo: \(interest.displayName)")
                             let ref = CKRecord.Reference(recordID: savedRecord.recordID, action: .none)
                             savedReferences.append(ref)
                         case .failure(let error):
@@ -237,8 +268,81 @@ class InterestService: ObservableObject {
                         }
                         group.leave()
                     }
+                }
+            }
+        }
+
+        group.notify(queue: .main) {
+            completion(savedReferences)
+        }
+    }
+
+    
+    func checkUserInterestExistence(mediaRef: CKRecord.Reference, completion: @escaping (CKRecord?) -> Void) {
+        guard let currentUser = userRepository.currentUser else {
+            logger.error("checkUserInterestExistence() -> currentUser não definido")
+            completion(nil)
+            return
+        }
+
+        let predicate = NSPredicate(
+            format: "user == %@ AND interest == %@",
+            CKRecord.Reference(record: currentUser, action: .deleteSelf),
+            mediaRef
+        )
+
+        CloudKitService.shared.fetch(recordType: "UserInterest", predicate: predicate) { [weak self] result in
+            switch result {
+            case .success(let records):
+                if let record = records.first {
+                    self?.logger.info("checkUserInterestExistence() -> UserInterest encontrado \(record.recordID.recordName)")
+                    completion(record)
                 } else {
-                    self.logger.error("Interesse já existe")
+                    completion(nil)
+                }
+            case .failure(let error):
+                self?.logger.error("checkUserInterestExistence() -> Erro: \(error.localizedDescription)")
+                completion(nil)
+            }
+        }
+    }
+
+    
+    func saveNewUserInterest(refs: [CKRecord.Reference], completion: @escaping ([CKRecord.Reference]) -> Void) async {
+        guard let currentUser = userRepository.currentUser else {
+            logger.error("saveNewUserInterest() -> currentUser não definido")
+            completion([])
+            return
+        }
+        
+        var savedReferences: [CKRecord.Reference] = []
+        let userRef = CKRecord.Reference(record: currentUser, action: .deleteSelf)
+        let group = DispatchGroup()
+        
+        for mediaRef in refs {
+            group.enter()
+            
+            checkUserInterestExistence(mediaRef: mediaRef) { exists in
+                if !(exists != nil) {
+                    let newRecord = CKRecord(recordType: "UserInterest")
+                    newRecord["user"] = userRef
+                    newRecord["interest"] = mediaRef
+                    newRecord["date"] = Date.now
+                    newRecord["playCount"] = 1
+                    
+                    CloudKitService.shared.save(record: newRecord) { result in
+                        switch result {
+                        case .success(let savedRecord):
+                            let ref = CKRecord.Reference(recordID: savedRecord.recordID, action: .none)
+                            savedReferences.append(ref)
+                            self.logger.info("Novo UserInterest salvo: \(mediaRef.recordID.recordName)")
+                        case .failure(let error):
+                            self.logger.error("Erro ao salvar UserInterest: \(error.localizedDescription)")
+                        }
+                        group.leave()
+                    }
+                } else {
+                    self.logger.info("UserInterest já existe: \(mediaRef.recordID.recordName)")
                     group.leave()
                 }
             }
@@ -248,17 +352,8 @@ class InterestService: ObservableObject {
             completion(savedReferences)
         }
     }
-    
-    func makeUserInterestRecord(interestRef: CKRecord.Reference) -> CKRecord? {
-        if let recordUser = userRepository.currentUser {
-            let userInterest = CKRecord(recordType: "UserInterest")
-            userInterest["user"] = CKRecord.Reference(record: recordUser, action: .none)
-            userInterest["interest"] = interestRef
-            return userInterest
-        } else {
-            return nil
-        }
-    }
+
+
 
 
     
@@ -316,27 +411,41 @@ class InterestService: ObservableObject {
             }
     }
     
-    func loadLatestArtistsFromSpotify() async -> [MediaItem]?{
+    func loadLatestArtistsFromSpotify() async -> [MediaItem]? {
         let refreshed = await spotifyService.getRefreshToken()
         var media: [MediaItem] = []
-        
+
         guard refreshed else {
             logger.error("Não foi possível atualizar o refresh token.")
             return nil
         }
-        
+
         do {
             let latestTracks = try await spotifyService.fetchTracks()
-            let latestArtists = latestTracks.compactMap {$0.artist}
+            let latestArtists = latestTracks.compactMap { track -> ArtistData? in
+                guard let artist = track.artist else { return nil }
+                
+                logger.debug("""
+                    ArtistData carregado:
+                    id: \(artist.id)
+                    nome: \(artist.name)
+                    imagem: \(artist.imageUrl ?? "nil")
+                    gênero: \(artist.genre ?? "nil")
+                    totalPlays: \(artist.totalPlays)
+                """)
+
+                return artist
+            }
+
             media.append(contentsOf: latestArtists)
-            logger.debug("Latest Artists do Spotify carregados com sucesso.")
+            logger.debug("Latest Artists do Spotify carregados com sucesso. Total: \(latestArtists.count)")
         } catch {
             logger.error("Erro ao buscar artistas do Spotify: \(error.localizedDescription)")
         }
-        
+
         return media
-        
     }
+
     
     func loadLatestAlbumsFromSpotify() async -> [MediaItem]?{
         let refreshed = await spotifyService.getRefreshToken()
@@ -400,10 +509,10 @@ class InterestService: ObservableObject {
             logger.warning("Nenhum serviço de streaming selecionado para álbuns.")
         case .spotify:
             logger.debug("Carregando novos álbuns do Spotify…")
-            await loadLatestAlbumsFromSpotify()
+            let _ = await loadLatestAlbumsFromSpotify()
         case .appleMusic:
             logger.debug("Carregando novos álbuns do Apple Music…")
-            await loadTopAlbumsFromAppleMusic()
+            let _ = await loadTopAlbumsFromAppleMusic()
         }
     }
     
@@ -415,7 +524,7 @@ class InterestService: ObservableObject {
             logger.warning("Nenhum serviço de streaming selecionado para álbuns.")
         case .spotify:
             logger.debug("Carregando novos artistas do Spotify…")
-            await loadLatestArtistsFromSpotify()
+            let _ = await loadLatestArtistsFromSpotify()
         case .appleMusic:
             logger.debug("Carregando novos artistas do Apple Music…")
             await loadTopArtistsFromAppleMusic()
@@ -478,6 +587,7 @@ class InterestService: ObservableObject {
         }
     }
     
+    @MainActor
     func loadLikedVideos() {
         youtubeService.fetchLikedVideos { fetchedVideos in
             self.allMedia.append(contentsOf: fetchedVideos)

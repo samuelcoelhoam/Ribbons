@@ -14,6 +14,7 @@ struct Interest: Identifiable {
     let imageURL: String?
     let service: Service
     let category: MediaCategory
+    let playCount: Int
     let date: Date
     
     init?(record: CKRecord) {
@@ -31,6 +32,7 @@ struct Interest: Identifiable {
         self.service = Service(rawValue: record["service"] as? String ?? "") ?? .unknown
         self.imageURL = record["imageURL"] as? String
         self.date = date
+        self.playCount = 1
     }
     
     init(
@@ -50,6 +52,7 @@ struct Interest: Identifiable {
         self.service = service
         self.category = category
         self.date = date
+        self.playCount = 1
     }
     
     func toCKRecord() -> CKRecord {
@@ -59,7 +62,7 @@ struct Interest: Identifiable {
         record["displayName"] = displayName as CKRecordValue
         record["details"] = details as CKRecordValue
         record["service"] = service.rawValue as CKRecordValue
-        if let imageURL = imageURL { record["imageURL"] = imageURL as CKRecordValue }
+        if let imageURL = imageURL {record["imageURL"] = imageURL as CKRecordValue; print("tinha url: \(imageURL)")} else {print("\(displayName) não tem url")}
         record["date"] = date as CKRecordValue
         return record
     }

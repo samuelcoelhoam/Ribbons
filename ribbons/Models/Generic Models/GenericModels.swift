@@ -112,14 +112,15 @@ protocol MediaItem {
     var category: MediaCategory {get}
     var date: Date { get }
     
-    func toInterest() -> Interest
+    func toInterest(owner: CKRecord.ID) -> Interest
 }
 
 extension MediaItem {
-    
-    func toInterest() -> Interest {
+
+    func toInterest(owner: CKRecord.ID) -> Interest {
         Interest(
             id: self.id,
+            user: CKRecord.Reference(recordID: owner, action: .deleteSelf),
             displayName: self.displayName ?? "Unknown",
             details: self.details ?? ["Unknown"],
             imageURL: self.imageURL,
@@ -128,6 +129,7 @@ extension MediaItem {
             date: self.date
         )
     }
+
 }
 
 extension Book: MediaItem {

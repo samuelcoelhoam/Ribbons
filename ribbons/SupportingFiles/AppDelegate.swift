@@ -71,7 +71,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         }
         
         Task {
-            await InterestService.shared.syncWithAPIS()
+            await BackgroundSyncService.shared.syncWithAPIS()
             task.setTaskCompleted(success: true)
             print("Background task concluída")
         }

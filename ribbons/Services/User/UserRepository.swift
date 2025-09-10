@@ -9,6 +9,7 @@ import Foundation
 import CloudKit
 import os
 
+
 class UserRepository: ObservableObject {
     @Published var currentUser: CKRecord? = nil
     @Published var currentUserID: String? = nil
@@ -227,68 +228,33 @@ class UserRepository: ObservableObject {
             completion([])
             return
         }
-        
+
         let userRef = CKRecord.Reference(record: currentUser, action: .none)
         let predicate = NSPredicate(format: "user == %@", userRef)
-        
-        log.debug("fetchMyInterests() -> Buscando UserInterest com predicate: \(predicate)")
-        
-        CloudKitService.shared.fetch(recordType: "UserInterest", predicate: predicate) { [weak self] result in
+
+        log.debug("fetchMyInterests() -> Buscando Interests diretamente com predicate: \(predicate)")
+
+        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
             switch result {
-            case .success(let userInterestRecords):
-                self?.log.debug("fetchMyInterests() -> UserInterest encontrados: \(userInterestRecords.count)")
-                userInterestRecords.forEach { record in
-                    self?.log.debug("UserInterest recordID=\(record.recordID.recordName), fields=\(record.allKeys())")
-                }
-                
-                let interestRefs = userInterestRecords.compactMap { $0["interest"] as? CKRecord.Reference }
-                
-                guard !interestRefs.isEmpty else {
-                    self?.log.warning("fetchMyInterests() -> Nenhum interestRef encontrado nos UserInterest")
+            case .success(let interestRecords):
+                self?.log.debug("fetchMyInterests() -> Interests encontrados: \(interestRecords.count)")
+
+                guard let user = User(record: currentUser) else {
+                    self?.log.error("fetchMyInterests() -> Falha ao criar User a partir do record atual")
                     completion([])
                     return
                 }
-                
-                self?.log.debug("fetchMyInterests() -> InterestRefs encontrados: \(interestRefs.count)")
-                
-                var interestItems: [InterestItem] = []
-                let group = DispatchGroup()
-                
-                for interestRef in interestRefs {
-                    group.enter()
-                    let interestPredicate = NSPredicate(format: "recordID == %@", interestRef.recordID)
-                    
-                    self?.log.debug("fetchMyInterests() -> Buscando Interest com recordID=\(interestRef.recordID.recordName)")
-                    
-                    CloudKitService.shared.fetch(recordType: "Interest", predicate: interestPredicate) { fetchResult in
-                        switch fetchResult {
-                        case .success(let interestRecords):
-                            self?.log.debug("fetchMyInterests() -> Interest encontrados: \(interestRecords.count) para recordID=\(interestRef.recordID.recordName)")
-                            
-                            if let user = User(record: currentUser) {
-                                let items = interestRecords.compactMap { InterestItem(record: $0, user: user) }
-                                self?.log.debug("fetchMyInterests() -> InterestItems criados: \(items.count) para recordID=\(interestRef.recordID.recordName)")
-                                interestItems.append(contentsOf: items)
-                            }
-                            
-                        case .failure(let error):
-                            self?.log.error("fetchMyInterests() -> Erro ao buscar Interest recordID=\(interestRef.recordID.recordName): \(error.localizedDescription)")
-                        }
-                        group.leave()
-                    }
-                }
-                
-                group.notify(queue: .main) {
-                    self?.log.debug("fetchMyInterests() -> Finalizado, total InterestItems=\(interestItems.count)")
-                    completion(interestItems)
-                }
-                
+
+                let interestItems = interestRecords.compactMap { InterestItem(record: $0, user: user) }
+                self?.log.debug("fetchMyInterests() -> InterestItems criados: \(interestItems.count)")
+
+                completion(interestItems)
+
             case .failure(let error):
-                self?.log.error("fetchMyInterests() -> Erro ao buscar UserInterests: \(error.localizedDescription)")
+                self?.log.error("fetchMyInterests() -> Erro ao buscar Interests: \(error.localizedDescription)")
                 completion([])
             }
         }
     }
-
 
 }

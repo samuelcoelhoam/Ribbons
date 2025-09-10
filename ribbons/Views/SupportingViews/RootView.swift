@@ -15,6 +15,7 @@ struct RootView: View {
     @StateObject private var friendRequestService = FriendRequestService.shared
     @StateObject private var userRepository = UserRepository.shared
     @StateObject private var interestService = InterestService.shared
+    @StateObject private var backgroundService = BackgroundSyncService.shared
 
     var body: some View {
 //        PhoneNumberView()
@@ -45,5 +46,6 @@ struct RootView: View {
         .environmentObject(friendRequestService)
         .environmentObject(userRepository)
         .environmentObject(interestService)
+        .environmentObject(backgroundService)
     }
 }

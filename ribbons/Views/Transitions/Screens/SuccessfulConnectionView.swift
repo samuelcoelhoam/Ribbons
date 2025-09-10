@@ -10,7 +10,7 @@ import SwiftUI
 struct SuccessfulConnectionView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
     @EnvironmentObject var casualViewModel: CasualViewModel
-    @EnvironmentObject var interestService: InterestService
+    @EnvironmentObject var backgroundService: BackgroundSyncService
     @EnvironmentObject var userRepo: UserRepository
     @State private var shouldNavigate = false
     
@@ -30,7 +30,7 @@ struct SuccessfulConnectionView: View {
         .onAppear {
             casualViewModel.allowPermissions()
             Task {
-                await interestService.addFromAPIS()
+                await backgroundService.addFromAPIS()
                 shouldNavigate = true
             }
             

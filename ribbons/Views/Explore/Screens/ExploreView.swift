@@ -11,6 +11,7 @@ struct ExploreView: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var interestService: InterestService
+    @EnvironmentObject var backgroundService: BackgroundSyncService
     @State private var selectedCategory: MediaCategory? = nil
     @State var shouldOpenInviteFriends = false
     @State var shouldOpenFriendList = false
@@ -41,7 +42,7 @@ struct ExploreView: View {
                         
                         Button {
                             Task {
-                                await interestService.syncWithAPIS()
+                                await backgroundService.syncWithAPIS()
                             }
                         } label: {
                             Text("Update")

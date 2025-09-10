@@ -163,10 +163,6 @@ extension SpotifyManager {
         do {
             let (data, _) = try await URLSession.shared.data(for: request)
             
-            if let raw = String(data: data, encoding: .utf8) {
-                print("Resposta do refresh: \(raw)")
-            }
-            
             if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 if let accessToken = json["access_token"] as? String {
                     UserDefaults.standard.set(accessToken, forKey: "access_token")

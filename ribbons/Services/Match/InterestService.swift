@@ -16,6 +16,7 @@ class InterestService: ObservableObject {
     
     @Published var allMedia: [MediaItem] = []
     @Published var hardcoverBooks: [Bookish] = []
+    
     private let statsService = MusicStatsService()
     private let spotifyService = SpotifyManager.shared
     private let userDefaultsMusicService = ConnectedServices.musicService
@@ -35,62 +36,64 @@ class InterestService: ObservableObject {
         
     // MARK: - Apple Music
     
-    func loadTopAlbumsFromAppleMusic() async {
+    func loadTopAlbumsFromAppleMusic() async -> [MediaItem]? {
         do {
-            self.allMedia.append(contentsOf: try await statsService.fetchMostPlayedAlbums())
+            let albums = try await statsService.fetchMostPlayedAlbums()
+            logger.debug("Top Albums do Apple Music carregados: \(albums.count)")
+            return albums
         } catch {
             logger.error("Erro ao buscar álbuns mais ouvidos: \(error.localizedDescription)")
+            return nil
         }
     }
     
-    func loadTopArtistsFromAppleMusic() async {
+    func loadTopArtistsFromAppleMusic() async -> [MediaItem]? {
         do {
-            self.allMedia.append(contentsOf: try await statsService.fetchMostPlayedArtists())
+            let artists = try await statsService.fetchMostPlayedArtists()
+            logger.debug("Top Artists do Apple Music carregados: \(artists.count)")
+            return artists
         } catch {
             logger.error("Erro ao buscar artistas mais ouvidos: \(error.localizedDescription)")
+            return nil
         }
     }
     
     // MARK: - Spotify
     
-    func loadTopAlbumsFromSpotify() async {
+    func loadTopAlbumsFromSpotify() async -> [MediaItem]? {
         let refreshed = await spotifyService.getRefreshToken()
-        
         guard refreshed else {
             logger.error("Não foi possível atualizar o refresh token.")
-            return
+            return nil
         }
-        
-            do {
-                self.allMedia.append(contentsOf: try await spotifyService.fetchAlbums())
-                logger.debug("Top Albums do Spotify carregados com sucesso.")
-            } catch {
-                logger.error("Erro ao buscar álbuns do Spotify: \(error.localizedDescription)")
-               
-            }
+        do {
+            let albums = try await spotifyService.fetchAlbums()
+            logger.debug("Top Albums do Spotify carregados: \(albums.count)")
+            return albums
+        } catch {
+            logger.error("Erro ao buscar álbuns do Spotify: \(error.localizedDescription)")
+            return nil
+        }
     }
     
-    func loadTopArtistsFromSpotify() async {
+    func loadTopArtistsFromSpotify() async -> [MediaItem]? {
         let refreshed = await spotifyService.getRefreshToken()
-        
         guard refreshed else {
             logger.error("Não foi possível atualizar o refresh token.")
-            return
+            return nil
         }
-        
-            do {
-                let topArtists = try await spotifyService.fetchTopArtists()
-                self.allMedia.append(contentsOf: topArtists)
-                logger.debug("Top Artists do Spotify carregados com sucesso.")
-            } catch {
-                logger.error("Erro ao buscar artistas do Spotify: \(error.localizedDescription)")
-            }
+        do {
+            let artists = try await spotifyService.fetchTopArtists()
+            logger.debug("Top Artists do Spotify carregados: \(artists.count)")
+            return artists
+        } catch {
+            logger.error("Erro ao buscar artistas do Spotify: \(error.localizedDescription)")
+            return nil
+        }
     }
     
     func loadLatestArtistsFromSpotify() async -> [MediaItem]? {
         let refreshed = await spotifyService.getRefreshToken()
-        var media: [MediaItem] = []
-
         guard refreshed else {
             logger.error("Não foi possível atualizar o refresh token.")
             return nil
@@ -98,35 +101,17 @@ class InterestService: ObservableObject {
 
         do {
             let latestTracks = try await spotifyService.fetchTracks()
-            let latestArtists = latestTracks.compactMap { track -> ArtistData? in
-                guard let artist = track.artist else { return nil }
-                
-                logger.debug("""
-                    ArtistData carregado:
-                    id: \(artist.id)
-                    nome: \(artist.name)
-                    imagem: \(artist.imageUrl ?? "nil")
-                    gênero: \(artist.genre ?? "nil")
-                    totalPlays: \(artist.totalPlays)
-                """)
-
-                return artist
-            }
-
-            media.append(contentsOf: latestArtists)
-            logger.debug("Latest Artists do Spotify carregados com sucesso. Total: \(latestArtists.count)")
+            let latestArtists = latestTracks.compactMap { $0.artist }
+            logger.debug("Latest Artists do Spotify carregados: \(latestArtists.count)")
+            return latestArtists
         } catch {
             logger.error("Erro ao buscar artistas do Spotify: \(error.localizedDescription)")
+            return nil
         }
-
-        return media
     }
 
-    
-    func loadLatestAlbumsFromSpotify() async -> [MediaItem]?{
+    func loadLatestAlbumsFromSpotify() async -> [MediaItem]? {
         let refreshed = await spotifyService.getRefreshToken()
-        var media: [MediaItem] = []
-        
         guard refreshed else {
             logger.error("Não foi possível atualizar o refresh token.")
             return nil
@@ -134,140 +119,143 @@ class InterestService: ObservableObject {
         
         do {
             let latestTracks = try await spotifyService.fetchTracks()
-            let latestAlbuns = latestTracks.compactMap {$0.album}
-            media.append(contentsOf: latestAlbuns)
-            logger.debug("Latest Albuns do Spotify carregados com sucesso.")
+            let latestAlbums = latestTracks.compactMap { $0.album }
+            logger.debug("Latest Albums do Spotify carregados: \(latestAlbums.count)")
+            return latestAlbums
         } catch {
-            logger.error("Erro ao buscar albuns do Spotify: \(error.localizedDescription)")
+            logger.error("Erro ao buscar álbuns do Spotify: \(error.localizedDescription)")
+            return nil
         }
-        
-        return media
-        
     }
     
     // MARK: - Unified
     
-    func loadTopArtist() async {
+    func loadTopArtist() async -> [MediaItem]? {
         let streamingService = UserDefaults.standard.musicService(forKey: userDefaultsMusicService)
         
         switch streamingService {
         case .undefined:
             logger.warning("Nenhum serviço de streaming selecionado para artistas.")
+            return nil
         case .spotify:
             logger.debug("Carregando artistas do Spotify…")
-            await loadTopArtistsFromSpotify()
+            return await loadTopArtistsFromSpotify()
         case .appleMusic:
             logger.debug("Carregando artistas do Apple Music…")
-            await loadTopArtistsFromAppleMusic()
+            return await loadTopArtistsFromAppleMusic()
         }
     }
     
-    func loadTopAlbums() async {
+    func loadTopAlbums() async -> [MediaItem]? {
         let streamingService = UserDefaults.standard.musicService(forKey: userDefaultsMusicService)
         
         switch streamingService {
         case .undefined:
             logger.warning("Nenhum serviço de streaming selecionado para álbuns.")
+            return nil
         case .spotify:
             logger.debug("Carregando álbuns do Spotify…")
-            await loadTopAlbumsFromSpotify()
+            return await loadTopAlbumsFromSpotify()
         case .appleMusic:
             logger.debug("Carregando álbuns do Apple Music…")
-            await loadTopAlbumsFromAppleMusic()
+            return await loadTopAlbumsFromAppleMusic()
         }
     }
     
-    func loadLatestAlbums() async {
+    func loadLatestAlbums() async -> [MediaItem]? {
         let streamingService = UserDefaults.standard.musicService(forKey: userDefaultsMusicService)
         
         switch streamingService {
         case .undefined:
             logger.warning("Nenhum serviço de streaming selecionado para álbuns.")
+            return nil
         case .spotify:
             logger.debug("Carregando novos álbuns do Spotify…")
-            let _ = await loadLatestAlbumsFromSpotify()
+            return await loadLatestAlbumsFromSpotify()
         case .appleMusic:
             logger.debug("Carregando novos álbuns do Apple Music…")
-            let _ = await loadTopAlbumsFromAppleMusic()
+            return await loadTopAlbumsFromAppleMusic()
         }
     }
     
-    func loadLatestArtists() async {
+    func loadLatestArtists() async -> [MediaItem]? {
         let streamingService = UserDefaults.standard.musicService(forKey: userDefaultsMusicService)
         
         switch streamingService {
         case .undefined:
-            logger.warning("Nenhum serviço de streaming selecionado para álbuns.")
+            logger.warning("Nenhum serviço de streaming selecionado para artistas.")
+            return nil
         case .spotify:
             logger.debug("Carregando novos artistas do Spotify…")
-            let _ = await loadLatestArtistsFromSpotify()
+            return await loadLatestArtistsFromSpotify()
         case .appleMusic:
             logger.debug("Carregando novos artistas do Apple Music…")
-            await loadTopArtistsFromAppleMusic()
+            return await loadTopArtistsFromAppleMusic()
         }
     }
     
-    // MARK: Jogos
+    // MARK: - Jogos
 
-    func loadGames() async {
+    func loadGames() async -> [MediaItem]? {
         let steamService = SteamService()
         
         guard let data = KeychainHelper.shared.read(service: "steam", account: "userURL"),
-                  let savedURL = String(data: data, encoding: .utf8) else {
-                logger.warning("Nenhuma URL de perfil da Steam salva no Keychain.")
-                return
-            }
+              let savedURL = String(data: data, encoding: .utf8) else {
+            logger.warning("Nenhuma URL de perfil da Steam salva no Keychain.")
+            return nil
+        }
         
         do {
             let steamid = try await steamService.extractSteamID(from: savedURL)
             let games = try await steamService.fetchOwnedGames(for: steamid)
             let topGames = steamService.top3Games(from: games)
-            
             let gameDataList = topGames.map { $0.toGameData() }
-            self.allMedia.append(contentsOf: gameDataList)
-            logger.debug("Top Games da Steam carregados com sucesso: \(gameDataList.count)")
+            logger.debug("Top Games da Steam carregados: \(gameDataList.count)")
+            return gameDataList
         } catch {
             logger.error("Erro ao carregar jogos da Steam: \(error.localizedDescription)")
+            return nil
         }
     }
     
     // MARK: - Livros / YouTube
     
-    
-    @MainActor
-    func loadBooks() async {
+    func loadBooks() async -> [MediaItem]? {
         await withCheckedContinuation { continuation in
             HardcoverService.shared.apollo.fetch(query: BookQuery()) { [weak self] result in
-                DispatchQueue.main.async {
-                    switch result {
-                    case .success(let response):
-                        if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
-                            self?.hardcoverBooks = books
-                            self?.allMedia.append(contentsOf: self?.hardcoverBooks.map { Book(from: $0) } ?? [])
-                            self?.logger.debug("Livros carregados: \(books.count)")
-                        }
-                    case .failure(let error):
-                        self?.logger.error("Erro ao carregar livros: \(error.localizedDescription)")
+                switch result {
+                case .success(let response):
+                    if let books = response.data?.me.first?.user_books.compactMap({ $0.book }) {
+                        self?.hardcoverBooks = books
+                        let mediaBooks = books.map { Book(from: $0) }
+                        self?.logger.debug("Livros carregados: \(books.count)")
+                        continuation.resume(returning: mediaBooks)
+                    } else {
+                        continuation.resume(returning: nil)
                     }
-                    continuation.resume()
+                case .failure(let error):
+                    self?.logger.error("Erro ao carregar livros: \(error.localizedDescription)")
+                    continuation.resume(returning: nil)
                 }
             }
         }
     }
     
-    @MainActor
-    func loadChannels() {
-        youtubeService.fetchAllSubscriptions { fetchedChannels in
-            self.allMedia.append(contentsOf: fetchedChannels)
-            self.logger.debug("Canais carregados: \(fetchedChannels.count)")
+    func loadChannels() async -> [MediaItem]? {
+        await withCheckedContinuation { continuation in
+            youtubeService.fetchAllSubscriptions { fetchedChannels in
+                self.logger.debug("Canais carregados: \(fetchedChannels.count)")
+                continuation.resume(returning: fetchedChannels)
+            }
         }
     }
     
-    @MainActor
-    func loadLikedVideos() {
-        youtubeService.fetchLikedVideos { fetchedVideos in
-            self.allMedia.append(contentsOf: fetchedVideos)
-            self.logger.debug("Vídeos curtidos carregados: \(fetchedVideos.count)")
+    func loadLikedVideos() async -> [MediaItem]? {
+        await withCheckedContinuation { continuation in
+            youtubeService.fetchLikedVideos { fetchedVideos in
+                self.logger.debug("Vídeos curtidos carregados: \(fetchedVideos.count)")
+                continuation.resume(returning: fetchedVideos)
+            }
         }
     }
     
@@ -278,14 +266,26 @@ class InterestService: ObservableObject {
         allMedia.removeAll()
         
         Task {
-            await loadTopAlbums()
-            await loadTopArtist()
-            await loadBooks()
+            if let albums = await loadTopAlbums() {
+                allMedia.append(contentsOf: albums)
+            }
+            if let artists = await loadTopArtist() {
+                allMedia.append(contentsOf: artists)
+            }
+            if let books = await loadBooks() {
+                allMedia.append(contentsOf: books)
+            }
+            if let games = await loadGames() {
+                allMedia.append(contentsOf: games)
+            }
+            if let channels = await loadChannels() {
+                allMedia.append(contentsOf: channels)
+            }
+            if let likedVideos = await loadLikedVideos() {
+                allMedia.append(contentsOf: likedVideos)
+            }
+            
+            allMedia.shuffle()
         }
-    
-        loadChannels()
-        loadLikedVideos()
-        
-        allMedia.shuffle()
     }
 }

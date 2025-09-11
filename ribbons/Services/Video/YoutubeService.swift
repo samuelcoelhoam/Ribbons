@@ -129,7 +129,7 @@ class YoutubeService {
                         let description = snippet["description"] as? String
                         let channelTitle = snippet["channelTitle"] as? String
                         let thumbnails = snippet["thumbnails"] as? [String: Any]
-                        let defaultThumb = (thumbnails?["medium"] ?? thumbnails?["default"]) as? [String: Any]
+                        let defaultThumb = (thumbnails?["medium"] ?? thumbnails?["high"]) as? [String: Any]
                         let thumbnailURL = defaultThumb?["url"] as? String
                         
                         let channel = Channel(name: channelTitle, icon: nil)
@@ -166,7 +166,7 @@ class YoutubeService {
             return
         }
 
-        var urlString = "https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&mine=true&maxResults=10"
+        var urlString = "https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&&mine=true&maxResults=10"
         if let pageToken = pageToken {
             urlString += "&pageToken=\(pageToken)"
         }
@@ -198,7 +198,7 @@ class YoutubeService {
                     let channels: [Channel] = items.compactMap { item in
                         guard let snippet = item["snippet"] as? [String: Any] else { return nil }
                         let name = snippet["title"] as? String
-                        let thumbnails = (snippet["thumbnails"] as? [String: Any])?["default"] as? [String: Any]
+                        let thumbnails = (snippet["thumbnails"] as? [String: Any])?["high"] as? [String: Any]
                         let icon = thumbnails?["url"] as? String
                         return Channel(name: name, icon: icon, service: .youtube)
                     }
@@ -253,7 +253,6 @@ class YoutubeService {
             }
             
             if let token = user?.accessToken.tokenString {
-                print("Token atualizado:", token)
                 self.accessToken = token
                 saveYoutubeAccessToken(token)
                 UserDefaults.standard.set(token, forKey: "youtubeAccessToken")

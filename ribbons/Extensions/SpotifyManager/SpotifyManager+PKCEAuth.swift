@@ -122,7 +122,6 @@ extension SpotifyManager {
                         if let newRefresh = json["refresh_token"] as? String {
                             UserDefaults.standard.set(newRefresh, forKey: "refresh_token")
                             self.refreshToken = newRefresh
-                            print("Refresh token atualizado")
                         }
                     } else {
                         print("Invalid response: \(String(data: data, encoding: .utf8) ?? "")")
@@ -172,7 +171,6 @@ extension SpotifyManager {
                 if let newRefresh = json["refresh_token"] as? String {
                     UserDefaults.standard.set(newRefresh, forKey: "refresh_token")
                     self.refreshToken = accessToken
-                    print("Refresh token atualizado")
                 }
                 return true
             }

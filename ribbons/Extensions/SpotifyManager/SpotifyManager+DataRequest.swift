@@ -183,8 +183,6 @@ extension SpotifyManager {
         request.addValue("Bearer " + (token ?? "00"), forHTTPHeaderField: "Authorization")
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
         
-        print("Corpo do request: \(request)")
-        
         return request
     }
     
@@ -260,7 +258,6 @@ extension SpotifyManager {
         request.addValue("Bearer " + (token ?? "00"), forHTTPHeaderField: "Authorization")
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
         
-        print("Corpo do request: \(request)")
         
         return request
     }

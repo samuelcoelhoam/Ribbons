@@ -18,23 +18,33 @@ class BackgroundSyncService: ObservableObject {
     
     var logger = Logger()
     
-    func fetchAllAPIsInformations() async {
-        await withTaskGroup(of: Void.self) { group in
+    func fetchAllAPIsInformations() async -> [MediaItem] {
+        var allMedia: [MediaItem] = []
+        
+        await withTaskGroup(of: [MediaItem]?.self) { group in
             group.addTask { await self.interestRepository.loadTopArtist() }
             group.addTask { await self.interestRepository.loadTopAlbums() }
             group.addTask { await self.interestRepository.loadBooks() }
             group.addTask { await self.interestRepository.loadGames() }
             group.addTask { await self.interestRepository.loadChannels() }
             group.addTask { await self.interestRepository.loadLikedVideos() }
+            
+            for await result in group {
+                if let items = result {
+                    allMedia.append(contentsOf: items)
+                }
+            }
         }
+        allMedia = allMedia.sorted(by: { $0.date < $1.date })
+        return allMedia
     }
+
 
     
     // MARK: Save new interests periodially
     
     func addFromAPIS() async {
-        await fetchAllAPIsInformations()
-        let newInterests = interestRepository.allMedia
+        let newInterests = await fetchAllAPIsInformations()
         
         self.logger.info("addFromAPIS() -> Encontrados \(newInterests.count) novos itens da API")
 
@@ -42,8 +52,9 @@ class BackgroundSyncService: ObservableObject {
             Task {
                 saveNewInterests(newMedia: newInterests) { savedInterestRefs in
                     self.logger.info("addFromAPIS() -> Adicionados \(savedInterestRefs.count) novos interesses no banco")
-                    continuation.resume()
+                    
                 }
+                continuation.resume()
             }
         }
     }
@@ -76,7 +87,12 @@ class BackgroundSyncService: ObservableObject {
         var newInterests: [MediaItem] = []
         
         await withTaskGroup(of: Void.self) { group in
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestArtistsFromSpotify() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestAlbums() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestArtists() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadBooks() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadChannels() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLikedVideos() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadGames() ?? []) }
         }
         
         return newInterests
@@ -161,82 +177,6 @@ class BackgroundSyncService: ObservableObject {
             }
         }
 
-        group.notify(queue: .main) {
-            completion(savedReferences)
-        }
-    }
-
-    
-    func checkUserInterestExistence(mediaRef: CKRecord.Reference, completion: @escaping (CKRecord?) -> Void) {
-        guard let currentUser = userRepository.currentUser else {
-            logger.error("checkUserInterestExistence() -> currentUser não definido")
-            completion(nil)
-            return
-        }
-
-        let predicate = NSPredicate(
-            format: "user == %@ AND interest == %@",
-            CKRecord.Reference(record: currentUser, action: .deleteSelf),
-            mediaRef
-        )
-
-        CloudKitService.shared.fetch(recordType: "UserInterest", predicate: predicate) { [weak self] result in
-            switch result {
-            case .success(let records):
-                if let record = records.first {
-                    self?.logger.info("checkUserInterestExistence() -> UserInterest encontrado \(record.recordID.recordName)")
-                    completion(record)
-                } else {
-                    completion(nil)
-                }
-            case .failure(let error):
-                self?.logger.error("checkUserInterestExistence() -> Erro: \(error.localizedDescription)")
-                completion(nil)
-            }
-        }
-    }
-
-    
-    func saveNewUserInterest(refs: [CKRecord.Reference], completion: @escaping ([CKRecord.Reference]) -> Void) async {
-        guard let currentUser = userRepository.currentUser else {
-            logger.error("saveNewUserInterest() -> currentUser não definido")
-            completion([])
-            return
-        }
-        
-        var savedReferences: [CKRecord.Reference] = []
-        let userRef = CKRecord.Reference(record: currentUser, action: .deleteSelf)
-        let group = DispatchGroup()
-        
-        for mediaRef in refs {
-            group.enter()
-            
-            checkUserInterestExistence(mediaRef: mediaRef) { exists in
-                if !(exists != nil) {
-                    let newRecord = CKRecord(recordType: "UserInterest")
-                    newRecord["user"] = userRef
-                    newRecord["interest"] = mediaRef
-                    newRecord["date"] = Date.now
-                    newRecord["playCount"] = 1
-                    
-                    CloudKitService.shared.save(record: newRecord) { result in
-                        switch result {
-                        case .success(let savedRecord):
-                            let ref = CKRecord.Reference(recordID: savedRecord.recordID, action: .none)
-                            savedReferences.append(ref)
-                            self.logger.info("Novo UserInterest salvo: \(mediaRef.recordID.recordName)")
-                        case .failure(let error):
-                            self.logger.error("Erro ao salvar UserInterest: \(error.localizedDescription)")
-                        }
-                        group.leave()
-                    }
-                } else {
-                    self.logger.info("UserInterest já existe: \(mediaRef.recordID.recordName)")
-                    group.leave()
-                }
-            }
-        }
-        
         group.notify(queue: .main) {
             completion(savedReferences)
         }

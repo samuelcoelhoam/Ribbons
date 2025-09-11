@@ -102,7 +102,7 @@ class FriendRequestService: ObservableObject{
             ) { [weak self] result in
                 switch result {
                 case .success(let records):
-                    completion(records.isEmpty) // true se não existe pedido ainda
+                    completion(records.isEmpty)
                 case .failure(let error):
                     self?.log.error("error: checkFriendshipRequest() -> \(error.localizedDescription)")
                     completion(false)
@@ -122,6 +122,9 @@ class FriendRequestService: ObservableObject{
                 if status == FriendRequestStatus.accepted {
                     self?.addFriend(to: request.fromUser.recordID, friendID: request.toUser.recordID)
                     self?.addFriend(to: request.toUser.recordID, friendID: request.fromUser.recordID)
+                    // criar chat
+                    
+                    
                     self?.log.info("info: updateFriendRequest() -> pedido aceito")
                 } else {
                     self?.log.info("info: updateFriendRequest() -> pedido negado")

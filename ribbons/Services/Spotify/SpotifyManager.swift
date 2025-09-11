@@ -12,7 +12,7 @@ import CryptoKit
 
 
 @MainActor
-final class SpotifyManager: NSObject, ObservableObject, SPTAppRemoteDelegate {
+final class SpotifyManager: NSObject, ObservableObject {
     
     static let shared = SpotifyManager()
     
@@ -31,60 +31,4 @@ final class SpotifyManager: NSObject, ObservableObject, SPTAppRemoteDelegate {
         clientID: spotifyClientID,
         redirectURL: spotifyRedirectURL
     )
-
-    lazy var appRemote: SPTAppRemote = {
-        let appRemote = SPTAppRemote(configuration: configuration, logLevel: .debug)
-        appRemote.connectionParameters.accessToken = self.accessToken
-        appRemote.delegate = self
-        return appRemote
-    }()
-    
-    override init() {
-        super.init()
-        connectCancellable = NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
-            .receive(on: DispatchQueue.main)
-            .sink { _ in
-                self.connect()
-            }
-        
-        disconnectCancellable = NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)
-            .receive(on: DispatchQueue.main)
-            .sink { _ in
-                self.disconnect()
-            }
-    }
-    
-    func setAccessToken(from url: URL) {
-        let parameters = appRemote.authorizationParameters(from: url)
-        
-        if let accessToken = parameters?[SPTAppRemoteAccessTokenKey] {
-            appRemote.connectionParameters.accessToken = accessToken
-            self.accessToken = accessToken
-        } else if let errorDescription = parameters?[SPTAppRemoteErrorDescriptionKey] {
-            print("\(errorDescription)")
-        }
-    }
-    
-    func authorize() {
-        self.appRemote.authorizeAndPlayURI("")
-    }
-
-    func connect() {
-        if let _ = self.appRemote.connectionParameters.accessToken {
-            appRemote.connect()
-        }
-    }
-
-    func disconnect() {
-        if appRemote.isConnected {
-            appRemote.disconnect()
-        }
-    }
-    
-    func requestAuthorization() {
-        if !appRemote.isConnected {
-            authorize()
-        }
-    }
-
 }

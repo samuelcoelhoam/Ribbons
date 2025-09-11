@@ -4,6 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
+		<string>jessicasouza.ribbonss.sync</string>
 		<string>jessicasouza.ribbonss</string>
 	</array>
 	<key>CFBundleURLTypes</key>

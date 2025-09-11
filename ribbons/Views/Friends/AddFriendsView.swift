@@ -79,6 +79,9 @@ struct AddFriendsView: View {
                     .ignoresSafeArea()
                     .scaledToFill()
             }
+            .onAppear() {
+                casualViewModel.finishOnboarding()
+            }
             .sheet(item: $addFriendsViewModel.selectedContact) { contact in
                 if let phone = contact.phoneNumbers.first?.value.stringValue {
                     SMSView(

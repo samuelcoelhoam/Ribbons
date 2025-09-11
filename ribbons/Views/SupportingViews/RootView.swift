@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Firebase
 
 struct RootView: View {
     @StateObject private var authViewModel = AuthViewModel()
@@ -15,6 +16,10 @@ struct RootView: View {
     @StateObject private var friendRequestService = FriendRequestService.shared
     @StateObject private var userRepository = UserRepository.shared
     @StateObject private var interestService = InterestService.shared
+    
+    init() {
+        FirebaseApp.configure()
+    }
 
     var body: some View {
 //        PhoneNumberView()

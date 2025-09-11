@@ -13,6 +13,7 @@
 		330663D62E4CE45D001BEF04 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 330663D52E4CE45D001BEF04 /* GoogleSignIn */; };
 		330663D82E4CE45D001BEF04 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 330663D72E4CE45D001BEF04 /* GoogleSignInSwift */; };
 		33393C702E6BDA8900F9ED6B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 33393C6F2E6BDA8900F9ED6B /* Localizable.xcstrings */; };
+		D3282AFF2E71BD3700EA06DE /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = D3282AFE2E71BD3700EA06DE /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -78,6 +79,7 @@
 				330663D82E4CE45D001BEF04 /* GoogleSignInSwift in Frameworks */,
 				330662C12E4968CD001BEF04 /* ApolloWebSocket in Frameworks */,
 				330662BF2E4968CD001BEF04 /* Apollo in Frameworks */,
+				D3282AFF2E71BD3700EA06DE /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,6 +129,7 @@
 				330662C82E496C91001BEF04 /* HardcoverAPI */,
 				330663D52E4CE45D001BEF04 /* GoogleSignIn */,
 				330663D72E4CE45D001BEF04 /* GoogleSignInSwift */,
+				D3282AFE2E71BD3700EA06DE /* FirebaseFirestore */,
 			);
 			productName = ribbons;
 			productReference = D37DFBFC2E3CE97E00F97C36 /* ribbons.app */;
@@ -161,6 +164,7 @@
 				330662BD2E4968CD001BEF04 /* XCRemoteSwiftPackageReference "apollo-ios" */,
 				330662C72E496C91001BEF04 /* XCLocalSwiftPackageReference "HardcoverAPI" */,
 				330663D42E4CE45D001BEF04 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				D3282AFD2E71BD3700EA06DE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D37DFBFD2E3CE97E00F97C36 /* Products */;
@@ -460,6 +464,14 @@
 				minimumVersion = 9.0.0;
 			};
 		};
+		D3282AFD2E71BD3700EA06DE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.2.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -486,6 +498,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 330663D42E4CE45D001BEF04 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
 			productName = GoogleSignInSwift;
+		};
+		D3282AFE2E71BD3700EA06DE /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3282AFD2E71BD3700EA06DE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

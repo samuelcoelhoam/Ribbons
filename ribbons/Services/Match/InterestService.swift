@@ -129,7 +129,7 @@ class InterestService: ObservableObject {
             group.addTask { await self.loadTopArtist() }
             group.addTask { await self.loadTopAlbums() }
             group.addTask { await self.loadBooks() }
-            group.addTask { await self.loadGames() }
+//            group.addTask { await self.loadGames() }
             group.addTask { await self.loadChannels() }
             group.addTask { await self.loadLikedVideos() }
         }

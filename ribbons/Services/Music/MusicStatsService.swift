@@ -111,4 +111,63 @@ class MusicStatsService {
         }
     }
     
+    func fetchRecentPlaysSummary() async throws -> (albums: [AlbumData], artists: [ArtistData]) {
+            
+            var request = MusicLibraryRequest<Song>()
+            request.limit = 50
+            
+            let response = try await request.response()
+            let historyItems = response.items
+            
+            // Dicionários de contagem
+            var albumCountDict: [AlbumKey: Int] = [:]
+            var artistCountDict: [String: Int] = [:]
+        
+        for song in historyItems {
+            guard let albumTitle = song.albumTitle else { continue }
+            
+            let artistName = song.artistName
+            let albumKey = AlbumKey(title: albumTitle, artist: artistName)
+            
+            albumCountDict[albumKey, default: 0] += 1
+            artistCountDict[artistName, default: 0] += 1
+        }
+            
+            
+            // Álbums com 3 ou mais músicas
+            var albums: [AlbumData] = []
+            for (albumKey, count) in albumCountDict where count >= 3 {
+                if let album = try await searchAlbumByTitle(albumKey.title, artist: albumKey.artist) {
+                    albums.append(
+                        AlbumData(
+                            id: UUID().uuidString,
+                            name: album.title,
+                            artist: album.artistName,
+                            imageUrl: album.artwork?.url(width: 300, height: 300)?.absoluteString,
+                            totalPlays: count,
+                            service: .appleMusic
+                        )
+                    )
+                }
+            }
+            
+            // Artistas com 5 ou mais músicas 
+            var artists: [ArtistData] = []
+            for (artistName, count) in artistCountDict where count >= 5 {
+                if let artist = try await searchArtistByName(artistName) {
+                    artists.append(
+                        ArtistData(
+                            id: UUID().uuidString,
+                            name: artistName,
+                            imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString,
+                            genre: artist.genres?.first?.name,
+                            totalPlays: count,
+                            service: .appleMusic
+                        )
+                    )
+                }
+            }
+            
+            return (albums, artists)
+        }
 }

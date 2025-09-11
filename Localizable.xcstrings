@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "**%@** %@" : {
       "localizations" : {
         "en" : {
@@ -10,6 +13,9 @@
           }
         }
       }
+    },
+    "%@" : {
+
     },
     "%@ %@" : {
       "localizations" : {
@@ -205,6 +211,12 @@
         }
       }
     },
+    "Code" : {
+
+    },
+    "Code sent to " : {
+
+    },
     "Connect" : {
       "localizations" : {
         "en" : {
@@ -221,7 +233,14 @@
         }
       }
     },
+    "Connect Your\nGames" : {
+
+    },
+    "Connect Your\nMusic" : {
+
+    },
     "Connect Your Music" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -320,6 +339,9 @@
         }
       }
     },
+    "Enter your message here" : {
+
+    },
     "Error" : {
       "localizations" : {
         "en" : {
@@ -397,6 +419,9 @@
         }
       }
     },
+    "https://steamcommunity.com/id/..." : {
+
+    },
     "I don't use either" : {
       "localizations" : {
         "en" : {
@@ -417,6 +442,12 @@
 
     },
     "Interest" : {
+
+    },
+    "Invalid code" : {
+
+    },
+    "Invalid Code" : {
 
     },
     "Invite" : {
@@ -624,6 +655,9 @@
         }
       }
     },
+    "Online" : {
+
+    },
     "Open Settings" : {
       "localizations" : {
         "pt-BR" : {
@@ -645,6 +679,7 @@
       }
     },
     "Paste Steam profile URL" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -653,6 +688,9 @@
           }
         }
       }
+    },
+    "Paste your Steam profile URL" : {
+
     },
     "Phone number" : {
       "localizations" : {
@@ -693,6 +731,9 @@
           }
         }
       }
+    },
+    "Resend code" : {
+
     },
     "Ribbons Invite" : {
       "localizations" : {
@@ -767,9 +808,6 @@
         }
       }
     },
-    "Select Country" : {
-
-    },
     "Share Link with Friends" : {
 
     },
@@ -792,6 +830,9 @@
           }
         }
       }
+    },
+    "Sync with Steam and automatically share your games." : {
+
     },
     "Take Photo" : {
       "localizations" : {
@@ -826,7 +867,11 @@
         }
       }
     },
+    "The verification code you entered is incorrect. Please try again." : {
+
+    },
     "Time total: %lld minutes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -835,6 +880,9 @@
           }
         }
       }
+    },
+    "Type the code we sent" : {
+
     },
     "Unable to save your name. Please try again." : {
       "localizations" : {

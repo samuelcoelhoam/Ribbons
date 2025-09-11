@@ -122,6 +122,9 @@ class FriendRequestService: ObservableObject{
                 if status == FriendRequestStatus.accepted {
                     self?.addFriend(to: request.fromUser.recordID, friendID: request.toUser.recordID)
                     self?.addFriend(to: request.toUser.recordID, friendID: request.fromUser.recordID)
+                    
+                    // criar chat
+                    
                     self?.log.info("info: updateFriendRequest() -> pedido aceito")
                 } else {
                     self?.log.info("info: updateFriendRequest() -> pedido negado")

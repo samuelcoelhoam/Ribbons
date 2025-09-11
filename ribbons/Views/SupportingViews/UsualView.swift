@@ -16,14 +16,15 @@ struct UsualView: View {
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if !casualViewModel.hasAllowedPermissions || !casualViewModel.hasFinishedOnBoarding {
-                    PermissionsView()
-                        .onChange(of: casualViewModel.hasAllowedPermissions) { _, allowed in
-                            if allowed && casualViewModel.hasFinishedOnBoarding {
-                                path.append("friends")
-                            }
-                        }
-                } else if friendRequestService.currentInvite != nil {
+//                if !casualViewModel.hasAllowedPermissions || !casualViewModel.hasFinishedOnBoarding {
+//                    PermissionsView()
+//                        .onChange(of: casualViewModel.hasAllowedPermissions) { _, allowed in
+//                            if allowed && casualViewModel.hasFinishedOnBoarding {
+//                                path.append("friends")
+//                            }
+//                        }
+//                } else if
+                   if friendRequestService.currentInvite != nil {
                     AcceptFriendView()
                         .environmentObject(friendRequestService)
                 } else {

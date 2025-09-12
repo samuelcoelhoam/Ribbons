@@ -10,34 +10,34 @@
 //struct ContentView: View {
 //    @EnvironmentObject var chatService: ChatService
 //
-////    var body: some View {
-////        VStack {
-////            VStack {
-////                TitleRow()
-////                
-////                ScrollViewReader { proxy in
-////                    ScrollView {
-////                        ForEach(chatService.messages, id: \.id) { message in
-////                            MessageBubble(message: message)
-////                        }
-////                    }
-////                    .padding(.top, 10)
-////                    .background(.white)
-////                    .cornerRadius(30, corners: [.topLeft, .topRight]) // Custom cornerRadius modifier added in Extensions file
-////                    .onChange(of: chatService.lastMessageId) { id in
-////                        // When the lastMessageId changes, scroll to the bottom of the conversation
-////                        withAnimation {
-////                            proxy.scrollTo(id, anchor: .bottom)
-////                        }
-////                    }
-////                }
-////            }
-////            .background(Color("Peach"))
-////            
-////            MessageField()
-////                .environmentObject(chatService)
-////        }
-////    }
+//    var body: some View {
+//        VStack {
+//            VStack {
+//                TitleRow()
+//                
+//                ScrollViewReader { proxy in
+//                    ScrollView {
+//                        ForEach(chatService.messages, id: \.id) { message in
+//                            MessageBubble(message: message)
+//                        }
+//                    }
+//                    .padding(.top, 10)
+//                    .background(.white)
+//                    .cornerRadius(30, corners: [.topLeft, .topRight]) // Custom cornerRadius modifier added in Extensions file
+//                    .onChange(of: chatService.lastMessageId) { id in
+//                        // When the lastMessageId changes, scroll to the bottom of the conversation
+//                        withAnimation {
+//                            proxy.scrollTo(id, anchor: .bottom)
+//                        }
+//                    }
+//                }
+//            }
+//            .background(Color("Peach"))
+//            
+//            MessageField()
+//                .environmentObject(chatService)
+//        }
+//    }
 //}
 //
 //struct ContentView_Previews: PreviewProvider {

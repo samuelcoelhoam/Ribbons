@@ -9,38 +9,27 @@ import SwiftUI
 
 struct MessageField: View {
     @EnvironmentObject var chatService: ChatService
+    var chat: Chat
     @State private var message = ""
 
     var body: some View {
         HStack {
-            // Custom text field created below
             CustomTextField(placeholder: Text("Enter your message here"), text: $message)
-                .frame(height: 52)
-                .disableAutocorrection(true)
-
+                .frame(height: 40)
+            
             Button {
-//                chatService.sendMessage(text: "dsad")
-                message = ""
+                sendMessage()
             } label: {
                 Image(systemName: "paperplane.fill")
-                    .foregroundColor(.white)
-                    .padding(10)
-                    .background(Color("Peach"))
-                    .cornerRadius(50)
             }
         }
-        .padding(.horizontal)
-        .padding(.vertical, 10)
-        .background(Color("Gray"))
-        .cornerRadius(50)
         .padding()
     }
-}
-
-struct MessageField_Previews: PreviewProvider {
-    static var previews: some View {
-        MessageField()
-            .environmentObject(ChatService())
+    
+    private func sendMessage() {
+        guard !message.isEmpty else { return }
+        chatService.sendTextMessage(text: message, to: chat)
+        message = ""
     }
 }
 

@@ -8,6 +8,7 @@
 import Foundation
 import CloudKit
 import os
+import FirebaseFirestore
 
 class FriendRequestService: ObservableObject{
     
@@ -54,6 +55,46 @@ class FriendRequestService: ObservableObject{
         }
     }
     
+    // criar chat assim que gera amizade
+    private func createChat(between user1: CKRecord.ID, and user2: CKRecord.ID) {
+        let db = Firestore.firestore()
+        
+        let chatId = UUID().uuidString
+        let chat = Chat(
+            id: chatId,
+            userIds: [user1.recordName, user2.recordName],
+            messages: [] // inicia vazio
+        )
+        
+        do {
+            try db.collection("chats").document(chatId).setData(from: chat) { error in
+                if let error = error {
+                    self.log.error("error: createChat() -> \(error.localizedDescription)")
+                } else {
+                    self.log.info("info: createChat() -> Chat criado com id \(chatId)")
+                }
+            }
+        } catch {
+            self.log.error("error: createChat() -> Falha ao codificar Chat: \(error.localizedDescription)")
+        }
+    }
+    
+    //função para pedidos abertos
+    func createChatCloudKit(between user1: CKRecord.ID, and user2: CKRecord.ID) {
+        
+        let requestRecord = CKRecord(recordType: "Chat")
+        requestRecord["userIds"] = [user1.recordName, user2.recordName]
+
+        CloudKitService.shared.save(record: requestRecord) { [weak self] result in
+            switch result {
+            case .success: break
+
+            case .failure(let error):
+                self?.log.error("error: createOpenFriendRequest() -> \(error.localizedDescription)")
+            }
+        }
+    }
+    
     //função para pedidos abertos
     func createOpenFriendRequest(completion: @escaping (String?) -> Void) {
         guard let currentUser = userRepository.currentUser else {
@@ -87,7 +128,7 @@ class FriendRequestService: ObservableObject{
                 completion(false)
                 return
             }
-
+            
             let fromRef = CKRecord.Reference(recordID: user.recordID, action: .none)
             let toRef = CKRecord.Reference(recordID: toUser, action: .none)
             
@@ -122,9 +163,8 @@ class FriendRequestService: ObservableObject{
                 if status == FriendRequestStatus.accepted {
                     self?.addFriend(to: request.fromUser.recordID, friendID: request.toUser.recordID)
                     self?.addFriend(to: request.toUser.recordID, friendID: request.fromUser.recordID)
-                    
-                    // criar chat
-                    
+                    self?.createChat(between: request.fromUser.recordID, and: request.toUser.recordID)
+                    self?.createChatCloudKit(between: request.fromUser.recordID, and: request.toUser.recordID)
                     self?.log.info("info: updateFriendRequest() -> pedido aceito")
                 } else {
                     self?.log.info("info: updateFriendRequest() -> pedido negado")
@@ -192,12 +232,12 @@ class FriendRequestService: ObservableObject{
             }
         }
     }
-
+    
     
     //preencher o dicionario para acesso a info do usuário
     func userAndRequestInfo() {
         self.requests = [:] // limpa antes
-
+        
         for req in friendRequests {
             userRepository.fetchUserInfo(userRef: req.fromUser) { user in
                 guard let user else { return }
@@ -233,12 +273,12 @@ class FriendRequestService: ObservableObject{
                         }
                     } else {
                         let requests: [FriendRequest] = records.compactMap(FriendRequest.init)
-
+                        
                         
                         DispatchQueue.main.async {
                             self?.friendRequests = requests
                             self?.log.info("info: fetchFriendRequest() -> pedidos carregados; count = \(requests.count)")
-
+                            
                         }
                     }
                 case .failure(let error):

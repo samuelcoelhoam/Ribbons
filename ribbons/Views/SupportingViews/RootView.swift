@@ -22,7 +22,6 @@ struct RootView: View {
     }
 
     var body: some View {
-//        PhoneNumberView()
         Group {
             if authViewModel.isLoading {
                 ProgressView()

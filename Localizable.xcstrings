@@ -179,6 +179,9 @@
         }
       }
     },
+    "Chats" : {
+
+    },
     "Choose from Gallery" : {
       "localizations" : {
         "en" : {
@@ -612,6 +615,9 @@
         }
       }
     },
+    "No chats yet." : {
+
+    },
     "No Friend Requests yet." : {
       "localizations" : {
         "pt-BR" : {
@@ -654,9 +660,6 @@
           }
         }
       }
-    },
-    "Online" : {
-
     },
     "Open Settings" : {
       "localizations" : {
@@ -821,6 +824,9 @@
         }
       }
     },
+    "Start a conversation with your friends!" : {
+
+    },
     "Stay updated on what your friends are listening to, watching, reading, and playing!" : {
       "localizations" : {
         "pt-BR" : {
@@ -913,6 +919,9 @@
           }
         }
       }
+    },
+    "Unknown User" : {
+
     },
     "What's your name?" : {
       "localizations" : {

@@ -36,9 +36,3 @@ struct MessageBubble: View {
         .padding(.horizontal, 10)
     }
 }
-
-//struct MessageBubble_Previews: PreviewProvider {
-//    static var previews: some View {
-//        MessageBubble(message: Message(id: "12345", text: "I've been coding applications from scratch in SwiftUI and it's so much fun!", received: true, timestamp: Date()))
-//    }
-//}

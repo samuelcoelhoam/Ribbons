@@ -102,19 +102,30 @@ class ChatService: ObservableObject{
         
         listeners.append(listener)
     }
-//    func sendMessage(text: String) {
-//        do {
-//            // Create a new Message instance, with a unique ID, the text we passed, a received value set to false (since the user will always be the sender), and a timestamp
-//            let newMessage = Message(id: "\(UUID())", text: text, received: false, timestamp: Date())
-//            
-//            // Create a new document in Firestore with the newMessage variable above, and use setData(from:) to convert the Message into Firestore data
-//            // Note that setData(from:) is a function available only in FirebaseFirestoreSwift package - remember to import it at the top
-//            try db.collection("messages").document().setData(from: newMessage)
-//            
-//        } catch {
-//            // If we run into an error, print the error in the console
-//            print("Error adding message to Firestore: \(error)")
-//        }
-//    }
+    func sendTextMessage(text: String, to chat: Chat) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        
+        let newMessage = Message(
+            id: UUID().uuidString,
+            senderId: currentUserId,
+            type: .text,
+            text: text,
+            mediaURL: nil,
+            received: false,
+            readBy: [],
+            timestamp: Date(),
+            duration: nil
+        )
+        
+        do {
+            try db.collection("chats")
+                .document(chat.id)
+                .collection("messages")
+                .document(newMessage.id)
+                .setData(from: newMessage)
+        } catch {
+            print("Error sending message: \(error)")
+        }
+    }
 }
     

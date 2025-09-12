@@ -14,6 +14,7 @@ struct ExploreView: View {
     @State private var selectedCategory: MediaCategory? = nil
     @State var shouldOpenInviteFriends = false
     @State var shouldOpenFriendList = false
+    @State var shouldOpenChatList = false
     @State private var didLoadFeed = false
     
     var body: some View {
@@ -33,6 +34,14 @@ struct ExploreView: View {
                         
                         Button {
                             shouldOpenFriendList = true
+                        } label: {
+                            Text("See Friends")
+                                .foregroundStyle(.pink)
+                        }
+                        .buttonStyle(.bordered)
+                        
+                        Button {
+                            shouldOpenChatList = true
                         } label: {
                             Text("See Friends")
                                 .foregroundStyle(.pink)
@@ -168,6 +177,9 @@ struct ExploreView: View {
         }
         .navigationDestination(isPresented: $shouldOpenFriendList) {
             FriendListView()
+        }
+        .navigationDestination(isPresented: $shouldOpenChatList) {
+            ChatListView()
         }
         .navigationBarBackButtonHidden(true)
     }

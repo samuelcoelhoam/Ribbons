@@ -8,16 +8,6 @@
 import SwiftUI
 import CloudKit
 
-//
-//  FriendListView.swift
-//  ribbons
-//
-//  Created by Jessica Rodrigues on 02/09/25.
-//
-
-import SwiftUI
-import CloudKit
-
 struct FriendListView: View {
     @EnvironmentObject var friendRequestService: FriendRequestService
     @EnvironmentObject var userRepository: UserRepository

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Firebase
 
 struct RootView: View {
     @StateObject private var authViewModel = AuthViewModel()
@@ -16,9 +17,12 @@ struct RootView: View {
     @StateObject private var userRepository = UserRepository.shared
     @StateObject private var interestService = InterestService.shared
     @StateObject private var backgroundService = BackgroundSyncService.shared
+    
+    init() {
+        FirebaseApp.configure()
+    }
 
     var body: some View {
-//        PhoneNumberView()
         Group {
             if authViewModel.isLoading {
                 ProgressView()

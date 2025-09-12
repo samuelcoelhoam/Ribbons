@@ -11,10 +11,11 @@ struct PhoneNumberView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
     @State private var phone: String = ""
     @State private var isLoading = false
-    @State private var navigateToName = false
+    @State private var navigateToVerification = false
     @State private var showErrorAlert = false
     @StateObject var countryViewModel = CountrySelectorViewModel()
-    
+    @State private var fullPhone: String = ""
+
     var body: some View {
         NavigationStack {
             
@@ -44,9 +45,11 @@ struct PhoneNumberView: View {
                         ) {
                             HStack(spacing: 4) {
                                 Text(countryViewModel.selectedCountry?.flag ?? "🌍")
+                                    .font(.archivo(22, weight: .medium))
+                                
                             }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 12)
                             .background(
                                 RoundedRectangle(cornerRadius: 8)
                                     .foregroundStyle(.white)
@@ -73,7 +76,8 @@ struct PhoneNumberView: View {
                             .font(.archivo(16, weight: .medium))
                             .foregroundStyle(.terciaryText)
                         }
-                        .padding(12)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 16)
                         .background(
                             RoundedRectangle(cornerRadius: 8)
                                 .foregroundStyle(.white)
@@ -86,19 +90,10 @@ struct PhoneNumberView: View {
                 
                 // Botão "Next"
                 Button(action: {
-                    isLoading = true
-                    let fullPhone = (countryViewModel.selectedCountry?.dial_code ?? "+") + phone
-                    
-                    authViewModel.savePhoneNumberAndProceed(fullPhone) { success in
-                        isLoading = false
-                        if success {
-                            navigateToName = true
-                        } else {
-                            showErrorAlert = true
-                        }
-                    }
+                    fullPhone = (countryViewModel.selectedCountry?.dial_code ?? "+") + phone
+                    navigateToVerification = true
                 }) {
-                    Text(isLoading ? "Saving..." : "Next")
+                    Text("Next")
                         .font(.archivo(18, weight: .bold))
                         .frame(maxWidth: .infinity)
                         .padding()
@@ -118,8 +113,8 @@ struct PhoneNumberView: View {
                     .ignoresSafeArea()
             }
             .navigationBarBackButtonHidden(true)
-            .navigationDestination(isPresented: $navigateToName) {
-                CustomNameView()
+            .navigationDestination(isPresented: $navigateToVerification) {
+                VerificationCodeView(phoneNumber: fullPhone)
             }
             .alert("Error", isPresented: $showErrorAlert) {
                 Button("OK", role: .cancel) {}

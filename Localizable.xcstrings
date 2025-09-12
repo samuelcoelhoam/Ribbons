@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "**%@** %@" : {
       "localizations" : {
         "en" : {
@@ -10,6 +13,9 @@
           }
         }
       }
+    },
+    "%@" : {
+
     },
     "%@ %@" : {
       "localizations" : {
@@ -139,6 +145,9 @@
         }
       }
     },
+    "Chats" : {
+
+    },
     "Choose from Gallery" : {
       "localizations" : {
         "en" : {
@@ -171,6 +180,12 @@
         }
       }
     },
+    "Code" : {
+
+    },
+    "Code sent to " : {
+
+    },
     "Connect" : {
       "localizations" : {
         "en" : {
@@ -187,7 +202,14 @@
         }
       }
     },
+    "Connect Your\nGames" : {
+
+    },
+    "Connect Your\nMusic" : {
+
+    },
     "Connect Your Music" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -286,6 +308,9 @@
         }
       }
     },
+    "Enter your message here" : {
+
+    },
     "Error" : {
       "localizations" : {
         "en" : {
@@ -363,6 +388,9 @@
         }
       }
     },
+    "https://steamcommunity.com/id/..." : {
+
+    },
     "I don't use either" : {
       "localizations" : {
         "en" : {
@@ -383,6 +411,32 @@
 
     },
     "Interest" : {
+
+    },
+    "Invalid Code" : {
+
+    },
+    "Invite" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convite"
+          }
+        }
+      }
+    },
+    "Update" : {
+
+    },
+    "Unknown User" : {
 
     },
     "Invite friends" : {
@@ -530,6 +584,9 @@
         }
       }
     },
+    "No chats yet." : {
+
+    },
     "No Friend Requests yet." : {
       "localizations" : {
         "pt-BR" : {
@@ -600,6 +657,7 @@
       }
     },
     "Paste Steam profile URL" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -608,6 +666,9 @@
           }
         }
       }
+    },
+    "Paste your Steam profile URL" : {
+
     },
     "Phone number" : {
       "localizations" : {
@@ -648,6 +709,9 @@
           }
         }
       }
+    },
+    "Resend code" : {
+
     },
     "Ribbons Invite" : {
       "localizations" : {
@@ -728,9 +792,6 @@
         }
       }
     },
-    "Select Country" : {
-
-    },
     "Share Link with Friends" : {
 
     },
@@ -744,6 +805,9 @@
         }
       }
     },
+    "Start a conversation with your friends!" : {
+
+    },
     "Stay updated on what your friends are listening to, watching, reading, and playing!" : {
       "localizations" : {
         "pt-BR" : {
@@ -753,6 +817,9 @@
           }
         }
       }
+    },
+    "Sync with Steam and automatically share your games." : {
+
     },
     "Take Photo" : {
       "localizations" : {
@@ -787,7 +854,11 @@
         }
       }
     },
+    "The verification code you entered is incorrect. Please try again." : {
+
+    },
     "Time total: %lld minutes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -796,6 +867,9 @@
           }
         }
       }
+    },
+    "Type the code we sent" : {
+
     },
     "Unable to save your name. Please try again." : {
       "localizations" : {
@@ -826,9 +900,6 @@
           }
         }
       }
-    },
-    "Update" : {
-
     },
     "What's your name?" : {
       "localizations" : {

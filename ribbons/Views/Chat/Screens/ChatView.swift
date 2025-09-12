@@ -1,0 +1,65 @@
+//
+//  ChatView.swift
+//  ribbons
+//
+//  Created by Jorge Samuel Silva Coelho on 11/09/25.
+//
+
+
+import SwiftUI
+
+struct ChatView: View {
+    @EnvironmentObject var chatService: ChatService
+    @EnvironmentObject var userRepository: UserRepository
+    var chat: Chat
+    private var currentUser: String {
+        userRepository.currentUser?.recordID.recordName ?? ""
+    }
+    
+    /// Retorna o amigo do chat (excluindo o currentUser)
+    private var friend: User? {
+        guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }
+        if let friendID = chat.userIds.first(where: { $0 != currentID }) {
+            return userRepository.friends.first(where: { $0.recordID.recordName == friendID })
+        }
+        return nil
+    }
+    
+    var body: some View {
+        VStack {
+            VStack {
+                if let friend = friend {
+                    TitleRow(image: friend.profilePic, name: friend.name ?? "Sem nome")
+                }
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        ForEach(chat.messages, id: \.id) { message in
+                            
+                            MessageRow(
+                                message: message,
+                                currentUser: currentUser
+                            )
+                            .id(message.id)
+                        }
+                        
+                    }
+                    .padding(.top, 10)
+                    .background(.white)
+                    .cornerRadius(30, corners: [.topLeft, .topRight])
+                    .onChange(of: chat.messages.last?.id) {oldValue, id in
+                        if let id = id {
+                            withAnimation {
+                                proxy.scrollTo(id, anchor: .bottom)
+                            }
+                        }
+                    }
+                }
+            }
+            .background(Color("Peach"))
+            
+            MessageField(chat: chat)
+                .environmentObject(chatService)
+        }
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}

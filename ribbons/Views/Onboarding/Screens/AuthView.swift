@@ -64,17 +64,16 @@ struct AuthView: View {
                         .clipShape(.rect(cornerRadius: 48))
                         .signInWithAppleButtonStyle(.white)
                         .frame(width: baseWidth * 0.75, height: baseHeight * 0.062)
-                        .padding(.horizontal)
-                        .padding(.bottom, safeInsets.bottom + 24) // 👈 respeita barra home
+                        
+                        .padding(.bottom, safeInsets.bottom + 24)
                     }
                 }
-                
+                .padding(.horizontal)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .ignoresSafeArea()
             .onAppear {
                 styleViewModel.startAnimations(items: FloatingItem.authItems)
-                log.info("ao menos chegou no AuthView")
             }
         }
     }

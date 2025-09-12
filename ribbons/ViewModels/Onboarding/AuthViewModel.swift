@@ -20,11 +20,14 @@ final class AuthViewModel: ObservableObject {
     @Published var didFinishPermissions = false
     @Published var currentUserRecordID: CKRecord.ID? = nil
     
+    private let database = CKContainer.default().publicCloudDatabase
+    
+    
     var hasProfile: Bool {
         return isAuthenticated && hasUserRecord
     }
     
-//    @Published private(set) var hasProfile = false
+    //    @Published private(set) var hasProfile = false
     
     private var isSigningIn = false
     
@@ -55,11 +58,11 @@ final class AuthViewModel: ObservableObject {
         hasUserRecord = status
         UserDefaults.standard.set(status, forKey: "hasUserRecord")
     }
-
+    
     func checkUserRecordStatus() {
         hasUserRecord = UserDefaults.standard.bool(forKey: "hasUserRecord")
     }
-
+    
     func checkAuth() {
         signInService.checkExistingAccount { [weak self] existingUserId in
             guard let self = self else { return }
@@ -125,21 +128,21 @@ final class AuthViewModel: ObservableObject {
                 if records.isEmpty {
                     // Usuário não existe, salvar com recordID = userId
                     let recordID = CKRecord.ID(recordName: userId)
-                                   let record = CKRecord(recordType: "User", recordID: recordID)
-                                   record["userId"] = userId as CKRecordValue
-                                   if !email.isEmpty {
-                                       record["email"] = email as CKRecordValue
-                                   }
+                    let record = CKRecord(recordType: "User", recordID: recordID)
+                    record["userId"] = userId as CKRecordValue
+                    if !email.isEmpty {
+                        record["email"] = email as CKRecordValue
+                    }
                     CloudKitService.shared.save(record: record) { result in
-                                        switch result {
-                                        case .success:
-                                            print("Usuário salvo no CloudKit com ID consistente")
-                                            completion(true)
-                                        case .failure(let error):
-                                            print("Erro ao salvar no CloudKit: \(error)")
-                                            completion(false)
-                                        }
-                                    }
+                        switch result {
+                        case .success:
+                            print("Usuário salvo no CloudKit com ID consistente")
+                            completion(true)
+                        case .failure(let error):
+                            print("Erro ao salvar no CloudKit: \(error)")
+                            completion(false)
+                        }
+                    }
                     
                     
                 } else {
@@ -177,9 +180,9 @@ final class AuthViewModel: ObservableObject {
             completion(false)
             return
         }
-
+        
         let recordID = CKRecord.ID(recordName: userId)
-
+        
         CloudKitService.shared.update(recordID: recordID, modify: { record in
             if let name = name {
                 record["name"] = name as CKRecordValue
@@ -201,15 +204,15 @@ final class AuthViewModel: ObservableObject {
             completion(false)
             return
         }
-
+        
         let recordID = CKRecord.ID(recordName: userId)
-
+        
         CloudKitService.shared.update(recordID: recordID, modify: { record in
             if let profilePic = profilePic {
                 // 1. Criar um arquivo temporário
                 let tempDir = FileManager.default.temporaryDirectory
                 let fileURL = tempDir.appendingPathComponent(UUID().uuidString + ".jpg") // ou ".png"
-
+                
                 do {
                     try profilePic.write(to: fileURL)
                     let asset = CKAsset(fileURL: fileURL)
@@ -235,9 +238,9 @@ final class AuthViewModel: ObservableObject {
             completion(false)
             return
         }
-
+        
         let recordID = CKRecord.ID(recordName: userId)
-
+        
         CloudKitService.shared.update(recordID: recordID, modify: { record in
             if let phoneNumber = phone {
                 record["phoneNumber"] = phoneNumber as CKRecordValue
@@ -277,4 +280,5 @@ final class AuthViewModel: ObservableObject {
             completion(false)
         }
     }
+    
 }

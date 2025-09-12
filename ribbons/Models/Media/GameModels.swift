@@ -15,13 +15,6 @@ struct SteamResponse: Decodable {
     let response: Response
 }
 
-struct RecentlyPlayedGamesResponse: Decodable {
-    struct Response: Decodable {
-        let total_count: Int
-        let games: [SteamGame]?
-    }
-    let response: Response
-}
 
 struct OwnedGamesResponse: Codable {
     struct Response: Codable {
@@ -30,6 +23,16 @@ struct OwnedGamesResponse: Codable {
     }
     let response: Response
 }
+
+struct RecentlyPlayedGamesResponse: Codable {
+    let response: RecentlyPlayedGames
+}
+
+struct RecentlyPlayedGames: Codable {
+    let total_count: Int
+    let games: [SteamGame]?
+}
+
 
 struct SteamGame: Codable, Identifiable {
     let appid: Int

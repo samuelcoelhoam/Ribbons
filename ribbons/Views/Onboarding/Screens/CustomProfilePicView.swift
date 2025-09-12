@@ -19,7 +19,7 @@ struct CustomProfilePicView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 32) {
-                Spacer().frame(height: 40) // Subir tudo
+                Spacer().frame(height: 40)
                 
                 // Título
                 VStack(spacing: 8) {

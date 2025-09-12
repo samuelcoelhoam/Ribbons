@@ -70,6 +70,23 @@ struct SteamService {
         return games
     }
     
+    func fetchRecentlyPlayedGames(for steamid: String) async throws -> [SteamGame] {
+        let urlString = "https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/?key=\(apiKey)&steamid=\(steamid)&count=10"
+        let (data, response) = try await URLSession.shared.data(from: URL(string: urlString)!)
+        
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw SteamError.badResponse
+        }
+        
+        let recentlyPlayedResponse = try JSONDecoder().decode(RecentlyPlayedGamesResponse.self, from: data)
+
+        guard let games = recentlyPlayedResponse.response.games, !games.isEmpty else {
+            throw SteamError.noGamesFound
+        }
+        
+        return games
+    }
+        
     func top3Games(from games: [SteamGame]) -> [SteamGame] {
         games
             .filter { $0.playtime_forever > 0 }
@@ -93,4 +110,7 @@ struct SteamService {
         }
         return "Erro inesperado: \(error.localizedDescription)"
     }
+    
+    
 }
+

@@ -36,18 +36,29 @@ struct CountrySelectorView: View {
                         Text(country.flag)
                         Text(country.localizedName)
                             .font(.body)
+                            .foregroundStyle(.secondaryText)
                         Spacer()
                         Text(country.dial_code)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondaryText)
                     }
+                    
                     .contentShape(Rectangle())
                     .onTapGesture {
                         viewModel.selectedCountry = country
                         dismiss() 
                     }
+                    .listRowBackground(Color.clear)
                 }
+                .scrollContentBackground(.hidden)
             }
-            .navigationTitle("Select Country")
+            .background {
+                Image(.backgroundStandard)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            }
         }
+        .navigationBarBackButtonHidden(true)
+
     }
 }

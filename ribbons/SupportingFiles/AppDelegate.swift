@@ -37,23 +37,93 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     
     
     func registerBackgroundTasks() {
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: "jessicasouza.ribbonss.sync", using: nil) { task in
-            self.handleAppRefresh(task: task as! BGAppRefreshTask)
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: "jessicasouza.ribbonss.syncMusic", using: nil) { task in
+            self.handleMusicRefresh(task: task as! BGAppRefreshTask)
+        }
+
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: "jessicasouza.ribbonss.syncBooks", using: nil) { task in
+            self.handleBookRefresh(task: task as! BGAppRefreshTask)
+        }
+
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: "jessicasouza.ribbonss.syncGames", using: nil) { task in
+            self.handleGameRefresh(task: task as! BGAppRefreshTask)
+        }
+
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: "jessicasouza.ribbonss.syncVideos", using: nil) { task in
+            self.handleVideoRefresh(task: task as! BGAppRefreshTask)
+        }
+
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: "jessicasouza.ribbonss.syncChannels", using: nil) { task in
+            self.handleChannelRefresh(task: task as! BGAppRefreshTask)
+        }
+        
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: "jessicasouza.ribbonss.syncMatches", using: nil) { task in
+            self.handleChannelRefresh(task: task as! BGAppRefreshTask)
         }
     }
-
-    func scheduleAppRefresh() {
-        let request = BGAppRefreshTaskRequest(identifier: "jessicasouza.ribbonss.sync")
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60 * 60)
+    
+    func scheduleMusicRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: "jessicasouza.ribbonss.syncMusic")
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 3 * 60 * 60)
         do {
             try BGTaskScheduler.shared.submit(request)
         } catch {
-            print("Could not schedule app refresh: \(error)")
+            print("Could not schedule sync with Music: \(error)")
         }
     }
-
-    func handleAppRefresh(task: BGAppRefreshTask) {
-       scheduleAppRefresh()
+    
+    func scheduleBookRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: "jessicasouza.ribbonss.syncBooks")
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 3 * 24 * 60 * 60)
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            print("Could not schedule sync with Books: \(error)")
+        }
+    }
+    
+    func scheduleGameRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: "jessicasouza.ribbonss.syncGames")
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 24 * 60 * 60)
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            print("Could not schedule sync with Games: \(error)")
+        }
+    }
+    
+    func scheduleVideoRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: "jessicasouza.ribbonss.syncVideos")
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 24 * 60 * 60)
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            print("Could not schedule sync with Videos: \(error)")
+        }
+    }
+    
+    func scheduleChannelRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: "jessicasouza.ribbonss.syncChannels")
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 24 * 60 * 60)
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            print("Could not schedule sync with Channels: \(error)")
+        }
+    }
+    
+    func scheduleMatcheMaker() {
+        let request = BGAppRefreshTaskRequest(identifier: "jessicasouza.ribbonss.syncMatches")
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 24 * 60 * 60)
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            print("Could not schedule sync with Matches: \(error)")
+        }
+    }
+    
+    func handleMusicRefresh(task: BGAppRefreshTask) {
+        scheduleMusicRefresh()
 
 
         task.expirationHandler = {
@@ -61,8 +131,74 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         }
 
         Task {
-            await BackgroundSyncService.shared.syncWithAPIS()
+            await BackgroundSyncService.shared.syncMusic()
             task.setTaskCompleted(success: true)
         }
      }
+    
+    func handleBookRefresh(task: BGAppRefreshTask) {
+        scheduleBookRefresh()
+
+        task.expirationHandler = {
+            task.setTaskCompleted(success: false)
+        }
+
+        Task {
+            await BackgroundSyncService.shared.syncBooks()
+            task.setTaskCompleted(success: true)
+        }
+    }
+
+    func handleGameRefresh(task: BGAppRefreshTask) {
+        scheduleGameRefresh()
+
+        task.expirationHandler = {
+            task.setTaskCompleted(success: false)
+        }
+
+        Task {
+            await BackgroundSyncService.shared.syncGames()
+            task.setTaskCompleted(success: true)
+        }
+    }
+
+    func handleVideoRefresh(task: BGAppRefreshTask) {
+        scheduleVideoRefresh()
+
+        task.expirationHandler = {
+            task.setTaskCompleted(success: false)
+        }
+
+        Task {
+            await BackgroundSyncService.shared.syncVideos()
+            task.setTaskCompleted(success: true)
+        }
+    }
+
+    func handleChannelRefresh(task: BGAppRefreshTask) {
+        scheduleChannelRefresh()
+
+        task.expirationHandler = {
+            task.setTaskCompleted(success: false)
+        }
+
+        Task {
+            await BackgroundSyncService.shared.syncChannels()
+            task.setTaskCompleted(success: true)
+        }
+    }
+    
+    func handleMatchesSync(task: BGAppRefreshTask) {
+        scheduleMatcheMaker()
+
+        task.expirationHandler = {
+            task.setTaskCompleted(success: false)
+        }
+
+        Task {
+            MatchService.shared.findMatches()
+            task.setTaskCompleted(success: true)
+        }
+    }
+
 }

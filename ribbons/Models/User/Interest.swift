@@ -5,15 +5,17 @@
 //  Created by Jorge Samuel Silva Coelho on 20/08/25.
 //
 import CloudKit
+
  
-struct Interest: Identifiable {
+struct Interest: Identifiable, DisplayableItem {
+    var owner: User?
+    var service: Service?
+    var details: [String]?
     let recordID: CKRecord.ID
     let user: CKRecord.Reference
     let id: String
     let displayName: String
-    let details: [String]
     let imageURL: String?
-    let service: Service
     let category: MediaCategory
     let playCount: Int
     let date: Date
@@ -48,7 +50,7 @@ struct Interest: Identifiable {
         category: MediaCategory,
         date: Date
     ) {
-        self.recordID = CKRecord.ID(recordName: UUID().uuidString) 
+        self.recordID = CKRecord.ID() 
         self.id = id
         self.user = user
         self.displayName = displayName
@@ -66,10 +68,10 @@ struct Interest: Identifiable {
         record["category"] = category.rawValue as CKRecordValue
         record["user"] = user as CKRecord.Reference
         record["displayName"] = displayName as CKRecordValue
-        record["details"] = details as CKRecordValue
-        record["service"] = service.rawValue as CKRecordValue
+        if let details = details { record["details"] = details as CKRecordValue }
+        if let service = service?.rawValue { record["service"] = service as CKRecordValue }
         record["playCount"] = playCount as CKRecordValue
-        if let imageURL = imageURL {record["imageURL"] = imageURL as CKRecordValue; print("tinha url: \(imageURL)")} else {print("\(displayName) não tem url")}
+        if let imageURL = imageURL {record["imageURL"] = imageURL as CKRecordValue}
         record["date"] = date as CKRecordValue
         return record
     }

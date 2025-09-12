@@ -6,3 +6,11 @@
 //
 
 import Foundation
+
+protocol DisplayableItem {
+    var imageURL: String? { get }
+    var category: MediaCategory { get }
+    var owner : User? { get }
+    var service: Service? { get }
+    var details : [String]? { get }
+}

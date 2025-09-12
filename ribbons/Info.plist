@@ -4,8 +4,12 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>jessicasouza.ribbonss.sync</string>
-		<string>jessicasouza.ribbonss</string>
+		<string>jessicasouza.ribbonss.syncMusic</string>
+		<string>jessicasouza.ribbonss.syncBooks</string>
+		<string>jessicasouza.ribbonss.syncGames</string>
+		<string>jessicasouza.ribbonss.syncVideos</string>
+		<string>jessicasouza.ribbonss.syncChannels</string>
+		<string>jessicasouza.ribbonss.syncMatches</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

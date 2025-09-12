@@ -107,24 +107,40 @@ class UserRepository: ObservableObject {
         }
     }
     
-    //retorna info de interesse
-    func fetchInterestInfo(userRef: CKRecord.Reference, completion: @escaping (Interest?) -> Void) {
+
+    func fetchInterestInfo(userRef: CKRecord.Reference, completion: @escaping (InterestItem?) -> Void) {
         let predicate = NSPredicate(format: "recordID == %@", userRef.recordID)
-        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result
-            in switch result
-            { case .success(let records):
-                if let record = records.first, let interest = Interest(record: record) {
-                    completion(interest)
-                    self?.log.info("info: fetchInterestInfo() -> transformou em Interest")
-                }
-                else {
+        
+        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
+            switch result {
+            case .success(let records):
+                if let record = records.first {
+                    if let owner = record["owner"] as? CKRecord.Reference {
+                        CloudKitService.shared.fetch(recordID: owner.recordID) { result in
+                            switch result {
+                            case .success(let record):
+                                if let user = User(record: record) {
+                                    let interest = InterestItem(record: record, user: user)
+                                    completion(interest)
+                                }
+                            case .failure(let failure):
+                                completion(nil)
+                            }
+                        }
+                    } else {
+                        completion(nil)
+                    }
+                } else {
                     self?.log.info("info: fetchInterestInfo() -> nao achou o interesse")
                     completion(nil)
-                } case .failure(let error): self?.log.error("error: fetchUserInfo() -> \(error.localizedDescription)")
+                }
+            case .failure(let error):
+                self?.log.error("error: fetchUserInfo() -> \(error.localizedDescription)")
                 completion(nil)
             }
         }
     }
+
     
     func fetchFriends(of userRecordID: CKRecord.ID, completion: @escaping ([User]) -> Void) {
         
@@ -167,36 +183,43 @@ class UserRepository: ObservableObject {
             }
         }
     }
-    
     func fetchFriendInterest(of user: User, completion: @escaping ([InterestItem]) -> Void) {
-        guard let interests = user.interests else {
-            completion([])
-            return
-        }
-        
-        var interestItems: [InterestItem] = []
-        let group = DispatchGroup()
-        
-        for interest in interests {
-            group.enter()
-            let predicate = NSPredicate(format: "recordID == %@", interest.recordID)
-            
-            CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { result in
-                switch result {
-                case .success(let interestRecords):
-                    let items = interestRecords.compactMap { InterestItem(record: $0, user: user) }
-                    interestItems.append(contentsOf: items)
-                case .failure(let error):
-                    self.log.error("error: fetchFriendInterest() -> \(error.localizedDescription)")
+        let userRef = CKRecord.Reference(recordID: user.recordID, action: .deleteSelf)
+        let predicate = NSPredicate(format: "user == %@", userRef)
+
+        log.debug("fetchFriendInterest() -> Buscando Interests de \(user.name ?? "ERROR") com predicate: \(predicate)")
+
+        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
+            switch result {
+            case .success(let interestRecords):
+                self?.log.debug("fetchFriendInterest() -> Interests encontrados: \(interestRecords.count) para \(user.name ?? "ERROR" )")
+
+
+                for record in interestRecords {
+                    let recordID = record.recordID.recordName
+                    let displayName = record["displayName"] as? String ?? "sem displayName"
+                    self?.log.debug("fetchFriendInterest() -> Amigo: \(user.name ?? "ERROR"), Interest ID: \(recordID), Nome: \(displayName)")
                 }
-                group.leave()
+
+                let interestItems = interestRecords.compactMap { InterestItem(record: $0, user: user) }
+
+
+                for item in interestItems {
+                    self?.log.debug("fetchFriendInterest() -> Item criado -> Amigo: \(user.name ?? "ERROR"), Interest ID: \(item.id), Nome: \(item.displayName ?? "ERROR")")
+                }
+
+                self?.log.debug("fetchFriendInterest() -> InterestItems criados: \(interestItems.count)")
+
+                completion(interestItems)
+
+            case .failure(let error):
+                self?.log.error("fetchFriendInterest() -> Erro ao buscar Interests de \(user.name ?? "ERROR"): \(error.localizedDescription)")
+                completion([])
             }
         }
-        
-        group.notify(queue: .main) {
-            completion(interestItems)
-        }
     }
+
+
 
 
     func fetchAllFriendsInterests(completion: @escaping ([InterestItem]) -> Void) {
@@ -230,7 +253,7 @@ class UserRepository: ObservableObject {
         }
 
         let userRef = CKRecord.Reference(record: currentUser, action: .none)
-        let predicate = NSPredicate(format: "user == %@", userRef)
+        let predicate = NSPredicate(format: "user == %@ AND category == %@", userRef, "book")
 
         log.debug("fetchMyInterests() -> Buscando Interests diretamente com predicate: \(predicate)")
 
@@ -238,6 +261,13 @@ class UserRepository: ObservableObject {
             switch result {
             case .success(let interestRecords):
                 self?.log.debug("fetchMyInterests() -> Interests encontrados: \(interestRecords.count)")
+
+                // Logando os IDs + displayName de cada record
+                for record in interestRecords {
+                    let recordID = record.recordID.recordName
+                    let displayName = record["displayName"] as? String ?? "sem displayName"
+                    self?.log.debug("fetchMyInterests() -> Interest ID: \(recordID), displayName: \(displayName)")
+                }
 
                 guard let user = User(record: currentUser) else {
                     self?.log.error("fetchMyInterests() -> Falha ao criar User a partir do record atual")
@@ -256,5 +286,129 @@ class UserRepository: ObservableObject {
             }
         }
     }
+    
+    func fetchMyMatches(completion: @escaping ([Match]) -> Void) {
+        guard let currentUser = currentUser else {
+            log.error("fetchMyMatches() -> currentUser não definido")
+            completion([])
+            return
+        }
+
+        let userRef = CKRecord.Reference(record: currentUser, action: .none)
+        let predicate = NSPredicate(format: "users CONTAINS %@", userRef)
+
+        CloudKitService.shared.fetch(recordType: "Match", predicate: predicate) { [weak self] result in
+            guard let self = self else { return }
+            
+            switch result {
+            case .success(let matchRecords):
+                let group = DispatchGroup()
+                var matches: [Match] = []
+                
+                for record in matchRecords {
+                    guard
+                        let userRefs = record["users"] as? [CKRecord.Reference],
+                        let interestRefs = record["interests"] as? [CKRecord.Reference]
+                    else { continue }
+                    
+                    var fetchedUsers: [User] = []
+                    var fetchedInterests: [InterestItem] = []
+                    
+                    group.enter()
+                    self.findUsers(records: userRefs) { users in
+                        fetchedUsers = users ?? []
+                        group.leave()
+                    }
+                    
+                    group.enter()
+                    self.findInterest(records: interestRefs) { interests in
+                        fetchedInterests = interests
+                        group.leave()
+                    }
+                    
+                    group.notify(queue: .main) {
+                        if !fetchedUsers.isEmpty && !fetchedInterests.isEmpty {
+                            matches.append(Match(users: fetchedUsers, interests: fetchedInterests))
+                        }
+                    }
+                }
+                
+                group.notify(queue: .main) {
+                    completion(matches)
+                }
+                
+            case .failure(let error):
+                self.log.error("fetchMyMatches() -> Erro: \(error.localizedDescription)")
+                completion([])
+            }
+        }
+    }
+
+
+    
+    func findWhichIsFriend(records: [CKRecord.Reference], completion: @escaping (User?) -> Void) {
+        guard let currentUser = self.currentUser else {
+            completion(nil)
+            return
+        }
+        
+        for user in records {
+            if user.recordID != currentUser.recordID {
+                fetchUserInfo(userRef: user) { result in
+                    completion(result)
+                }
+                return
+            }
+        }
+        
+        completion(nil)
+    }
+    
+    func findUsers(records: [CKRecord.Reference], completion: @escaping ([User]?) -> Void) {
+        var users: [User] = []
+        guard let currentUser = self.currentUser else {
+            completion(nil)
+            return
+        }
+        
+        for user in records {
+            if user.recordID != currentUser.recordID {
+                fetchUserInfo(userRef: user) { result in
+                    if let newUser = result {
+                        users.append(newUser)
+                    }
+                }
+            }
+        }
+        
+        completion(users)
+    }
+    
+    func findInterest(records: [CKRecord.Reference], completion: @escaping ([InterestItem]) -> Void) {
+        guard let currentUser = self.currentUser else {
+            completion([])
+            return
+        }
+        
+        var interests: [InterestItem] = []
+        let group = DispatchGroup()
+        
+        for userRef in records {
+            if userRef.recordID != currentUser.recordID {
+                group.enter()
+                fetchInterestInfo(userRef: userRef) { result in
+                    if let interest = result {
+                        interests.append(interest)
+                    }
+                    group.leave()
+                }
+            }
+        }
+        
+        group.notify(queue: .main) {
+            completion(interests)
+        }
+    }
+
 
 }

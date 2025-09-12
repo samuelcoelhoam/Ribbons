@@ -10,24 +10,7 @@ import NaturalLanguage
 import Vision
 import UIKit
 import os
-
-struct MatchModel: Identifiable {
-    var id: UUID
-    let media: MediaItem
-    let me: User
-    let friend: User
-}
-
-
-struct MediaEmbedding {
-    let record: MediaItem
-    let vector: [Double]
-}
-
-struct MediaResult {
-    let record: MediaItem
-    let similarityPercente: Double
-}
+import CloudKit
 
 class EmbeddingGenerator {
     
@@ -57,7 +40,7 @@ class EmbeddingGenerator {
         return allCategories.map { $0 == category ? 1.0 : 0.0 }
     }
     
-    func embedding(for record: MediaItem) -> MediaEmbedding {
+    func embedding(for record: InterestItem) -> MediaEmbedding {
         let textVec = textVector(for: record)
         let catVec = categoryVector(for: record.category)
         let combined = textVec + catVec
@@ -66,8 +49,10 @@ class EmbeddingGenerator {
 }
 
 class SimilarityManager: ObservableObject {
+    let userRepository = UserRepository.shared
+    private var log = Logger(subsystem: "ribbons", category: "SimilarityManager")
 
-    @Published var matches: [MatchModel] = []
+    @Published var matches: [Match] = []
 
     init() {}
 
@@ -82,36 +67,64 @@ class SimilarityManager: ObservableObject {
         return dot / (normA * normB)
     }
 
-    func findMatches(myRecords: [MediaItem],
-                            friendRecords: [MediaItem],
-                            topK: Int = 1,
-                     minSimilarity: Double = 0.9999999 ) -> [MatchModel] {
-        
+    func findMatches(myRecords: [InterestItem],
+                     friendRecords: [InterestItem],
+                     topK: Int = 1,
+                     minSimilarity: Double = 0.85) -> [Match] {
+
+        log.info("findMatches() -> Iniciando busca de matches. myRecords: \(myRecords.count), friendRecords: \(friendRecords.count), topK: \(topK), minSim: \(minSimilarity).")
+
         let generator = EmbeddingGenerator()
-        let userEmbeddings = myRecords.map { generator.embedding(for: $0) }
-        let friendEmbeddings = friendRecords.map { generator.embedding(for: $0) }
-        
-        var matches: [MatchModel] = []
-        
+        let userEmbeddings = myRecords.map { generator.embedding(for: $0) }.filter { !$0.vector.isEmpty }
+        let friendEmbeddings = friendRecords.map { generator.embedding(for: $0) }.filter { !$0.vector.isEmpty }
+
+        log.info("findMatches() -> Gerados \(userEmbeddings.count) embeddings do usuário e \(friendEmbeddings.count) embeddings do amigo.")
+
+        var results: [Match] = []
+
+        guard let currentUser = userRepository.currentUser else {
+            log.error("findMatches() -> currentUser não encontrado no repositório.")
+            return []
+        }
+
         for userItem in userEmbeddings {
-            guard !userItem.vector.isEmpty else { continue }
+            log.debug("findMatches() -> Comparando interesse do usuário '\(userItem.record.displayName ?? "sem nome")'.")
             
-            let scoredFriends = friendEmbeddings.compactMap { friendItem -> MediaResult? in
-                guard !friendItem.vector.isEmpty else { return nil }
-                let similarity = SimilarityManager.cosineSimilarity(userItem.vector, friendItem.vector)
-                return similarity >= minSimilarity ? MediaResult(record: friendItem.record, similarityPercente: similarity * 100) : nil
+            let scored = friendEmbeddings.compactMap { friendItem -> (MediaEmbedding, Double)? in
+                guard friendItem.vector.count == userItem.vector.count else {
+                    log.error("findMatches() -> Dimensão incompatível entre vetores: \(userItem.vector.count) vs \(friendItem.vector.count).")
+                    return nil
+                }
+                let sim = SimilarityManager.cosineSimilarity(userItem.vector, friendItem.vector)
+                log.debug("findMatches() -> Similaridade entre '\(userItem.record.displayName ?? "-")' e '\(friendItem.record.displayName ?? "-")': \(sim)")
+                return sim >= minSimilarity ? (friendItem, sim) : nil
             }
-            .sorted { $0.similarityPercente > $1.similarityPercente }
+            .sorted { $0.1 > $1.1 }
             .prefix(topK)
             
-            for result in scoredFriends {
-                if let meUser = userItem.record.owner, let friendUser = result.record.owner {
-                    let match = MatchModel(id: UUID(), media: userItem.record, me: meUser, friend: friendUser)
-                    matches.append(match)
+            if let currentUserModel = userRepository.currentUserModel {
+                for (friendItem, sim) in scored {
+                    guard let friendUser = friendItem.record.owner else {
+                        log.error("findMatches() -> friendItem não possui owner.")
+                        continue
+                    }
+
+                    let myInterest = userItem.record
+                    let friendInterest = friendItem.record
+                    
+                    let match = Match(
+                        users: [currentUserModel, friendUser],
+                        interests: [myInterest, friendInterest]
+                    )
+                    
+                    log.info("findMatches() -> Match criado! User: \(currentUserModel.name ?? "ERROR"), Friend: \(friendUser.name ?? "ERROR"), Interests: [\(myInterest.displayName ?? "ERROR"), \(friendInterest.displayName ?? "ERROR")], Similaridade: \(sim).")
+                    
+                    results.append(match)
                 }
             }
         }
         
-        return matches
+        log.info("findMatches() -> Total de matches encontrados: \(results.count).")
+        return results
     }
 }

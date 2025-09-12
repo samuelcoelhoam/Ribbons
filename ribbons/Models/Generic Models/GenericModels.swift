@@ -58,6 +58,7 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
 
 struct InterestItem: MediaItem {
     var owner: User?
+    let recordID: CKRecord.ID
     let id: String
     let displayName: String?
     let details: [String]?
@@ -75,6 +76,7 @@ struct InterestItem: MediaItem {
         self.service = interest.service
         self.category = interest.category
         self.date = interest.date
+        self.recordID = interest.recordID
     }
     
     init?(record: CKRecord, user: User) {
@@ -95,6 +97,7 @@ struct InterestItem: MediaItem {
         self.service = Service(rawValue: record["service"] as? String ?? "") ?? .unknown
         self.imageURL = record["imageURL"] as? String
         self.date = date
+        self.recordID = record.recordID
     }
 
 }
@@ -102,7 +105,7 @@ struct InterestItem: MediaItem {
 
 //MARK: UNIFYING
 
-protocol MediaItem {
+protocol MediaItem: DisplayableItem {
     var owner: User? { get }
     var id: String { get }
     var displayName: String? { get }
@@ -122,7 +125,7 @@ extension MediaItem {
             id: self.id,
             user: CKRecord.Reference(recordID: owner, action: .deleteSelf),
             displayName: self.displayName ?? "Unknown",
-            details: self.details ?? ["Unknown"],
+            details: self.details ?? ["unknown"],
             imageURL: self.imageURL,
             service: self.service ?? .spotify,
             category: self.category,

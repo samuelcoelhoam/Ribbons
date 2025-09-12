@@ -38,10 +38,6 @@ class BackgroundSyncService: ObservableObject {
         allMedia = allMedia.sorted(by: { $0.date < $1.date })
         return allMedia
     }
-
-
-    
-    // MARK: Save new interests periodially
     
     func addFromAPIS() async {
         let newInterests = await fetchAllAPIsInformations()
@@ -58,7 +54,6 @@ class BackgroundSyncService: ObservableObject {
             }
         }
     }
-
     
     func syncWithAPIS() async {
         guard let _ = UserRepository.shared.currentUser else {
@@ -132,7 +127,6 @@ class BackgroundSyncService: ObservableObject {
             }
         }
     }
-
     
     func saveNewInterests(newMedia: [MediaItem], completion: @escaping ([CKRecord.Reference]) -> Void) {
         var savedReferences: [CKRecord.Reference] = []
@@ -181,5 +175,178 @@ class BackgroundSyncService: ObservableObject {
             completion(savedReferences)
         }
     }
+    
+    
+    // MARK: Save new interests periodially
+    
+    func updateMusic() async -> [MediaItem] {
+        
+        var newInterests: [MediaItem] = []
+        
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestAlbums() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestArtists() ?? []) }
+        }
+        
+        return newInterests
+    }
+    
+    func updateBooks() async -> [MediaItem] {
+        
+        var newInterests: [MediaItem] = []
+        
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadBooks() ?? []) }
+        }
+        
+        return newInterests
+    }
+    
+    func updateGames() async -> [MediaItem] {
+        
+        var newInterests: [MediaItem] = []
+        
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadGames() ?? []) }
+        }
+        
+        return newInterests
+    }
+    
+    func updateVideos() async -> [MediaItem] {
+        
+        var newInterests: [MediaItem] = []
+        
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLikedVideos() ?? []) }
+        }
+        
+        return newInterests
+    }
+    
+    func updateChannels() async -> [MediaItem] {
+        
+        var newInterests: [MediaItem] = []
+        
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadChannels() ?? []) }
+        }
+        
+        return newInterests
+    }
+    
+    // MARK: Sync with APIs
+    
+    func syncMusic() async {
+        guard let _ = UserRepository.shared.currentUser else {
+            logger.error("syncMusic -> currentUser é nil, abortando")
+            return
+        }
+
+        
+        let newInterests = await updateMusic()
+        self.logger.info("syncMusic() -> Encontradas \(newInterests.count) novas músicas")
+
+        await withCheckedContinuation { continuation in
+            Task {
+                saveNewInterests(newMedia: newInterests) { savedInterestRefs in
+                    self.logger.info("syncMusic() -> \(savedInterestRefs.count) Interests salvos/atualizados")
+
+                    continuation.resume()
+
+                }
+            }
+        }
+    }
+    
+    func syncBooks() async {
+        guard let _ = UserRepository.shared.currentUser else {
+            logger.error("syncBooks -> currentUser é nil, abortando")
+            return
+        }
+
+        
+        let newInterests = await updateBooks()
+        self.logger.info("syncBooks() -> Encontradas \(newInterests.count) novas músicas")
+
+        await withCheckedContinuation { continuation in
+            Task {
+                saveNewInterests(newMedia: newInterests) { savedInterestRefs in
+                    self.logger.info("syncBooks() -> \(savedInterestRefs.count) Interests salvos/atualizados")
+
+                    continuation.resume()
+
+                }
+            }
+        }
+    }
+    
+    func syncGames() async {
+        guard let _ = UserRepository.shared.currentUser else {
+            logger.error("syncGames -> currentUser é nil, abortando")
+            return
+        }
+
+        
+        let newInterests = await updateBooks()
+        self.logger.info("syncGames() -> Encontradas \(newInterests.count) novas músicas")
+
+        await withCheckedContinuation { continuation in
+            Task {
+                saveNewInterests(newMedia: newInterests) { savedInterestRefs in
+                    self.logger.info("syncGames() -> \(savedInterestRefs.count) Interests salvos/atualizados")
+
+                    continuation.resume()
+
+                }
+            }
+        }
+    }
+    
+    func syncVideos() async {
+        guard let _ = UserRepository.shared.currentUser else {
+            logger.error("syncVideos -> currentUser é nil, abortando")
+            return
+        }
+
+        
+        let newInterests = await updateBooks()
+        self.logger.info("syncVideos() -> Encontradas \(newInterests.count) novas músicas")
+
+        await withCheckedContinuation { continuation in
+            Task {
+                saveNewInterests(newMedia: newInterests) { savedInterestRefs in
+                    self.logger.info("syncVideos() -> \(savedInterestRefs.count) Interests salvos/atualizados")
+
+                    continuation.resume()
+
+                }
+            }
+        }
+    }
+    
+    func syncChannels() async {
+        guard let _ = UserRepository.shared.currentUser else {
+            logger.error("syncChannel -> currentUser é nil, abortando")
+            return
+        }
+
+        
+        let newInterests = await updateBooks()
+        self.logger.info("syncChannel() -> Encontradas \(newInterests.count) novas músicas")
+
+        await withCheckedContinuation { continuation in
+            Task {
+                saveNewInterests(newMedia: newInterests) { savedInterestRefs in
+                    self.logger.info("syncChannel() -> \(savedInterestRefs.count) Interests salvos/atualizados")
+
+                    continuation.resume()
+
+                }
+            }
+        }
+    }
+    
+    
 
 }

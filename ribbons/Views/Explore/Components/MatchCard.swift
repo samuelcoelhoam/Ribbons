@@ -10,13 +10,13 @@ import SwiftUI
 import SwiftUI
 
 struct MatchCard: View {
-    var match: MatchModel
+    var match: Match
     
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 40) {
                 VStack {
-                    if let profile = match.me.profilePic {
+                    if let profile = match.users.first?.profilePic {
                         Image(uiImage: profile)
                             .resizable()
                             .scaledToFill()
@@ -28,30 +28,32 @@ struct MatchCard: View {
                             .frame(width: 60, height: 60)
                     }
                     
-                    Text(match.me.name ?? "Você")
+                    Text(match.users.first?.name ?? "Você")
                         .font(.archivo(14, weight: .medium))
                         .lineLimit(1)
                 }
                 
                 
                 VStack(spacing: 8) {
-                    GeometryReader { geometry in
-                        CoverView(size: 200, item: match.media)
-                            .position(x: geometry.size.width/2, y: geometry.size.height/2)
-                            .scaleEffect(geometry.size.height / 210)
+                    if let item = match.interests.first {
+                        GeometryReader { geometry in
+                            CoverView(size: 200, item: item)
+                                .position(x: geometry.size.width/2, y: geometry.size.height/2)
+                                .scaleEffect(geometry.size.height / 210)
+                        }
+                        .frame(width: 80, height: 80)
+                        
+                        Text(match.interests.first?.displayName ?? "Unknown")
+                            .font(.archivo(14, weight: .semiBold))
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(.accent)
+                            .lineLimit(2)
+                            .frame(width: 100)
                     }
-                    .frame(width: 80, height: 80)
-                    
-                    Text(match.media.displayName ?? "Unknown")
-                        .font(.archivo(14, weight: .semiBold))
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(.accent)
-                        .lineLimit(2)
-                        .frame(width: 100)
                 }
                 
                 VStack {
-                    if let profile = match.friend.profilePic {
+                    if let profile = match.users.last?.profilePic {
                         Image(uiImage: profile)
                             .resizable()
                             .scaledToFill()
@@ -63,7 +65,7 @@ struct MatchCard: View {
                             .frame(width: 60, height: 60)
                     }
                     
-                    Text(match.friend.name ?? "Amigo")
+                    Text(match.users.last?.name ?? "Amigo")
                         .font(.archivo(14, weight: .medium))
                         .lineLimit(1)
                 }

@@ -19,7 +19,7 @@ class ExploreViewModel: ObservableObject {
     @ObservedObject var matchMaker = SimilarityManager()
     @Published var allMedia: [MediaItem] = []
     @Published var media: [MediaItem] = []
-    @Published var matches: [MatchModel] = []
+    @Published var matches: [Match] = []
     @Published var isLoading = false
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")

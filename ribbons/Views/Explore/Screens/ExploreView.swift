@@ -49,6 +49,14 @@ struct ExploreView: View {
                                 .foregroundStyle(.pink)
                         }
                         .buttonStyle(.bordered)
+                        
+                        Button {
+                               MatchService.shared.findMatches()
+                        } label: {
+                            Text("Save Matches")
+                                .foregroundStyle(.pink)
+                        }
+                        .buttonStyle(.bordered)
                     }
                     
                     

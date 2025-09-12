@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CoverView: View {
     var size: CGFloat
-    var item: MediaItem
+    var item: DisplayableItem
     var body: some View {
         ZStack {
             switch item.category {

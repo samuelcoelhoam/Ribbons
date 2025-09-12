@@ -21,40 +21,6 @@
         }
       }
     },
-    "+55 11 98765-4321" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+11 0000-0000"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+55 0000-0000"
-          }
-        }
-      }
-    },
-    "🎉 You were invited by %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You were invited by"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você foi convidado por"
-          }
-        }
-      }
-    },
     "11 98765-4321" : {
 
     },
@@ -419,23 +385,6 @@
     "Interest" : {
 
     },
-    "Invite" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invite"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Convite"
-          }
-        }
-      }
-    },
     "Invite friends" : {
       "localizations" : {
         "en" : {
@@ -604,6 +553,12 @@
     "Not" : {
 
     },
+    "Notifications - Permission" : {
+
+    },
+    "Notifications - Subscription" : {
+
+    },
     "OK" : {
       "localizations" : {
         "pt-BR" : {
@@ -748,6 +703,9 @@
       }
     },
     "Search country..." : {
+
+    },
+    "See Friend Request" : {
 
     },
     "See Friends" : {

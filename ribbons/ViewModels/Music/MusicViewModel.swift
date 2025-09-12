@@ -15,7 +15,6 @@ class MusicViewModel: ObservableObject {
     @Published var statusMessage: String = "Aguardando autorização"
     
     private var userId: String?
-    private let spotify = SpotifyManager.shared
     private let userDefaultsKey = PermissionAccess.musicPermission
     private let userDefaultsMusicService = ConnectedServices.musicService
     
@@ -82,76 +81,4 @@ class MusicViewModel: ObservableObject {
         UIApplication.shared.open(url)
     }
     
-    func loginWithSpotify() {
-        let verifier = spotify.generateCodeVerifier(length: 64)
-        let challenge = spotify.generateCodeChallenge(verifier)
-        spotify.startSpotifyAuthentication(codeVerifier: verifier, codeChallenge: challenge)
-        isMusicAuthorized = .allowed
-        
-    }
-    
-    func updateSpotifyToken(token: String?, completion: @escaping (Bool) -> Void) {
-        guard let userId = self.userId else {
-            completion(false)
-            return
-        }
-        
-        let recordID = CKRecord.ID(recordName: userId)
-        
-        CloudKitService.shared.update(recordID: recordID, modify: { record in
-            if let token = token {
-                record["spotifyToken"] = token as CKRecordValue
-            }
-        }) { result in
-            switch result {
-            case .success:
-                print("Token do Spotify atualizado com sucesso!")
-                completion(true)
-            case .failure(let error):
-                print("Erro ao atualizar token do Spotify: \(error)")
-                completion(false)
-            }
-        }
-    }
-    
-    func updateSpotifyRefreshToken(token: String?, refreshToken: String?, completion: @escaping (Bool) -> Void) {
-        guard let userId = self.userId else {
-            completion(false)
-            return
-        }
-        
-        let recordID = CKRecord.ID(recordName: userId)
-        
-        CloudKitService.shared.update(recordID: recordID, modify: { record in
-            if let token = token {
-                record["spotifyToken"] = token as CKRecordValue
-            }
-            if let refreshToken = refreshToken {
-                record["spotifyRefreshToken"] = refreshToken as CKRecordValue
-            }
-        }) { result in
-            switch result {
-            case .success:
-                print("Token do Spotify atualizado com sucesso!")
-                completion(true)
-            case .failure(let error):
-                print("Erro ao atualizar token do Spotify: \(error)")
-                completion(false)
-            }
-        }
-    }
-    func handleCallbackURL(_ url: URL) {
-        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              let code = components.queryItems?.first(where: { $0.name == "code" })?.value else {
-            print("No code found in callback URL")
-            return
-        }
-        
-        print("handleou o callback")
-        
-        spotify.getWebToken(code: code)
-        //        updatePermissionStatus(.allowed)
-        
-        
-    }
 }

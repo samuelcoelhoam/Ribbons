@@ -9,13 +9,23 @@ import Foundation
 import SwiftUI
 import BackgroundTasks
 
-class AppDelegate: NSObject, UIApplicationDelegate {
+class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     
-    internal func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-        registerBackgroundTasks()
-        
-        return true
-    }
+    func application(_ application: UIApplication,
+                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+         registerBackgroundTasks()
+         
+         let center = UNUserNotificationCenter.current()
+         center.delegate = self
+         
+         return true
+     }
+     
+     func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                 willPresent notification: UNNotification,
+                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+         completionHandler([.banner, .sound, .badge])
+     }
     
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
           let sceneConfig: UISceneConfiguration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
@@ -196,7 +206,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         }
 
         Task {
-            MatchService.shared.findMatches()
+            MatchService.shared.findMatchesAndNotify()
             task.setTaskCompleted(success: true)
         }
     }

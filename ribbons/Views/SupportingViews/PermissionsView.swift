@@ -58,7 +58,6 @@ struct PermissionsView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
             if let url = notification.object as? URL {
-                musicViewModel.handleCallbackURL(url)
                 musicViewModel.updatePermissionStatus(.allowed)
             }
         }

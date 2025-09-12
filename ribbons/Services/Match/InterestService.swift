@@ -18,7 +18,6 @@ class InterestService: ObservableObject {
     @Published var hardcoverBooks: [Bookish] = []
     
     private let statsService = MusicStatsService()
-    private let spotifyService = SpotifyManager.shared
     private let userDefaultsMusicService = ConnectedServices.musicService
     private let hardcoverService = HardcoverService.shared
     private let youtubeService = YoutubeService.shared
@@ -60,74 +59,6 @@ class InterestService: ObservableObject {
     
     // MARK: - Spotify
     
-    func loadTopAlbumsFromSpotify() async -> [MediaItem]? {
-        let refreshed = await spotifyService.getRefreshToken()
-        guard refreshed else {
-            logger.error("Não foi possível atualizar o refresh token.")
-            return nil
-        }
-        do {
-            let albums = try await spotifyService.fetchAlbums()
-            logger.debug("Top Albums do Spotify carregados: \(albums.count)")
-            return albums
-        } catch {
-            logger.error("Erro ao buscar álbuns do Spotify: \(error.localizedDescription)")
-            return nil
-        }
-    }
-    
-    func loadTopArtistsFromSpotify() async -> [MediaItem]? {
-        let refreshed = await spotifyService.getRefreshToken()
-        guard refreshed else {
-            logger.error("Não foi possível atualizar o refresh token.")
-            return nil
-        }
-        do {
-            let artists = try await spotifyService.fetchTopArtists()
-            logger.debug("Top Artists do Spotify carregados: \(artists.count)")
-            return artists
-        } catch {
-            logger.error("Erro ao buscar artistas do Spotify: \(error.localizedDescription)")
-            return nil
-        }
-    }
-    
-    func loadLatestArtistsFromSpotify() async -> [MediaItem]? {
-        let refreshed = await spotifyService.getRefreshToken()
-        guard refreshed else {
-            logger.error("Não foi possível atualizar o refresh token.")
-            return nil
-        }
-
-        do {
-            let latestTracks = try await spotifyService.fetchTracks()
-            let latestArtists = latestTracks.compactMap { $0.artist }
-            logger.debug("Latest Artists do Spotify carregados: \(latestArtists.count)")
-            return latestArtists
-        } catch {
-            logger.error("Erro ao buscar artistas do Spotify: \(error.localizedDescription)")
-            return nil
-        }
-    }
-
-    func loadLatestAlbumsFromSpotify() async -> [MediaItem]? {
-        let refreshed = await spotifyService.getRefreshToken()
-        guard refreshed else {
-            logger.error("Não foi possível atualizar o refresh token.")
-            return nil
-        }
-        
-        do {
-            let latestTracks = try await spotifyService.fetchTracks()
-            let latestAlbums = latestTracks.compactMap { $0.album }
-            logger.debug("Latest Albums do Spotify carregados: \(latestAlbums.count)")
-            return latestAlbums
-        } catch {
-            logger.error("Erro ao buscar álbuns do Spotify: \(error.localizedDescription)")
-            return nil
-        }
-    }
-    
     // MARK: - Unified
     
     func loadTopArtist() async -> [MediaItem]? {
@@ -139,7 +70,7 @@ class InterestService: ObservableObject {
             return nil
         case .spotify:
             logger.debug("Carregando artistas do Spotify…")
-            return await loadTopArtistsFromSpotify()
+            return nil
         case .appleMusic:
             logger.debug("Carregando artistas do Apple Music…")
             return await loadTopArtistsFromAppleMusic()
@@ -155,7 +86,7 @@ class InterestService: ObservableObject {
             return nil
         case .spotify:
             logger.debug("Carregando álbuns do Spotify…")
-            return await loadTopAlbumsFromSpotify()
+            return nil
         case .appleMusic:
             logger.debug("Carregando álbuns do Apple Music…")
             return await loadTopAlbumsFromAppleMusic()
@@ -171,7 +102,7 @@ class InterestService: ObservableObject {
             return nil
         case .spotify:
             logger.debug("Carregando novos álbuns do Spotify…")
-            return await loadLatestAlbumsFromSpotify()
+            return nil
         case .appleMusic:
             logger.debug("Carregando novos álbuns do Apple Music…")
             return await loadTopAlbumsFromAppleMusic()
@@ -187,7 +118,7 @@ class InterestService: ObservableObject {
             return nil
         case .spotify:
             logger.debug("Carregando novos artistas do Spotify…")
-            return await loadLatestArtistsFromSpotify()
+            return nil
         case .appleMusic:
             logger.debug("Carregando novos artistas do Apple Music…")
             return await loadTopArtistsFromAppleMusic()

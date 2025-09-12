@@ -35,6 +35,7 @@ class BackgroundSyncService: ObservableObject {
                 }
             }
         }
+        
         allMedia = allMedia.sorted(by: { $0.date < $1.date })
         return allMedia
     }
@@ -175,7 +176,6 @@ class BackgroundSyncService: ObservableObject {
             completion(savedReferences)
         }
     }
-    
     
     // MARK: Save new interests periodially
     

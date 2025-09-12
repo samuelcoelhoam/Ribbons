@@ -17,48 +17,75 @@ struct ExploreView: View {
     @State var shouldOpenFriendList = false
     @State private var didLoadFeed = false
     
+    @StateObject var notifications = PushNotificatioinViewModel()
+    
     var body: some View {
         NavigationStack {
             ZStack {
                 VStack(alignment: .leading) {
-                    
-                    HStack {
-                        Button {
-                            shouldOpenInviteFriends = true
-                        } label: {
-                            Text("Add Friends")
-                                .foregroundStyle(.pink)
-                        }
-                        .buttonStyle(.bordered)
-                        
-                        
-                        Button {
-                            shouldOpenFriendList = true
-                        } label: {
-                            Text("See Friends")
-                                .foregroundStyle(.pink)
-                        }
-                        .buttonStyle(.bordered)
-                        
-                        Button {
-                            Task {
-                                await backgroundService.syncWithAPIS()
+                    ScrollView(.horizontal) {
+                        HStack {
+                            Button {
+                                shouldOpenInviteFriends = true
+                            } label: {
+                                Text("Add Friends")
+                                    .foregroundStyle(.pink)
                             }
-                        } label: {
-                            Text("Update")
-                                .foregroundStyle(.pink)
+                            .buttonStyle(.bordered)
+                            
+                            
+                            Button {
+                                shouldOpenFriendList = true
+                            } label: {
+                                Text("See Friends")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
+                            
+                            Button {
+                                Task {
+                                    await backgroundService.syncWithAPIS()
+                                }
+                            } label: {
+                                Text("Update")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
+                            
+                            Button {
+                                MatchService.shared.findMatchesAndNotify()
+                            } label: {
+                                Text("Save Matches")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
+                            
+                            NavigationLink {
+                                FriendRequestView()
+                            } label: {
+                                Text("See Friend Request")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
+                            
+                            Button {
+                                notifications.requestNotificationPermission()
+                            } label: {
+                                Text("Notifications - Permission")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
+                            
+                            Button {
+                                notifications.subscribeToNotifications()
+                            } label: {
+                                Text("Notifications - Subscription")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
+
                         }
-                        .buttonStyle(.bordered)
-                        
-                        Button {
-                               MatchService.shared.findMatches()
-                        } label: {
-                            Text("Save Matches")
-                                .foregroundStyle(.pink)
-                        }
-                        .buttonStyle(.bordered)
                     }
-                    
                     
                     .padding()
                     

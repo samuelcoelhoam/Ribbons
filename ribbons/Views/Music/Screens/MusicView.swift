@@ -59,7 +59,7 @@ struct MusicView: View {
                     // Botões Spotify e Apple Music
                     HStack {
                         Button {
-                            musicViewModel.loginWithSpotify()
+                            print()
                         } label: {
                             ConnectButton(platform: "spotify", size: 20)
                         }

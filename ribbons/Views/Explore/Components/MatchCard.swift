@@ -13,7 +13,7 @@ struct MatchCard: View {
     var match: Match
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 24) {
             HStack(spacing: 40) {
                 VStack {
                     if let profile = match.users.first?.profilePic {

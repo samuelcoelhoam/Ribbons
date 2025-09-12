@@ -117,6 +117,44 @@ class MatchService {
             }
         }
     }
+    
+    private func sendLocalNotification(newMatchesCount: Int) {
+        guard newMatchesCount > 0 else { return }
+        
+        let content = UNMutableNotificationContent()
+        content.title = "New Matches!"
+        content.body = "You have \(newMatchesCount) new matches 🎉"
+        content.sound = .default
+        
+        let request = UNNotificationRequest(
+            identifier: UUID().uuidString,
+            content: content,
+            trigger: nil
+        )
+        
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                self.logger.error("Erro ao enviar notificação local: \(error.localizedDescription)")
+            }
+        }
+    }
+    
+    func findMatchesAndNotify() {
+        
+        userRepository.fetchMyInterests { myInterests in
+            self.userRepository.fetchAllFriendsInterests { friendsInterests in
+                self.matches = self.matchMaker.findMatches(myRecords: myInterests,
+                                                           friendRecords: friendsInterests)
+                
+                self.saveNewMatches(matches: self.matches) { savedRefs in
+                    let newCount = savedRefs.count
+                    self.logger.info("findMatches() -> \(newCount) matches novos salvos no banco.")
+                    
+                    self.sendLocalNotification(newMatchesCount: newCount)
+                }
+            }
+        }
+    }
 
 }
 

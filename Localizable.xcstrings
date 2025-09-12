@@ -413,6 +413,9 @@
     "Interest" : {
 
     },
+    "Invalid code" : {
+
+    },
     "Invalid Code" : {
 
     },
@@ -432,12 +435,6 @@
           }
         }
       }
-    },
-    "Update" : {
-
-    },
-    "Unknown User" : {
-
     },
     "Invite friends" : {
       "localizations" : {
@@ -900,6 +897,12 @@
           }
         }
       }
+    },
+    "Unknown User" : {
+
+    },
+    "Update" : {
+
     },
     "What's your name?" : {
       "localizations" : {

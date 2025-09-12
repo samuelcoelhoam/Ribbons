@@ -32,20 +32,6 @@ class InterestService: ObservableObject {
         let userId = UserRepository.shared.returnUserID() ?? ""
         self.userId = userId
     }
-        
-    
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.loadTopArtist() }
-            group.addTask { await self.loadTopAlbums() }
-            group.addTask { await self.loadBooks() }
-//            group.addTask { await self.loadGames() }
-            group.addTask { await self.loadChannels() }
-            group.addTask { await self.loadLikedVideos() }
-        }
-        
-        // É executado quando todas tasks acabarem
-        allMedia.shuffle()
-    }
     
     // MARK: - Apple Music
     

@@ -20,13 +20,7 @@ struct MusicView: View {
                 VStack(spacing: 12) {
                     // Header com progresso e Skip
                     HStack {
-                        Button {
-                            print()
-                        } label: {
-                            ConnectButton(platform: "spotify", size: 20)
-                        }
                         Spacer()
-                        
                         ProgressView(value: 1, total: 4)
                             .frame(width: 100)
                             .tint(.primaryText)

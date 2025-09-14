@@ -180,6 +180,9 @@
         }
       }
     },
+    "Conectar" : {
+        
+    },
     "Code" : {
 
     },
@@ -914,6 +917,9 @@
       }
     },
     "Unknown User" : {
+
+    },
+    "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
 
     },
     "Update" : {

@@ -85,10 +85,10 @@ struct ExploreView: View {
                             }
                             .buttonStyle(.bordered)
                             
-                            Button {
-                                shouldOpenChatList = true
+                            NavigationLink {
+                                ConfigurationView()
                             } label: {
-                                Text("See Friends")
+                                Text("Open Configuration")
                                     .foregroundStyle(.pink)
                             }
                             .buttonStyle(.bordered)

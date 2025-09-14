@@ -18,8 +18,8 @@ class GameViewModel: ObservableObject {
     private let steamService = SteamService()
     private let userDefaultsKey = PermissionAccess.gamePermission
     
-    init(userId: String) {
-        self.userId = userId
+    init(userRepo: UserRepository = .shared) {
+        self.userId = userRepo.currentUser?.recordID.recordName ?? ""
         isGameAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
     }
     

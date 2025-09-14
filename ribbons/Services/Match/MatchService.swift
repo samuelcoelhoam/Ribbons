@@ -11,6 +11,7 @@ import os
 
 class MatchService {
     let userRepository = UserRepository.shared
+    let database = CloudKitService.shared
     @Published var matches: [Match] = []
     var matchMaker = SimilarityManager()
     let logger = Logger()
@@ -155,6 +156,62 @@ class MatchService {
             }
         }
     }
+    
+
+    func fetchAllMatches(completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        guard let user = userRepository.currentUser else {
+            completion(.success([]))
+            return
+        }
+        
+        let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+        let predicate = NSPredicate(format: "users CONTAINS %@", userRef)
+        
+        CloudKitService.shared.fetch(recordType: "Match", predicate: predicate, resultsLimit: 200) { result in
+            completion(result)
+        }
+    }
+    
+    func fetchMatches(withInterest interest: CKRecord,
+                      completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        
+        let interestRef = CKRecord.Reference(recordID: interest.recordID, action: .none)
+        let predicate = NSPredicate(format: "interests CONTAINS %@", interestRef)
+        
+        CloudKitService.shared.fetch(recordType: "Match", predicate: predicate, resultsLimit: 200) { result in
+            completion(result)
+        }
+    }
+    
+    func deleteMatch(withInterest interest: CKRecord,
+                     completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        
+        
+        
+        var interests : [CKRecord] = []
+        
+        fetchMatches(withInterest: interest) { result in
+            switch result {
+            case .success(let records):
+                interests = records
+            case .failure(let failure):
+                self.logger.error("deleteMatch() -> erro no fetch dos interesses")
+            }
+        }
+        
+        for interest in interests {
+            database.delete(recordID: interest.recordID) { result in
+                switch result {
+                case .success(let success):
+                    self.logger.info("deleteMatch() -> success")
+                case .failure(let failure):
+                    self.logger.error("deleteMatch() -> failure")
+                }
+            }
+        }
+    }
+    
+    
 
 }
 

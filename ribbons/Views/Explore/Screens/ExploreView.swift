@@ -83,6 +83,14 @@ struct ExploreView: View {
                                     .foregroundStyle(.pink)
                             }
                             .buttonStyle(.bordered)
+                            
+                            NavigationLink {
+                                ConfigurationView()
+                            } label: {
+                                Text("Open Configuration")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
 
                         }
                     }
@@ -179,16 +187,11 @@ struct ExploreView: View {
                         }
                         .padding(.vertical)
                         .refreshable {
-                            Task {
-                                exploreViewModel.media.removeAll()
-                                
-                                if let category = selectedCategory {
-                                    exploreViewModel.filter(category: category)
-                                } else {
-                                    exploreViewModel.loadFeed()
-                                }
+                            exploreViewModel.allMedia.removeAll()
+                            exploreViewModel.media.removeAll()
+                            await MainActor.run {
+                                exploreViewModel.loadFeed()
                             }
-                            
                         }
                         .onAppear {
                             if !didLoadFeed {

@@ -6,9 +6,9 @@ struct PermissionsView: View {
     @EnvironmentObject var casualViewModel: CasualViewModel
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     
-    @StateObject private var musicViewModel = MusicViewModel(userId: "")
-    @StateObject private var gameViewModel = GameViewModel(userId: "")
-    @StateObject private var bookViewModel = HardcoverAPIViewModel(userId: "")
+    @StateObject private var musicViewModel = MusicViewModel()
+    @StateObject private var gameViewModel = GameViewModel()
+    @StateObject private var bookViewModel = HardcoverAPIViewModel()
     @StateObject private var youtubeViewModel = YoutubeViewModel()
 
     var body: some View {
@@ -57,7 +57,7 @@ struct PermissionsView: View {
             youtubeViewModel.updateUserId(uid)
         }
         .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
-            if let url = notification.object as? URL {
+            if notification.object is URL {
                 musicViewModel.updatePermissionStatus(.allowed)
             }
         }

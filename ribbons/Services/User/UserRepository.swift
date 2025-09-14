@@ -123,7 +123,7 @@ class UserRepository: ObservableObject {
                                     let interest = InterestItem(record: record, user: user)
                                     completion(interest)
                                 }
-                            case .failure(let failure):
+                            case .failure :
                                 completion(nil)
                             }
                         }
@@ -253,7 +253,7 @@ class UserRepository: ObservableObject {
         }
 
         let userRef = CKRecord.Reference(record: currentUser, action: .none)
-        let predicate = NSPredicate(format: "user == %@ AND category == %@", userRef, "book")
+        let predicate = NSPredicate(format: "user == %@", userRef)
 
         log.debug("fetchMyInterests() -> Buscando Interests diretamente com predicate: \(predicate)")
 

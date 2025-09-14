@@ -171,6 +171,9 @@
         }
       }
     },
+    "Conectar" : {
+
+    },
     "Connect" : {
       "localizations" : {
         "en" : {
@@ -253,6 +256,12 @@
           }
         }
       }
+    },
+    "Desconectar" : {
+
+    },
+    "Desconectar %@?" : {
+
     },
     "e" : {
       "localizations" : {
@@ -579,6 +588,9 @@
         }
       }
     },
+    "Open Configuration" : {
+
+    },
     "Open Settings" : {
       "localizations" : {
         "pt-BR" : {
@@ -731,6 +743,9 @@
     "Select Country" : {
 
     },
+    "Serviços" : {
+
+    },
     "Share Link with Friends" : {
 
     },
@@ -796,6 +811,9 @@
           }
         }
       }
+    },
+    "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
+
     },
     "Unable to save your name. Please try again." : {
       "localizations" : {

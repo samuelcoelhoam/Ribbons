@@ -20,8 +20,8 @@ class MusicViewModel: ObservableObject {
     
     private var appleMusicAuthorizationStatus: MusicAuthorization.Status = .notDetermined
     
-    init(userId: String?) {
-        self.userId = userId
+    init(userRepo: UserRepository = .shared) {
+        self.userId =  userRepo.currentUser?.recordID.recordName ?? ""
         self.isMusicAuthorized = UserDefaults.standard.permissionStatus(forKey: PermissionAccess.musicPermission)
         appleMusicAuthorizationStatus =  MusicAuthorization.currentStatus
         

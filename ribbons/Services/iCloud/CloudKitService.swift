@@ -7,9 +7,12 @@
 
 import Foundation
 import CloudKit
+import os
 
 final class CloudKitService {
     static let shared = CloudKitService()
+    
+    var logger = Logger()
     private init() {}
     
     private let publicDB = CKContainer.default().publicCloudDatabase
@@ -59,6 +62,44 @@ final class CloudKitService {
         }
     }
     
+    // MARK: - Buscar Genérico Paginação
+    
+    func fetchAll(recordType: String,
+                  predicate: NSPredicate,
+                  completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        
+        var allRecords: [CKRecord] = []
+        
+        let query = CKQuery(recordType: recordType, predicate: predicate)
+        let operation = CKQueryOperation(query: query)
+        operation.resultsLimit = CKQueryOperation.maximumResults
+        
+        operation.recordMatchedBlock = { _, result in
+            if case .success(let record) = result {
+                allRecords.append(record)
+            }
+        }
+        
+        operation.queryResultBlock = { result in
+            switch result {
+            case .success(let cursor):
+                if let cursor = cursor {
+                    let nextOp = CKQueryOperation(cursor: cursor)
+                    nextOp.recordMatchedBlock = operation.recordMatchedBlock
+                    nextOp.queryResultBlock = operation.queryResultBlock
+                    self.publicDB.add(nextOp)
+                } else {
+                    DispatchQueue.main.async { completion(.success(allRecords)) }
+                }
+            case .failure(let error):
+                DispatchQueue.main.async { completion(.failure(error)) }
+            }
+        }
+        
+        publicDB.add(operation)
+    }
+
+    
     // MARK: - Atualizar genérico
     func update(recordID: CKRecord.ID, modify: @escaping (CKRecord) -> Void, completion: @escaping (Result<CKRecord, Error>) -> Void) {
         publicDB.fetch(withRecordID: recordID) { record, error in
@@ -92,21 +133,103 @@ final class CloudKitService {
         }
     }
     
-    //MARK: Checa se existe
-    func fetchIfExists(recordID: CKRecord.ID, completion: @escaping (CKRecord?) -> Void) {
-        publicDB.fetch(withRecordID: recordID) { record, error in
+    // MARK: Delete Genérico
+    
+    func delete(recordID: CKRecord.ID, completion: @escaping (Result<CKRecord.ID, Error>) -> Void) {
+        publicDB.delete(withRecordID: recordID) { deletedRecordID, error in
             DispatchQueue.main.async {
-                if let newRecord = record {
-                    completion(newRecord)
-                } else {
-                    if let ckError = error as? CKError, ckError.code == .unknownItem {
-                        completion(nil)
-                    } else {
-                        completion(nil)
-                    }
+                if let deletedRecordID = deletedRecordID {
+                    completion(.success(deletedRecordID))
+                } else if let error = error {
+                    completion(.failure(error))
                 }
             }
         }
     }
+    
+    // MARK: Delete Genérico com Predicado
+        
+    func delete(recordType: String,
+                predicate: NSPredicate,
+                resultsLimit: Int = 100,
+                completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        
+        fetch(recordType: recordType, predicate: predicate) { result in
+            switch result {
+            case .success(let records):
+                Task {
+                    do {
+                        var deletedRecords: [CKRecord] = []
+                        
+                        try await withThrowingTaskGroup(of: CKRecord.self) { group in
+                            for record in records {
+                                group.addTask {
+                                    try await self.publicDB.deleteRecord(withID: record.recordID)
+                                    return record
+                                }
+                            }
+                            
+                            for try await deleted in group {
+                                deletedRecords.append(deleted)
+                            }
+                        }
+                        
+                        DispatchQueue.main.async {
+                            completion(.success(deletedRecords))
+                        }
+                    } catch {
+                        DispatchQueue.main.async {
+                            completion(.failure(error))
+                        }
+                    }
+                }
+                
+            case .failure(let error):
+                completion(.failure(error))
+            }
+        }
+    }
+    
+    // MARK: Delete Genérico com Paginaçào
+    
+    func deleteAll(recordType: String,
+                   predicate: NSPredicate,
+                   completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        
+        fetchAll(recordType: recordType, predicate: predicate) { result in
+            switch result {
+            case .success(let records):
+                Task {
+                    do {
+                        var deletedRecords: [CKRecord] = []
+                        
+                        try await withThrowingTaskGroup(of: CKRecord.self) { group in
+                            for record in records {
+                                group.addTask {
+                                    try await self.publicDB.deleteRecord(withID: record.recordID)
+                                    return record
+                                }
+                            }
+                            
+                            for try await deleted in group {
+                                deletedRecords.append(deleted)
+                            }
+                        }
+                        
+                        DispatchQueue.main.async {
+                            completion(.success(deletedRecords))
+                        }
+                    } catch {
+                        DispatchQueue.main.async {
+                            completion(.failure(error))
+                        }
+                    }
+                }
+            case .failure(let error):
+                completion(.failure(error))
+            }
+        }
+    }
+
 
 }

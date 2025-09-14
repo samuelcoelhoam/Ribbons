@@ -28,8 +28,9 @@ class YoutubeService {
     }
     
     public func fetchLikedVideos(pageToken: String? = nil, completion: @escaping ([Video]) -> Void) {
-        guard let token = UserDefaults.standard.string(forKey: "youtubeAccessToken") else {
-            print("Nenhum token de acesso disponível")
+        guard let tokenData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),
+              let token = String(data: tokenData, encoding: .utf8) else {
+            print("Nenhum token de acesso disponível no Keychain")
             completion([])
             return
         }
@@ -160,8 +161,10 @@ class YoutubeService {
 
     
     public func fetchAllSubscriptions(pageToken: String? = nil, completion: @escaping ([Channel]) -> Void) {
-        guard let token = UserDefaults.standard.string(forKey: "youtubeAccessToken") else {
-            print("Nenhum token de acesso disponível")
+        
+        guard let tokenData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),
+              let token = String(data: tokenData, encoding: .utf8) else {
+            print("Nenhum token de acesso disponível no Keychain")
             completion([])
             return
         }
@@ -218,8 +221,9 @@ class YoutubeService {
     }
     
     public func fetchYouTubeChannelInfo() {
-        guard let token = UserDefaults.standard.string(forKey: "youtubeAccessToken") else {
-            print("Nenhum access token disponível")
+        guard let tokenData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),
+              let token = String(data: tokenData, encoding: .utf8) else {
+            print("Nenhum token de acesso disponível no Keychain")
             return
         }
         
@@ -255,7 +259,6 @@ class YoutubeService {
             if let token = user?.accessToken.tokenString {
                 self.accessToken = token
                 saveYoutubeAccessToken(token)
-                UserDefaults.standard.set(token, forKey: "youtubeAccessToken")
             }
         }
     }

@@ -276,6 +276,12 @@
         }
       }
     },
+    "Desconectar" : {
+
+    },
+    "Desconectar %@?" : {
+
+    },
     "e" : {
       "localizations" : {
         "en" : {
@@ -633,6 +639,9 @@
         }
       }
     },
+    "Open Configuration" : {
+
+    },
     "Open Settings" : {
       "localizations" : {
         "pt-BR" : {
@@ -788,6 +797,12 @@
           }
         }
       }
+    },
+    "Select Country" : {
+
+    },
+    "Serviços" : {
+
     },
     "Share Link with Friends" : {
 

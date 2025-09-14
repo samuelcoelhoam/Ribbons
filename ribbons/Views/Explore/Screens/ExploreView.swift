@@ -92,7 +92,7 @@ struct ExploreView: View {
                                     .foregroundStyle(.pink)
                             }
                             .buttonStyle(.bordered)
-                            
+
                         }
                         
                         .padding()
@@ -196,14 +196,21 @@ struct ExploreView: View {
                                         exploreViewModel.loadFeed()
                                     }
                                 }
-                                
                             }
-                            .onAppear {
-                                if !didLoadFeed {
-                                    Task {
-                                        exploreViewModel.loadFeed()
-                                    }
-                                    didLoadFeed = true
+
+                        }
+                        .padding(.vertical)
+                        .refreshable {
+                            exploreViewModel.allMedia.removeAll()
+                            exploreViewModel.media.removeAll()
+                            await MainActor.run {
+                                exploreViewModel.loadFeed()
+                            }
+                        }
+                        .onAppear {
+                            if !didLoadFeed {
+                                Task {
+                                    exploreViewModel.loadFeed()
                                 }
                             }
                         }

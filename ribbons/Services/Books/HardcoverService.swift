@@ -110,7 +110,11 @@ class HardcoverService {
     private init() {}
     
     private func getToken() -> String {
-        UserDefaults.standard.string(forKey: "HardcoverAPIKey") ?? ""
+       if let token = KeychainHelper.shared.read(service: "hardCover", account: "userKey"),
+            let userId = String(data: token, encoding: .utf8) {
+           return userId
+        }
+        return ""
     }
     
     lazy var apollo: ApolloClient = {
@@ -156,29 +160,5 @@ class HardcoverService {
                 self.log.error("erro: getBooks() -> \(error.localizedDescription)")
             }
         }
-    }
-    
-    func makeRequestWithURL() {
-        let url = URL(string: "https://api.hardcover.app/v1/graphql")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.addValue(getToken(), forHTTPHeaderField: "Authorization")
-
-        let query = """
-        {
-          me {
-            user_books {
-              book {
-                title
-              }
-            }
-          }
-        }
-        """
-
-        request.httpBody = try! JSONSerialization.data(withJSONObject: ["query": query])
-
-        URLSession.shared.dataTask(with: request) { data, response, error in  }.resume()
     }
 }

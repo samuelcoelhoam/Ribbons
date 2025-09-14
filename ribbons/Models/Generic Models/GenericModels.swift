@@ -9,7 +9,7 @@ import CloudKit
 
 //MARK: UI
 
-enum Service: String, Codable {
+enum Service: String, Codable, Identifiable {
     case appleMusic = "Apple Music"
     case spotify = "Spotify"
     case hardcover = "Hardcover"
@@ -17,6 +17,67 @@ enum Service: String, Codable {
     case youtube = "Youtube"
     case googleBooks = "Google Books"
     case unknown = "Unknown"
+    
+    var id: String { rawValue }
+    
+    var displayName: String {
+        switch self {
+        case .appleMusic: return "Apple Music"
+        case .hardcover: return "Hardcover"
+        case .youtube: return "YouTube"
+        case .steam: return "Steam"
+        case .spotify, .googleBooks, .unknown: return "??"
+        }
+    }
+    
+    var key: String {
+        switch self {
+        case .hardcover: "hardcoverKey"
+        case .steam: "steamURL"
+        case .youtube: "youtubeToken"
+        case .appleMusic, .googleBooks, .spotify, .unknown: ""
+        }
+    }
+    
+    var keyChain: String {
+        switch self {
+        case .hardcover: "userKey"
+        case .steam: "userURL"
+        case .youtube: "userToken"
+        case .appleMusic, .googleBooks, .spotify, .unknown: ""
+        }
+    }
+    
+    var permissionKey: String {
+        switch self {
+        case .hardcover: "bookPermission"
+        case .steam: "gamePermission"
+        case .youtube: "videoPermission"
+        case .appleMusic: "musicPermission"
+        case .googleBooks, .spotify, .unknown: ""
+        }
+    }
+    
+    var iconName: String {
+        switch self {
+        case .appleMusic: return "music.note"
+        case .hardcover: return "book.fill"
+        case .youtube: return "play.rectangle.fill"
+        case .steam: return "gamecontroller.fill"
+        case .spotify, .googleBooks, .unknown: return "play.rectangle.fill"
+        }
+    }
+    
+    var isConnected: Bool {
+        
+        let status = UserDefaults.standard.permissionStatus(forKey: self.permissionKey)
+        
+        if status == .allowed {
+            return true
+        } else {
+            return false
+        }
+    }
 }
 
 //MARK: CLOUDKIT

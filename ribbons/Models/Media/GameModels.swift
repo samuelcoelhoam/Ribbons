@@ -47,6 +47,18 @@ struct SteamGame: Codable, Identifiable {
         guard let hash = img_icon_url else { return nil }
         return URL(string: "https://media.steampowered.com/steamcommunity/public/images/apps/\(appid)/\(hash).jpg")
     }
+    
+    var logoURL: URL {
+        URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/logo.png")!
+    }
+    
+    var capsuleURL: URL {
+        URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/capsule_616x353.jpg")!
+    }
+    
+    var heroURL: URL {
+        URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/library_600x900.jpg")!
+    }
 }
 
 extension SteamGame {
@@ -54,7 +66,7 @@ extension SteamGame {
         GameData(
             id: String(appid),
             name: name,
-            imageUrl: iconURL?.absoluteString,
+            imageUrl: logoURL.absoluteString,
             detail: "",
             totalPlaytime: playtime_forever,
             service: .steam

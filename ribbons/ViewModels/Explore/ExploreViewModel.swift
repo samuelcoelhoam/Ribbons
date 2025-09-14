@@ -34,21 +34,32 @@ class ExploreViewModel: ObservableObject {
     
     func loadFeed() {
         guard !isLoading else { return }
+        guard userRepository.currentUser != nil else {
+            logger.debug("loadFeed() -> currentUser ainda não carregado")
+            return
+        }
+        
         isLoading = true
-        self.allMedia = []
+        allMedia.removeAll()
 
         userRepository.fetchMyInterests { myInterests in
-            self.allMedia += myInterests
+            var tempMedia: [MediaItem] = myInterests
             
             self.userRepository.fetchAllFriendsInterests { friendsInterests in
-                self.allMedia += friendsInterests
-                self.matches = self.matchMaker.findMatches(myRecords: myInterests,
-                                                           friendRecords: friendsInterests)
-                self.allMedia.shuffle()
-                self.isLoading = false
+                tempMedia.append(contentsOf: friendsInterests)
+                
+                DispatchQueue.main.async {
+                    self.allMedia = tempMedia.shuffled()
+                    self.matches = self.matchMaker.findMatches(
+                        myRecords: myInterests,
+                        friendRecords: friendsInterests
+                    )
+                    self.isLoading = false
+                }
             }
         }
     }
+
 
 
 

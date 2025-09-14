@@ -13,75 +13,80 @@ struct YoutubePermissionView: View {
     @ObservedObject var videoViewModel: YoutubeViewModel
     
     var body: some View {
-        VStack(spacing: 20) {
-            
-            HStack {
-                Spacer()
-                
-                ProgressView(value: 4, total: 4)
-                    .frame(width: 100)
-                    .tint(.primaryText)
-                    .padding(.leading, 50)
-                
-                Spacer()
-                
-                Button {
-                    videoViewModel.updatePermissionStatus(.skipped)
-                } label: {
-                    Text("Skip")
-                        .font(.archivo(14, weight: .bold))
-                        .foregroundStyle(.terciaryText)
-                }
-                .padding(.trailing, 25)
-            }
-            .frame(maxWidth: .infinity)
-            
-            
-            Text("YouTube Login")
-                .font(.headline)
-            
-            if videoViewModel.isSignedIn {
-                Text("You're logged in")
-                    .foregroundColor(.green)
-                
-                Button {
-                    videoViewModel.signOut()
-                } label: {
-                    Text("Log out")
+        NavigationStack {
+            ZStack {
+                VStack(spacing: 12) {
+                    HStack {
+                        Spacer()
+                        
+                        ProgressView(value: 2, total: 4)
+                            .frame(width: 100)
+                            .tint(.primaryText)
+                        
+                        Spacer()
+                        
+                        Button {
+                            videoViewModel.updatePermissionStatus(.skipped)
+                        } label: {
+                            Text("Skip")
+                                .font(.archivo(16, weight: .medium))
+                                .foregroundStyle(.terciaryText)
+                        }
+                        .padding(.leading, -25)
+                    }
+                    .frame(maxWidth: .infinity)
+                    
+                    // Título
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Connect What \nYou Watch")
+                            .font(.rowdies(38, weight: .bold))
+                            .foregroundColor(.primaryText)
+                            .multilineTextAlignment(.leading)
+                        
+                        
+                        Text("Connect your service and let your friends stay in the loop about what you're watching.")
+                            .font(.archivo(16, weight: .medium))
+                            .foregroundColor(.terciaryText)
+                            .padding(.trailing, 20)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .padding(.top, 20)
+                    
+                    YoutubeTrackView()
+                        .padding(.top, 70)
+                    
+                    VStack {
+                        HStack {
+                            Button {
+                                videoViewModel.signIn()
+                            } label: {
+                                ConnectButton(platform: "youtube", size: 30)
+                            }
+                        }
+                        
+                        
+                        Button {
+                            print("definir como denied")
+                        } label: {
+                            Text("I don't use either")
+                                .font(.archivo(16, weight: .semiBold))
+                                .foregroundStyle(.secondaryText)
+                        }
                         .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(Color.red)
-                        .foregroundColor(.white)
-                        .cornerRadius(10)
+                    }
                 }
-            } else {
-                Text("You are not logged in.")
-                    .foregroundColor(.secondary)
-                
-                Button {
-                    videoViewModel.signIn()
-                } label: {
-                    Text("Login with Google")
-                        .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(Color.red)
-                        .foregroundColor(.white)
-                        .cornerRadius(10)
-                }
+                .padding(.horizontal, 36)
             }
+            .background {
+                Image(.backgrounSecondary)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            }
+            
         }
-        .padding()
         .onAppear {
             videoViewModel.attemptAutoLogin()
         }
     }
-}
-
-func getRootViewController() -> UIViewController? {
-    if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
-        if let window = scene.windows.first(where: { $0.isKeyWindow }) {
-            return window.rootViewController
-        }
-    }
-    return nil
 }

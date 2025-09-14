@@ -180,13 +180,13 @@
         }
       }
     },
-    "Conectar" : {
-        
-    },
     "Code" : {
 
     },
     "Code sent to " : {
+
+    },
+    "Conectar" : {
 
     },
     "Connect" : {
@@ -205,10 +205,16 @@
         }
       }
     },
+    "Connect What \nYou Watch" : {
+
+    },
     "Connect Your\nGames" : {
 
     },
     "Connect Your\nMusic" : {
+
+    },
+    "Connect Your \nReading" : {
 
     },
     "Connect Your Music" : {
@@ -259,6 +265,12 @@
           }
         }
       }
+    },
+    "Connect your reading, show your style, and see what your friends are reading too." : {
+
+    },
+    "Connect your service and let your friends stay in the loop about what you're watching." : {
+
     },
     "Contract Signed!" : {
 
@@ -542,6 +554,7 @@
       }
     },
     "Log out" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -558,6 +571,7 @@
       }
     },
     "Login with Google" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -743,6 +757,7 @@
       }
     },
     "Save from Clipboard" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -756,6 +771,7 @@
 
     },
     "Save your Hardcover API Key" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -800,9 +816,6 @@
           }
         }
       }
-    },
-    "Select Country" : {
-
     },
     "Serviços" : {
 
@@ -883,6 +896,9 @@
         }
       }
     },
+    "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
+
+    },
     "Type the code we sent" : {
 
     },
@@ -919,9 +935,6 @@
     "Unknown User" : {
 
     },
-    "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
-
-    },
     "Update" : {
 
     },
@@ -952,6 +965,7 @@
 
     },
     "You are not logged in." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -975,6 +989,7 @@
       }
     },
     "You're logged in" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -988,6 +1003,7 @@
 
     },
     "YouTube Login" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

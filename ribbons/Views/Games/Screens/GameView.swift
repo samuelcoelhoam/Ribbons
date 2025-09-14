@@ -100,51 +100,6 @@ struct GameView: View {
                     }
                 }
                 .padding(.horizontal, 36)
-                
-                    
-//                if showSteamSheet {
-//                    VStack {
-//                        Spacer()
-//                        ZStack {
-//                            // Fundo blur (mostra o conteúdo por trás)
-//                            
-//                            
-//                            VStack(spacing: 20) {
-//                                Text("Paste your Steam profile URL")
-//                                    .font(.headline)
-//                                
-//                                TextField("https://steamcommunity.com/id/...", text: .constant(""))
-//                                    .textFieldStyle(.roundedBorder)
-//                                    .padding(.horizontal)
-//                                
-//                                Button("Connect") {
-//                                    showSteamSheet = false
-//                                }
-//                                .buttonStyle(.borderedProminent)
-//                                
-//                                Button("Cancel") {
-//                                    showSteamSheet = false
-//                                }
-//                            }
-//                            .padding()
-//                        }
-//                        
-//                        .shadow(radius: 10)
-//                        .frame(height: UIScreen.main.bounds.height * 0.62)
-//                        .frame(maxWidth: .infinity)
-//                        .padding(.horizontal, 20)
-//                        .transition(.move(edge: .bottom))
-//                        .background(Color.offWhite.opacity(0.65)
-//                            .blur(radius: 0)
-//                            .background(.ultraThinMaterial))
-//                        .cornerRadius(25)
-//                        .animation(.spring(), value: showSteamSheet)
-//                        .zIndex(1) // garante que fique acima da tela de fundo
-//                    }
-//                    .ignoresSafeArea()
-//                    .background(Color.black.opacity(0.3))
-//                
-//                }
             }
             .background {
                 Image(.backgrounSecondary)
@@ -158,15 +113,3 @@ struct GameView: View {
     
 }
 
-
-//Button("Paste Steam profile URL") {
-//    if let pastedURL = UIPasteboard.general.string {
-//        Task {
-//            await gameViewModel.connectUser(with: pastedURL)
-//        }
-//    } else {
-//        gameViewModel.errorMessage = "Nenhum link encontrado na área de transferência."
-//    }
-//}
-//.buttonStyle(.borderedProminent)
-//.padding()

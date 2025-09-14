@@ -26,7 +26,9 @@ class YoutubeViewModel: ObservableObject {
             self.userId = id
         }
         
-        self.isVideoAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
+//        self.isVideoAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
+        self.isVideoAuthorized = .undefined
+
         attemptAutoLogin()
     }
     

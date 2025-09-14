@@ -21,18 +21,17 @@ struct PermissionsView: View {
                             withAnimation { showIntro = false }
                         }
                     }
-            }
-            else if musicViewModel.isMusicAuthorized == .undefined {
+            } else if musicViewModel.isMusicAuthorized == .undefined {
                 MusicView(musicViewModel: musicViewModel)
                     .transition(.move(edge: .bottom))
-            } else if gameViewModel.isGameAuthorized == .undefined {
-                GameView(gameViewModel: gameViewModel)
+            } else if youtubeViewModel.isVideoAuthorized == .undefined {
+                YoutubePermissionView(videoViewModel: youtubeViewModel)
                     .transition(.move(edge: .trailing))
             } else if bookViewModel.isBookAuthorized == .undefined {
                 BookPermissionView(bookViewModel: bookViewModel)
                     .transition(.move(edge: .trailing))
-            } else if youtubeViewModel.isVideoAuthorized == .undefined {
-                YoutubePermissionView(videoViewModel: youtubeViewModel)
+            } else if gameViewModel.isGameAuthorized == .undefined {
+                GameView(gameViewModel: gameViewModel)
                     .transition(.move(edge: .trailing))
             } else {
                 SuccessfulConnectionView()

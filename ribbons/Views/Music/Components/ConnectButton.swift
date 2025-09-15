@@ -20,7 +20,7 @@ struct ConnectButton: View {
             HStack (spacing: 15) {
                 Image(platform)
                     .resizable()
-                    .frame(width: size, height: platform.lowercased() == "youtube" ? size/2 + size/4 : size)
+                    .frame(width: platform.lowercased() == "hardcover" ? size/2 + size/4 : size, height: platform.lowercased() == "youtube" ? size/2 + size/4 : size)
                     .background {
                         if platform.lowercased() == "spotify" {
                             RoundedRectangle(cornerRadius: 10)

@@ -66,9 +66,9 @@ struct YoutubePermissionView: View {
                         
                         
                         Button {
-                            print("definir como denied")
+                            videoViewModel.updatePermissionStatus(.denied)
                         } label: {
-                            Text("I don't use either")
+                            Text("I don't use")
                                 .font(.archivo(16, weight: .semiBold))
                                 .foregroundStyle(.secondaryText)
                         }

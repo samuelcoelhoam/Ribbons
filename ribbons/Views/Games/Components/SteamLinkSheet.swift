@@ -17,7 +17,29 @@ struct SteamLinkSheet: View {
         NavigationStack {
             ZStack {
                 Color.offWhite.opacity(0.8)
-                VStack(spacing: 20) {
+                VStack(spacing: 25) {
+                    Image("steam")
+                        .resizable()
+                        .frame(width: 42, height: 59)
+                    Text("Connect your Hardcover account")
+                        .font(.rowdies(26, weight: .regular))
+                        .foregroundColor(.primaryText)
+                        .multilineTextAlignment(.leading)
+                    
+                    VStack (spacing: 16) {
+                        Text("1. Go to your ") +
+                        Text("Profile").fontWeight(.bold) +
+                        Text(" on Hardcover.")
+                        Text("2. Open the ") +
+                        Text("Settings").fontWeight(.bold) +
+                        Text(" menu.")
+                        Text("3. Select the ") +
+                        Text("Hardcover API").fontWeight(.bold) +
+                        Text(" option.")
+                        Text("4. Copy your ") +
+                        Text("Access Key.").fontWeight(.bold)
+                        Text("5. Paste your steam profile URL below.")
+                    }
                     Text("Paste your Steam profile URL")
                         .font(.headline)
                         .foregroundColor(.black) // Garante contraste

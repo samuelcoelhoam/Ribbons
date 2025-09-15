@@ -4,6 +4,15 @@
     "" : {
 
     },
+    " menu." : {
+
+    },
+    " on Hardcover." : {
+
+    },
+    " option." : {
+
+    },
     "**%@** %@" : {
       "localizations" : {
         "en" : {
@@ -27,6 +36,21 @@
         }
       }
     },
+    "1. Go to your " : {
+
+    },
+    "2. Open the " : {
+
+    },
+    "3. Select the " : {
+
+    },
+    "4. Copy your " : {
+
+    },
+    "5. Paste your steam profile URL below." : {
+
+    },
     "11 98765-4321" : {
 
     },
@@ -34,6 +58,9 @@
 
     },
     "Accept %@'s invite?" : {
+
+    },
+    "Access Key." : {
 
     },
     "Actions to %@" : {
@@ -217,6 +244,9 @@
     "Connect Your \nReading" : {
 
     },
+    "Connect your Hardcover account" : {
+
+    },
     "Connect Your Music" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -267,13 +297,34 @@
       }
     },
     "Connect your reading, show your style, and see what your friends are reading too." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte sua leitura, mostre seu estilo e veja o que seus amigos também estão lendo."
+          }
+        }
+      }
     },
     "Connect your service and let your friends stay in the loop about what you're watching." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte seu serviço e deixe seus amigos por dentro do que você está assistindo."
+          }
+        }
+      }
     },
     "Contract Signed!" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrato assinado!"
+          }
+        }
+      }
     },
     "De: %@" : {
       "localizations" : {
@@ -292,10 +343,24 @@
       }
     },
     "Desconectar" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar"
+          }
+        }
+      }
     },
     "Desconectar %@?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar %@?"
+          }
+        }
+      }
     },
     "e" : {
       "localizations" : {
@@ -330,7 +395,14 @@
       }
     },
     "Enter your message here" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite sua mensagem aqui."
+          }
+        }
+      }
     },
     "Error" : {
       "localizations" : {
@@ -391,7 +463,14 @@
       }
     },
     "Friendship Agreement" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acordo de amizade"
+          }
+        }
+      }
     },
     "Generating invite..." : {
       "localizations" : {
@@ -409,8 +488,38 @@
         }
       }
     },
+    "Hardcover API" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hardcover API"
+          }
+        }
+      }
+    },
     "https://steamcommunity.com/id/..." : {
 
+    },
+    "I don't" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eu não"
+          }
+        }
+      }
+    },
+    "I don't use" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eu não uso"
+          }
+        }
+      }
     },
     "I don't use either" : {
       "localizations" : {
@@ -679,6 +788,9 @@
         }
       }
     },
+    "Paste Hardcover Access Key" : {
+
+    },
     "Paste Steam profile URL" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -722,6 +834,9 @@
           }
         }
       }
+    },
+    "Profile" : {
+
     },
     "reload" : {
       "localizations" : {
@@ -818,6 +933,9 @@
       }
     },
     "Serviços" : {
+
+    },
+    "Settings" : {
 
     },
     "Share Link with Friends" : {

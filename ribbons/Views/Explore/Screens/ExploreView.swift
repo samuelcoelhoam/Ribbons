@@ -91,6 +91,14 @@ struct ExploreView: View {
                                     .foregroundStyle(.pink)
                             }
                             .buttonStyle(.bordered)
+                            
+                            NavigationLink {
+                                ChatListView()
+                            } label: {
+                                Text("View Chats")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
 
                         }
                     }

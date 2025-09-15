@@ -46,6 +46,9 @@ struct ChatView: View {
                     .padding(.top, 10)
                     .background(.white)
                     .cornerRadius(30, corners: [.topLeft, .topRight])
+                    .onTapGesture {
+                            hideKeyboard()
+                        }
                     .onChange(of: chat.messages.last?.id) {oldValue, id in
                         if let id = id {
                             withAnimation {
@@ -61,5 +64,14 @@ struct ChatView: View {
                 .environmentObject(chatService)
         }
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+import SwiftUI
+
+extension View {
+    func hideKeyboard() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
+                                        to: nil, from: nil, for: nil)
     }
 }

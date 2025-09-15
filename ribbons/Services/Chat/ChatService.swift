@@ -8,6 +8,7 @@
 import Foundation
 import Firebase
 import FirebaseFirestore
+import CloudKit
 
 class ChatService: ObservableObject{
     
@@ -18,7 +19,7 @@ class ChatService: ObservableObject{
     private var listeners: [ListenerRegistration] = []
     
     //MARK: CHAT RELATED BASIC OPERATIONS
-
+    
     func createChat(with friendId: String) {
         guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
         
@@ -127,5 +128,79 @@ class ChatService: ObservableObject{
             print("Error sending message: \(error)")
         }
     }
-}
     
+    func sendPhotoMessage(image: UIImage, to chat: Chat) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        guard let imageData = image.jpegData(compressionQuality: 0.8) else { return }
+        
+        // Criar arquivo temporário efêmero
+        let tempURL = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent(UUID().uuidString)
+            .appendingPathExtension("jpg")
+        
+        do {
+            try (imageData as NSData).write(to: tempURL, options: .atomic)
+        } catch {
+            print("Erro ao salvar imagem temporária: \(error)")
+            return
+        }
+        
+        let userIds = chat.userIds
+        guard userIds.count == 2 else { return }
+        
+        let predicate = NSPredicate(
+            format: "userIds CONTAINS %@ AND userIds CONTAINS %@",
+            userIds[0],
+            userIds[1]
+        )
+        
+        CloudKitService.shared.fetch(recordType: "Chat", predicate: predicate) { result in
+            switch result {
+            case .success(let records):
+                guard let chatRecord = records.first else { return }
+                
+                CloudKitService.shared.update(
+                    recordID: chatRecord.recordID,
+                    modify: { record in
+                        let asset = CKAsset(fileURL: tempURL)
+                        var currentPhotos = record["photos"] as? [CKAsset] ?? []
+                        currentPhotos.append(asset)
+                        record["photos"] = currentPhotos as CKRecordValue
+                    },
+                    completion: { result in
+                        switch result {
+                        case .success:
+                            // O sistema pode limpar tempURL depois, você não precisa
+                            let newMessage = Message(
+                                id: UUID().uuidString,
+                                senderId: currentUserId,
+                                type: .media,
+                                text: "",
+                                mediaURL: nil,
+                                received: false,
+                                readBy: [],
+                                timestamp: Date(),
+                                duration: nil
+                            )
+                            
+                            do {
+                                try self.db.collection("chats")
+                                    .document(chat.id)
+                                    .collection("messages")
+                                    .document(newMessage.id)
+                                    .setData(from: newMessage)
+                            } catch {
+                                print("Error sending photo message: \(error)")
+                            }
+                        case .failure(let error):
+                            print("CloudKit save error: \(error)")
+                        }
+                    }
+                )
+            case .failure(let error):
+                print("Erro ao buscar Chat no CloudKit: \(error)")
+            }
+        }
+    }
+}
+

@@ -39,7 +39,13 @@
     "1. Go to your " : {
 
     },
+    "1. Make sure your " : {
+
+    },
     "2. Open the " : {
+
+    },
+    "2. Paste your steam profile URL below." : {
 
     },
     "3. Select the " : {
@@ -106,6 +112,9 @@
       }
     },
     "All" : {
+
+    },
+    "and " : {
 
     },
     "Apps connected successfully!" : {
@@ -233,33 +242,51 @@
       }
     },
     "Connect What \nYou Watch" : {
-
-    },
-    "Connect Your\nGames" : {
-
-    },
-    "Connect Your\nMusic" : {
-
-    },
-    "Connect Your \nReading" : {
-
-    },
-    "Connect your Hardcover account" : {
-
-    },
-    "Connect Your Music" : {
-      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect your Music"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte sua Música"
+            "value" : "Conecte o que Você Assiste"
+          }
+        }
+      }
+    },
+    "Connect Your\nGames" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte Seus Jogos"
+          }
+        }
+      }
+    },
+    "Connect Your\nMusic" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte Suas Músicas"
+          }
+        }
+      }
+    },
+    "Connect Your \nReading" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte Suas Leituras"
+          }
+        }
+      }
+    },
+    "Connect your Hardcover account" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte sua conta do Hardcover"
           }
         }
       }
@@ -316,6 +343,9 @@
         }
       }
     },
+    "Connect your Steam account" : {
+
+    },
     "Contract Signed!" : {
       "localizations" : {
         "pt-BR" : {
@@ -362,7 +392,11 @@
         }
       }
     },
+    "details are set to public" : {
+
+    },
     "e" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -472,6 +506,9 @@
         }
       }
     },
+    "game " : {
+
+    },
     "Generating invite..." : {
       "localizations" : {
         "en" : {
@@ -497,9 +534,6 @@
           }
         }
       }
-    },
-    "https://steamcommunity.com/id/..." : {
-
     },
     "I don't" : {
       "localizations" : {
@@ -792,7 +826,6 @@
 
     },
     "Paste Steam profile URL" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -801,9 +834,6 @@
           }
         }
       }
-    },
-    "Paste your Steam profile URL" : {
-
     },
     "Phone number" : {
       "localizations" : {
@@ -826,6 +856,7 @@
       }
     },
     "Privacy Policy" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -836,6 +867,9 @@
       }
     },
     "Profile" : {
+
+    },
+    "profile " : {
 
     },
     "reload" : {
@@ -991,6 +1025,7 @@
       }
     },
     "Terms of use" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

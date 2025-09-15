@@ -5,7 +5,7 @@
 //  Created by Jorge Samuel Silva Coelho on 05/08/25.
 //
 
-
+import Foundation
 import MusicKit
 
 @MainActor

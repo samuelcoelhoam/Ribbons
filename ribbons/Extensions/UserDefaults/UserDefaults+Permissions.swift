@@ -4,7 +4,7 @@
 //
 //  Created by Jorge Samuel Silva Coelho on 10/08/25.
 //
-
+import Foundation
 extension UserDefaults {
     func permissionStatus(forKey key: String) -> PermissionStatus {
         if let raw = string(forKey: key), let status = PermissionStatus(rawValue: raw) {

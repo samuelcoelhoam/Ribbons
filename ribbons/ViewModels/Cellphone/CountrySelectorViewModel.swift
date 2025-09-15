@@ -4,7 +4,7 @@
 //
 //  Created by Jorge Samuel Silva Coelho on 02/09/25.
 //
-
+import Foundation
 
 class CountrySelectorViewModel: ObservableObject {
     @Published var countries: [Country] = []

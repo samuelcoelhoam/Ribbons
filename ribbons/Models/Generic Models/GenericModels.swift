@@ -60,11 +60,11 @@ enum Service: String, Codable, Identifiable {
     
     var iconName: String {
         switch self {
-        case .appleMusic: return "music.note"
-        case .hardcover: return "book.fill"
-        case .youtube: return "play.rectangle.fill"
-        case .steam: return "gamecontroller.fill"
-        case .spotify, .googleBooks, .unknown: return "play.rectangle.fill"
+        case .appleMusic: return "appleMusic"
+        case .hardcover: return "hardcover"
+        case .youtube: return "youtube"
+        case .steam: return "steam"
+        case .spotify, .googleBooks, .unknown: return "spotify"
         }
     }
     

@@ -5,61 +5,291 @@
 //  Created by Jessica Rodrigues on 13/09/25.
 //
 
+//
+//  ConfigurationView.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 13/09/25.
+//
+
 import SwiftUI
 import WebKit
 
 struct ConfigurationView: View {
-    @ObservedObject var configurationViewModel = ConfigurationViewModel()
+    @EnvironmentObject var authViewModel: AuthViewModel
+    
+    @StateObject var configurationViewModel = ConfigurationViewModel()
+    @ObservedObject var userRepository = UserRepository.shared
+    
+    @State private var showDeleteOptions = false
+    @State private var showFinalDeleteAlert: DeleteOption? = nil
+    
+    enum DeleteOption: Identifiable {
+        case data
+        case account
+        var id: Int { hashValue }
+    }
+    
     var services: [Service] = [.appleMusic, .steam, .hardcover, .youtube]
     
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(services, id: \.self) { service in
-                    HStack {
-                        Image(systemName: service.iconName)
-                            .frame(width: 30)
+            ZStack {
+                Image(.backgroundStandard)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+                
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
                         
-                        Text(service.displayName)
-                        
-                        Spacer()
-                        
-                        if service.isConnected {
-                            Button("Desconectar") {
-                                configurationViewModel.handleDisconnect(service: service)
+                        // MARK: Platforms
+                        Text("Platforms")
+                            .font(.archivo(18, weight: .semiBold))
+                            .foregroundStyle(.grayLight)
+                            
+                        VStack(alignment: .leading, spacing: 12) {
+                            
+                            VStack(spacing: 0) {
+                                ForEach(services, id: \.self) { service in
+                                    HStack {
+                                        Image(service.iconName)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 25, height: 25)
+                                        
+                                        Text(service.displayName)
+                                            .foregroundStyle(.secondaryText)
+                                            .font(.archivo(16, weight: .regular))
+                                        
+                                        Spacer()
+                                        
+                                        if service.isConnected {
+                                            ServiceButton(title: "Disconnect", isActive: true) {
+                                                configurationViewModel.handleDisconnect(service: service)
+                                            }
+                                        } else {
+                                            ServiceButton(title: "Connect", isActive: false) {
+                                                configurationViewModel.showConnectionScreen = service
+                                            }
+                                        }
+                                    }
+                                    .padding(.vertical, 10)
+                                }
                             }
-                            .foregroundColor(.red)
-                        } else {
-                            Button("Conectar") {
-                                configurationViewModel.showConnectionScreen = service
+                        }
+                        .padding()
+                        .background(.thinMaterial)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(Color.white, lineWidth: 1)
+                        )
+                        .cornerRadius(16)
+                        
+                        
+                        // MARK: About
+                        Text("About")
+                            .font(.archivo(18, weight: .semiBold))
+                            .foregroundStyle(.grayLight)
+                        
+                        VStack(alignment: .leading, spacing: 12) {
+                            
+                            VStack(spacing: 0) {
+                                Button(action: {
+                                    openLink("https://ribbons.team/terms-of-use")
+                                }) {
+                                    HStack {
+                                        Image(systemName: "info.circle")
+                                            .frame(width: 22)
+                                        
+                                        Text("Terms of use")
+                                            .font(.archivo(16, weight: .regular))
+                                        
+                                        Spacer()
+                                    }
+                                    .foregroundStyle(.secondaryText)
+                                }
+                                .padding(.vertical, 10)
+
+                                
+                                Button(action: {
+                                    openLink("https://ribbons.team/politica-de-privacidade/")
+                                }) {
+                                    HStack {
+                                        Image(systemName: "lock")
+                                            .frame(width: 22)
+                                        
+                                        Text("Privacy")
+                                            .font(.archivo(16, weight: .regular))
+                                        
+                                        Spacer()
+                                    }
+                                    .foregroundStyle(.secondaryText)
+                                }
+                                .padding(.vertical, 10)
+                                
+                                Button(action: {
+                                    sendEmail(to: "support@ribbons.team")
+                                }) {
+                                    HStack {
+                                        Image(systemName: "exclamationmark.triangle")
+                                            .frame(width: 22)
+                                        
+                                        Text("Support")
+                                            .font(.archivo(16, weight: .regular))
+                                        
+                                        Spacer()
+                                    }
+                                    .foregroundStyle(.secondaryText)
+                                }
+                                .padding(.vertical, 10)
                             }
+
+                        }
+                        .padding()
+                        .background(.thinMaterial)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(Color.white, lineWidth: 1)
+                        )
+                        .cornerRadius(16)
+                        
+                        
+                        // MARK: Account
+                        Text("Account")
+                            .font(.archivo(18, weight: .semiBold))
+                            .foregroundStyle(.grayLight)
+                    
+                        VStack(spacing: 12) {
+                            Button(action: {
+                                authViewModel.signOut()
+                            }) {
+                                HStack {
+                                    Image(systemName: "rectangle.portrait.and.arrow.right")
+                                        .frame(width: 22)
+                                    
+                                    Text("Logout")
+                                        .font(.archivo(16, weight: .regular))
+                                    
+                                    Spacer()
+                                }
+                            }
+                            .foregroundStyle(.secondaryText)
+                            .padding(.vertical, 10)
+                            
+                            Button(action: {
+                                showDeleteOptions = true
+                            }) {
+                                HStack {
+                                    Image(systemName: "trash")
+                                        .frame(width: 22)
+                                    
+                                    Text("Delete Account / Data")
+                                        .font(.archivo(16, weight: .regular))
+                                    
+                                    Spacer()
+                                }
+                            }
+                            .foregroundStyle(.red)
+                            .padding(.vertical, 10)
+                        }
+
+                        .padding()
+                        .background(.thinMaterial)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(Color.white, lineWidth: 1)
+                        )
+                        .cornerRadius(16)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 60)
+                }
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        Text("Settings")
+                            .font(.archivo(17, weight: .semiBold))
+                            .foregroundColor(.grayLight)
+                            .padding()
+                    }
+                }
+                
+                // MARK: Alerts & Sheets
+                .alert(item: $configurationViewModel.showDisconnectAlert) { service in
+                    Alert(
+                        title: Text("Desconectar \(service.displayName)?"),
+                        message: Text("Todos os dados relacionados a este serviço serão apagados. Deseja continuar?"),
+                        primaryButton: .destructive(Text("Desconectar")) {
+                            configurationViewModel.confirmDisconnect(service)
+                        },
+                        secondaryButton: .cancel()
+                    )
+                }
+
+                .alert("Delete", isPresented: Binding<Bool>(
+                    get: { showFinalDeleteAlert != nil },
+                    set: { if !$0 { showFinalDeleteAlert = nil } }
+                )) {
+                    if let option = showFinalDeleteAlert {
+                        switch option {
+                        case .data:
+                            Button("Delete", role: .destructive) {
+                                userRepository.deleteAllMyData { ok in
+                                    print("Data deleted:", ok)
+                                }
+                            }
+                            Button("Cancel", role: .cancel) {}
+                        case .account:
+                            Button("Delete Account", role: .destructive) {
+                                print("Delete account logic here")
+                            }
+                            Button("Cancel", role: .cancel) {}
+                        }
+                    }
+                } message: {
+                    if let option = showFinalDeleteAlert {
+                        switch option {
+                        case .data:
+                            Text("This will permanently remove all your interests and matches. Are you sure?")
+                        case .account:
+                            Text("This will permanently delete your account and all related data. Are you absolutely sure?")
                         }
                     }
                 }
+                .confirmationDialog("Delete Options",
+                                    isPresented: $showDeleteOptions,
+                                    titleVisibility: .visible) {
+                    Button("Delete only my data") {
+                        showFinalDeleteAlert = .data
+                    }
+                    Button("Delete my account") {
+                        showFinalDeleteAlert = .account
+                    }
+                    Button("Cancel", role: .cancel) {}
+                }
+                .sheet(item: $configurationViewModel.showConnectionScreen) { service in
+                    ConnectionView(service: service)
+                }
+                .sheet(isPresented: $configurationViewModel.showYouTubeWebView) {
+                    WebView(URL(string: "https://myaccount.google.com/permissions")!)
+                }
+                .onChange(of: configurationViewModel.showDisconnectAlert) { oldValue, newValue in
+                    print("Alert state changed to: \(newValue?.displayName ?? "nil")")
+                }
             }
-            .navigationTitle("Serviços")
-            
-
-            .alert(item: $configurationViewModel.showDisconnectAlert) { service in
-                Alert(
-                    title: Text("Desconectar \(service.displayName)?"),
-                    message: Text("Todos os dados relacionados a este serviço serão apagados. Deseja continuar?"),
-                    primaryButton: .destructive(Text("Desconectar")) {
-                        configurationViewModel.confirmDisconnect(service)
-                    },
-                    secondaryButton: .cancel()
-                )
-            }
-            
-
-            .sheet(item: $configurationViewModel.showConnectionScreen) { service in
-                ConnectionView(service: service)
-            }
-            
-
-            .sheet(isPresented: $configurationViewModel.showYouTubeWebView) {
-                WebView(URL(string: "https://myaccount.google.com/permissions")!)
-            }
+        }
+    }
+    
+    // MARK: - Helpers
+    private func openLink(_ urlString: String) {
+        if let url = URL(string: urlString) {
+            UIApplication.shared.open(url)
+        }
+    }
+    
+    private func sendEmail(to: String) {
+        if let url = URL(string: "mailto:\(to)") {
+            UIApplication.shared.open(url)
         }
     }
 }
@@ -67,6 +297,7 @@ struct ConfigurationView: View {
 #Preview {
     ConfigurationView()
 }
+
 
 // MARK: - WebView
 struct WebView: UIViewRepresentable {

@@ -5,7 +5,7 @@
 //  Created by Jorge Samuel Silva Coelho on 02/09/25.
 //
 
-
+import Foundation
 struct Country: Codable, Identifiable, Equatable {
     var id = UUID()
     let name_pt: String

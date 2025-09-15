@@ -7,6 +7,8 @@
 
 import Foundation
 import CloudKit
+import UserNotifications
+import UIKit
 
 class PushNotificatioinViewModel: ObservableObject {
     

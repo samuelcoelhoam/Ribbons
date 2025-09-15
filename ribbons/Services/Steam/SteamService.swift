@@ -4,7 +4,7 @@
 //
 //  Created by Jorge Samuel Silva Coelho on 12/08/25.
 //
-
+import Foundation
 
 struct SteamService {
     private let apiKey = "EF2804B5A1DA442A36C69A1F69D8CDB9"

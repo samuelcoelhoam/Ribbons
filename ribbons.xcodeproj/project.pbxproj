@@ -38,7 +38,6 @@
 		33F9EACA2E440C5B00015E61 /* Exceptions for "ribbons" folder in "ribbons" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Dependencies/SpotifyiOS.framework,
 				Info.plist,
 			);
 			target = D37DFBFB2E3CE97E00F97C36 /* ribbons */;

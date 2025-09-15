@@ -4,7 +4,7 @@
 //
 //  Created by Jorge Samuel Silva Coelho on 16/08/25.
 //
-
+import Foundation
 enum FloatingItemType {
     case disco, book, game, show
 }

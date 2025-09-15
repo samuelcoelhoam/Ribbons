@@ -63,10 +63,16 @@
     "16 plays this week" : {
 
     },
+    "About" : {
+
+    },
     "Accept %@'s invite?" : {
 
     },
     "Access Key." : {
+
+    },
+    "Account" : {
 
     },
     "Actions to %@" : {
@@ -80,6 +86,7 @@
       }
     },
     "Add Friends" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -220,9 +227,6 @@
 
     },
     "Code sent to " : {
-
-    },
-    "Conectar" : {
 
     },
     "Connect" : {
@@ -371,6 +375,24 @@
           }
         }
       }
+    },
+    "Delete" : {
+
+    },
+    "Delete Account" : {
+
+    },
+    "Delete Account / Data" : {
+
+    },
+    "Delete my account" : {
+
+    },
+    "Delete only my data" : {
+
+    },
+    "Delete Options" : {
+
     },
     "Desconectar" : {
       "localizations" : {
@@ -724,6 +746,9 @@
         }
       }
     },
+    "Logout" : {
+
+    },
     "Matches" : {
 
     },
@@ -773,12 +798,6 @@
     "Not" : {
 
     },
-    "Notifications - Permission" : {
-
-    },
-    "Notifications - Subscription" : {
-
-    },
     "OK" : {
       "localizations" : {
         "pt-BR" : {
@@ -798,9 +817,6 @@
           }
         }
       }
-    },
-    "Open Configuration" : {
-
     },
     "Open Settings" : {
       "localizations" : {
@@ -854,6 +870,12 @@
           }
         }
       }
+    },
+    "Platforms" : {
+
+    },
+    "Privacy" : {
+
     },
     "Privacy Policy" : {
       "extractionState" : "stale",
@@ -916,9 +938,6 @@
         }
       }
     },
-    "Save Matches" : {
-
-    },
     "Save your Hardcover API Key" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -943,10 +962,8 @@
     "Search country..." : {
 
     },
-    "See Friend Request" : {
-
-    },
     "See Friends" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -965,9 +982,6 @@
           }
         }
       }
-    },
-    "Serviços" : {
-
     },
     "Settings" : {
 
@@ -997,6 +1011,9 @@
           }
         }
       }
+    },
+    "Support" : {
+
     },
     "Sync with Steam and automatically share your games." : {
 
@@ -1036,6 +1053,12 @@
       }
     },
     "The verification code you entered is incorrect. Please try again." : {
+
+    },
+    "This will permanently delete your account and all related data. Are you absolutely sure?" : {
+
+    },
+    "This will permanently remove all your interests and matches. Are you sure?" : {
 
     },
     "Time total: %lld minutes" : {
@@ -1086,9 +1109,6 @@
       }
     },
     "Unknown User" : {
-
-    },
-    "Update" : {
 
     },
     "What's your name?" : {

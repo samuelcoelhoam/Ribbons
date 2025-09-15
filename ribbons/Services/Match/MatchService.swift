@@ -8,6 +8,7 @@
 import Foundation
 import CloudKit
 import os
+import UserNotifications
 
 class MatchService {
     let userRepository = UserRepository.shared

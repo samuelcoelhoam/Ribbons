@@ -1,3 +1,4 @@
+
 //
 //  ExploreView.swift
 //  ribbons
@@ -15,6 +16,7 @@ struct ExploreView: View {
     @State private var selectedCategory: MediaCategory? = nil
     @State var shouldOpenInviteFriends = false
     @State var shouldOpenFriendList = false
+    @State var shouldOpenChatList = false
     @State private var didLoadFeed = false
     
     @StateObject var notifications = PushNotificatioinViewModel()
@@ -23,82 +25,27 @@ struct ExploreView: View {
         NavigationStack {
             ZStack {
                 VStack(alignment: .leading) {
-                    ScrollView(.horizontal) {
-                        HStack {
-                            Button {
-                                shouldOpenInviteFriends = true
-                            } label: {
-                                Text("Add Friends")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-                            
-                            
-                            Button {
-                                shouldOpenFriendList = true
-                            } label: {
-                                Text("See Friends")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-                            
-                            Button {
-                                Task {
-                                    await backgroundService.syncWithAPIS()
-                                }
-                            } label: {
-                                Text("Update")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-                            
-                            Button {
-                                MatchService.shared.findMatchesAndNotify()
-                            } label: {
-                                Text("Save Matches")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-                            
-                            NavigationLink {
-                                FriendRequestView()
-                            } label: {
-                                Text("See Friend Request")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-                            
-                            Button {
-                                notifications.requestNotificationPermission()
-                            } label: {
-                                Text("Notifications - Permission")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-                            
-                            Button {
-                                notifications.subscribeToNotifications()
-                            } label: {
-                                Text("Notifications - Subscription")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-                            
-                            NavigationLink {
-                                ConfigurationView()
-                            } label: {
-                                Text("Open Configuration")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-
+                    HStack() {
+                        Spacer()
+                        
+                        NavigationLink {
+                            ConfigurationView()
+                        } label: {
+                            Image(systemName: "gearshape.fill")
+                                .font(.system(size: 20))
+                                .foregroundStyle(.secondaryText)
+                                .frame(width: 36, height: 36)
+                                .background(
+                                    Circle()
+                                        .fill(.thickMaterial)
+                                )
                         }
+                        
                     }
-                    
                     .padding()
                     
                     Spacer()
-
+                    
                     
                     if exploreViewModel.isLoading {
                         ProgressView()
@@ -109,7 +56,7 @@ struct ExploreView: View {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 16) {
                                 
-
+                                
                                 Text("Matches")
                                     .font(.archivo(24, weight: .bold))
                                     .foregroundStyle(.terciaryText.opacity(0.4))
@@ -132,7 +79,7 @@ struct ExploreView: View {
                                         .padding(.horizontal, 50)
                                         .padding(.vertical)
                                 }
-            
+                                
                                 
                                 Text("Interest")
                                     .font(.archivo(24, weight: .bold))
@@ -142,7 +89,7 @@ struct ExploreView: View {
                                 
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 20) {
-
+                                        
                                         Button { selectedCategory = nil } label: {
                                             Text("All")
                                                 .font(.archivo(16, weight: .regular))
@@ -183,12 +130,15 @@ struct ExploreView: View {
                                     }
                                 }
                             }
-
+                            
                         }
                         .padding(.vertical)
                         .refreshable {
                             exploreViewModel.allMedia.removeAll()
                             exploreViewModel.media.removeAll()
+                            Task{
+                                await backgroundService.syncWithAPIS()
+                            }
                             await MainActor.run {
                                 exploreViewModel.loadFeed()
                             }
@@ -206,17 +156,32 @@ struct ExploreView: View {
             }
             .background(
                 Image(.backgroundStandard)
+                    .resizable()
+
                     .ignoresSafeArea()
                     .scaledToFill()
                     
             )
+        
+            .navigationDestination(isPresented: $shouldOpenInviteFriends) {
+                AddFriendsView()
+            }
+            .navigationDestination(isPresented: $shouldOpenFriendList) {
+                FriendListView()
+            }
+            .navigationDestination(isPresented: $shouldOpenChatList) {
+                ChatListView()
+            }
+            .navigationBarBackButtonHidden(true)
         }
-        .navigationDestination(isPresented: $shouldOpenInviteFriends) {
-            AddFriendsView()
-        }
-        .navigationDestination(isPresented: $shouldOpenFriendList) {
-            FriendListView()
-        }
-        .navigationBarBackButtonHidden(true)
     }
+}
+
+
+#Preview {
+    ExploreView()
+        .environmentObject(UserRepository.shared)
+        .environmentObject(ExploreViewModel())
+        .environmentObject(InterestService())
+        .environmentObject(BackgroundSyncService())
 }

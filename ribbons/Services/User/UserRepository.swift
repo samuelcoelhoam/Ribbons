@@ -409,6 +409,73 @@ class UserRepository: ObservableObject {
             completion(interests)
         }
     }
-
-
+        
+        // MARK: - Deletar apenas interesses do usuário atual
+        func deleteMyInterests(completion: @escaping (Bool) -> Void) {
+            guard let currentUser = currentUser else {
+                log.error("deleteMyInterests() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(record: currentUser, action: .none)
+            let predicate = NSPredicate(format: "user == %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "Interest", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteMyInterests() -> Interesses deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteMyInterests() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+        
+        // MARK: - Deletar apenas matches do usuário atual
+        func deleteMyMatches(completion: @escaping (Bool) -> Void) {
+            guard let currentUser = currentUser else {
+                log.error("deleteMyMatches() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(record: currentUser, action: .none)
+            let predicate = NSPredicate(format: "users CONTAINS %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "Match", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteMyMatches() -> Matches deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteMyMatches() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+        
+        // MARK: - Apagar tudo
+        func deleteAllMyData(completion: @escaping (Bool) -> Void) {
+            let group = DispatchGroup()
+            var success = true
+            
+            group.enter()
+            deleteMyInterests { ok in
+                if !ok { success = false }
+                group.leave()
+            }
+            
+            group.enter()
+            deleteMyMatches { ok in
+                if !ok { success = false }
+                group.leave()
+            }
+            
+            group.notify(queue: .main) {
+                completion(success)
+            }
+        }
 }
+

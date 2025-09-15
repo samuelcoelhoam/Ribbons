@@ -70,11 +70,33 @@ struct GameView: View {
                         Button {
                             gameViewModel.updatePermissionStatus(.denied)
                         } label: {
-                            Text("I don't")
+                            Text("I don't use")
                                 .font(.archivo(16, weight: .semiBold))
                                 .foregroundStyle(.secondaryText)
                         }
                         .padding()
+                        
+                        HStack {
+                            Button {
+                                print("ir pro termos de uso")
+                            } label: {
+                                Text("Terms of use")
+                                    .font(.archivo(16, weight: .bold))
+                                    .foregroundStyle(.accent)
+                            }
+                            
+                            Text("e")
+                                .font(.archivo(16, weight: .bold))
+                                .foregroundStyle(.terciaryText)
+                            
+                            Button {
+                                print("ir pro termos de privacidade")
+                            } label: {
+                                Text("Privacy Policy")
+                                    .font(.archivo(16, weight: .bold))
+                                    .foregroundStyle(.accent)
+                            }
+                        }
                     }
                 }
                 .padding(.horizontal, 36)

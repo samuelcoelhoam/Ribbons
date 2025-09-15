@@ -47,7 +47,9 @@ class FriendRequestService: ObservableObject{
                         }
                     }
                 } else {
-                    self?.log.error("error: createFriendRequest() -> erro ao mandar a mensagem")
+                    self?.userRepository.ensureUser { result in
+                        print(result)
+                    }
                 }
             } else {
                 self?.log.error("error: createFriendRequest() -> não pode mandar outro")

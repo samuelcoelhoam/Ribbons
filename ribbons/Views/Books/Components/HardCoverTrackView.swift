@@ -34,7 +34,7 @@ struct HardCoverTrackView: View {
                             y: yOffsetFor(i))
             }
         }
-        .frame(width: .infinity, height: 300)
+        .frame(height: 300)
         .onAppear {
             withAnimation(.linear(duration: 20).repeatForever(autoreverses: false)) {
                 offsetX = -CGFloat(imagens.count) * spacing

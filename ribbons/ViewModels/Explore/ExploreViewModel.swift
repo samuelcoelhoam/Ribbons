@@ -35,6 +35,11 @@ class ExploreViewModel: ObservableObject {
     func loadFeed() {
         guard !isLoading else { return }
         guard userRepository.currentUser != nil else {
+            userRepository.ensureUser { result in
+                if result != nil {
+                    self.loadFeed()
+                }
+            }
             logger.debug("loadFeed() -> currentUser ainda não carregado")
             return
         }

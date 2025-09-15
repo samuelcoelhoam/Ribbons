@@ -56,6 +56,18 @@ struct MediaCard: View {
                 }
                 .padding(.top, 15)
                 .padding(.horizontal, 8)
+            } else {
+                
+                Spacer()
+                
+                if let service = item.service {
+                    Image("\(service)")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20, height: 20)
+                        .padding(.horizontal)
+                }
+                
             }
             
             // MARK: - Conteúdo principal

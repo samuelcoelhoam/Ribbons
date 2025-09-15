@@ -46,7 +46,6 @@ class YoutubeViewModel: ObservableObject {
                 if let user = user {
                     youtubeService.refreshToken(for: user)
                     self.isSignedIn = true
-                    updatePermissionStatus(.allowed)
                 } else {
                     print("Nenhum usuário restaurado:", error?.localizedDescription ?? "desconhecido")
                     self.isSignedIn = false

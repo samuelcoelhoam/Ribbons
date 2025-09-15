@@ -558,6 +558,7 @@
       }
     },
     "I don't" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

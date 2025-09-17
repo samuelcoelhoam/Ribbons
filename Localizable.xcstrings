@@ -424,7 +424,6 @@
 
     },
     "e" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -894,7 +893,6 @@
 
     },
     "Privacy Policy" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1060,7 +1058,6 @@
       }
     },
     "Terms of use" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

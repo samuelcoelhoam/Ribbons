@@ -9,30 +9,13 @@ import Foundation
 import CloudKit
 import os
 
-struct MatchModel: Identifiable {
-    var id: UUID
-    let media: MediaItem
-    let userA: User
-    let userB: User
-    
-    func toCKRecord() -> CKRecord{
-        let record = CKRecord(recordType: "Match")
-        let interest = media.toInterest(owner: userA.recordID)
-        let mediaMatch = interest.toCKRecord()
-        record["userA"] = CKRecord.Reference(recordID: userA.recordID, action: .deleteSelf) as CKRecord.Reference
-        record["userB"] = CKRecord.Reference(recordID: userB.recordID, action: .deleteSelf) as CKRecord.Reference
-        record["media"] = CKRecord.Reference(recordID: mediaMatch.recordID, action: .deleteSelf) as CKRecord.Reference
-        return record
-    }
-}
-
 struct Match: Identifiable {
     var id: UUID
     let users: [User]
     let interests: [InterestItem]
     
     var logger = Logger()
-    
+
     init(users: [User], interests: [InterestItem]) {
         self.id = UUID()
         self.users = users

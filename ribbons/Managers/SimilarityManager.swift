@@ -84,7 +84,7 @@ class SimilarityManager: ObservableObject {
 
         guard userRepository.currentUser != nil else {
             userRepository.ensureUser { result in
-                print(result)
+                print()
             }
             log.error("findMatches() -> currentUser não encontrado no repositório.")
             return []

@@ -36,6 +36,12 @@
         }
       }
     },
+    "%@ don’t have any matches yet" : {
+
+    },
+    "%@ hasn’t added any interests yet" : {
+
+    },
     "1. Go to your " : {
 
     },
@@ -719,6 +725,12 @@
         }
       }
     },
+    "Loading interests..." : {
+
+    },
+    "Loading matches..." : {
+
+    },
     "Log out" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -751,6 +763,9 @@
 
     },
     "Matches" : {
+
+    },
+    "Name" : {
 
     },
     "Next" : {
@@ -928,6 +943,9 @@
         }
       }
     },
+    "Save" : {
+
+    },
     "Save from Clipboard" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -964,7 +982,6 @@
 
     },
     "See Friends" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1173,7 +1190,7 @@
         }
       }
     },
-    "Your friend wants to share some of their favorites with you. Dive into %@’s world and have fun together!" : {
+    "Your friend wants to share some of their favorites with you. Dive into %@'s world and have fun together!" : {
 
     },
     "YouTube Login" : {

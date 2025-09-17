@@ -58,7 +58,7 @@ final class KeychainHelper {
         
         for itemClass in secItemClasses {
             let query: [String: Any] = [kSecClass as String: itemClass]
-            let status = SecItemDelete(query as CFDictionary)
+            let _ = SecItemDelete(query as CFDictionary)
         }
     }
 }

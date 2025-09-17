@@ -87,6 +87,25 @@ class UserRepository: ObservableObject {
         }
     }
     
+    func refreshCurrentUser(completion: ((Bool) -> Void)? = nil) {
+        returnUser { [weak self] record in
+            guard let self = self else { return }
+            
+            DispatchQueue.main.async {
+                if let userRecord = record {
+                    self.currentUser = userRecord
+                    self.currentUserID = self.returnUserID()
+                    self.currentUserModel = User(record: userRecord)
+                    
+                    self.log.info("refreshCurrentUser() -> Usuário atualizado com sucesso")
+                    completion?(true)
+                } else {
+                    self.log.error("refreshCurrentUser() -> Falha ao atualizar usuário (record nil)")
+                    completion?(false)
+                }
+            }
+        }
+    }
     
     //retorna info de um usuário
     func fetchUserInfo(userRef: CKRecord.Reference, completion: @escaping (User?) -> Void) {

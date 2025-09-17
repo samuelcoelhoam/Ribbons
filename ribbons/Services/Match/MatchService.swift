@@ -10,7 +10,7 @@ import CloudKit
 import os
 import UserNotifications
 
-class MatchService {
+class MatchService: ObservableObject {
     let userRepository = UserRepository.shared
     let database = CloudKitService.shared
     @Published var matches: [Match] = []
@@ -195,7 +195,7 @@ class MatchService {
             switch result {
             case .success(let records):
                 interests = records
-            case .failure(let failure):
+            case .failure(_):
                 self.logger.error("deleteMatch() -> erro no fetch dos interesses")
             }
         }
@@ -203,15 +203,144 @@ class MatchService {
         for interest in interests {
             database.delete(recordID: interest.recordID) { result in
                 switch result {
-                case .success(let success):
+                case .success(_):
                     self.logger.info("deleteMatch() -> success")
-                case .failure(let failure):
+                case .failure(_):
                     self.logger.error("deleteMatch() -> failure")
                 }
             }
         }
     }
     
+    func fetchMatchesAsModel(completion: @escaping (Result<[Match], Error>) -> Void) {
+        guard let user = userRepository.currentUser else {
+            completion(.success([]))
+            return
+        }
+        
+        let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+        let predicate = NSPredicate(format: "users CONTAINS %@", userRef)
+        
+        CloudKitService.shared.fetch(recordType: "Match", predicate: predicate, resultsLimit: 200) { result in
+            switch result {
+            case .success(let records):
+                var matches: [Match] = []
+                let outerGroup = DispatchGroup()
+                
+                for record in records {
+                    guard let userRefs = record["users"] as? [CKRecord.Reference],
+                          let interestRefs = record["interests"] as? [CKRecord.Reference] else {
+                        continue
+                    }
+                    
+                    outerGroup.enter()
+                    
+                    var users: [User] = []
+                    var interests: [InterestItem] = []
+                    let innerGroup = DispatchGroup()
+                    
+                    for ref in userRefs {
+                        innerGroup.enter()
+                        self.userRepository.fetchUserInfo(userRef: ref) { user in
+                            if let user = user {
+                                users.append(user)
+                            }
+                            innerGroup.leave()
+                        }
+                    }
+                    
+                    for ref in interestRefs {
+                        innerGroup.enter()
+                        self.userRepository.fetchInterestInfo(userRef: ref) { interest in
+                            if let interest = interest {
+                                interests.append(interest)
+                            }
+                            innerGroup.leave()
+                        }
+                    }
+                    
+                    innerGroup.notify(queue: .main) {
+                        let match = Match(users: users, interests: interests)
+                        matches.append(match)
+                        outerGroup.leave()
+                    }
+                }
+                
+                outerGroup.notify(queue: .main) {
+                    completion(.success(matches))
+                }
+                
+            case .failure(let error):
+                completion(.failure(error))
+            }
+        }
+    }
+    
+    func fetchDualMatchesAsModel(friend: User, completion: @escaping (Result<[Match], Error>) -> Void) {
+        guard let user = userRepository.currentUser else {
+            completion(.success([]))
+            return
+        }
+        
+        let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+        let friendRef = CKRecord.Reference(recordID: friend.recordID, action: .none)
+        let predicate = NSPredicate(format: "users CONTAINS %@ AND users CONTAINS %@", userRef, friendRef)
+        
+        CloudKitService.shared.fetch(recordType: "Match", predicate: predicate, resultsLimit: 200) { result in
+            switch result {
+            case .success(let records):
+                var matches: [Match] = []
+                let outerGroup = DispatchGroup()
+                
+                for record in records {
+                    guard let userRefs = record["users"] as? [CKRecord.Reference],
+                          let interestRefs = record["interests"] as? [CKRecord.Reference] else {
+                        continue
+                    }
+                    
+                    outerGroup.enter()
+                    
+                    var users: [User] = []
+                    var interests: [InterestItem] = []
+                    let innerGroup = DispatchGroup()
+                    
+                    for ref in userRefs {
+                        innerGroup.enter()
+                        self.userRepository.fetchUserInfo(userRef: ref) { user in
+                            if let user = user {
+                                users.append(user)
+                            }
+                            innerGroup.leave()
+                        }
+                    }
+                    
+                    for ref in interestRefs {
+                        innerGroup.enter()
+                        self.userRepository.fetchInterestInfo(userRef: ref) { interest in
+                            if let interest = interest {
+                                interests.append(interest)
+                            }
+                            innerGroup.leave()
+                        }
+                    }
+                    
+                    innerGroup.notify(queue: .main) {
+                        let match = Match(users: users, interests: interests)
+                        matches.append(match)
+                        outerGroup.leave()
+                    }
+                }
+                
+                outerGroup.notify(queue: .main) {
+                    completion(.success(matches))
+                }
+                
+            case .failure(let error):
+                completion(.failure(error))
+            }
+        }
+    }
+
     
 
 }

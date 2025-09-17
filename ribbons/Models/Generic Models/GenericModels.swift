@@ -128,6 +128,29 @@ struct InterestItem: MediaItem {
     let category: MediaCategory
     let date: Date
     
+    init(
+          owner: User? = nil,
+          recordID: CKRecord.ID,
+          id: String,
+          displayName: String? = nil,
+          details: [String]? = nil,
+          imageURL: String? = nil,
+          service: Service? = nil,
+          category: MediaCategory,
+          date: Date
+      ) {
+          self.owner = owner
+          self.recordID = recordID
+          self.id = id
+          self.displayName = displayName
+          self.details = details
+          self.imageURL = imageURL
+          self.service = service
+          self.category = category
+          self.date = date
+      }
+    
+
     init(from interest: Interest, owner: User) {
         self.owner = owner
         self.id = interest.id

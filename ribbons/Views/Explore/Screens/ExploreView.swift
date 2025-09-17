@@ -29,16 +29,40 @@ struct ExploreView: View {
                         Spacer()
                         
                         NavigationLink {
-                            ConfigurationView()
+                            FriendListView()
                         } label: {
-                            Image(systemName: "gearshape.fill")
-                                .font(.system(size: 20))
-                                .foregroundStyle(.secondaryText)
-                                .frame(width: 36, height: 36)
-                                .background(
-                                    Circle()
-                                        .fill(.thickMaterial)
-                                )
+                            Text("See Friends")
+                        }
+
+                        
+                        if userRepository.currentUserModel != nil {
+                            
+                            NavigationLink {
+                                ProfileView(user: userRepository.currentUserModel)
+                            } label: {
+                                if let pic = userRepository.currentUserModel?.profilePic {
+                                    Image(uiImage: pic)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 36, height: 36)
+                                        .clipShape(Circle())
+                                        .overlay(
+                                            Circle().stroke(.thickMaterial, lineWidth: 1)
+                                        )
+                                } else {
+                                    Image(systemName: "person.crop.circle.fill")
+                                        .resizable()
+                                        .scaledToFill()
+                                        .font(.system(size: 20))
+                                        .foregroundStyle(.secondaryText)
+                                        .frame(width: 36, height: 36)
+                                        .background(
+                                            Circle()
+                                                .fill(.thickMaterial)
+                                        )
+                                }
+                            }
+                            
                         }
                         
                     }

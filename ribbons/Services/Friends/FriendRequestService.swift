@@ -23,6 +23,13 @@ class FriendRequestService: ObservableObject{
     
     public let log = Logger()
     
+    init() {}
+    
+    init(currentSender: User, currentInvite: FriendRequest) {
+        self.currentInvite = currentInvite
+        self.currentSender = currentSender
+    }
+    
     //MARK: FRIEND REQUEST RELATED BASIC OPERATIONS
     
     // criar pedidos de amizade no Cloudkit
@@ -48,7 +55,7 @@ class FriendRequestService: ObservableObject{
                     }
                 } else {
                     self?.userRepository.ensureUser { result in
-                        print(result)
+                        print()
                     }
                 }
             } else {

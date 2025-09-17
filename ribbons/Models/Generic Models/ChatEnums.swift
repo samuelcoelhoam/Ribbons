@@ -6,7 +6,8 @@
 //
 
 enum MessageType: String, Codable {
-    case media
+    case photo
+    case video
     case text
     case audio
 }

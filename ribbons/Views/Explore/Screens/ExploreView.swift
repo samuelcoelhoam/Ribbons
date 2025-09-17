@@ -42,6 +42,14 @@ struct ExploreView: View {
                             }
                             .buttonStyle(.bordered)
                             
+                            NavigationLink {
+                                ChatListView()
+                            } label: {
+                                Text("View Chats")
+                                    .foregroundStyle(.pink)
+                            }
+                            .buttonStyle(.bordered)
+                            
                             Button {
                                 Task {
                                     await backgroundService.syncWithAPIS()
@@ -91,15 +99,6 @@ struct ExploreView: View {
                                     .foregroundStyle(.pink)
                             }
                             .buttonStyle(.bordered)
-                            
-                            NavigationLink {
-                                ChatListView()
-                            } label: {
-                                Text("View Chats")
-                                    .foregroundStyle(.pink)
-                            }
-                            .buttonStyle(.bordered)
-
                         }
                     }
                     

@@ -38,18 +38,31 @@
 		33F9EACA2E440C5B00015E61 /* Exceptions for "ribbons" folder in "ribbons" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Dependencies/SpotifyiOS.framework,
 				Info.plist,
 			);
 			target = D37DFBFB2E3CE97E00F97C36 /* ribbons */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		33F9EACC2E440E5800015E61 /* Exceptions for "ribbons" folder in "Embed Frameworks" phase from "ribbons" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			attributesByRelativePath = {
+				Dependencies/SpotifyiOS.framework = (CodeSignOnCopy, RemoveHeadersOnCopy, );
+			};
+			buildPhase = 330C98322E424E69005F7741 /* Embed Frameworks */;
+			membershipExceptions = (
+				Dependencies/SpotifyiOS.framework,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D37DFBFE2E3CE97E00F97C36 /* ribbons */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				33F9EACA2E440C5B00015E61 /* Exceptions for "ribbons" folder in "ribbons" target */,
+				33F9EACC2E440E5800015E61 /* Exceptions for "ribbons" folder in "Embed Frameworks" phase from "ribbons" target */,
 			);
 			path = ribbons;
 			sourceTree = "<group>";

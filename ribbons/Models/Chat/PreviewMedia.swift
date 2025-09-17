@@ -1,0 +1,30 @@
+//
+//  PreviewMedia.swift
+//  ribbons
+//
+//  Created by Jorge Samuel Silva Coelho on 17/09/25.
+//
+
+import AVFoundation
+
+struct PreviewMedia: Identifiable, Equatable {
+    let id = UUID()
+    let image: UIImage?
+    let videoURL: URL?
+    var player: AVPlayer?
+    
+    init(image: UIImage) {
+        self.image = image
+        self.videoURL = nil
+        self.player = nil
+    }
+    
+    init(videoURL: URL) {
+        self.image = nil
+        self.videoURL = videoURL
+        self.player = AVPlayer(url: videoURL)
+    }
+    static func == (lhs: PreviewMedia, rhs: PreviewMedia) -> Bool {
+            lhs.id == rhs.id
+        }
+}

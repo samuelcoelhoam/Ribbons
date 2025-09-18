@@ -25,56 +25,66 @@ struct ExploreView: View {
         NavigationStack {
             ZStack {
                 VStack(alignment: .leading) {
-                    HStack() {
-                        Spacer()
-                        
-                        NavigationLink {
-                            NotificationsView()
-                        } label: {
-                            CircleIcon(systemName: "bell.fill")
-                        }
-                        
-                        NavigationLink {
-                            FriendListView()
-                        } label: {
-                            Text("See Friends")
-                        }
-
-                        
-                        if userRepository.currentUserModel != nil {
+                    
+                    ScrollView(.horizontal) {
+                        HStack() {
+//                            Spacer()
                             
                             NavigationLink {
-                                ProfileView(user: userRepository.currentUserModel, profileViewModel: ProfileViewModel())
+                                MediaSearchView()
                             } label: {
-                                if let pic = userRepository.currentUserModel?.profilePic {
-                                    Image(uiImage: pic)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 36, height: 36)
-                                        .clipShape(Circle())
-                                        .overlay(
-                                            Circle().stroke(.thickMaterial, lineWidth: 1)
-                                        )
-                                } else {
-                                    Image(systemName: "person.crop.circle.fill")
-                                        .resizable()
-                                        .scaledToFill()
-                                        .font(.system(size: 20))
-                                        .foregroundStyle(.secondaryText)
-                                        .frame(width: 36, height: 36)
-                                        .background(
-                                            Circle()
-                                                .fill(.thickMaterial)
-                                        )
+                                Text("Input Manual")
+                            }
+                            
+                            
+                            NavigationLink {
+                                NotificationsView()
+                            } label: {
+                                CircleIcon(systemName: "bell.fill")
+                            }
+                            
+                            NavigationLink {
+                                FriendListView()
+                            } label: {
+                                Text("See Friends")
+                            }
+
+                            
+                            if userRepository.currentUserModel != nil {
+                                
+                                NavigationLink {
+                                    ProfileView(user: userRepository.currentUserModel, profileViewModel: ProfileViewModel())
+                                } label: {
+                                    if let pic = userRepository.currentUserModel?.profilePic {
+                                        Image(uiImage: pic)
+                                            .resizable()
+                                            .scaledToFill()
+                                            .frame(width: 36, height: 36)
+                                            .clipShape(Circle())
+                                            .overlay(
+                                                Circle().stroke(.thickMaterial, lineWidth: 1)
+                                            )
+                                    } else {
+                                        Image(systemName: "person.crop.circle.fill")
+                                            .resizable()
+                                            .scaledToFill()
+                                            .font(.system(size: 20))
+                                            .foregroundStyle(.secondaryText)
+                                            .frame(width: 36, height: 36)
+                                            .background(
+                                                Circle()
+                                                    .fill(.thickMaterial)
+                                            )
+                                    }
                                 }
+                                
                             }
                             
                         }
-                        
+                        .padding()
                     }
-                    .padding()
                     
-                    Spacer()
+//                    Spacer()
                     
                     
                     if exploreViewModel.isLoading {

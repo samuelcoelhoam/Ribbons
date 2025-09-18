@@ -283,3 +283,16 @@ extension Channel: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.channel}
 }
+
+//input manual
+extension BookItem {
+    func toBook() -> Book {
+        Book(
+            id: self.id,
+            title: volumeInfo.title,
+            authors: volumeInfo.authors,
+            imageURL: volumeInfo.imageLinks?.secureThumbnailURL?.absoluteString,
+            service: .googleBooks
+        )
+    }
+}

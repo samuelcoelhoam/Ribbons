@@ -33,7 +33,7 @@ struct GoogleBookResponse: Decodable {
     
 }
 
-struct BookItem: Decodable {
+struct BookItem: Decodable, Identifiable {
     let id: String
     
     let volumeInfo: BookInfo

@@ -10,9 +10,12 @@ import SwiftUI
 struct ProfileView: View {
     let user: User?
     @EnvironmentObject var userRepository: UserRepository
-    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject var friendRequestService: FriendRequestService
+    @Environment(\.dismiss) var dismiss
     
-    @State private var selectedSection: String = ""
+    @StateObject var profileViewModel: ProfileViewModel
+
+    @State var selectedSection: String = ""
     
     var isCurrentUser: Bool {
         if let id = user?.userId {
@@ -57,7 +60,8 @@ struct ProfileView: View {
                                 } else {
                                     // Botão unfriend ou bloquear
                                     Button {
-                                        print("Unfriend \(user.name ?? "")")
+                                        profileViewModel.blockFriend(user)
+                                        dismiss()
                                     } label: {
                                         CircleIcon(systemName: "heart.slash")
                                     }
@@ -121,6 +125,11 @@ struct ProfileView: View {
             }
             .onAppear {
                 selectedSection = sections.first ?? ""
+                
+                profileViewModel.configure(
+                    userRepository: userRepository,
+                    friendRequestService: friendRequestService
+                )
             }
             
             

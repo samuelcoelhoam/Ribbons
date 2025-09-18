@@ -13,7 +13,7 @@ struct FriendLongCard: View {
     
     var body: some View {
         NavigationLink {
-            ProfileView(user: friend)
+            ProfileView(user: friend, profileViewModel: ProfileViewModel())
         } label: {
             HStack {
                 if let image = friend.profilePic {

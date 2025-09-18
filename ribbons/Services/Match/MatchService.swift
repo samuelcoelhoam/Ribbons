@@ -184,6 +184,48 @@ class MatchService: ObservableObject {
         }
     }
     
+    func fetchMatches(withFriend user: CKRecord.ID,
+                      completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        if let currentUser = userRepository.currentUser?.recordID {
+            let friendRef = CKRecord.Reference(recordID: user, action: .none)
+            let userRef = CKRecord.Reference(recordID: currentUser, action: .none)
+            let predicate = NSPredicate(format: "users CONTAINS %@ AND users CONTAINS %@", friendRef, userRef)
+            
+            CloudKitService.shared.fetch(recordType: "Match", predicate: predicate, resultsLimit: 200) { result in
+                completion(result)
+            }
+        }
+    }
+    
+    func deleteMatch(withFriend user: CKRecord.ID,
+                     completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        
+        
+        
+        var matches : [CKRecord] = []
+        
+        fetchMatches(withFriend: user) { result in
+            switch result {
+            case .success(let records):
+                matches = records
+            case .failure(_):
+                self.logger.error("deleteMatch() -> erro no fetch dos interesses")
+            }
+        }
+        
+        for match in matches {
+            database.delete(recordID: match.recordID) { result in
+                switch result {
+                case .success(_):
+                    self.logger.info("deleteMatch() -> success")
+                case .failure(_):
+                    self.logger.error("deleteMatch() -> failure")
+                }
+            }
+        }
+    }
+    
+    
     func deleteMatch(withInterest interest: CKRecord,
                      completion: @escaping (Result<[CKRecord], Error>) -> Void) {
         

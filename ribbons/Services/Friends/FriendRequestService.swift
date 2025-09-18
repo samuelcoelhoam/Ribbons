@@ -13,11 +13,11 @@ import FirebaseFirestore
 class FriendRequestService: ObservableObject{
     
     @Published var userRepository = UserRepository.shared
+    @Published var matchRepository = MatchService.shared
     
     @Published var currentInvite: FriendRequest? = nil
     @Published var currentSender: User? = nil
     @Published var friendRequests: [FriendRequest] = []
-    @Published var requests: [FriendRequest : User] = [:]
     
     static let shared = FriendRequestService()
     
@@ -187,10 +187,7 @@ class FriendRequestService: ObservableObject{
                 self?.log.error("error: updateFriendRequest() -> \(error.localizedDescription)")
             }
         }
-        
-        userAndRequestInfo()
-        
-        
+
     }
     
     
@@ -231,6 +228,15 @@ class FriendRequestService: ObservableObject{
                     switch friendResult {
                     case .success(let updatedFriend):
                         self.log.info("info: removeFriend() -> Removido \(userID.recordName) da lista de \(updatedFriend.recordID.recordName)")
+                        self.matchRepository.deleteMatch(withFriend: userID) { result in
+                            switch result {
+                            case .success(let success):
+                                print("testeeee")
+                            case .failure(let failure):
+                                print("errorrrr")
+                            }
+                        }
+                        
                     case .failure(let error):
                         self.log.error("error: removeFriend() -> Falha ao atualizar amigo: \(error.localizedDescription)")
                     }
@@ -242,27 +248,14 @@ class FriendRequestService: ObservableObject{
         }
     }
     
-    
-    //preencher o dicionario para acesso a info do usuário
-    func userAndRequestInfo() {
-        self.requests = [:] // limpa antes
-        
-        for req in friendRequests {
-            userRepository.fetchUserInfo(userRef: req.fromUser) { user in
-                guard let user else { return }
-                DispatchQueue.main.async {
-                    self.requests[req] = user
-                }
-            }
-        }
-    }
-    
-    
     // função de buscar pedidos de amizade para UI
-    func fetchFriendRequest() {
+    
+    
+    func fetchFriendRequest(completion: @escaping ([FriendRequestNotification]) -> Void) {
         userRepository.ensureUser { user in
             guard let user else {
                 self.friendRequests = []
+                completion([])
                 return
             }
             
@@ -275,27 +268,37 @@ class FriendRequestService: ObservableObject{
             ) { [weak self] result in
                 switch result {
                 case .success(let records):
-                    if records.isEmpty {
-                        self?.log.info("info: fetchFriendRequest() -> nenhum pedido de amizade")
-                        DispatchQueue.main.async {
-                            self?.friendRequests = []
+                    let requests: [FriendRequest] = records.compactMap(FriendRequest.init)
+                    DispatchQueue.main.async {
+                        self?.friendRequests = requests
+                        self?.log.info("info: fetchFriendRequest() -> pedidos carregados; count = \(requests.count)")
+                        
+                        // Buscar informações dos usuários para cada request
+                        var notificationables: [FriendRequestNotification] = []
+                        let group = DispatchGroup()
+                        
+                        for req in requests {
+                            group.enter()
+                            self?.userRepository.fetchUserInfo(userRef: req.fromUser) { sender in
+                                if let sender = sender {
+                                    let notification = FriendRequestNotification(request: req, sender: sender)
+                                    notificationables.append(notification)
+                                }
+                                group.leave()
+                            }
                         }
-                    } else {
-                        let requests: [FriendRequest] = records.compactMap(FriendRequest.init)
                         
-                        
-                        DispatchQueue.main.async {
-                            self?.friendRequests = requests
-                            self?.log.info("info: fetchFriendRequest() -> pedidos carregados; count = \(requests.count)")
-                            
+                        group.notify(queue: .main) {
+                            completion(notificationables)
                         }
                     }
+                    
                 case .failure(let error):
                     self?.log.error("error: fetchFriendRequest() -> \(error.localizedDescription)")
+                    completion([])
                 }
             }
-            
-            self.userAndRequestInfo()
         }
     }
+    
 }

@@ -21,7 +21,7 @@ struct RegisteredContact {
     let userRecordID: CKRecord.ID
 }
 
-struct FriendRequest : Identifiable, Hashable{
+struct FriendRequest : Identifiable, Hashable {
     let id: CKRecord.ID
     let fromUser: CKRecord.Reference
     let toUser: CKRecord.Reference

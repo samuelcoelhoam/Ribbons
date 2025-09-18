@@ -29,6 +29,12 @@ struct ExploreView: View {
                         Spacer()
                         
                         NavigationLink {
+                            NotificationsView()
+                        } label: {
+                            CircleIcon(systemName: "bell.fill")
+                        }
+                        
+                        NavigationLink {
                             FriendListView()
                         } label: {
                             Text("See Friends")
@@ -38,7 +44,7 @@ struct ExploreView: View {
                         if userRepository.currentUserModel != nil {
                             
                             NavigationLink {
-                                ProfileView(user: userRepository.currentUserModel)
+                                ProfileView(user: userRepository.currentUserModel, profileViewModel: ProfileViewModel())
                             } label: {
                                 if let pic = userRepository.currentUserModel?.profilePic {
                                     Image(uiImage: pic)

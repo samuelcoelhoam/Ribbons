@@ -367,6 +367,7 @@
       }
     },
     "De: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -498,6 +499,7 @@
       }
     },
     "Friend Requests" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -767,6 +769,9 @@
     "Name" : {
 
     },
+    "Nenhuma notificação ainda 🚀" : {
+
+    },
     "Next" : {
       "localizations" : {
         "pt-BR" : {
@@ -791,6 +796,7 @@
 
     },
     "No Friend Requests yet." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -811,6 +817,9 @@
       }
     },
     "Not" : {
+
+    },
+    "Notificações" : {
 
     },
     "OK" : {
@@ -908,7 +917,11 @@
     "profile " : {
 
     },
+    "Refresh" : {
+
+    },
     "reload" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

@@ -11,7 +11,9 @@ import SwiftUI
 struct ChatView: View {
     @EnvironmentObject var chatService: ChatService
     @EnvironmentObject var userRepository: UserRepository
+    @State private var hasScrolledToBottom = false
     var chat: Chat
+    
     private var currentUser: String {
         userRepository.currentUser?.recordID.recordName ?? ""
     }
@@ -47,8 +49,8 @@ struct ChatView: View {
                     .background(.white)
                     .cornerRadius(30, corners: [.topLeft, .topRight])
                     .onTapGesture {
-                            hideKeyboard()
-                        }
+                        hideKeyboard()
+                    }
                     .onChange(of: chat.messages.last?.id) {oldValue, id in
                         if let id = id {
                             withAnimation {
@@ -56,9 +58,18 @@ struct ChatView: View {
                             }
                         }
                     }
+                    .onAppear {
+                        if !hasScrolledToBottom, let lastMessage = chat.messages.last {
+                            
+                            proxy.scrollTo(lastMessage.id, anchor: .bottom)
+                            hasScrolledToBottom = true
+                            
+                            
+                        }
+                    }
                 }
             }
-            .background(Color("Peach"))
+            .background(Color.white)
             
             MessageField(chat: chat)
                 .environmentObject(chatService)

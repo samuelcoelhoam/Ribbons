@@ -13,12 +13,10 @@ struct MessageField: View {
     @ObservedObject var chatViewModel = ChatViewModel()
     var chat: Chat
     @State private var message = ""
-    
-    @State private var showCameraControl = false
+    @StateObject private var audioRecorder = AudioRecorder()
     
     var body: some View {
         HStack {
-            // Botão câmera com NavigationLink
             NavigationLink(destination: CamControlView(chat: chat)
                 .environmentObject(chatService)
                 .navigationBarBackButtonHidden(true)) {
@@ -26,24 +24,42 @@ struct MessageField: View {
                     .font(.system(size: 22))
             }
             
-            // Campo de texto
             CustomTextField(placeholder: Text("Enter your message here"), text: $message)
                 .frame(height: 40)
             
-            // Botão enviar texto
-            Button {
-                sendMessage()
-            } label: {
-                Image(systemName: "paperplane.fill")
-            }
+            Button(action: {
+                            if !message.isEmpty {
+                                sendTextMessage()
+                            }
+                        }) {
+                            Image(systemName: audioRecorder.isRecording ? "mic.fill" : "paperplane.fill")
+                                .font(.system(size: 20))
+                                .foregroundColor(audioRecorder.isRecording ? .red : .blue)
+                        }
+                        .simultaneousGesture(
+                            LongPressGesture(minimumDuration: 0.2)
+                                .onEnded { _ in
+                                    audioRecorder.startRecording()
+                                }
+                        )
+                        .simultaneousGesture(
+                            DragGesture(minimumDistance: 0)
+                                .onEnded { _ in
+                                    if let url = audioRecorder.stopRecording() {
+                                        sendAudioMessage(url: url)
+                                    }
+                                }
+                        )
         }
         .padding()
     }
     
-    private func sendMessage() {
-        guard !message.isEmpty else { return }
-        chatService.sendTextMessage(text: message, to: chat)
-        message = ""
+    private func sendTextMessage() {
+           chatService.sendTextMessage(text: message, to: chat)
+           message = ""
+       }
+    private func sendAudioMessage(url: URL) {
+        chatService.sendMediaMessage(media: .audio(url), to: chat)
     }
 }
 

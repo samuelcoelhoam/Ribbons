@@ -31,7 +31,7 @@ class MediaSearchViewModel: ObservableObject {
         setupSearch()
     }
     
-    func save(media: MediaItem) {
+    func save(media: MediaItem, completion: @escaping (Bool) -> Void) {
         if let currentUser = userRepository.currentUser {
             let interest = media.toInterest(owner: currentUser.recordID)
             let record = interest.toCKRecord()
@@ -39,19 +39,22 @@ class MediaSearchViewModel: ObservableObject {
             database.save(record: record) { result in
                 switch result {
                 case .success:
-                    print("save() -> deu certo")
+                    completion(true)
                 case .failure:
-                    print("save() -> deu errado")
+                    completion(false)
                 }
             }
         } else {
             userRepository.ensureUser { result in
                 if result != nil {
-                    self.save(media: media)
+                    self.save(media: media, completion: completion)
+                } else {
+                    completion(false)
                 }
             }
         }
     }
+
 
     
     func setupSearch() {

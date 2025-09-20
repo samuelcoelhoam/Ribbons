@@ -24,7 +24,25 @@ struct NotificationsView: View {
                 .scaledToFill()
             
             NavigationStack {
-                VStack(alignment: .center, spacing: 0) {
+                VStack(alignment: .center, spacing: 20) {
+                    ZStack(alignment: .leading) {
+                        BackButton()
+                            .padding(.leading)
+                        
+                        HStack {
+                            Spacer()
+                            Text("Notifications")
+                                .font(.archivo(17, weight: .semiBold))
+                                .foregroundColor(.secondaryText)
+                            Spacer()
+                        }
+                    }
+                    .padding(.top, 60)
+                    .padding(.bottom, 20)
+                    
+                    
+                    
+                    
                     if notifications.isEmpty {
                         Spacer()
                         Text("No notifications")
@@ -33,25 +51,6 @@ struct NotificationsView: View {
                             
                         Spacer()
                     } else {
-                        ZStack(alignment: .leading) {
-                            BackButton()
-                                .padding(.leading)
-                            
-                            HStack(alignment: .center) {
-                                Spacer()
-                        
-                                Text("Notifications")
-                                    .font(.archivo(17, weight: .semiBold))
-                                    .foregroundColor(.secondaryText)
-                                
-                                Spacer()
-                                
-                            }
-                        }
-                        .padding(.top, 25)
-                        .padding(.bottom, 30)
-                        .padding(.vertical)
-                        
                         
                         HStack(alignment: .center, spacing: 10) {
                                 ForEach(NotificationType.allCases) { type in
@@ -82,9 +81,12 @@ struct NotificationsView: View {
                         let filteredNotifications = filteredNotifications()
                         
                         if filteredNotifications.isEmpty {
+                            Spacer()
                             Text("No notifications of this type")
-                                .foregroundColor(.gray)
+                                .font(.archivo(14, weight: .medium))
+                                .foregroundColor(.secondaryText)
                                 .padding()
+                            Spacer()
                         } else {
                             ScrollView {
                                 LazyVStack(spacing: 16) {

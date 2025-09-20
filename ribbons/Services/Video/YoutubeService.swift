@@ -11,7 +11,6 @@ import GoogleSignIn
 import os
 
 class YoutubeService {
-    private var userId: String?
     
     @Published var accessToken: String? = nil
     
@@ -20,12 +19,6 @@ class YoutubeService {
     static let shared = YoutubeService()
     
     private let log = Logger()
-    
-    init() {
-        if let id = userRepository.returnUserID() {
-            self.userId = id
-        }
-    }
     
     public func fetchLikedVideos(pageToken: String? = nil, completion: @escaping ([Video]) -> Void) {
         guard let tokenData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),
@@ -78,7 +71,7 @@ class YoutubeService {
                         return
                     }
                     
-
+                    
                     self.fetchVideoDetails(videoIds: videoIds, token: token, completion: completion)
                     
                 } else {
@@ -94,7 +87,7 @@ class YoutubeService {
             }
         }.resume()
     }
-
+    
     private func fetchVideoDetails(videoIds: [String], token: String, completion: @escaping ([Video]) -> Void) {
         let ids = videoIds.joined(separator: ",")
         let urlString = "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=\(ids)"
@@ -158,7 +151,7 @@ class YoutubeService {
             }
         }.resume()
     }
-
+    
     
     public func fetchAllSubscriptions(pageToken: String? = nil, completion: @escaping ([Channel]) -> Void) {
         
@@ -168,7 +161,7 @@ class YoutubeService {
             completion([])
             return
         }
-
+        
         var urlString = "https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&&mine=true&maxResults=10"
         if let pageToken = pageToken {
             urlString += "&pageToken=\(pageToken)"
@@ -272,24 +265,22 @@ class YoutubeService {
                 print(userId)
             }
         }
-
-        if let id = userId {
+        
+        if let id = userRepository.currentUserModel?.userId {
             let recordID = CKRecord.ID(recordName: id)
-        
-        
-        CloudKitService.shared.update(recordID: recordID, modify: { record in
-            record["youtubeToken"] = youtubeToken as CKRecordValue
             
-        }) { result in
-            switch result {
-            case .success:
-                print("Token do Youtube salvo com sucesso!")
-            case .failure(let error):
-                print("Erro ao salvar Token do Youtube: \(error)")
+            
+            CloudKitService.shared.update(recordID: recordID, modify: { record in
+                record["youtubeToken"] = youtubeToken as CKRecordValue
+                
+            }) { result in
+                switch result {
+                case .success:
+                    print("Token do Youtube salvo com sucesso!")
+                case .failure(let error):
+                    print("Erro ao salvar Token do Youtube: \(error)")
                 }
             }
-        } else {
-            
         }
         
     }

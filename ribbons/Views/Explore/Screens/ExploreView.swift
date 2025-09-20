@@ -17,6 +17,7 @@ struct ExploreView: View {
     @State var shouldOpenInviteFriends = false
     @State var shouldOpenFriendList = false
     @State var shouldOpenChatList = false
+    @State var shouldOpenManualInput = false
     @State private var didLoadFeed = false
     
     @StateObject var notifications = PushNotificatioinViewModel()
@@ -26,15 +27,17 @@ struct ExploreView: View {
             ZStack {
                 VStack(alignment: .leading) {
                     
-                    ScrollView(.horizontal) {
+
                         HStack() {
-//                            Spacer()
                             
-                            NavigationLink {
-                                MediaSearchView()
+                            Button {
+                                shouldOpenManualInput = true
                             } label: {
-                                Text("Input Manual")
+                                CircleIcon(systemName: "plus")
                             }
+                            .padding(.trailing, 20)
+                            
+                            Spacer()
                             
                             
                             NavigationLink {
@@ -42,13 +45,6 @@ struct ExploreView: View {
                             } label: {
                                 CircleIcon(systemName: "bell.fill")
                             }
-                            
-                            NavigationLink {
-                                FriendListView()
-                            } label: {
-                                Text("See Friends")
-                            }
-
                             
                             if userRepository.currentUserModel != nil {
                                 
@@ -82,9 +78,9 @@ struct ExploreView: View {
                             
                         }
                         .padding()
-                    }
                     
-//                    Spacer()
+                    
+                   Spacer()
                     
                     
                     if exploreViewModel.isLoading {
@@ -142,20 +138,13 @@ struct ExploreView: View {
                                                 )
                                         }
                                         
-                                        ForEach(MediaCategory.allCases) { media in
-                                            Button {
+                                        ForEach(MediaCategory.allCases, id: \.self) { media in
+                                            FilterButton(
+                                                category: media,
+                                                isSelected: selectedCategory == media
+                                            ) {
                                                 selectedCategory = media
                                                 exploreViewModel.filter(category: media)
-                                            } label: {
-                                                Text(media.label)
-                                                    .font(.archivo(16, weight: .regular))
-                                                    .foregroundStyle(selectedCategory == media ? Color.white : Color.gray.opacity(0.9))
-                                                    .padding(.horizontal, 8)
-                                                    .padding(.vertical, 8)
-                                                    .background(
-                                                        Capsule()
-                                                            .fill(selectedCategory == media ? Color.primaryText : Color.gray.opacity(0.1))
-                                                    )
                                             }
                                         }
                                     }
@@ -202,6 +191,7 @@ struct ExploreView: View {
                     .scaledToFill()
                     
             )
+            
         
             .navigationDestination(isPresented: $shouldOpenInviteFriends) {
                 AddFriendsView()
@@ -212,16 +202,22 @@ struct ExploreView: View {
             .navigationDestination(isPresented: $shouldOpenChatList) {
                 ChatListView()
             }
+            .sheet(isPresented: $shouldOpenManualInput, content: {
+                MediaSearchView()
+                    .presentationBackground(.thinMaterial)
+                    .presentationDetents([.large, .medium])
+                    .presentationDragIndicator(.visible)
+            })
             .navigationBarBackButtonHidden(true)
         }
     }
 }
 
-
-#Preview {
-    ExploreView()
-        .environmentObject(UserRepository.shared)
-        .environmentObject(ExploreViewModel())
-        .environmentObject(InterestService())
-        .environmentObject(BackgroundSyncService())
-}
+//
+//#Preview {
+//    ExploreView()
+//        .environmentObject(UserRepository.shared)
+//        .environmentObject(ExploreViewModel())
+//        .environmentObject(InterestService())
+//        .environmentObject(BackgroundSyncService())
+//}

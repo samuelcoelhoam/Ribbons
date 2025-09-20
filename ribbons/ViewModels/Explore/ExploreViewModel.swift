@@ -47,19 +47,21 @@ class ExploreViewModel: ObservableObject {
         isLoading = true
         allMedia.removeAll()
 
-        userRepository.fetchMyInterests { myInterests in
-            var tempMedia: [MediaItem] = myInterests
-            
-            self.userRepository.fetchAllFriendsInterests { friendsInterests in
-                tempMedia.append(contentsOf: friendsInterests)
+        if let user = userRepository.currentUserModel {
+            userRepository.fetchInterest(of: user) { myInterests in
+                var tempMedia: [MediaItem] = myInterests
                 
-                DispatchQueue.main.async {
-                    self.allMedia = tempMedia.shuffled()
-                    self.matches = self.matchMaker.findMatches(
-                        myRecords: myInterests,
-                        friendRecords: friendsInterests
-                    )
-                    self.isLoading = false
+                self.userRepository.fetchAllFriendsInterests { friendsInterests in
+                    tempMedia.append(contentsOf: friendsInterests)
+                    
+                    DispatchQueue.main.async {
+                        self.allMedia = tempMedia.shuffled()
+                        self.matches = self.matchMaker.findMatches(
+                            myRecords: myInterests,
+                            friendRecords: friendsInterests
+                        )
+                        self.isLoading = false
+                    }
                 }
             }
         }

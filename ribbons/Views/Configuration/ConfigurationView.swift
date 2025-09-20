@@ -17,6 +17,7 @@ import WebKit
 
 struct ConfigurationView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
+    @EnvironmentObject var casualViewModel: CasualViewModel
     
     @StateObject var configurationViewModel = ConfigurationViewModel()
     @ObservedObject var userRepository = UserRepository.shared
@@ -42,6 +43,24 @@ struct ConfigurationView: View {
                 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
+                        
+                        ZStack(alignment: .leading) {
+                            BackButton()
+                            
+                            HStack(alignment: .center) {
+                                Spacer()
+                        
+                                Text("Settings")
+                                    .font(.archivo(17, weight: .semiBold))
+                                    .foregroundColor(.secondaryText)
+                                
+                                Spacer()
+                                
+                            }
+                        }
+                        .padding(.top, 15)
+                        .padding(.bottom, 30)
+                        
                         
                         // MARK: Platforms
                         Text("Platforms")
@@ -205,14 +224,6 @@ struct ConfigurationView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 60)
                 }
-                .toolbar {
-                    ToolbarItem(placement: .principal) {
-                        Text("Settings")
-                            .font(.archivo(17, weight: .semiBold))
-                            .foregroundColor(.grayLight)
-                            .padding()
-                    }
-                }
                 
                 // MARK: Alerts & Sheets
                 .alert(item: $configurationViewModel.showDisconnectAlert) { service in
@@ -241,7 +252,17 @@ struct ConfigurationView: View {
                             Button("Cancel", role: .cancel) {}
                         case .account:
                             Button("Delete Account", role: .destructive) {
-                                print("Delete account logic here")
+                                
+                                userRepository.deleteAccount { success in
+                                    if success {
+                                        authViewModel.saveRecordStatus(status: false)
+                                        casualViewModel.resetPermissions()
+                                        authViewModel.signOut()
+                                        
+                                    } else {
+                                        print("error ao apagar conta")
+                                    }
+                                }
                             }
                             Button("Cancel", role: .cancel) {}
                         }
@@ -276,6 +297,7 @@ struct ConfigurationView: View {
                 .onChange(of: configurationViewModel.showDisconnectAlert) { oldValue, newValue in
                     print("Alert state changed to: \(newValue?.displayName ?? "nil")")
                 }
+                .navigationBarBackButtonHidden()
             }
         }
     }
@@ -292,10 +314,6 @@ struct ConfigurationView: View {
             UIApplication.shared.open(url)
         }
     }
-}
-
-#Preview {
-    ConfigurationView()
 }
 
 

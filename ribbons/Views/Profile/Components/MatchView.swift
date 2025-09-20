@@ -17,7 +17,7 @@ struct MatchView: View {
     @State private var isLoading = true
     @State private var selectedCategory: MediaCategory? = nil
     
-    // 🔹 Filtro por categoria usando o primeiro interesse do match
+    //
     var filteredMatches: [Match] {
         if let selectedCategory {
             return matches.filter { match in
@@ -31,7 +31,7 @@ struct MatchView: View {
     var body: some View {
         VStack(alignment: .center, spacing: 16) {
             
-            // 🔹 Barra de filtros sempre visível
+            //
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     Button {
@@ -48,26 +48,19 @@ struct MatchView: View {
                             )
                     }
                     
-                    ForEach(MediaCategory.allCases) { category in
-                        Button {
+                    ForEach(MediaCategory.allCases, id: \.self) { category in
+                        FilterButton(
+                            category: category,
+                            isSelected: selectedCategory == category
+                        ) {
                             selectedCategory = category
-                        } label: {
-                            Text(category.label)
-                                .font(.archivo(16, weight: .regular))
-                                .foregroundStyle(selectedCategory == category ? Color.white : Color.gray.opacity(0.9))
-                                .padding(.horizontal, 15)
-                                .padding(.vertical, 8)
-                                .background(
-                                    Capsule()
-                                        .fill(selectedCategory == category ? Color.primaryText : Color.gray.opacity(0.1))
-                                )
                         }
                     }
                 }
                 .padding(.horizontal)
             }
             
-            // 🔹 Loading state
+            //
             if isLoading {
                 Spacer()
                 VStack {
@@ -80,7 +73,7 @@ struct MatchView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 Spacer()
                 
-            // 🔹 Empty state
+            //
             } else if filteredMatches.isEmpty {
                 VStack(alignment: .center) {
                     Text("\(user.name ?? "You") don’t have any matches yet")
@@ -91,7 +84,7 @@ struct MatchView: View {
                         .padding(.vertical)
                 }
                 
-            // 🔹 Conteúdo
+            //
             } else {
                 ScrollView {
                     LazyVStack(spacing: 12) {
@@ -100,6 +93,7 @@ struct MatchView: View {
                                 .padding(.horizontal)
                         }
                     }
+                    .animation(.snappy, value: selectedCategory)
                 }
             }
         }
@@ -131,48 +125,4 @@ struct MatchView: View {
             }
         }
     }
-}
-
-#Preview {
-    // Mock interests
-    let mockInterest = InterestItem(
-        owner: nil,
-        recordID: CKRecord.ID(),
-        id: UUID().uuidString,
-        displayName: "Cult of the Lamb",
-        details: ["Roguelike"],
-        imageURL: "https://upload.wikimedia.org/wikipedia/en/d/d4/Cult_of_the_Lamb_Key_Art.png",
-        service: .steam,
-        category: .game,
-        date: Date()
-    )
-    
-    // Mock users
-    let user1 = User(
-        userId: CKRecord.ID().recordName,
-        email: "test@example.com",
-        name: "Sabrina",
-        profilePic: UIImage(systemName: "person.crop.square.fill"),
-        interests: []
-    )
-    
-    let user2 = User(
-        userId: CKRecord.ID().recordName,
-        email: "friend@example.com",
-        name: "Lucas",
-        profilePic: UIImage(systemName: "person.circle"),
-        interests: []
-    )
-    
-    // Mock match
-    let mockMatch = Match(users: [user1, user2], interests: [mockInterest])
-    
-    // Mock repos/services
-    let mockRepo = UserRepository.shared
-    let mockService = MatchService.shared
-    mockService.matches = [mockMatch]
-    
-    return MatchView(user: user1)
-        .environmentObject(mockRepo)
-        .environmentObject(mockService)
 }

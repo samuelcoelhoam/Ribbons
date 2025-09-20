@@ -9,62 +9,62 @@ import SwiftUI
 import CloudKit
 
 struct MediaSearchView: View {
-    @StateObject private var viewModel = MediaSearchViewModel()
+    @StateObject private var searchViewModel = MediaSearchViewModel()
+    @State var toast: Toast? = nil
     var medias : [MediaCategory] = [.book, .artist, .album, .game]
-    
+
     var body: some View {
         VStack {
-            Picker("Category", selection: $viewModel.category) {
-                ForEach(medias) { category in
-                    Text(category.label).tag(category as MediaCategory)
-                }
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                
+                TextField("Search music, shows, books, games...", text: $searchViewModel.query)
+                    .font(.archivo(16, weight: .medium))
+                    .foregroundStyle(.terciaryText)
             }
-            .pickerStyle(.segmented)
-            .padding()
+            .padding(12)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .foregroundStyle(.white)
+                    .shadow(color:.secondaryText.opacity(0.4) ,radius: 2)
+            )
+            .frame(maxWidth: UIScreen.main.bounds.width * 0.9)
             
-            TextField("Pesquisar \(viewModel.category.label)...", text: $viewModel.query)
-                .textFieldStyle(RoundedBorderTextFieldStyle())
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(medias, id: \.self) { category in
+                        FilterButton(
+                            category: category,
+                            isSelected: searchViewModel.category == category
+                        ) {
+                            searchViewModel.category = category
+                        }
+                    }
+                }
                 .padding(.horizontal)
+            }
+            .padding(.vertical, 15)
             
-            if viewModel.isLoading {
+            if searchViewModel.isLoading {
+                Spacer()
                 ProgressView()
-            } else if let error = viewModel.errorMessage {
+                Spacer()
+            } else if let error = searchViewModel.errorMessage {
+                Spacer()
                 Text("Erro: \(error)")
                     .foregroundColor(.red)
+                Spacer()
             } else {
-                List {
-                    ForEach(viewModel.results, id: \.id) { item in
-                        
-                        Button {
-                            viewModel.save(media: item)
-                        } label: {
-                            HStack {
-                                if let url = item.imageURL, let imageURL = URL(string: url) {
-                                    AsyncImage(url: imageURL) { phase in
-                                        switch phase {
-                                        case .empty:
-                                            ProgressView()
-                                        case .success(let image):
-                                            image
-                                                .resizable()
-                                                .scaledToFit()
-                                                .frame(width: 40, height: 60)
-                                                .cornerRadius(6)
-                                        case .failure:
-                                            Color.gray.frame(width: 40, height: 60)
-                                        @unknown default:
-                                            EmptyView()
-                                        }
-                                    }
-                                }
-                                
-                                VStack(alignment: .leading) {
-                                    Text(item.displayName ?? "Unknown")
-                                        .font(.headline)
-                                    if let details = item.details {
-                                        Text(details.joined(separator: ", "))
-                                            .font(.subheadline)
-                                            .foregroundColor(.secondary)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        ForEach(searchViewModel.results, id: \.id) { item in
+                            SearchMediaView(item: item) {
+                                searchViewModel.save(media: item) { success in
+                                    if success {
+                                        toast = Toast(style: .success, message: "\(item.displayName ?? "It") was added to your catalogue!")
+                                    } else {
+                                        toast = Toast(style: .error, message: "There was an error while saving this media!")
                                     }
                                 }
                             }
@@ -73,12 +73,9 @@ struct MediaSearchView: View {
                 }
             }
         }
-        .navigationTitle("Media Search")
+        .padding(.top, 50)
+        .modifier(ToastModifier(toast: $toast))
     }
+    
 }
 
-#Preview {
-    NavigationStack {
-        MediaSearchView()
-    }
-}

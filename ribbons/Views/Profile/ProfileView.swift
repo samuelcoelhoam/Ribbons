@@ -67,7 +67,7 @@ struct ProfileView: View {
                                     }
                                 }
                             }
-                            .padding(.horizontal)
+                            .padding(12)
                             
                             // MARK: - Header
                             VStack {

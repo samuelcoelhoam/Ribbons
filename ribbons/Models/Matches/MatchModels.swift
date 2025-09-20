@@ -13,6 +13,7 @@ struct Match: Identifiable {
     var id: UUID
     let users: [User]
     let interests: [InterestItem]
+    let createdAt: Date
     
     var logger = Logger()
 
@@ -20,6 +21,7 @@ struct Match: Identifiable {
         self.id = UUID()
         self.users = users
         self.interests = interests
+        self.createdAt = Date.now
     }
 
     func toCKRecord() -> CKRecord {
@@ -37,6 +39,7 @@ struct Match: Identifiable {
             return CKRecord.Reference(recordID: rid, action: .none)
         }
         record["interests"] = interestRefs as CKRecordValue
+        record["createdAt"] = Date.now
 
         logger.debug("toCKRecord() -> Total de interesses associados: \(interestRefs.count)")
 

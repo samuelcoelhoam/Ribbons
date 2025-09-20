@@ -12,26 +12,35 @@ struct FriendshipAgreementView: View {
     @State var shouldTransition = false
     @State var shouldNavigate = false
     
+    var sender: User?
+    var currentInvite: FriendRequest?
+    
+
+    private var effectiveSender: User? {
+        sender ?? friendRequestService.currentSender
+    }
+    
+    private var effectiveInvite: FriendRequest? {
+        currentInvite ?? friendRequestService.currentInvite
+    }
+    
     var body: some View {
         NavigationStack {
             ZStack {
                 VStack {
                     VStack(alignment: .leading) {
                         
-                        if let user = friendRequestService.currentSender{
+                        if let user = effectiveSender,
+                           let name = user.name {
                             
-                            if let name = user.name {
-                                Text("Friendship Agreement")
-                                    .font(.rowdies(26, weight: .bold))
-                                    .foregroundColor(.primaryText)
-                                    .padding(.bottom)
-                                
-                                
-                                Text("I, \(name), promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
-                                    .font(.archivo(16, weight: .medium))
-                                    .foregroundColor(.secondaryText)
-                            }
+                            Text("Friendship Agreement")
+                                .font(.rowdies(26, weight: .bold))
+                                .foregroundColor(.primaryText)
+                                .padding(.bottom)
                             
+                            Text("I, \(name), promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
+                                .font(.archivo(16, weight: .medium))
+                                .foregroundColor(.secondaryText)
                         }
                         
                         Spacer()
@@ -39,8 +48,7 @@ struct FriendshipAgreementView: View {
                     .padding(.horizontal, 30)
                     .padding(.vertical, 200)
                     
-                    
-                Text("Tap and hold your fingerprint to confirm")
+                    Text("Tap and hold your fingerprint to confirm")
                         .font(.archivo(16, weight: .regular))
                         .foregroundColor(.terciaryText)
                         .padding()
@@ -48,12 +56,12 @@ struct FriendshipAgreementView: View {
                 .overlay(
                     ZStack {
                         DigitalButton {
-                            if let request = friendRequestService.currentInvite {
-                                   friendRequestService.updateFriendRequest(request, status: .accepted)
+                            if let request = effectiveInvite {
+                                friendRequestService.updateFriendRequest(request, status: .accepted)
                                 shouldTransition = true
-                               }
+                            }
                         }
-                            .offset(y: UIScreen.main.bounds.midY - 230)
+                        .offset(y: UIScreen.main.bounds.midY - 230)
                     }
                 )
             }
@@ -69,13 +77,8 @@ struct FriendshipAgreementView: View {
                 .transition(.blurReplace())
                 .navigationBarBackButtonHidden()
         }
-        
         .navigationDestination(isPresented: $shouldNavigate) {
             ExploreView()
         }
     }
-}
-
-#Preview {
-    FriendshipAgreementView()
 }

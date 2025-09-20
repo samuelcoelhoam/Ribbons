@@ -21,7 +21,32 @@ struct FriendRequestNotification: NotificationItem {
         return true
     }
     var title: String { "Someone sent you a friednship request!" }
-    var subtitle: String { "\(sender.name ?? "Someone") wants to be your friend." }
+}
+
+
+struct MatchNotification: NotificationItem {
+    var category: NotificationCategory = .match
+    let match: Match
+    let friend: User
+    var createdAt: Date { Date() }
+    var id: String { match.id.uuidString }
+    var isNew: Bool {
+        if let lastSeen = NotificationService.shared.getLastSeenDate() {
+            return createdAt > lastSeen
+        }
+        return true
+    }
+    var title: String { "Someone sent you a friednship request!" }
+    
+    init(category: NotificationCategory, match: Match, friend: User) {
+        self.category = category
+        self.match = match
+        self.friend = friend
+    }
+    
+    static func == (lhs: MatchNotification, rhs: MatchNotification) -> Bool {
+        lhs.id == rhs.id
+    }
 }
 
 
@@ -30,11 +55,29 @@ enum NotificationCategory {
     case friendshipRequest
 }
 
-protocol NotificationItem: Identifiable, Hashable {
+protocol NotificationItem: Identifiable {
     var id: String { get }
     var category: NotificationCategory { get }
     var isNew: Bool { get }
     var createdAt: Date { get }
     var title: String { get }
-    var subtitle: String { get }
+}
+
+enum NotificationType: CaseIterable, Identifiable {
+    case all
+    case friendshipRequest
+    case match
+    
+    var id: Self { self }
+    
+    var title: String {
+        switch self {
+        case .all:
+            return "All"
+        case .friendshipRequest:
+            return "Requests"
+        case .match:
+            return "Matches"
+        }
+    }
 }

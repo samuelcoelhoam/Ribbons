@@ -12,6 +12,7 @@ import UserNotifications
 
 class MatchService: ObservableObject {
     let userRepository = UserRepository.shared
+    let interestRepository = InterestService.shared
     let database = CloudKitService.shared
     @Published var matches: [Match] = []
     var matchMaker = SimilarityManager()
@@ -254,6 +255,41 @@ class MatchService: ObservableObject {
         }
     }
     
+    //buscar como notificacao
+    func fetchMatchesAsNotification(completion: @escaping (Result<[MatchNotification], Error>) -> Void) {
+        guard let user = userRepository.currentUserModel else {
+            completion(.success([]))
+            return
+        }
+        
+        fetchMatchesAsModel { result in
+            switch result {
+            case .success(let matches):
+                self.logger.debug("fetchMatchesAsNotification() -> Recebidos \(matches.count) matches convertidos em notificações")
+
+                let notificationables = matches.compactMap { match -> MatchNotification? in
+                    if let friend = match.users.friend(of: user) {
+                        self.logger.debug("fetchMatchesAsNotification() -> Criado MatchNotification: friend=\(friend.name ?? "nil"), interests=\(match.interests.map { $0.displayName ?? "veio vazio" }.joined(separator: ", "))")
+
+                        return MatchNotification(category: .match, match: match, friend: friend)
+                        
+                    } else {
+                        return nil
+                    }
+                }
+                completion(.success(notificationables))
+                
+            case .failure(let failure):
+                self.logger.error("fetchMatchesAsNotification() -> erro no fetch dos interesses: \(failure.localizedDescription)")
+                completion(.failure(failure))
+            }
+        }
+    }
+
+
+    
+    
+    //buscar como modelo
     func fetchMatchesAsModel(completion: @escaping (Result<[Match], Error>) -> Void) {
         guard let user = userRepository.currentUser else {
             completion(.success([]))
@@ -293,7 +329,7 @@ class MatchService: ObservableObject {
                     
                     for ref in interestRefs {
                         innerGroup.enter()
-                        self.userRepository.fetchInterestInfo(userRef: ref) { interest in
+                        self.userRepository.fetchInterest(id: ref.recordID) { interest in
                             if let interest = interest {
                                 interests.append(interest)
                             }
@@ -302,6 +338,10 @@ class MatchService: ObservableObject {
                     }
                     
                     innerGroup.notify(queue: .main) {
+                        self.logger.debug("fetchMatchesAsModel() -> Record \(record.recordID.recordName) com \(userRefs.count) users e \(interestRefs.count) interests")
+                        
+                        self.logger.debug("fetchMatchesAsModel() -> Match criado com \(users.count) users [\(users.map { $0.name ?? "nil" }.joined(separator: ", "))] e \(interests.count) interests [\(interests.map { $0.displayName ?? "vazio" }.joined(separator: ", "))]")
+                        
                         let match = Match(users: users, interests: interests)
                         matches.append(match)
                         outerGroup.leave()
@@ -317,7 +357,9 @@ class MatchService: ObservableObject {
             }
         }
     }
+
     
+    //bucar com modelo para amigos específicos
     func fetchDualMatchesAsModel(friend: User, completion: @escaping (Result<[Match], Error>) -> Void) {
         guard let user = userRepository.currentUser else {
             completion(.success([]))

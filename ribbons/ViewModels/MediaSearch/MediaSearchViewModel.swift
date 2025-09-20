@@ -100,9 +100,9 @@ class MediaSearchCoordinator {
                 .eraseToAnyPublisher()
             
         case .game:
-            return GoogleBooksService.shared.searchBooks(query: query)
+            return TwitchGamesService.shared.searchGames(query: query)
                 .map { games in
-                    games.map { $0.toBook() }
+                    games.map { $0.toGameData() }
                 }
                 .eraseToAnyPublisher()
             

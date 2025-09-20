@@ -126,6 +126,8 @@ class UserRepository: ObservableObject {
         }
     }
     
+    
+    
 
     func fetchInterestInfo(userRef: CKRecord.Reference, completion: @escaping (InterestItem?) -> Void) {
         let predicate = NSPredicate(format: "recordID == %@", userRef.recordID)
@@ -262,6 +264,40 @@ class UserRepository: ObservableObject {
             completion(allFriendsInterests)
         }
     }
+    
+    func fetchInterest(id: CKRecord.ID, completion: @escaping (InterestItem?) -> Void) {
+        let predicate = NSPredicate(format: "recordID == %@", id as CVarArg)
+
+        log.debug("fetchInterest() -> Buscando Interest diretamente com predicate: \(predicate)")
+
+        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
+            switch result {
+            case .success(let interestRecords):
+                self?.log.debug("fetchInterest() -> Interests encontrados: \(interestRecords.count)")
+
+                guard let record = interestRecords.first else {
+                    self?.log.debug("fetchInterest() -> Nenhum Interest encontrado")
+                    completion(nil)
+                    return
+                }
+
+                let recordID = record.recordID.recordName
+                let displayName = record["displayName"] as? String ?? "sem displayName"
+                self?.log.debug("fetchInterest() -> Interest ID: \(recordID), displayName: \(displayName)")
+
+                let interest = InterestItem(record: record, user: nil)
+                self?.log.debug("fetchInterest() -> InterestItem criado: \(interest?.displayName ?? "error")")
+
+                completion(interest)
+
+            case .failure(let error):
+                self?.log.error("fetchInterest() -> Erro ao buscar Interest: \(error.localizedDescription)")
+                completion(nil)
+            }
+        }
+    }
+
+
 
 
     func fetchMyInterests(completion: @escaping ([InterestItem]) -> Void) {

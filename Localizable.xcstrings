@@ -13,6 +13,9 @@
     " option." : {
 
     },
+    "**%@**" : {
+
+    },
     "**%@** %@" : {
       "localizations" : {
         "en" : {
@@ -22,6 +25,12 @@
           }
         }
       }
+    },
+    "**%@** sent a friend request." : {
+
+    },
+    "**You** and **%@** matched on " : {
+
     },
     "%@" : {
 
@@ -70,6 +79,9 @@
 
     },
     "About" : {
+
+    },
+    "Accept" : {
 
     },
     "Accept %@'s invite?" : {
@@ -385,6 +397,9 @@
           }
         }
       }
+    },
+    "Decline" : {
+
     },
     "Delete" : {
 
@@ -781,9 +796,6 @@
     "Name" : {
 
     },
-    "Nenhuma notificação ainda 🚀" : {
-
-    },
     "Next" : {
       "localizations" : {
         "pt-BR" : {
@@ -828,10 +840,16 @@
         }
       }
     },
+    "No notifications" : {
+
+    },
+    "No notifications of this type" : {
+
+    },
     "Not" : {
 
     },
-    "Notificações" : {
+    "Notifications" : {
 
     },
     "OK" : {
@@ -930,9 +948,6 @@
 
     },
     "profile " : {
-
-    },
-    "Refresh" : {
 
     },
     "reload" : {

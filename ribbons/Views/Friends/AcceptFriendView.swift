@@ -13,6 +13,17 @@ struct AcceptFriendView: View {
     @State var shouldNavigate = false
     @State var shouldGoToExplore = false
     
+    var sender: User?
+    var currentInvite: FriendRequest?
+    
+    private var effectiveSender: User? {
+        sender ?? friendRequestService.currentSender
+    }
+    
+    private var effectiveInvite: FriendRequest? {
+        currentInvite ?? friendRequestService.currentInvite
+    }
+    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -23,8 +34,8 @@ struct AcceptFriendView: View {
                     .scaledToFill()
                 
                 VStack(spacing: 12) {
-                    if let user = friendRequestService.currentSender,
-                       let request = friendRequestService.currentInvite {
+                    if let user = sender,
+                       let request = currentInvite {
                         
                         VStack(alignment: .leading) {
                             if let name = user.name {

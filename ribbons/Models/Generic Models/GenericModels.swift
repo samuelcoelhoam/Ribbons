@@ -16,6 +16,7 @@ enum Service: String, Codable, Identifiable {
     case steam = "Steam"
     case youtube = "Youtube"
     case googleBooks = "Google Books"
+    case twitch = "Twitch"
     case unknown = "Unknown"
     
     var id: String { rawValue }
@@ -26,6 +27,7 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: return "Hardcover"
         case .youtube: return "YouTube"
         case .steam: return "Steam"
+        case .twitch: return "Twitch"
         case .spotify, .googleBooks, .unknown: return "??"
         }
     }
@@ -35,6 +37,7 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: "hardcoverKey"
         case .steam: "steamURL"
         case .youtube: "youtubeToken"
+        case .twitch: "twitchToken"
         case .appleMusic, .googleBooks, .spotify, .unknown: ""
         }
     }
@@ -44,6 +47,7 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: "userKey"
         case .steam: "userURL"
         case .youtube: "userToken"
+        case .twitch: "twitchToken"
         case .appleMusic, .googleBooks, .spotify, .unknown: ""
         }
     }
@@ -54,7 +58,7 @@ enum Service: String, Codable, Identifiable {
         case .steam: "gamePermission"
         case .youtube: "videoPermission"
         case .appleMusic: "musicPermission"
-        case .googleBooks, .spotify, .unknown: ""
+        case .googleBooks, .spotify, .unknown, .twitch: ""
         }
     }
     
@@ -64,7 +68,7 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: return "hardcover"
         case .youtube: return "youtube"
         case .steam: return "steam"
-        case .spotify, .googleBooks, .unknown: return "spotify"
+        case .spotify, .googleBooks, .unknown, .twitch: return "spotify"
         }
     }
     
@@ -163,7 +167,7 @@ struct InterestItem: MediaItem {
         self.recordID = interest.recordID
     }
     
-    init?(record: CKRecord, user: User) {
+    init?(record: CKRecord, user: User?) {
         let id = record.recordID.recordName
         
         guard let categoryString = record["category"] as? String,

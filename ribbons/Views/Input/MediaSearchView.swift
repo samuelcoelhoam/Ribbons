@@ -10,11 +10,12 @@ import CloudKit
 
 struct MediaSearchView: View {
     @StateObject private var viewModel = MediaSearchViewModel()
+    var medias : [MediaCategory] = [.book, .artist, .album, .game]
     
     var body: some View {
         VStack {
             Picker("Category", selection: $viewModel.category) {
-                ForEach(MediaCategory.allCases) { category in
+                ForEach(medias) { category in
                     Text(category.label).tag(category as MediaCategory)
                 }
             }

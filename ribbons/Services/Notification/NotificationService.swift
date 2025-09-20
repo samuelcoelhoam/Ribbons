@@ -23,12 +23,33 @@ class NotificationService: ObservableObject {
     func getAllNotificationables(completion: @escaping ([any NotificationItem]) -> Void) {
         log.info("getAllNotificationables() -> Iniciando getAllNotificationables")
         
+        var allNotifications: [any NotificationItem] = []
+        let group = DispatchGroup()
+        
+        group.enter()
         friendService.fetchFriendRequest { notificationables in
-            let sorted = notificationables.sorted { $0.createdAt < $1.createdAt }
+            allNotifications.append(contentsOf: notificationables)
+            group.leave()
+        }
+        
+        group.enter()
+        matchService.fetchMatchesAsNotification { result in
+            switch result {
+            case .success(let matches):
+                allNotifications.append(contentsOf: matches)
+            case .failure(let error):
+                self.log.error("getAllNotificationables() -> Error: \(error.localizedDescription)")
+            }
+            group.leave()
+        }
+        
+        group.notify(queue: .main) {
+            let sorted = allNotifications.sorted { $0.createdAt < $1.createdAt }
             self.log.info("getAllNotificationables() -> Notifications carregadas. Total: \(sorted.count)")
             completion(sorted)
         }
     }
+
 
     
     func updateLastSeenDate() {

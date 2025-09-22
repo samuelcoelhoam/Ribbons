@@ -15,6 +15,7 @@ struct RootView: View {
     @StateObject private var deepLinkManager = DeepLinkManager()
     @StateObject private var friendRequestService = FriendRequestService.shared
     @StateObject private var userRepository = UserRepository.shared
+    @StateObject private var matchService = MatchService.shared
     @StateObject private var interestService = InterestService.shared
     @StateObject private var backgroundService = BackgroundSyncService.shared
     @StateObject private var chatManager = ChatManager()
@@ -53,5 +54,6 @@ struct RootView: View {
         .environmentObject(interestService)
         .environmentObject(backgroundService)
         .environmentObject(chatManager)
+        .environmentObject(matchService)
     }
 }

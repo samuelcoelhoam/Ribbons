@@ -13,6 +13,36 @@
     " option." : {
 
     },
+    " Ribbons" : {
+
+    },
+    "__Last updated:__ September 12, 2025" : {
+
+    },
+    "__Last updated:__ September 22, 2025" : {
+
+    },
+    "__Ribbons respects your privacy.__ This Privacy Policy explains how we collect, use, and share information when you use our mobile app. It also details the control options you have over your data. \nOur commitment is to provide transparency and security, ensuring your information is used only for necessary purposes and within the ecosystem you authorize." : {
+
+    },
+    "__Specifically for YouTube: Our app uses YouTube API services.__ By using it, you are also subject to the YouTube Terms of Service and the Google Privacy Policy." : {
+
+    },
+    "__We only collect limited information necessary for the functioning of Ribbons, including:__ \n\n• Account Information: when creating an account, you may provide your name, email address, profile picture, and other optional details. \n• Connected Services Information: when linking platforms like Apple Music, Steam, Hardcover, or YouTube, we may collect basic profile data (such as username, preferences, music, game, video, or reading history and subscribed channels). \n• Access Tokens: required to maintain integrations with services. Tokens are stored securely and are not shared with third parties. \n•  Content Shared in the App: when interacting with friends in Ribbons (e.g., sharing interests or sending messages), this information is only visible to your friends in the app. \n• Limited Automatic Collection: we may log basic technical information, such as device model, operating system, IP address, and usage logs, to improve performance and security." : {
+
+    },
+    "__You can, at any time:__ \n• Revoke access to connected platforms. \n• Delete your account and all data stored in Ribbons. \n• View and manage the data you share with friends. \n• Request privacy support by contacting us." : {
+
+    },
+    "__You have a right to:__ \n• Revoke Ribbons’ access to integrated platforms at any time; \n• Delete all your data stored in the app; \n• View what data is stored about you; \n• Request support or clarification regarding privacy. \n \n __You are responsible for:__ \n• Keeping your login credentials secure; \n• Not violating third-party rights when sharing your data; \n• Using the app in compliance with applicable law." : {
+
+    },
+    "!" : {
+
+    },
+    "**%@**" : {
+
+    },
     "**%@** %@" : {
       "localizations" : {
         "en" : {
@@ -22,6 +52,15 @@
           }
         }
       }
+    },
+    "**%@** sent a friend request." : {
+
+    },
+    "**You** and **%@** matched on " : {
+
+    },
+    "%@" : {
+
     },
     "%@ %@" : {
       "localizations" : {
@@ -46,6 +85,55 @@
 
     },
     "🔄" : {
+        },
+    "%@ don’t have any matches yet" : {
+
+    },
+    "%@ hasn’t added any interests of this type yet" : {
+
+    },
+    "%@ hasn’t added any interests yet" : {
+
+    },
+    "• By using Ribbons, you accept these Terms.\n• **We may modify these Terms at any time**. Updates will be published within the app. Continued use after changes implies acceptance." : {
+
+    },
+    "• Here we detail the data collected from each integration, how we use and store it, and how you can control or delete it:" : {
+
+    },
+    "• Provide Ribbons’ core features (such as interest-based matches, recommendations, and sharing with friends). \n• Facilitate integration with Apple Music, Steam, Hardcover, and YouTube. \n• Show only to your friends the data you choose to share. \n• Ensure account security and prevent misuse. \n• Improve app experience and develop new features. \n• Comply with legal requirements when necessary." : {
+
+    },
+    "• Ribbons collects limited data from integrated platforms, necessary to provide features such as interest sharing, recommendations, and friend comparisons. \n• All data is securely stored via CloudKit and __is not sold or shared for commercial purposes.__ \n• Collected data is only visible to your friends within the app, never to external third parties. \n• You may revoke access, delete your stored data, and manage permissions on integrated platforms at any time. \n• API keys or access tokens authorized by you are not redistributed or shared with third parties." : {
+
+    },
+    "• Ribbons integrates with Apple Music, Steam, Hardcover, and YouTube. \n• By using these integrations, you are also subject to the Terms of Service and Privacy Policies of these platforms." : {
+
+    },
+    "• Ribbons, including its software, design, features, and other components, are our property or licensed to us.\n• You may not copy, modify, distribute, or create derivative works of the app or service, except as expressly permitted by us." : {
+
+    },
+    "• We do not guarantee that the service will be error-free, continuous, secure, or uninterrupted. \n• __YOU WILL NOT RESOLVE ANY CLAIMS AGAINST US THROUGH A JURY TRIAL OR IN A COURT OF LAW.__" : {
+
+    },
+    "• We may suspend or terminate your account or access to the service if you violate these Terms. \n• You may discontinue use of the app at any time." : {
+
+    },
+    "• We use Apple CloudKit to securely store data. \n• Access tokens are not redistributed or used outside of Ribbons. \n• We retain your information only while your account is active. Once deleted, your data is permanently removed." : {
+
+    },
+    "• We use CloudKit to ensure secure storage.\n• We do not sell or share your data for commercial purposes." : {
+
+    },
+    "• With Friends in the App: only friends you add in Ribbons can see the interests and data you choose to share. \n• With Third Parties: we do not sell, trade, or share your data with third parties for marketing purposes. Only connected services (Apple Music, Steam, Hardcover, YouTube) have access to the data you authorize." : {
+
+    },
+    "• You must register to use the app.\n• You agree to provide accurate, current, and complete information." : {
+
+    },
+    "• You must use Ribbons for personal, non-commercial purposes.\n•It is prohibited to use the app for illegal, offensive purposes, or in ways that violate third-party rights.\n•Ribbons relies on API keys and access tokens that you authorize directly with each platform." : {
+    },
+    "• You must use Ribbons for personal, non-commercial purposes.\n•It is prohibited to use the app for illegal, offensive purposes, or in ways that violate third-party rights.\n•Ribbons relies on API keys and access tokens that you authorize directly with each platform." : {
 
     },
     "1. Go to your " : {
@@ -75,10 +163,19 @@
     "16 plays this week" : {
 
     },
+    "About" : {
+
+    },
+    "Accept" : {
+
+    },
     "Accept %@'s invite?" : {
 
     },
     "Access Key." : {
+
+    },
+    "Account" : {
 
     },
     "Actions to %@" : {
@@ -90,6 +187,9 @@
           }
         }
       }
+    },
+    "Add Friend" : {
+
     },
     "Add Friends" : {
       "extractionState" : "stale",
@@ -133,6 +233,9 @@
     "and " : {
 
     },
+    "Apple Music não disponível" : {
+
+    },
     "Apps connected successfully!" : {
       "localizations" : {
         "en" : {
@@ -167,6 +270,9 @@
           }
         }
       }
+    },
+    "By using our app, you agree to these Terms of Use. __PLEASE READ THEM CAREFULLY.__ " : {
+
     },
     "Camera access is required to take a photo. Please enable it in Settings." : {
       "localizations" : {
@@ -239,9 +345,6 @@
 
     },
     "Code sent to " : {
-
-    },
-    "Conectar" : {
 
     },
     "Connect" : {
@@ -342,6 +445,9 @@
         }
       }
     },
+    "Connect your platforms and see what friends are enjoying" : {
+
+    },
     "Connect your reading, show your style, and see what your friends are reading too." : {
       "localizations" : {
         "pt-BR" : {
@@ -376,6 +482,7 @@
       }
     },
     "De: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -390,6 +497,27 @@
           }
         }
       }
+    },
+    "Decline" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete Account" : {
+
+    },
+    "Delete Account / Data" : {
+
+    },
+    "Delete my account" : {
+
+    },
+    "Delete only my data" : {
+
+    },
+    "Delete Options" : {
+
     },
     "Desconectar" : {
       "localizations" : {
@@ -457,6 +585,9 @@
         }
       }
     },
+    "Erro: %@" : {
+
+    },
     "Error" : {
       "localizations" : {
         "en" : {
@@ -492,7 +623,14 @@
         }
       }
     },
+    "For questions or complaints related to these Terms, please contact us: \nE-mail: support@ribbons.team" : {
+
+    },
+    "For search and manual input, it is necessary to allow access to Apple Music – it will not connect to your music history, it is search purpose only." : {
+
+    },
     "Friend Requests" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -557,7 +695,11 @@
         }
       }
     },
+    "I am aware" : {
+
+    },
     "I don't" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -578,6 +720,7 @@
       }
     },
     "I don't use either" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -721,6 +864,12 @@
         }
       }
     },
+    "Loading interests..." : {
+
+    },
+    "Loading matches..." : {
+
+    },
     "Log out" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -749,7 +898,13 @@
         }
       }
     },
+    "Logout" : {
+
+    },
     "Matches" : {
+
+    },
+    "Name" : {
 
     },
     "Next" : {
@@ -776,6 +931,7 @@
 
     },
     "No Friend Requests yet." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -792,13 +948,22 @@
             "state" : "translated",
             "value" : "Sem amigos… ainda."
           }
-        }
+    "No unread messages." : {
       }
     },
+        "No notifications" : {
+
+        },
+        "No notifications of this type" : {
+
+        },
     "No unread messages." : {
 
     },
     "Not" : {
+
+    },
+    "Notifications" : {
 
     },
     "OK" : {
@@ -874,8 +1039,13 @@
         }
       }
     },
+    "Platforms" : {
+
+    },
+    "Privacy" : {
+
+    },
     "Privacy Policy" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -892,6 +1062,7 @@
 
     },
     "reload" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -900,6 +1071,24 @@
           }
         }
       }
+    },
+    "results powered by __Apple Music__" : {
+
+    },
+    "results powered by __Hardcover__" : {
+
+    },
+    "results powered by __IGDB__" : {
+
+    },
+    "results powered by __OpenLibrary__" : {
+
+    },
+    "results powered by __Steam__" : {
+
+    },
+    "results powered by __Youtube__" : {
+
     },
     "Resend code" : {
 
@@ -917,6 +1106,9 @@
         }
       }
     },
+    "Ribbons is an application designed to make it easier to share interests with friends and create connections based on common tastes. To do so, it integrates information from different services, such as Apple Music, Steam, Hardcover, and YouTube." : {
+
+    },
     "Sam" : {
       "localizations" : {
         "pt-BR" : {
@@ -926,6 +1118,9 @@
           }
         }
       }
+    },
+    "Save" : {
+
     },
     "Save from Clipboard" : {
       "extractionState" : "stale",
@@ -960,6 +1155,9 @@
       }
     },
     "Search country..." : {
+
+    },
+    "Search music, shows, books, games..." : {
 
     },
     "See Friends" : {
@@ -1005,6 +1203,9 @@
         }
       }
     },
+    "spotify" : {
+
+    },
     "Start a conversation with your friends!" : {
 
     },
@@ -1017,6 +1218,9 @@
           }
         }
       }
+    },
+    "Support" : {
+
     },
     "Sync with Steam and automatically share your games." : {
 
@@ -1045,7 +1249,6 @@
       }
     },
     "Terms of use" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1055,7 +1258,19 @@
         }
       }
     },
+    "Terms of Use" : {
+
+    },
     "The verification code you entered is incorrect. Please try again." : {
+
+    },
+    "There was an error while deleting you data/account. Try Again!" : {
+
+    },
+    "This will permanently delete your account and all related data. Are you absolutely sure?" : {
+
+    },
+    "This will permanently remove all your interests and matches. Are you sure?" : {
 
     },
     "Time total: %lld minutes" : {
@@ -1084,6 +1299,15 @@
           }
         }
       }
+    },
+    "Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música." : {
+
+    },
+    "We may update this Privacy Policy at any time. The latest version will always be published in the app. Continued use after changes implies acceptance." : {
+
+    },
+    "Welcome to" : {
+
     },
     "Unable to save your phone number. Please try again." : {
       "localizations" : {
@@ -1151,6 +1375,9 @@
     "You can send an URL invite to your friends in ther apps." : {
 
     },
+    "You need to authorize Apple Music." : {
+
+    },
     "You will receive a verification code" : {
       "localizations" : {
         "pt-BR" : {
@@ -1175,7 +1402,7 @@
         }
       }
     },
-    "Your friend wants to share some of their favorites with you. Dive into %@’s world and have fun together!" : {
+    "Your friend wants to share some of their favorites with you. Dive into %@'s world and have fun together!" : {
 
     },
     "YouTube Login" : {

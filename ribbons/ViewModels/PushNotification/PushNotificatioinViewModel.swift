@@ -7,6 +7,8 @@
 
 import Foundation
 import CloudKit
+import UserNotifications
+import UIKit
 
 class PushNotificatioinViewModel: ObservableObject {
     
@@ -23,6 +25,7 @@ class PushNotificatioinViewModel: ObservableObject {
                 
                 DispatchQueue.main.async {
                     UIApplication.shared.registerForRemoteNotifications()
+                    self.subscribeToNotifications()
                 }
                 
             } else {
@@ -33,16 +36,47 @@ class PushNotificatioinViewModel: ObservableObject {
     }
     
     func subscribeToNotifications() {
+        subscribeToRequestNotifications()
+        subscribeToMatchNotifications()
+    }
+    
+    func subscribeToRequestNotifications() {
         
         guard let user = UserRepository.shared.currentUser else {return}
         
         let predicate = NSPredicate(format: "toUser == %@", CKRecord.Reference(recordID: user.recordID, action: .deleteSelf))
         
-        let subscription = CKQuerySubscription(recordType: "FriendRequests", predicate: predicate, subscriptionID: "new_match", options: .firesOnRecordCreation)
+        let subscription = CKQuerySubscription(recordType: "FriendRequests", predicate: predicate, subscriptionID: "new_request", options: .firesOnRecordCreation)
         
         let notification = CKSubscription.NotificationInfo()
         notification.title = "You have a new friendship requests"
         notification.alertBody = "Someone wants to connect!"
+        notification.soundName = "default"
+        
+        subscription.notificationInfo = notification
+        
+        CKContainer.default().publicCloudDatabase.save(subscription) {subscription, error in
+            if let error = error {
+                print(error.localizedDescription)
+            } else {
+                print("successfully subscribed to notification")
+            }
+            
+        }
+        
+    }
+    
+    func subscribeToMatchNotifications() {
+        
+        guard let user = UserRepository.shared.currentUser else {return}
+        
+        let predicate = NSPredicate(format: "users CONTAINS %@", CKRecord.Reference(recordID: user.recordID, action: .deleteSelf))
+        
+        let subscription = CKQuerySubscription(recordType: "Match", predicate: predicate, subscriptionID: "new_match", options: .firesOnRecordCreation)
+        
+        let notification = CKSubscription.NotificationInfo()
+        notification.title = "You have a new match!"
+        notification.alertBody = "Click here to see what it is!"
         notification.soundName = "default"
         
         subscription.notificationInfo = notification

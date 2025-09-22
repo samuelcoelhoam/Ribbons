@@ -1,0 +1,167 @@
+//
+//  NotificationsView.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 17/09/25.
+//
+
+import Foundation
+import SwiftUI
+import CloudKit
+
+struct NotificationsView: View {
+    @EnvironmentObject var friendRequestService: FriendRequestService
+    @ObservedObject var notificationService = NotificationService()
+    
+    @State private var notifications: [any NotificationItem] = []
+    @State private var selectedType: NotificationType = .all
+    @State private var isLoading = true 
+    
+    @Environment(\.dismiss) var dismiss
+    
+    var body: some View {
+        ZStack {
+            Image(.backgroundStandard)
+                .resizable()
+                .ignoresSafeArea()
+                .scaledToFill()
+            
+            NavigationStack {
+                VStack(alignment: .center, spacing: 20) {
+                    
+                    // Header
+                    ZStack(alignment: .leading) {
+                        BackButton()
+                            .padding(.leading)
+                        
+                        HStack {
+                            Spacer()
+                            Text("Notifications")
+                                .font(.archivo(17, weight: .semiBold))
+                                .foregroundColor(.secondaryText)
+                            Spacer()
+                        }
+                    }
+                    .padding(.top, 60)
+                    .padding(.bottom, 20)
+                    
+                    
+                    if isLoading {
+                        Spacer()
+                        ProgressView() // ou animação custom
+                            .progressViewStyle(CircularProgressViewStyle(tint: .secondaryText))
+                        Spacer()
+                    } else {
+                        
+                        HStack(alignment: .center, spacing: 10) {
+                            ForEach(NotificationType.allCases) { type in
+                                Button {
+                                    selectedType = type
+                                } label: {
+                                    Text(type.title)
+                                        .font(.archivo(16, weight: .medium))
+                                        .padding(.horizontal, 30)
+                                        .padding(.vertical, 8)
+                                        .background(
+                                            selectedType == type ?
+                                            Color.primaryText.opacity(0.6) :
+                                                Color.white.opacity(0.05)
+                                        )
+                                        .overlay(
+                                            Capsule()
+                                                .stroke(selectedType == type ? Color.clear : Color.white.opacity(1.0), lineWidth: 1)
+                                        )
+                                        .foregroundColor(.secondaryText)
+                                        .cornerRadius(20)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        
+                        
+                        
+                        if notifications.isEmpty {
+                            Spacer()
+                            Text("No notifications")
+                                .font(.archivo(15, weight: .medium))
+                                .foregroundColor(.secondaryText)
+                            Spacer()
+                        } else {
+                            
+                            let filteredNotifications = filteredNotifications()
+                            
+                            if filteredNotifications.isEmpty {
+                                Spacer()
+                                Text("No notifications of this type")
+                                    .font(.archivo(14, weight: .medium))
+                                    .foregroundColor(.secondaryText)
+                                    .padding()
+                                Spacer()
+                            } else {
+                                ScrollView {
+                                    LazyVStack(spacing: 16) {
+                                        ForEach(filteredNotifications.indices, id: \.self) { index in
+                                            VStack(spacing: 0) {
+                                                switch filteredNotifications[index] {
+                                                case let request as FriendRequestNotification:
+                                                    FriendRequestNotificationView(request: request)
+                                                case let match as MatchNotification:
+                                                    MatchNotificationView(match: match)
+                                                default:
+                                                    EmptyView()
+                                                }
+                                            }
+                                            .padding(.horizontal, 16)
+                                        }
+                                    }
+                                    .animation(.snappy, value: selectedType)
+                                    .padding(.vertical, 16)
+                                }
+                            }
+                        }
+                    }
+                }
+                .refreshable {
+                    loadNotifications()
+                }
+                .onAppear {
+                    loadNotifications()
+                }
+            }
+            .navigationBarBackButtonHidden()
+        }
+    }
+    
+    private func filteredNotifications() -> [any NotificationItem] {
+        guard selectedType != .all else {
+            return notifications
+        }
+        
+        return notifications.filter { notification in
+            switch (selectedType, notification) {
+            case (.friendshipRequest, is FriendRequestNotification):
+                return true
+            case (.match, is MatchNotification):
+                return true
+            default:
+                return false
+            }
+        }
+    }
+    
+    private func loadNotifications() {
+        isLoading = true
+        notificationService.getAllNotificationables { result in
+            notifications = result.compactMap { item in
+                if let friendRequest = item as? FriendRequestNotification {
+                    return friendRequest
+                } else if let match = item as? MatchNotification {
+                    return match
+                }
+                return nil
+            }
+            isLoading = false
+        }
+        notificationService.updateLastSeenDate()
+    }
+}

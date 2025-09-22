@@ -87,6 +87,26 @@ class UserRepository: ObservableObject {
         }
     }
     
+    //dar refresh no user
+    func refreshCurrentUser(completion: ((Bool) -> Void)? = nil) {
+        returnUser { [weak self] record in
+            guard let self = self else { return }
+            
+            DispatchQueue.main.async {
+                if let userRecord = record {
+                    self.currentUser = userRecord
+                    self.currentUserID = self.returnUserID()
+                    self.currentUserModel = User(record: userRecord)
+                    
+                    self.log.info("refreshCurrentUser() -> Usuário atualizado com sucesso")
+                    completion?(true)
+                } else {
+                    self.log.error("refreshCurrentUser() -> Falha ao atualizar usuário (record nil)")
+                    completion?(false)
+                }
+            }
+        }
+    }
     
     //retorna info de um usuário
     func fetchUserInfo(userRef: CKRecord.Reference, completion: @escaping (User?) -> Void) {
@@ -107,7 +127,7 @@ class UserRepository: ObservableObject {
         }
     }
     
-
+    //retorna info de um interesse + o usuario dono
     func fetchInterestInfo(userRef: CKRecord.Reference, completion: @escaping (InterestItem?) -> Void) {
         let predicate = NSPredicate(format: "recordID == %@", userRef.recordID)
         
@@ -141,7 +161,7 @@ class UserRepository: ObservableObject {
         }
     }
 
-    
+    //busca amigos de alguem
     func fetchFriends(of userRecordID: CKRecord.ID, completion: @escaping ([User]) -> Void) {
         
         let predicate = NSPredicate(format: "recordID == %@", userRecordID)
@@ -183,7 +203,9 @@ class UserRepository: ObservableObject {
             }
         }
     }
-    func fetchFriendInterest(of user: User, completion: @escaping ([InterestItem]) -> Void) {
+    
+    //buscar interesses de um usuario
+    func fetchInterest(of user: User, completion: @escaping ([InterestItem]) -> Void) {
         let userRef = CKRecord.Reference(recordID: user.recordID, action: .deleteSelf)
         let predicate = NSPredicate(format: "user == %@", userRef)
 
@@ -219,16 +241,14 @@ class UserRepository: ObservableObject {
         }
     }
 
-
-
-
+    //busca interesses de TODOS os amigos
     func fetchAllFriendsInterests(completion: @escaping ([InterestItem]) -> Void) {
         var allFriendsInterests: [InterestItem] = []
         let group = DispatchGroup()
         
         for friend in friends {
             group.enter()
-            fetchFriendInterest(of: friend) { interests in
+            fetchInterest(of: friend) { interests in
                 let itemsWithOwner = interests.map { interest -> InterestItem in
                     var newInterest = interest
                     newInterest.owner = friend
@@ -243,147 +263,41 @@ class UserRepository: ObservableObject {
             completion(allFriendsInterests)
         }
     }
+    
+    //buscar um interesse por id
+    func fetchInterest(id: CKRecord.ID, completion: @escaping (InterestItem?) -> Void) {
+        let predicate = NSPredicate(format: "recordID == %@", id as CVarArg)
 
-
-    func fetchMyInterests(completion: @escaping ([InterestItem]) -> Void) {
-        guard let currentUser = currentUser else {
-            log.error("fetchMyInterests() -> currentUser não definido")
-            completion([])
-            return
-        }
-
-        let userRef = CKRecord.Reference(record: currentUser, action: .none)
-        let predicate = NSPredicate(format: "user == %@", userRef)
-
-        log.debug("fetchMyInterests() -> Buscando Interests diretamente com predicate: \(predicate)")
+        log.debug("fetchInterest() -> Buscando Interest diretamente com predicate: \(predicate)")
 
         CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
             switch result {
             case .success(let interestRecords):
-                self?.log.debug("fetchMyInterests() -> Interests encontrados: \(interestRecords.count)")
+                self?.log.debug("fetchInterest() -> Interests encontrados: \(interestRecords.count)")
 
-                // Logando os IDs + displayName de cada record
-                for record in interestRecords {
-                    let recordID = record.recordID.recordName
-                    let displayName = record["displayName"] as? String ?? "sem displayName"
-                    self?.log.debug("fetchMyInterests() -> Interest ID: \(recordID), displayName: \(displayName)")
-                }
-
-                guard let user = User(record: currentUser) else {
-                    self?.log.error("fetchMyInterests() -> Falha ao criar User a partir do record atual")
-                    completion([])
+                guard let record = interestRecords.first else {
+                    self?.log.debug("fetchInterest() -> Nenhum Interest encontrado")
+                    completion(nil)
                     return
                 }
 
-                let interestItems = interestRecords.compactMap { InterestItem(record: $0, user: user) }
-                self?.log.debug("fetchMyInterests() -> InterestItems criados: \(interestItems.count)")
+                let recordID = record.recordID.recordName
+                let displayName = record["displayName"] as? String ?? "sem displayName"
+                self?.log.debug("fetchInterest() -> Interest ID: \(recordID), displayName: \(displayName)")
 
-                completion(interestItems)
+                let interest = InterestItem(record: record, user: nil)
+                self?.log.debug("fetchInterest() -> InterestItem criado: \(interest?.displayName ?? "error")")
+
+                completion(interest)
 
             case .failure(let error):
-                self?.log.error("fetchMyInterests() -> Erro ao buscar Interests: \(error.localizedDescription)")
-                completion([])
+                self?.log.error("fetchInterest() -> Erro ao buscar Interest: \(error.localizedDescription)")
+                completion(nil)
             }
         }
     }
     
-    func fetchMyMatches(completion: @escaping ([Match]) -> Void) {
-        guard let currentUser = currentUser else {
-            log.error("fetchMyMatches() -> currentUser não definido")
-            completion([])
-            return
-        }
-
-        let userRef = CKRecord.Reference(record: currentUser, action: .none)
-        let predicate = NSPredicate(format: "users CONTAINS %@", userRef)
-
-        CloudKitService.shared.fetch(recordType: "Match", predicate: predicate) { [weak self] result in
-            guard let self = self else { return }
-            
-            switch result {
-            case .success(let matchRecords):
-                let group = DispatchGroup()
-                var matches: [Match] = []
-                
-                for record in matchRecords {
-                    guard
-                        let userRefs = record["users"] as? [CKRecord.Reference],
-                        let interestRefs = record["interests"] as? [CKRecord.Reference]
-                    else { continue }
-                    
-                    var fetchedUsers: [User] = []
-                    var fetchedInterests: [InterestItem] = []
-                    
-                    group.enter()
-                    self.findUsers(records: userRefs) { users in
-                        fetchedUsers = users ?? []
-                        group.leave()
-                    }
-                    
-                    group.enter()
-                    self.findInterest(records: interestRefs) { interests in
-                        fetchedInterests = interests
-                        group.leave()
-                    }
-                    
-                    group.notify(queue: .main) {
-                        if !fetchedUsers.isEmpty && !fetchedInterests.isEmpty {
-                            matches.append(Match(users: fetchedUsers, interests: fetchedInterests))
-                        }
-                    }
-                }
-                
-                group.notify(queue: .main) {
-                    completion(matches)
-                }
-                
-            case .failure(let error):
-                self.log.error("fetchMyMatches() -> Erro: \(error.localizedDescription)")
-                completion([])
-            }
-        }
-    }
-
-
-    
-    func findWhichIsFriend(records: [CKRecord.Reference], completion: @escaping (User?) -> Void) {
-        guard let currentUser = self.currentUser else {
-            completion(nil)
-            return
-        }
-        
-        for user in records {
-            if user.recordID != currentUser.recordID {
-                fetchUserInfo(userRef: user) { result in
-                    completion(result)
-                }
-                return
-            }
-        }
-        
-        completion(nil)
-    }
-    
-    func findUsers(records: [CKRecord.Reference], completion: @escaping ([User]?) -> Void) {
-        var users: [User] = []
-        guard let currentUser = self.currentUser else {
-            completion(nil)
-            return
-        }
-        
-        for user in records {
-            if user.recordID != currentUser.recordID {
-                fetchUserInfo(userRef: user) { result in
-                    if let newUser = result {
-                        users.append(newUser)
-                    }
-                }
-            }
-        }
-        
-        completion(users)
-    }
-    
+    //busca interesses a partir de refs
     func findInterest(records: [CKRecord.Reference], completion: @escaping ([InterestItem]) -> Void) {
         guard let currentUser = self.currentUser else {
             completion([])
@@ -409,6 +323,211 @@ class UserRepository: ObservableObject {
             completion(interests)
         }
     }
+        
+    // MARK: - Deletar apenas interesses do usuário atual
+    func deleteInterests(of user: User, completion: @escaping (Bool) -> Void) {
+        guard currentUser != nil else {
+                log.error("deleteMyInterests() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+            let predicate = NSPredicate(format: "user == %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "Interest", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteMyInterests() -> Interesses deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteMyInterests() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+        
+        // MARK: - Deletar apenas matches do usuário atual
+    func deleteMatches(of user: User, completion: @escaping (Bool) -> Void) {
+        guard currentUser != nil else {
+                log.error("deleteMyMatches() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+            let predicate = NSPredicate(format: "users CONTAINS %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "Match", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteMyMatches() -> Matches deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteMyMatches() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+    
+    func deleteSentFriendRequests(of user: User, completion: @escaping (Bool) -> Void) {
+        guard currentUser != nil else {
+                log.error("deleteMyMatches() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+            let predicate = NSPredicate(format: "fromUser == %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "FriendRequests", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteSentFriendRequests() -> FriendRequests deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteSentFriendRequests() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+    
+    func deleteReceivedFriendRequests(of user: User, completion: @escaping (Bool) -> Void) {
+        guard currentUser != nil else {
+                log.error("deleteMyMatches() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+            let predicate = NSPredicate(format: "toUser == %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "FriendRequests", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteReceivedFriendRequests() -> FriendRequests deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteReceivedFriendRequests() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+    
+    private func deleteAllFriendRequests(of user: User, completion: @escaping (Bool) -> Void) {
+        let group = DispatchGroup()
+        var success = true
+        
+        group.enter()
+        deleteSentFriendRequests(of: user) { ok in
+            if !ok { success = false }
+            group.leave()
+        }
+        
+        group.enter()
+        deleteReceivedFriendRequests(of: user) { ok in
+            if !ok { success = false }
+            group.leave()
+        }
+        
+        group.notify(queue: .main) {
+            completion(success)
+        }
+    }
+
+        
+        // MARK: - Apagar tudo
+        func deleteAllMyData(completion: @escaping (Bool) -> Void) {
+            
+            guard let currentUser = currentUserModel else {
+                log.error("deleteMyMatches() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let group = DispatchGroup()
+            var success = true
+            
+            group.enter()
+            deleteInterests(of: currentUser) { ok in
+                if !ok { success = false }
+                group.leave()
+            }
+            
+            group.enter()
+            deleteMatches(of: currentUser) { ok in
+                if !ok { success = false }
+                group.leave()
+            }
+            
+            group.notify(queue: .main) {
+                completion(success)
+            }
+        }
+    
+    
+    //MARK: Apagar Conta
+    
+    func clearUserDefaults() {
+        if let appDomain = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: appDomain)
+        }
+        UserDefaults.standard.synchronize()
+    }
+
+    
+    func deleteAccount(completion: @escaping (Bool) -> Void) {
+        guard let currentUser = currentUserModel else {
+            log.error("deleteAccount() -> currentUser não definido")
+            completion(false)
+            return
+        }
+        
+        KeychainHelper.shared.clearAll()
+        clearUserDefaults()
+        
+        log.info("deleteAccount() -> Iniciando exclusão de conta \(currentUser.recordID.recordName)")
+        
+
+        deleteAllFriendRequests(of: currentUser) { [weak self] success in
+            guard let self = self else { return }
+            
+            if !success {
+                self.log.error("deleteAccount() -> Falha ao apagar FriendRequests")
+                completion(false)
+                return
+            }
+            
+            self.deleteAllMyData { success in
+                if !success {
+                    self.log.error("deleteAccount() -> Falha ao apagar dados (matches/interesses)")
+                    completion(false)
+                    return
+                }
+                
+                self.log.info("deleteAccount() -> Dados apagados, deletando usuário...")
+                
+                CloudKitService.shared.delete(recordID: currentUser.recordID) { result in
+                    switch result {
+                    case .success:
+                        self.log.info("deleteAccount() -> Conta deletada com sucesso")
+                        DispatchQueue.main.async {
+                            self.currentUser = nil
+                            self.currentUserModel = nil
+                            self.currentUserID = nil
+                            self.friends = []
+                        }
+                        completion(true)
+                    case .failure(let error):
+                        self.log.error("deleteAccount() -> Erro ao apagar conta: \(error, privacy: .public)")
+                        completion(false)
+                    }
+                }
+            }
+        }
+    }
+
 
 
 }
+

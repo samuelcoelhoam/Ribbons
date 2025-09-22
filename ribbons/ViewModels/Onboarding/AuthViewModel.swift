@@ -28,8 +28,6 @@ final class AuthViewModel: ObservableObject {
         return isAuthenticated && hasUserRecord
     }
     
-    //    @Published private(set) var hasProfile = false
-    
     private var isSigningIn = false
     
     @Published var userId: String?

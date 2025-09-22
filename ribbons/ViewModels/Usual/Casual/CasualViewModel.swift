@@ -20,6 +20,14 @@ final class CasualViewModel: ObservableObject {
         hasAllowedPermissions = true
         UserDefaults.standard.set(true, forKey: "hasAllowedPermissions")
     }
+    
+    func resetPermissions() {
+        hasAllowedPermissions = false
+        UserDefaults.standard.set(false, forKey: "hasAllowedPermissions")
+        
+        hasFinishedOnBoarding = false
+        UserDefaults.standard.set(false, forKey: "hasFinishedOnBoarding")
+    }
 
     func finishOnboarding() {
         if !UserDefaults.standard.bool(forKey: "hasFinishedOnBoarding") {

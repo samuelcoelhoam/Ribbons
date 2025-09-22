@@ -34,13 +34,13 @@ struct DigitalButton: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(.thickMaterial)
+                .fill(.white.opacity(0.6))
                 .frame(width: size + (size/1.5), height: size + (size/1.5))
                 .overlay(
                     Text(circleText)
-                        .font(.archivo(14, weight: .semiBold))
+                        .font(.archivo(12, weight: .semiBold))
                         .foregroundColor(.accent)
-                        .offset(y: -(size * 0.65))
+                        .offset(y: -(size * 0.62))
                 )
             
 

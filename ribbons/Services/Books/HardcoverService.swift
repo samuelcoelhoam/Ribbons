@@ -110,7 +110,7 @@ class HardcoverService {
     private init() {}
     
     private func getToken() -> String {
-       if let token = KeychainHelper.shared.read(service: "hardCover", account: "userKey"),
+       if let token = KeychainHelper.shared.read(service: "hardcover", account: "userKey"),
             let userId = String(data: token, encoding: .utf8) {
            return userId
         }

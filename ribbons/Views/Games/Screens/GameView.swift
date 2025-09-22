@@ -27,6 +27,15 @@ struct GameView: View {
                         
                         Spacer()
                         
+                        Button {
+                            gameViewModel.updatePermissionStatus(.skipped)
+                        } label: {
+                            Text("Skip")
+                                .font(.archivo(16, weight: .medium))
+                                .foregroundStyle(.terciaryText)
+                        }
+                        .padding(.leading, -25)
+                        
                     }
                     .frame(maxWidth: .infinity)
                     
@@ -70,7 +79,7 @@ struct GameView: View {
                         Button {
                             gameViewModel.updatePermissionStatus(.denied)
                         } label: {
-                            Text("I don't")
+                            Text("I don't use")
                                 .font(.archivo(16, weight: .semiBold))
                                 .foregroundStyle(.secondaryText)
                         }

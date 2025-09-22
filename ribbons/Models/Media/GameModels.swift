@@ -7,6 +7,45 @@
 
 import SwiftUI
 
+struct TwitchGame: Decodable {
+    let id: String
+    let name: String
+    let box_art_url: String?
+}
+
+extension TwitchGame {
+    
+    func imageUrl(size: CGSize = CGSize(width: 600, height: 800)) -> String? {
+        guard let url = box_art_url else { return nil }
+        return url
+            .replacingOccurrences(of: "{width}", with: "\(Int(size.width))")
+            .replacingOccurrences(of: "{height}", with: "\(Int(size.height))")
+    }
+    
+    func toGameData() -> GameData {
+        GameData(
+            id: self.id,
+            name: self.name,
+            imageUrl: self.imageUrl(),
+            detail: "",
+            totalPlaytime: 1,
+            service: .twitch
+        )
+    }
+    
+}
+
+struct TwitchSearchCategoriesResponse: Decodable {
+    let data: [TwitchGame]
+}
+
+struct TwitchTokenResponse: Decodable {
+    let access_token: String
+    let expires_in: Int
+    let token_type: String
+}
+
+
 struct SteamResponse: Decodable {
     struct Response: Decodable {
         let steamid: String?

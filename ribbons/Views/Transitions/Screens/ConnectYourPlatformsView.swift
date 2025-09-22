@@ -7,9 +7,17 @@
 
 import SwiftUI
 
+enum ActiveSheet {
+    case terms
+    case privacy
+}
+
 struct ConnectYourPlatformsView: View {
     let topRow = ["appleMusic", "spotify", "youtube"]
     let bottomRow = ["steam", "hardcover"]
+    @Binding var showIntro : Bool
+    @State var showTermsOfUse = false
+    @State var showPrivacyPolicy = false
     
     var body: some View {
         NavigationStack {
@@ -56,10 +64,31 @@ struct ConnectYourPlatformsView: View {
                     .padding(.horizontal, 40)
                     .padding(.top, 80)
                     
-                    Spacer()
+//                    Spacer()
+                    
+                    SliderButton(text: "Connect") {
+                        showTermsOfUse = true
+                    }
+                    .padding(.bottom, 60)
                 }
             }
             .navigationBarBackButtonHidden(true)
+            
+            .sheet(isPresented: $showTermsOfUse) {
+                TermsOfUseView(showPrivacyPolicy: $showPrivacyPolicy)
+                    .presentationBackground(.thinMaterial)
+                    .presentationDetents([.large, .medium])
+                    .presentationDragIndicator(.visible)
+                    .padding(.top, 60)
+            }
+            
+            .sheet(isPresented: $showPrivacyPolicy) {
+                PrivacyPolicyView(showIntro: $showIntro)
+                    .presentationBackground(.thinMaterial)
+                    .presentationDetents([.large, .medium])
+                    .presentationDragIndicator(.visible)
+                    .padding(.top, 60)
+            }
         }
     }
 }

@@ -8,6 +8,7 @@
 
 import SwiftUI
 import HardcoverAPI
+import CloudKit
 
 struct MediaCard: View {
     var item: MediaItem
@@ -56,6 +57,18 @@ struct MediaCard: View {
                 }
                 .padding(.top, 15)
                 .padding(.horizontal, 8)
+            } else {
+                
+                Spacer()
+                
+                if let service = item.service {
+                    Image("\(service)")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20, height: 20)
+                        .padding(.horizontal)
+                }
+                
             }
             
             // MARK: - Conteúdo principal
@@ -133,8 +146,16 @@ struct MediaCard: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(.thinMaterial)
+                .fill(.ultraThinMaterial)
             
         )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(Color.white, lineWidth: 1)
+        )
     }
+}
+
+#Preview {
+    MediaCard(item: InterestItem(owner: nil, recordID: CKRecord.ID(), id: "", displayName: "Cult of The Lamb", details: ["Roguelike"], imageURL: "https://upload.wikimedia.org/wikipedia/en/d/d4/Cult_of_the_Lamb_Key_Art.png", service: .steam, category: .game, date: Date.now))
 }

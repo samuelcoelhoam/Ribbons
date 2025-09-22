@@ -17,8 +17,8 @@ import Combine
 class ExploreViewModel: ObservableObject {
     @ObservedObject var userRepository = UserRepository.shared
     @ObservedObject var matchMaker = SimilarityManager()
-    @Published var allMedia: [MediaItem] = []
-    @Published var media: [MediaItem] = []
+    @Published var allMedia: [any MediaItem] = []
+    @Published var media: [any MediaItem] = []
     @Published var matches: [Match] = []
     @Published var isLoading = false
     
@@ -35,6 +35,11 @@ class ExploreViewModel: ObservableObject {
     func loadFeed() {
         guard !isLoading else { return }
         guard userRepository.currentUser != nil else {
+            userRepository.ensureUser { result in
+                if result != nil {
+                    self.loadFeed()
+                }
+            }
             logger.debug("loadFeed() -> currentUser ainda não carregado")
             return
         }
@@ -42,19 +47,21 @@ class ExploreViewModel: ObservableObject {
         isLoading = true
         allMedia.removeAll()
 
-        userRepository.fetchMyInterests { myInterests in
-            var tempMedia: [MediaItem] = myInterests
-            
-            self.userRepository.fetchAllFriendsInterests { friendsInterests in
-                tempMedia.append(contentsOf: friendsInterests)
+        if let user = userRepository.currentUserModel {
+            userRepository.fetchInterest(of: user) { myInterests in
+                var tempMedia: [any MediaItem] = myInterests
                 
-                DispatchQueue.main.async {
-                    self.allMedia = tempMedia.shuffled()
-                    self.matches = self.matchMaker.findMatches(
-                        myRecords: myInterests,
-                        friendRecords: friendsInterests
-                    )
-                    self.isLoading = false
+                self.userRepository.fetchAllFriendsInterests { friendsInterests in
+                    tempMedia.append(contentsOf: friendsInterests)
+                    
+                    DispatchQueue.main.async {
+                        self.allMedia = tempMedia.shuffled()
+                        self.matches = self.matchMaker.findMatches(
+                            myRecords: myInterests,
+                            friendRecords: friendsInterests
+                        )
+                        self.isLoading = false
+                    }
                 }
             }
         }

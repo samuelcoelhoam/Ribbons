@@ -21,7 +21,7 @@ struct ToastView: View {
       Image(systemName: style.iconFileName)
         .foregroundColor(style.themeColor)
       Text(message)
-        .font(.archivo(18, weight: .semiBold))
+        .font(.archivo(14, weight: .medium))
         .foregroundColor(Color.secondaryText)
       
       Spacer(minLength: 10)

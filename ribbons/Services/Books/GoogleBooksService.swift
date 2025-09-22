@@ -8,8 +8,14 @@
 import Foundation
 import Combine
 
-class GoogleBooksService {
+class GoogleBooksService: MediaSearchService {
+    
     static let shared = GoogleBooksService()
+    typealias Item = BookItem
+    
+    func search(query: String) -> AnyPublisher<[BookItem], Error> {
+        searchBooks(query: query)
+    }
     
     func searchBooks(query: String) -> AnyPublisher<[BookItem], Error> {
         let queryEncoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query

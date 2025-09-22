@@ -52,7 +52,7 @@ class HardcoverAPIViewModel: ObservableObject {
         updatePermissionStatus(.allowed)
         
         if let data = apiKey.data(using: .utf8) {
-            KeychainHelper.shared.save(data, service: "hardCover", account: "userKey")
+            KeychainHelper.shared.save(data, service: "hardcover", account: "userKey")
         }
         let recordID = CKRecord.ID(recordName: userId)
         

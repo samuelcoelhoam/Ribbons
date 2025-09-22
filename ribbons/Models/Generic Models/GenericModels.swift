@@ -6,6 +6,7 @@
 
 import Foundation
 import CloudKit
+import SwiftUICore
 
 //MARK: UI
 
@@ -16,6 +17,8 @@ enum Service: String, Codable, Identifiable {
     case steam = "Steam"
     case youtube = "Youtube"
     case googleBooks = "Google Books"
+    case openLibrary = "Open Library"
+    case twitch = "Twitch"
     case unknown = "Unknown"
     
     var id: String { rawValue }
@@ -26,7 +29,8 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: return "Hardcover"
         case .youtube: return "YouTube"
         case .steam: return "Steam"
-        case .spotify, .googleBooks, .unknown: return "??"
+        case .twitch: return "Twitch"
+        case .spotify, .googleBooks, .openLibrary, .unknown: return "??"
         }
     }
     
@@ -35,7 +39,8 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: "hardcoverKey"
         case .steam: "steamURL"
         case .youtube: "youtubeToken"
-        case .appleMusic, .googleBooks, .spotify, .unknown: ""
+        case .twitch: "twitchToken"
+        case .appleMusic, .googleBooks, .openLibrary, .spotify, .unknown: ""
         }
     }
     
@@ -44,7 +49,8 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: "userKey"
         case .steam: "userURL"
         case .youtube: "userToken"
-        case .appleMusic, .googleBooks, .spotify, .unknown: ""
+        case .twitch: "twitchToken"
+        case .appleMusic, .googleBooks, .openLibrary, .spotify, .unknown: ""
         }
     }
     
@@ -54,17 +60,31 @@ enum Service: String, Codable, Identifiable {
         case .steam: "gamePermission"
         case .youtube: "videoPermission"
         case .appleMusic: "musicPermission"
-        case .googleBooks, .spotify, .unknown: ""
+        case .googleBooks, .spotify, .unknown, .openLibrary, .twitch: ""
         }
     }
     
     var iconName: String {
         switch self {
-        case .appleMusic: return "music.note"
-        case .hardcover: return "book.fill"
-        case .youtube: return "play.rectangle.fill"
-        case .steam: return "gamecontroller.fill"
-        case .spotify, .googleBooks, .unknown: return "play.rectangle.fill"
+        case .appleMusic: return "appleMusic"
+        case .hardcover: return "hardcover"
+        case .youtube: return "youtube"
+        case .steam: return "steam"
+        case .twitch: return "twitch"
+        case .openLibrary: return "openLibrary"
+        case .spotify, .googleBooks, .unknown: return "spotify"
+        }
+    }
+    
+    var attribuition: LocalizedStringKey {
+        switch self {
+        case .appleMusic: return "results powered by __Apple Music__"
+        case .hardcover: return "results powered by __Hardcover__"
+        case .youtube: return "results powered by __Youtube__"
+        case .steam: return "results powered by __Steam__"
+        case .twitch: return "results powered by __IGDB__"
+        case .openLibrary: return "results powered by __OpenLibrary__"
+        case .spotify, .googleBooks, .unknown : return "spotify"
         }
     }
     
@@ -115,6 +135,15 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
         case .game: "played"
         }
     }
+    
+    var attribuition: String {
+        switch self {
+        case .artist, .album, .track: return "results powered by Apple Music"
+        case .book: return "results powered by OpenLibrary"
+        case .game: return "results powered by IGDB"
+        case .channel, .video: return "results powered by Youtube"
+        }
+    }
 }
 
 struct InterestItem: MediaItem {
@@ -128,6 +157,29 @@ struct InterestItem: MediaItem {
     let category: MediaCategory
     let date: Date
     
+    init(
+          owner: User? = nil,
+          recordID: CKRecord.ID,
+          id: String,
+          displayName: String? = nil,
+          details: [String]? = nil,
+          imageURL: String? = nil,
+          service: Service? = nil,
+          category: MediaCategory,
+          date: Date
+      ) {
+          self.owner = owner
+          self.recordID = recordID
+          self.id = id
+          self.displayName = displayName
+          self.details = details
+          self.imageURL = imageURL
+          self.service = service
+          self.category = category
+          self.date = date
+      }
+    
+
     init(from interest: Interest, owner: User) {
         self.owner = owner
         self.id = interest.id
@@ -140,7 +192,7 @@ struct InterestItem: MediaItem {
         self.recordID = interest.recordID
     }
     
-    init?(record: CKRecord, user: User) {
+    init?(record: CKRecord, user: User?) {
         let id = record.recordID.recordName
         
         guard let categoryString = record["category"] as? String,
@@ -259,4 +311,29 @@ extension Channel: MediaItem {
     var imageURL: String? { icon }
     var date: Date {Date.init()}
     var category: MediaCategory {.channel}
+}
+
+//input manual
+extension BookItem {
+    func toBook() -> Book {
+        Book(
+            id: self.id,
+            title: volumeInfo.title,
+            authors: volumeInfo.authors,
+            imageURL: volumeInfo.imageLinks?.secureThumbnailURL?.absoluteString,
+            service: .googleBooks
+        )
+    }
+}
+
+extension BookDoc {
+    func toBook() -> Book {
+        Book(
+            id: self.id,
+            title: self.title ,
+            authors: self.author_name,
+            imageURL: self.coverURL?.absoluteString,
+            service: .openLibrary
+        )
+    }
 }

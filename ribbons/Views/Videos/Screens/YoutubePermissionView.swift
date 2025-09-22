@@ -73,6 +73,7 @@ struct YoutubePermissionView: View {
                                 .foregroundStyle(.secondaryText)
                         }
                         .padding()
+
                     }
                 }
                 .padding(.horizontal, 36)

@@ -56,12 +56,7 @@ struct MusicView: View {
                     
                     VStack {
                         // Botões Spotify e Apple Music
-                        HStack (spacing: 20) {
-                            Button {
-//                                musicViewModel.loginWithSpotify()
-                            } label: {
-                                ConnectButton(platform: "spotify", size: 26)
-                            }
+                        HStack () {
                             
                             Button {
                                 Task {
@@ -75,20 +70,25 @@ struct MusicView: View {
                         Button {
                             musicViewModel.updatePermissionStatus(.denied)
                         } label: {
-                            Text("I don't use either")
-                                .font(.archivo(16, weight: .bold))
+                            Text("I don't use")
+                                .font(.archivo(16, weight: .semiBold))
                                 .foregroundStyle(.secondaryText)
                         }
                         .padding()
                     }
+                    .padding(.horizontal, 36)
                 }
-                .padding(.horizontal, 36)
-            }
-            .background {
-                Image(.backgrounSecondary)
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
+                .background {
+                    Image(.backgrounSecondary)
+                        .resizable()
+                        .scaledToFill()
+                        .ignoresSafeArea()
+                }
+                .alert("Apple Music não disponível", isPresented: $musicViewModel.showNoAppleMusicAccountAlert) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text("Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música.")
+                }
             }
         }
     }

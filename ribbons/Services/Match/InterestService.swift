@@ -24,14 +24,7 @@ class InterestService: ObservableObject {
     
     let logger = Logger()
     
-    @Published var userId: String
-    
     static let shared = InterestService()
-    
-    init() {
-        let userId = UserRepository.shared.returnUserID() ?? ""
-        self.userId = userId
-    }
     
     // MARK: - Apple Music
     

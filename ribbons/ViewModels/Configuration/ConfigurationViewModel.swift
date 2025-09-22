@@ -6,6 +6,9 @@
 //
 
 import Foundation
+import UIKit
+import AuthenticationServices
+import GoogleSignIn
 
 class ConfigurationViewModel: ObservableObject {
     
@@ -17,7 +20,9 @@ class ConfigurationViewModel: ObservableObject {
     
     
     func handleDisconnect(service: Service) {
-        showDisconnectAlert = service
+        DispatchQueue.main.async {
+            self.showDisconnectAlert = service
+        }
     }
 
     func confirmDisconnect(_ service: Service) {
@@ -26,7 +31,9 @@ class ConfigurationViewModel: ObservableObject {
             if let url = URL(string: UIApplication.openSettingsURLString) {
                 UIApplication.shared.open(url)
             }
-            permissionsManager.deleteService(service: service)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                self.permissionsManager.deleteService(service: service)
+            }
         case .youtube:
             showYouTubeWebView = true
             permissionsManager.deleteService(service: service)
@@ -34,6 +41,36 @@ class ConfigurationViewModel: ObservableObject {
             permissionsManager.deleteService(service: service)
         }
     }
-
     
+    func logout() {
+        KeychainHelper.shared.clearAll()
+        UserRepository.shared.currentUser = nil
+        
+        let provider = ASAuthorizationAppleIDProvider()
+        if let userID = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
+           let id = String(data: userID, encoding: .utf8) {
+            provider.getCredentialState(forUserID: id) { state, _ in
+                if state == .authorized {
+                    KeychainHelper.shared.delete(service: "appleSignIn", account: "userId")
+                }
+            }
+        }
+    }
+    
+    func deleteData() {
+        UserRepository.shared.deleteAllMyData { result in
+            print(result)
+        }
+    }
+    
+    func revokeAccess() {
+        GIDSignIn.sharedInstance.disconnect { error in
+            if let error = error {
+                print("Erro ao revogar acesso: \(error.localizedDescription)")
+            } else {
+                print("Acesso revogado. Da próxima vez vai pedir permissão de novo.")
+            }
+        }
+    }
+
 }

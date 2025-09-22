@@ -46,7 +46,6 @@ class YoutubeViewModel: ObservableObject {
                 if let user = user {
                     youtubeService.refreshToken(for: user)
                     self.isSignedIn = true
-                    updatePermissionStatus(.allowed)
                 } else {
                     print("Nenhum usuário restaurado:", error?.localizedDescription ?? "desconhecido")
                     self.isSignedIn = false
@@ -90,7 +89,20 @@ class YoutubeViewModel: ObservableObject {
         self.isSignedIn = false
         UserDefaults.standard.removeObject(forKey: "youtubeAccessToken")
         KeychainHelper.shared.delete(service: "youtube", account: "youtubeAccessToken")
+        
+        revokeAccess()
 
+    }
+    
+    func revokeAccess() {
+        GIDSignIn.sharedInstance.disconnect { error in
+            if let error = error {
+                print("Erro ao revogar acesso: \(error.localizedDescription)")
+            } else {
+                print("Acesso revogado. Da próxima vez vai pedir permissão de novo.")
+                self.isSignedIn = false
+            }
+        }
     }
 
     func logout() {

@@ -4,7 +4,7 @@
 //
 //  Created by Jorge Samuel Silva Coelho on 10/08/25.
 //
-
+import Foundation
 extension UserDefaults {
     func permissionStatus(forKey key: String) -> PermissionStatus {
         if let raw = string(forKey: key), let status = PermissionStatus(rawValue: raw) {
@@ -27,4 +27,15 @@ extension UserDefaults {
     func setMusicService(_ service: MusicService, forKey key: String) {
         set(service.rawValue, forKey: key)
     }
+    
+    func hasPermission(for service: Service) -> Bool {
+         let status = permissionStatus(forKey: service.permissionKey)
+        
+        if status == .allowed {
+            return true
+        } else {
+            return false
+        }
+    }
+    
 }

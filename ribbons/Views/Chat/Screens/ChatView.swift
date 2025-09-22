@@ -11,9 +11,11 @@ struct ChatView: View {
     @EnvironmentObject var chatService: ChatService
     @EnvironmentObject var userRepository: UserRepository
     @StateObject private var replyViewModel = ReplyViewModel()
-     var matchContext: MatchChatContext?
+    
     @State private var hasScrolledToBottom = false
     var chat: Chat
+    
+    var match: Match?
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     
     private var currentUser: String {
@@ -65,11 +67,10 @@ struct ChatView: View {
             }
             .background(Color.white)
             
-            if let match = matchContext?.currentMatch, matchContext?.isMatchChat == true, replyViewModel.isReplying {
+            if let match = match, replyViewModel.isReplying {
                 MatchReplyPreviewView(
                     match: match,
                     onCancel: {
-                        matchContext?.clearMatch()
                         replyViewModel.cancelReply()
                     }
                 )
@@ -86,10 +87,11 @@ struct ChatView: View {
                 .environmentObject(chatService)
         }
         .onAppear {
-            if matchContext != nil {
-                replyViewModel.startReplyingMatch(to: (matchContext?.currentMatch)!)
-            }
             chatManager.currentChat = chat
+
+            if match != nil {
+                replyViewModel.startReplyingMatch(to: match!)
+            }
         }
         .onChange(of: chat.messages) {
             chatManager.currentChat = chat

@@ -129,7 +129,7 @@ struct ExploreView: View {
                                     ScrollView(.horizontal, showsIndicators: false) {
                                         LazyHStack(spacing: 20) {
                                             ForEach(exploreViewModel.matches, id: \.id) { match in
-                                                MatchCard(match: match)
+                                                MatchCard(match: match, userRepository: userRepository)
                                                     .environmentObject(chatService)
                                                     .environmentObject(exploreViewModel)
                                             }

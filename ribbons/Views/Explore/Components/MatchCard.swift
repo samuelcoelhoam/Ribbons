@@ -17,6 +17,16 @@ struct MatchCard: View {
     @State private var targetChat: Chat?
     @StateObject var matchContext = MatchChatContext()
     @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @State var currentUserId: String
+    @State var otherUser: User
+    
+    
+    init(match: Match, userRepository: UserRepository) {
+        self.match = match
+        let currentUserId = userRepository.currentUser?.recordID.recordName ?? ""
+        self.currentUserId = currentUserId
+        self.otherUser = match.users.first(where: { $0.recordID.recordName != currentUserId })!
+    }
     
     var body: some View {
         NavigationStack {
@@ -83,6 +93,7 @@ struct MatchCard: View {
                         ForEach(["🪩", "🤩", "😭", "👀"], id: \.self) { emoji in
                             Button(action: {
                                 print(emoji)
+                                chatService.sendReplyMatch(text: emoji, to: chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) })!, repliedToMatch: match)
                             }, label: {
                                 Text(emoji).font(.body)
                             })
@@ -127,16 +138,15 @@ struct MatchCard: View {
                     .fill(.thinMaterial)
             )
             .padding(.horizontal, 8)
+            // No MatchCard:
             .navigationDestination(isPresented: $navigateToChat) {
-                if let chat = targetChat {
-                    ChatView(matchContext: matchContext, chat: chat)
-                        .environmentObject(chatService)
-                        .environmentObject(exploreViewModel)
-                        .onAppear {
-                            matchContext.setMatch(match)
-                        }
-                }
+                
+                ChatView(chat: chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) })!, match: match)
+                    .environmentObject(chatService)
+                    .environmentObject(exploreViewModel)
+                
             }
+            
             
         }
     }
@@ -147,27 +157,8 @@ struct MatchCard: View {
         }
         
         // Verificar se já existe um chat com este usuário
-        if let existingChat = chatService.chats.first(where: { chat in
-            chat.userIds.contains(otherUser.recordID.recordName)
-        }) {
-            targetChat = existingChat
-            navigateToChat = true
-            matchContext.setMatch(match)
-        } else {
-            // Criar novo chat
-            chatService.createChat(with: otherUser.recordID.recordName)
-            
-            // Aguardar um pouco para o chat ser criado e então navegar
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                if let newChat = chatService.chats.first(where: { chat in
-                    chat.userIds.contains(otherUser.recordID.recordName)
-                }) {
-                    targetChat = newChat
-                    matchContext.setMatch(match)
-                    navigateToChat = true
-                    
-                }
-            }
-        }
+        targetChat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) })
+        navigateToChat = true
+        
     }
 }

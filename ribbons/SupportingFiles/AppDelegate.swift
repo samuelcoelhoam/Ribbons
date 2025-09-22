@@ -29,7 +29,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     func application(_ application: UIApplication,
                      didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         // Necessário para Phone Auth com Firebase
-        Auth.auth().setAPNSToken(deviceToken, type: .prod) // troque para .prod em produção
+        Auth.auth().setAPNSToken(deviceToken, type: .sandbox) // troque para .prod em produção
         
         // Apenas para debug
         let tokenParts = deviceToken.map { data in String(format: "%02.2hhx", data) }

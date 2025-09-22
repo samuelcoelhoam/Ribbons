@@ -15,7 +15,7 @@ protocol DisplayableItem {
     var details : [String]? { get }
 }
 
-    struct Chat: Identifiable, Codable {
+struct Chat: Identifiable, Codable {
     var id: String
     var userIds: [String]
     var messages: [Message] = []

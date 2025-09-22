@@ -115,7 +115,7 @@ struct PhoneNumberView: View {
                 .padding(.bottom)
             }
             .onAppear {
-                requestNotificationPermission()
+                authViewModel.requestNotificationPermission()
             }
             .background {
                 Image(.backgroundStandard)
@@ -131,29 +131,6 @@ struct PhoneNumberView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text("Unable to save your phone number. Please try again.")
-            }
-        }
-    }
-    func requestNotificationPermission() {
-        UNUserNotificationCenter.current().getNotificationSettings { settings in
-            if settings.authorizationStatus != .authorized {
-                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
-                    if let error = error {
-                        print("Erro ao solicitar permissão: \(error.localizedDescription)")
-                    } else {
-                        if granted {
-                            DispatchQueue.main.async {
-                                UIApplication.shared.registerForRemoteNotifications()
-                            }
-                        } else {
-                            print("Permissão de notificações não concedida")
-                        }
-                    }
-                }
-            } else {
-                DispatchQueue.main.async {
-                    UIApplication.shared.registerForRemoteNotifications()
-                }
             }
         }
     }

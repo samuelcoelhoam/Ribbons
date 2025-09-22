@@ -361,7 +361,8 @@ extension ChatService {
             duration: nil,
             repliedToMessageId: repliedToMessage.id,
             repliedToMessageText: repliedToMessage.text,
-            repliedToMessageType: repliedToMessage.type // NEW
+            repliedToMessageType: repliedToMessage.type,
+            repliedToMessageFont: .message
         )
         
         do {
@@ -374,6 +375,36 @@ extension ChatService {
             print("Error sending reply message: \(error)")
         }
     }
+    
+    func sendReplyMatch(text: String, to chat: Chat, repliedToMatch: Match) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        print("entrou aqui")
+        let newMessage = Message(
+            id: UUID().uuidString,
+            senderId: currentUserId,
+            type: .text,
+            text: text,
+            mediaURL: nil,
+            received: false,
+            readBy: [],
+            timestamp: Date(),
+            duration: nil,
+            matchUsers: [repliedToMatch.users[0].recordID.recordName,repliedToMatch.users[1].recordID.recordName],
+            repliedToMessageId: repliedToMatch.interests.first?.id,
+            repliedToMessageFont: .match
+        )
+
+        do {
+            try db.collection("chats")
+                .document(chat.id)
+                .collection("messages")
+                .document(newMessage.id)
+                .setData(from: newMessage)
+        } catch {
+            print("Error sending reply message: \(error)")
+        }
+    }
+
     
     func sendMediaReplyMessage(media: MediaType, to chat: Chat, repliedToMessage: Message, duration: TimeInterval? = nil) {
         guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
@@ -400,7 +431,8 @@ extension ChatService {
                     duration: duration,
                     repliedToMessageId: repliedToMessage.id,
                     repliedToMessageText: repliedToMessage.text,
-                    repliedToMessageType: repliedToMessage.type // NEW
+                    repliedToMessageType: repliedToMessage.type,
+                    repliedToMessageFont: .message
                 )
                 
                 do {

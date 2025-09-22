@@ -8,20 +8,31 @@
 
 class ReplyViewModel: ObservableObject {
     @Published var replyingToMessage: Message?
+    @Published var replyingToMatch: Match?
+
     @Published var isReplying: Bool = false
     
     func startReplying(to message: Message) {
+        replyingToMatch = nil
+
         replyingToMessage = message
+        isReplying = true
+    }
+    func startReplyingMatch(to match: Match) {
+        replyingToMessage = nil
+        replyingToMatch = match
         isReplying = true
     }
     
     func cancelReply() {
         replyingToMessage = nil
+        replyingToMatch = nil
         isReplying = false
     }
     
     func sendReply() {
         replyingToMessage = nil
+        replyingToMatch = nil
         isReplying = false
     }
     
@@ -38,6 +49,8 @@ class ReplyViewModel: ObservableObject {
             return "🎥 Vídeo"
         case .audio:
             return "🎵 Áudio"
+        case .match:
+            return "🎵 Match"
         }
     }
 }

@@ -10,4 +10,5 @@ enum MessageType: String, Codable, Equatable {
     case video
     case text
     case audio
+    case match   
 }

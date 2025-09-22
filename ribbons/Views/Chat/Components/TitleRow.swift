@@ -36,6 +36,6 @@ struct TitleRow: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .background(Color("Peach"))
+        .background(Color("White"))
     }
 }

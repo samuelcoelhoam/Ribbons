@@ -9,11 +9,12 @@ import SwiftUI
 import CloudKit
 
 struct ChatListView: View {
-    @StateObject var chatService = ChatService.shared
+    @EnvironmentObject var chatService: ChatService
     @EnvironmentObject var userRepository: UserRepository
     @State private var showingActions = false
     @State private var selectedChat: Chat? = nil
-    
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
+
     var body: some View {
         NavigationStack {
             Group {
@@ -28,6 +29,7 @@ struct ChatListView: View {
                         NavigationLink {
                             ChatView(chat: chat)
                                 .environmentObject(chatService)
+                                .environmentObject(exploreViewModel)
                         } label: {
                             ChatRow(chat: chat)
                         }
@@ -35,9 +37,6 @@ struct ChatListView: View {
                 }
             }
             .navigationTitle("Chats")
-            .onAppear {
-                chatService.loadChats()
-            }
         }
     }
 }

@@ -55,6 +55,8 @@ struct ReplyPreviewView: View {
         case .photo: return "photo"
         case .video: return "video"
         case .audio: return "mic"
+        case .match:
+            return "match"
         }
     }
     
@@ -68,6 +70,8 @@ struct ReplyPreviewView: View {
             return "Vídeo"
         case .audio:
             return "Áudio"
+        case .match:
+            return "Match"
         }
     }
 }

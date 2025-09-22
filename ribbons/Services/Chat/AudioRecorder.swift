@@ -27,7 +27,7 @@ class AudioRecorder: NSObject, ObservableObject {
             guard let self = self else { return }
             
             if !allowed {
-                print("⚠️ Permissão de microfone negada")
+                print("Permissão de microfone negada")
                 return
             }
             
@@ -51,9 +51,9 @@ class AudioRecorder: NSObject, ObservableObject {
                 self.recorder?.prepareToRecord()   // garante inicialização
                 self.recorder?.record()
                 self.isRecording = true
-                print("🎙️ Gravação iniciada em \(url.lastPathComponent)")
+                print("Gravação iniciada em \(url.lastPathComponent)")
             } catch {
-                print("❌ Erro ao iniciar gravação: \(error)")
+                print("Erro ao iniciar gravação: \(error)")
             }
         }
     }
@@ -62,7 +62,7 @@ class AudioRecorder: NSObject, ObservableObject {
     func stopRecording() -> URL? {
         recorder?.stop()
         isRecording = false
-        print("⏹️ Gravação encerrada. Arquivo em: \(outputURL?.lastPathComponent ?? "nil")")
+        print("Gravação encerrada. Arquivo em: \(outputURL?.lastPathComponent ?? "nil")")
         return outputURL
     }
 }

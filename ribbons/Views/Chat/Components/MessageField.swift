@@ -21,68 +21,76 @@ struct MessageField: View {
             NavigationLink(destination: CamControlView(chat: chat)
                 .environmentObject(chatService)
                 .navigationBarBackButtonHidden(true)) {
-                Image(systemName: "camera.fill")
-                    .font(.system(size: 22))
-            }
+                    Image(systemName: "camera.fill")
+                        .font(.system(size: 22))
+                }
             
             CustomTextField(placeholder: Text("Enter your message here"), text: $message)
                 .frame(height: 40)
             
             Button(action: {
-                            if !message.isEmpty {
-                                sendTextMessage()
-                            }
-                        }) {
-                            Image(systemName: audioRecorder.isRecording ? "mic.fill" : "paperplane.fill")
-                                .font(.system(size: 20))
-                                .foregroundColor(audioRecorder.isRecording ? .red : .blue)
+                if !message.isEmpty {
+                    sendTextMessage()
+                }
+            }) {
+                Image(systemName: audioRecorder.isRecording ? "mic.fill" : "paperplane.fill")
+                    .font(.system(size: 20))
+                    .foregroundColor(audioRecorder.isRecording ? .red : .blue)
+            }
+            .simultaneousGesture(
+                LongPressGesture(minimumDuration: 0.2)
+                    .onEnded { _ in
+                        audioRecorder.startRecording()
+                    }
+            )
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 0)
+                    .onEnded { _ in
+                        if let url = audioRecorder.stopRecording() {
+                            sendAudioMessage(url: url)
                         }
-                        .simultaneousGesture(
-                            LongPressGesture(minimumDuration: 0.2)
-                                .onEnded { _ in
-                                    audioRecorder.startRecording()
-                                }
-                        )
-                        .simultaneousGesture(
-                            DragGesture(minimumDistance: 0)
-                                .onEnded { _ in
-                                    if let url = audioRecorder.stopRecording() {
-                                        sendAudioMessage(url: url)
-                                    }
-                                }
-                        )
+                    }
+            )
         }
         .padding()
     }
     
     private func sendTextMessage() {
         if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
-                    // NOVO: Enviar mensagem como resposta
-                    chatService.sendReplyMessage(
-                        text: message,
-                        to: chat,
-                        repliedToMessage: repliedMessage
-                    )
-                    replyViewModel.sendReply()
-                } else {
-                    // Mensagem normal
-                    chatService.sendTextMessage(text: message, to: chat)
-                }
-                message = ""
-       }
+            // NOVO: Enviar mensagem como resposta
+            chatService.sendReplyMessage(
+                text: message,
+                to: chat,
+                repliedToMessage: repliedMessage
+            )
+            replyViewModel.sendReply()
+        } else if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMatch {
+            chatService.sendReplyMatch(
+                text: message,
+                to: chat,
+                repliedToMatch: repliedMessage
+            )
+            replyViewModel.sendReply()
+            
+        } else {
+            // Mensagem normal
+            chatService.sendTextMessage(text: message, to: chat)
+        }
+        message = ""
+    }
     private func sendAudioMessage(url: URL) {
         if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
-                    // NOVO: Enviar áudio como resposta
-                    chatService.sendMediaReplyMessage(
-                        media: .audio(url),
-                        to: chat,
-                        repliedToMessage: repliedMessage
-                    )
-                    replyViewModel.sendReply()
-                } else {
-                    // Áudio normal
-                    chatService.sendMediaMessage(media: .audio(url), to: chat)
-                }
+            // NOVO: Enviar áudio como resposta
+            chatService.sendMediaReplyMessage(
+                media: .audio(url),
+                to: chat,
+                repliedToMessage: repliedMessage
+            )
+            replyViewModel.sendReply()
+        } else {
+            // Áudio normal
+            chatService.sendMediaMessage(media: .audio(url), to: chat)
+        }
     }
 }
 

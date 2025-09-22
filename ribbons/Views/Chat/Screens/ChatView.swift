@@ -11,8 +11,10 @@ struct ChatView: View {
     @EnvironmentObject var chatService: ChatService
     @EnvironmentObject var userRepository: UserRepository
     @StateObject private var replyViewModel = ReplyViewModel()
+     var matchContext: MatchChatContext?
     @State private var hasScrolledToBottom = false
     var chat: Chat
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
     
     private var currentUser: String {
         userRepository.currentUser?.recordID.recordName ?? ""
@@ -36,6 +38,7 @@ struct ChatView: View {
                                     replyViewModel: replyViewModel
                                 )
                                 .id(message.id)
+                                .environmentObject(exploreViewModel)
                             }
                         }
                     }
@@ -62,20 +65,30 @@ struct ChatView: View {
             }
             .background(Color.white)
             
-            // Optimized Reply Preview
-            if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
+            if let match = matchContext?.currentMatch, matchContext?.isMatchChat == true, replyViewModel.isReplying {
+                MatchReplyPreviewView(
+                    match: match,
+                    onCancel: {
+                        matchContext?.clearMatch()
+                        replyViewModel.cancelReply()
+                    }
+                )
+                .transition(.slideAndFade)
+            } else if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
                 ReplyPreviewView(
                     message: repliedMessage,
                     onCancel: { replyViewModel.cancelReply() }
                 )
                 .transition(.slideAndFade)
-                .animation(.easeInOut(duration: 0.3), value: replyViewModel.isReplying)
             }
-            
+
             MessageField(chat: chat, replyViewModel: replyViewModel)
                 .environmentObject(chatService)
         }
         .onAppear {
+            if matchContext != nil {
+                replyViewModel.startReplyingMatch(to: (matchContext?.currentMatch)!)
+            }
             chatManager.currentChat = chat
         }
         .onChange(of: chat.messages) {
@@ -101,3 +114,4 @@ extension View {
                                         to: nil, from: nil, for: nil)
     }
 }
+

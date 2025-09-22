@@ -21,6 +21,8 @@ struct MessageRow: View {
     @State private var audioPlayer: AVAudioPlayer?
     @State private var isPlaying = false
     @State private var offset: CGFloat = 0
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
+    
     
     // Cache for media to avoid re-fetching
     @State private var mediaCache = [String: Any]()
@@ -34,10 +36,38 @@ struct MessageRow: View {
         return chatManager.getMessage(by: repliedToId)
     }
     
+    private var repliedMessagePreview: (text: String, type: MessageType?)? {
+        // Se for resposta a uma Message existente
+        if let repliedToId = message.repliedToMessageId,
+           message.repliedToMessageFont == .message,
+           let msg = chatManager.getMessage(by: repliedToId) {
+            return (text: msg.text, type: msg.type)
+        }
+        
+        // Se for resposta a um Match (não será uma Message no banco de mensagens)
+        if let repliedToId = message.repliedToMessageId,
+           let repliedUsers = message.matchUsers {
+            
+            if let match = exploreViewModel.matches.first(where: { match in
+                let hasInterest = match.interests.contains { $0.id == repliedToId }
+                let hasSameUsers = Set(match.users.map { $0.userId }) == Set(repliedUsers)
+                return hasInterest && hasSameUsers
+            }) {
+                let preview = match.interests.first?.displayName ?? "Match"
+                return (text: preview, type: .match)
+            } else {
+                return (text: message.repliedToMessageText ?? "Match", type: nil)
+            }
+        }
+        
+        return nil
+    }
+    
+    
     var body: some View {
         VStack(alignment: isCurrentUser ? .trailing : .leading, spacing: 4) {
-            // Show replied message preview
-            if let repliedMessage = repliedMessage {
+            // Show replied message or match preview
+            if let preview = repliedMessagePreview {
                 HStack {
                     if isCurrentUser { Spacer() }
                     
@@ -47,11 +77,11 @@ struct MessageRow: View {
                             .foregroundColor(.gray)
                         
                         HStack(spacing: 4) {
-                            Image(systemName: iconForMessageType(repliedMessage.type))
+                            Image(systemName: iconForMessageType(preview.type ?? .match))
                                 .font(.system(size: 10))
                                 .foregroundColor(.gray)
                             
-                            Text(previewTextForMessage(repliedMessage))
+                            Text(preview.text)
                                 .font(.system(size: 12))
                                 .foregroundColor(.gray)
                                 .lineLimit(1)
@@ -160,6 +190,8 @@ struct MessageRow: View {
                             }
                         }
                 }
+            case .match:
+                Text("ii")
             }
         }
     }
@@ -172,6 +204,7 @@ struct MessageRow: View {
         case .photo: return "photo"
         case .video: return "video"
         case .audio: return "mic"
+        case .match: return "video"
         }
     }
     
@@ -185,7 +218,10 @@ struct MessageRow: View {
             return "Vídeo"
         case .audio:
             return "Áudio"
+        case .match:
+            return "Match"
         }
+        
     }
     
     // MARK: - Fetch Media with Caching

@@ -11,6 +11,7 @@ struct ExploreView: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var interestService: InterestService
+    @StateObject var chatService = ChatService.shared
     @EnvironmentObject var backgroundService: BackgroundSyncService
     @State private var selectedCategory: MediaCategory? = nil
     @State var shouldOpenInviteFriends = false
@@ -44,6 +45,8 @@ struct ExploreView: View {
                             
                             NavigationLink {
                                 ChatListView()
+                                    .environmentObject(chatService)
+                                    .environmentObject(exploreViewModel)
                             } label: {
                                 Text("View Chats")
                                     .foregroundStyle(.pink)
@@ -105,7 +108,7 @@ struct ExploreView: View {
                     .padding()
                     
                     Spacer()
-
+                    
                     
                     if exploreViewModel.isLoading {
                         ProgressView()
@@ -116,7 +119,7 @@ struct ExploreView: View {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 16) {
                                 
-
+                                
                                 Text("Matches")
                                     .font(.archivo(24, weight: .bold))
                                     .foregroundStyle(.terciaryText.opacity(0.4))
@@ -127,6 +130,8 @@ struct ExploreView: View {
                                         LazyHStack(spacing: 20) {
                                             ForEach(exploreViewModel.matches, id: \.id) { match in
                                                 MatchCard(match: match)
+                                                    .environmentObject(chatService)
+                                                    .environmentObject(exploreViewModel)
                                             }
                                         }
                                         .padding(.horizontal)
@@ -139,7 +144,7 @@ struct ExploreView: View {
                                         .padding(.horizontal, 50)
                                         .padding(.vertical)
                                 }
-            
+                                
                                 
                                 Text("Interest")
                                     .font(.archivo(24, weight: .bold))
@@ -149,7 +154,7 @@ struct ExploreView: View {
                                 
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 20) {
-
+                                        
                                         Button { selectedCategory = nil } label: {
                                             Text("All")
                                                 .font(.archivo(16, weight: .regular))
@@ -190,7 +195,7 @@ struct ExploreView: View {
                                     }
                                 }
                             }
-
+                            
                         }
                         .padding(.vertical)
                         .refreshable {
@@ -207,6 +212,8 @@ struct ExploreView: View {
                                 }
                                 didLoadFeed = true
                             }
+                            chatService.loadChats()
+                            
                         }
                     }
                 }
@@ -215,7 +222,7 @@ struct ExploreView: View {
                 Image(.backgroundStandard)
                     .ignoresSafeArea()
                     .scaledToFill()
-                    
+                
             )
         }
         .navigationDestination(isPresented: $shouldOpenInviteFriends) {

@@ -6,6 +6,10 @@
 //
 
 import Foundation
+enum RepliedToType: String, Codable {
+    case message
+    case match
+}
 
 struct Message: Identifiable, Codable, Equatable {
     var id: String
@@ -17,9 +21,12 @@ struct Message: Identifiable, Codable, Equatable {
     var readBy: [String]
     var timestamp: Date
     var duration: Double?
+    var matchUsers: [String]?
     var repliedToMessageId: String?
     var repliedToMessageText: String?
     var repliedToMessageType: MessageType?
+    var repliedToMessageFont: RepliedToType?
+    var matchId: String?
     
     // Implementação manual do Equatable para garantir comparação correta
     static func == (lhs: Message, rhs: Message) -> Bool {
@@ -34,6 +41,9 @@ struct Message: Identifiable, Codable, Equatable {
         lhs.duration == rhs.duration &&
         lhs.repliedToMessageId == rhs.repliedToMessageId &&
         lhs.repliedToMessageText == rhs.repliedToMessageText &&
-        lhs.repliedToMessageType == rhs.repliedToMessageType
+        lhs.repliedToMessageType == rhs.repliedToMessageType &&
+        lhs.matchId == rhs.matchId &&
+        lhs.repliedToMessageFont == rhs.repliedToMessageFont &&
+        lhs.matchUsers == rhs.matchUsers
     }
 }

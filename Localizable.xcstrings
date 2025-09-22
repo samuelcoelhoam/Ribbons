@@ -148,6 +148,9 @@
         }
       }
     },
+    "Áudio" : {
+
+    },
     "Block" : {
       "localizations" : {
         "en" : {
@@ -898,6 +901,9 @@
       }
     },
     "Resend code" : {
+
+    },
+    "Respondendo a:" : {
 
     },
     "Ribbons Invite" : {

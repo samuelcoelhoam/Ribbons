@@ -7,25 +7,17 @@
 
 
 import SwiftUI
-
 struct ChatView: View {
     @EnvironmentObject var chatService: ChatService
     @EnvironmentObject var userRepository: UserRepository
+    @StateObject private var replyViewModel = ReplyViewModel()
     @State private var hasScrolledToBottom = false
     var chat: Chat
     
     private var currentUser: String {
         userRepository.currentUser?.recordID.recordName ?? ""
     }
-    
-    /// Retorna o amigo do chat (excluindo o currentUser)
-    private var friend: User? {
-        guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }
-        if let friendID = chat.userIds.first(where: { $0 != currentID }) {
-            return userRepository.friends.first(where: { $0.recordID.recordName == friendID })
-        }
-        return nil
-    }
+    @EnvironmentObject var chatManager: ChatManager
     
     var body: some View {
         VStack {
@@ -33,17 +25,19 @@ struct ChatView: View {
                 if let friend = friend {
                     TitleRow(image: friend.profilePic, name: friend.name ?? "Sem nome")
                 }
+                
                 ScrollViewReader { proxy in
                     ScrollView {
-                        ForEach(chat.messages, id: \.id) { message in
-                            
-                            MessageRow(
-                                message: message,
-                                currentUser: currentUser
-                            )
-                            .id(message.id)
+                        LazyVStack {
+                            ForEach(chat.messages, id: \.id) { message in
+                                MessageRow(
+                                    message: message,
+                                    currentUser: currentUser,
+                                    replyViewModel: replyViewModel
+                                )
+                                .id(message.id)
+                            }
                         }
-                        
                     }
                     .padding(.top, 10)
                     .background(.white)
@@ -51,7 +45,7 @@ struct ChatView: View {
                     .onTapGesture {
                         hideKeyboard()
                     }
-                    .onChange(of: chat.messages.last?.id) {oldValue, id in
+                    .onChange(of: chat.messages.last?.id) { oldValue, id in
                         if let id = id {
                             withAnimation {
                                 proxy.scrollTo(id, anchor: .bottom)
@@ -60,21 +54,42 @@ struct ChatView: View {
                     }
                     .onAppear {
                         if !hasScrolledToBottom, let lastMessage = chat.messages.last {
-                            
                             proxy.scrollTo(lastMessage.id, anchor: .bottom)
                             hasScrolledToBottom = true
-                            
-                            
                         }
                     }
                 }
             }
             .background(Color.white)
             
-            MessageField(chat: chat)
+            // Optimized Reply Preview
+            if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
+                ReplyPreviewView(
+                    message: repliedMessage,
+                    onCancel: { replyViewModel.cancelReply() }
+                )
+                .transition(.slideAndFade)
+                .animation(.easeInOut(duration: 0.3), value: replyViewModel.isReplying)
+            }
+            
+            MessageField(chat: chat, replyViewModel: replyViewModel)
                 .environmentObject(chatService)
         }
+        .onAppear {
+            chatManager.currentChat = chat
+        }
+        .onChange(of: chat.messages) {
+            chatManager.currentChat = chat
+        }
         .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    private var friend: User? {
+        guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }
+        if let friendID = chat.userIds.first(where: { $0 != currentID }) {
+            return userRepository.friends.first(where: { $0.recordID.recordName == friendID })
+        }
+        return nil
     }
 }
 

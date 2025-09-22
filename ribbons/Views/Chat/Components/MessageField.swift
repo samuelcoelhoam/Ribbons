@@ -12,6 +12,7 @@ struct MessageField: View {
     @EnvironmentObject var chatService: ChatService
     @ObservedObject var chatViewModel = ChatViewModel()
     var chat: Chat
+    @ObservedObject var replyViewModel: ReplyViewModel
     @State private var message = ""
     @StateObject private var audioRecorder = AudioRecorder()
     
@@ -55,11 +56,33 @@ struct MessageField: View {
     }
     
     private func sendTextMessage() {
-           chatService.sendTextMessage(text: message, to: chat)
-           message = ""
+        if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
+                    // NOVO: Enviar mensagem como resposta
+                    chatService.sendReplyMessage(
+                        text: message,
+                        to: chat,
+                        repliedToMessage: repliedMessage
+                    )
+                    replyViewModel.sendReply()
+                } else {
+                    // Mensagem normal
+                    chatService.sendTextMessage(text: message, to: chat)
+                }
+                message = ""
        }
     private func sendAudioMessage(url: URL) {
-        chatService.sendMediaMessage(media: .audio(url), to: chat)
+        if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
+                    // NOVO: Enviar áudio como resposta
+                    chatService.sendMediaReplyMessage(
+                        media: .audio(url),
+                        to: chat,
+                        repliedToMessage: repliedMessage
+                    )
+                    replyViewModel.sendReply()
+                } else {
+                    // Áudio normal
+                    chatService.sendMediaMessage(media: .audio(url), to: chat)
+                }
     }
 }
 

@@ -17,7 +17,8 @@ struct RootView: View {
     @StateObject private var userRepository = UserRepository.shared
     @StateObject private var interestService = InterestService.shared
     @StateObject private var backgroundService = BackgroundSyncService.shared
-    
+    @StateObject private var chatManager = ChatManager()
+
     init() {
         FirebaseApp.configure()
     }
@@ -51,5 +52,6 @@ struct RootView: View {
         .environmentObject(userRepository)
         .environmentObject(interestService)
         .environmentObject(backgroundService)
+        .environmentObject(chatManager)
     }
 }

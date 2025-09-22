@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Message: Identifiable, Codable {
+struct Message: Identifiable, Codable, Equatable {
     var id: String
     var senderId: String
     var type: MessageType
@@ -17,4 +17,23 @@ struct Message: Identifiable, Codable {
     var readBy: [String]
     var timestamp: Date
     var duration: Double?
+    var repliedToMessageId: String?
+    var repliedToMessageText: String?
+    var repliedToMessageType: MessageType?
+    
+    // Implementação manual do Equatable para garantir comparação correta
+    static func == (lhs: Message, rhs: Message) -> Bool {
+        return lhs.id == rhs.id &&
+        lhs.senderId == rhs.senderId &&
+        lhs.type == rhs.type &&
+        lhs.text == rhs.text &&
+        lhs.mediaURL == rhs.mediaURL &&
+        lhs.received == rhs.received &&
+        lhs.readBy == rhs.readBy &&
+        lhs.timestamp == rhs.timestamp &&
+        lhs.duration == rhs.duration &&
+        lhs.repliedToMessageId == rhs.repliedToMessageId &&
+        lhs.repliedToMessageText == rhs.repliedToMessageText &&
+        lhs.repliedToMessageType == rhs.repliedToMessageType
+    }
 }

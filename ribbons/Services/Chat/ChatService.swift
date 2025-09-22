@@ -9,6 +9,7 @@ import Foundation
 import Firebase
 import FirebaseFirestore
 import CloudKit
+import SwiftUI
 
 class ChatService: ObservableObject{
     
@@ -187,70 +188,7 @@ class ChatService: ObservableObject{
                 completion(.failure(error))
             }
         }
-    }
-//    func saveMedia(
-//        media: MediaType,
-//        to chat: Chat,
-//        retryCount: Int = 0,
-//        maxRetries: Int = 3,
-//        completion: @escaping (Result<CKRecord.ID, Error>) -> Void
-//    ) {
-//        guard retryCount < maxRetries else {
-//            completion(.failure(NSError(domain: "SaveMedia", code: -1, userInfo: [NSLocalizedDescriptionKey: "Número máximo de tentativas atingido"])))
-//            return
-//        }
-//        
-//        let fileName = "media_\(chat.id)_\(UUID().uuidString).\(media.fileExtension)"
-//        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
-//        
-//        do {
-//            switch media {
-//            case .photo(let image):
-//                guard let imageData = image.jpegData(compressionQuality: 0.8) else {
-//                    throw NSError(domain: "SaveMedia", code: -2, userInfo: [NSLocalizedDescriptionKey: "Erro ao converter imagem para JPEG"])
-//                }
-//                try imageData.write(to: tempURL)
-//                
-//            case .video(let url), .audio(let url):
-//                do {
-//                    let ext = url.pathExtension.isEmpty ? media.fileExtension : url.pathExtension
-//                    let fileName = "media_\(chat.id)_\(UUID().uuidString).\(ext)"
-//                    let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
-//                    
-//                    try FileManager.default.copyItem(at: url, to: tempURL)
-//                    
-//                    // daqui você salva no CloudKit ou usa o tempURL
-//                    print("Arquivo pronto em:", tempURL)
-//                    
-//                } catch {
-//                    print("Erro ao copiar mídia:", error)
-//                }
-//            }
-//        } catch {
-//            completion(.failure(error))
-//            return
-//        }
-//        
-//        let asset = CKAsset(fileURL: tempURL)
-//        let record = CKRecord(recordType: media.recordType)
-//        record["file"] = asset
-//        
-//        CloudKitService.shared.save(record: record) { saveResult in
-//            self.cleanupTempFile(tempURL)
-//            
-//            switch saveResult {
-//            case .success(let record):
-//                completion(.success(record.recordID))
-//            case .failure(let error as CKError):
-//                self.handleCloudKitError(error) {
-//                    self.saveMedia(media: media, to: chat, retryCount: retryCount + 1, completion: completion)
-//                }
-//            case .failure(let error):
-//                completion(.failure(error))
-//            }
-//        }
-//    }
-    
+    }    
     
     func sendMediaMessage(media: MediaType, to chat: Chat, duration: TimeInterval? = nil) {
         guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
@@ -322,3 +260,162 @@ class ChatService: ObservableObject{
     
 }
 
+
+//extension ChatService {
+//    func sendReplyMessage(text: String, to chat: Chat, repliedToMessage: Message) {
+//        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+//        
+//        let newMessage = Message(
+//            id: UUID().uuidString,
+//            senderId: currentUserId,
+//            type: .text,
+//            text: text,
+//            mediaURL: nil,
+//            received: false,
+//            readBy: [],
+//            timestamp: Date(),
+//            duration: nil,
+//            repliedToMessageId: repliedToMessage.id, // NOVO
+//            repliedToMessageText: repliedToMessage.text // NOVO
+//        )
+//        
+//        do {
+//            try db.collection("chats")
+//                .document(chat.id)
+//                .collection("messages")
+//                .document(newMessage.id)
+//                .setData(from: newMessage)
+//        } catch {
+//            print("Error sending reply message: \(error)")
+//        }
+//    }
+//    
+//    func sendMediaReplyMessage(media: MediaType, to chat: Chat, repliedToMessage: Message, duration: TimeInterval? = nil) {
+//        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+//        
+//        saveMedia(media: media, to: chat) { result in
+//            switch result {
+//            case .success(let recordID):
+//                let messageType: MessageType
+//                switch media {
+//                case .photo: messageType = .photo
+//                case .video: messageType = .video
+//                case .audio: messageType = .audio
+//                }
+//                
+//                let newMessage = Message(
+//                    id: UUID().uuidString,
+//                    senderId: currentUserId,
+//                    type: messageType,
+//                    text: "",
+//                    mediaURL: recordID.recordName,
+//                    received: false,
+//                    readBy: [],
+//                    timestamp: Date(),
+//                    duration: duration,
+//                    repliedToMessageId: repliedToMessage.id, // NOVO
+//                    repliedToMessageText: repliedToMessage.text // NOVO
+//                )
+//                
+//                do {
+//                    try self.db.collection("chats")
+//                        .document(chat.id)
+//                        .collection("messages")
+//                        .document(newMessage.id)
+//                        .setData(from: newMessage)
+//                } catch {
+//                    print("Erro ao enviar mensagem de mídia como resposta: \(error)")
+//                }
+//                
+//            case .failure(let error):
+//                print("Falha ao salvar mídia no CloudKit: \(error)")
+//            }
+//        }
+//    }
+//}
+
+// Adicione esta extensão para animações suaves
+extension AnyTransition {
+    static var slideAndFade: AnyTransition {
+        .asymmetric(
+            insertion: .move(edge: .bottom).combined(with: .opacity),
+            removal: .move(edge: .bottom).combined(with: .opacity)
+        )
+    }
+}
+
+
+extension ChatService {
+    func sendReplyMessage(text: String, to chat: Chat, repliedToMessage: Message) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        
+        let newMessage = Message(
+            id: UUID().uuidString,
+            senderId: currentUserId,
+            type: .text,
+            text: text,
+            mediaURL: nil,
+            received: false,
+            readBy: [],
+            timestamp: Date(),
+            duration: nil,
+            repliedToMessageId: repliedToMessage.id,
+            repliedToMessageText: repliedToMessage.text,
+            repliedToMessageType: repliedToMessage.type // NEW
+        )
+        
+        do {
+            try db.collection("chats")
+                .document(chat.id)
+                .collection("messages")
+                .document(newMessage.id)
+                .setData(from: newMessage)
+        } catch {
+            print("Error sending reply message: \(error)")
+        }
+    }
+    
+    func sendMediaReplyMessage(media: MediaType, to chat: Chat, repliedToMessage: Message, duration: TimeInterval? = nil) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        
+        saveMedia(media: media, to: chat) { result in
+            switch result {
+            case .success(let recordID):
+                let messageType: MessageType
+                switch media {
+                case .photo: messageType = .photo
+                case .video: messageType = .video
+                case .audio: messageType = .audio
+                }
+                
+                let newMessage = Message(
+                    id: UUID().uuidString,
+                    senderId: currentUserId,
+                    type: messageType,
+                    text: "",
+                    mediaURL: recordID.recordName,
+                    received: false,
+                    readBy: [],
+                    timestamp: Date(),
+                    duration: duration,
+                    repliedToMessageId: repliedToMessage.id,
+                    repliedToMessageText: repliedToMessage.text,
+                    repliedToMessageType: repliedToMessage.type // NEW
+                )
+                
+                do {
+                    try self.db.collection("chats")
+                        .document(chat.id)
+                        .collection("messages")
+                        .document(newMessage.id)
+                        .setData(from: newMessage)
+                } catch {
+                    print("Erro ao enviar mensagem de mídia como resposta: \(error)")
+                }
+                
+            case .failure(let error):
+                print("Falha ao salvar mídia no CloudKit: \(error)")
+            }
+        }
+    }
+}

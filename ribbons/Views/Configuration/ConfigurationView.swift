@@ -23,6 +23,7 @@ struct ConfigurationView: View {
     @ObservedObject var userRepository = UserRepository.shared
     
     @State private var showDeleteOptions = false
+    @State private var deleteError = false
     @State private var showFinalDeleteAlert: DeleteOption? = nil
     
     enum DeleteOption: Identifiable {
@@ -236,6 +237,9 @@ struct ConfigurationView: View {
                         secondaryButton: .cancel()
                     )
                 }
+                .alert("There was an error while deleting you data/account. Try Again!", isPresented: $deleteError) {
+                    Button("OK", role: .cancel) { }
+                }
 
                 .alert("Delete", isPresented: Binding<Bool>(
                     get: { showFinalDeleteAlert != nil },
@@ -260,7 +264,7 @@ struct ConfigurationView: View {
                                         authViewModel.signOut()
                                         
                                     } else {
-                                        print("error ao apagar conta")
+                                        deleteError = true
                                     }
                                 }
                             }

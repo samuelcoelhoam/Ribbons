@@ -17,8 +17,8 @@ import Combine
 class ExploreViewModel: ObservableObject {
     @ObservedObject var userRepository = UserRepository.shared
     @ObservedObject var matchMaker = SimilarityManager()
-    @Published var allMedia: [MediaItem] = []
-    @Published var media: [MediaItem] = []
+    @Published var allMedia: [any MediaItem] = []
+    @Published var media: [any MediaItem] = []
     @Published var matches: [Match] = []
     @Published var isLoading = false
     
@@ -49,7 +49,7 @@ class ExploreViewModel: ObservableObject {
 
         if let user = userRepository.currentUserModel {
             userRepository.fetchInterest(of: user) { myInterests in
-                var tempMedia: [MediaItem] = myInterests
+                var tempMedia: [any MediaItem] = myInterests
                 
                 self.userRepository.fetchAllFriendsInterests { friendsInterests in
                     tempMedia.append(contentsOf: friendsInterests)

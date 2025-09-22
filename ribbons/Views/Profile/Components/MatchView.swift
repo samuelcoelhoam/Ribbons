@@ -13,6 +13,8 @@ struct MatchView: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var matchService: MatchService
     
+    var filters: [MediaCategory] = [.album, .artist, .channel, .game, .book, .video]
+    
     @State private var matches: [Match] = []
     @State private var isLoading = true
     @State private var selectedCategory: MediaCategory? = nil
@@ -38,7 +40,7 @@ struct MatchView: View {
                         selectedCategory = nil
                     } label: {
                         Text("All")
-                            .font(.archivo(16, weight: .regular))
+                            .font(.archivo(16, weight: .medium))
                             .foregroundStyle(selectedCategory == nil ? Color.white : Color.gray.opacity(0.9))
                             .padding(.horizontal, 15)
                             .padding(.vertical, 8)
@@ -48,7 +50,7 @@ struct MatchView: View {
                             )
                     }
                     
-                    ForEach(MediaCategory.allCases, id: \.self) { category in
+                    ForEach(filters, id: \.self) { category in
                         FilterButton(
                             category: category,
                             isSelected: selectedCategory == category

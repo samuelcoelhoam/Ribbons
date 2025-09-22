@@ -15,7 +15,7 @@ struct FilterButton: View {
     var body: some View {
         Button(action: onTap) {
             Text(category.label)
-                .font(.archivo(16, weight: .regular))
+                .font(.archivo(16, weight: .medium))
                 .foregroundStyle(isSelected ? Color.white : Color.gray.opacity(0.9))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 8)

@@ -22,13 +22,23 @@ class BackgroundSyncService: ObservableObject {
         var allMedia: [MediaItem] = []
         
         await withTaskGroup(of: [MediaItem]?.self) { group in
-            group.addTask { await self.interestRepository.loadTopArtist() }
-            group.addTask { await self.interestRepository.loadTopAlbums() }
-            group.addTask { await self.interestRepository.loadBooks() }
-            group.addTask { await self.interestRepository.loadGames() }
-            group.addTask { await self.interestRepository.loadChannels() }
-            group.addTask { await self.interestRepository.loadLikedVideos() }
-            
+            let defaults = UserDefaults.standard
+
+            if defaults.hasPermission(for: .appleMusic) {
+                group.addTask { await self.interestRepository.loadTopArtist() }
+                group.addTask { await self.interestRepository.loadTopAlbums() }
+            }
+            if defaults.hasPermission(for: .hardcover) {
+                group.addTask { await self.interestRepository.loadBooks() }
+            }
+            if defaults.hasPermission(for: .steam) {
+                group.addTask { await self.interestRepository.loadGames() }
+            }
+            if defaults.hasPermission(for: .youtube) {
+                group.addTask { await self.interestRepository.loadChannels() }
+                group.addTask { await self.interestRepository.loadLikedVideos() }
+            }
+
             for await result in group {
                 if let items = result {
                     allMedia.append(contentsOf: items)
@@ -36,9 +46,9 @@ class BackgroundSyncService: ObservableObject {
             }
         }
         
-        allMedia = allMedia.sorted(by: { $0.date < $1.date })
-        return allMedia
+        return allMedia.sorted(by: { $0.date < $1.date })
     }
+
     
     func addFromAPIS() async {
         let newInterests = await fetchAllAPIsInformations()
@@ -81,14 +91,24 @@ class BackgroundSyncService: ObservableObject {
     func updateAPIsInfo() async -> [MediaItem] {
         
         var newInterests: [MediaItem] = []
+        let defaults = UserDefaults.standard
         
         await withTaskGroup(of: Void.self) { group in
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestAlbums() ?? []) }
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestArtists() ?? []) }
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadBooks() ?? []) }
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadChannels() ?? []) }
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLikedVideos() ?? []) }
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadGames() ?? []) }
+            if defaults.hasPermission(for: .appleMusic) {
+                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestAlbums() ?? []) }
+                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestArtists() ?? []) }
+            }
+            
+            if defaults.hasPermission(for: .hardcover) {
+                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadBooks() ?? []) }
+            }
+            if defaults.hasPermission(for: .youtube) {
+                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadChannels() ?? []) }
+                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLikedVideos() ?? []) }
+            }
+            if defaults.hasPermission(for: .steam) {
+                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadGames() ?? []) }
+            }
         }
         
         return newInterests

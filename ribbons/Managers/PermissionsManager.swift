@@ -87,7 +87,7 @@ class PermissionsManager: ObservableObject {
                 if !service.key.isEmpty {
                     self.logger.info("Limpando chave \(service.key) no registro do usuário")
                     self.database.update(recordID: user.recordID) { record in
-                        record[service.key] = nil // melhor usar nil ao invés de ""
+                        record[service.key] = nil
                     } completion: { result in
                         switch result {
                         case .success:

@@ -29,7 +29,6 @@ struct ToastModifier: ViewModifier {
   @ViewBuilder func mainToastView() -> some View {
       if let toast = toast {
           VStack {
-              Spacer()
               ToastView(
                   style: toast.style,
                   message: toast.message,
@@ -37,7 +36,9 @@ struct ToastModifier: ViewModifier {
               ) {
                   dismissToast()
               }
-              .padding(.bottom, 32)
+              .padding(.top, 32)
+              
+              Spacer()
           }
           .padding(.horizontal, 16)
       }

@@ -96,7 +96,7 @@ class MediaSearchCoordinator {
     func search(category: MediaCategory, query: String) -> AnyPublisher<[any MediaItem], Error> {
         switch category {
         case .book:
-            return GoogleBooksService.shared.searchBooks(query: query)
+            return OpenLibraryService.shared.searchBooks(query: query)
                 .map { items in
                     items.map { $0.toBook() }
                 }

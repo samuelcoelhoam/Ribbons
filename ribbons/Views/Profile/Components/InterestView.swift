@@ -16,6 +16,8 @@ struct InterestView: View {
     @State private var isLoading = true
     @State private var selectedCategory: MediaCategory? = nil
     
+    var filters: [MediaCategory] = [.album, .artist, .channel, .game, .book, .video]
+    
     var filteredInterests: [InterestItem] {
         if let selectedCategory {
             return interests.filter { $0.category == selectedCategory }
@@ -33,7 +35,7 @@ struct InterestView: View {
                         selectedCategory = nil
                     } label: {
                         Text("All")
-                            .font(.archivo(16, weight: .regular))
+                            .font(.archivo(16, weight: .medium))
                             .foregroundStyle(selectedCategory == nil ? Color.white : Color.gray.opacity(0.9))
                             .padding(.horizontal, 15)
                             .padding(.vertical, 8)
@@ -46,7 +48,7 @@ struct InterestView: View {
                             )
                     }
                     
-                    ForEach(MediaCategory.allCases, id: \.self) { category in
+                    ForEach(filters, id: \.self) { category in
                         FilterButton(
                             category: category,
                             isSelected: selectedCategory == category
@@ -77,14 +79,29 @@ struct InterestView: View {
                             .padding(.vertical)
                     }
                 } else {
-                    ScrollView {
-                        LazyVStack(spacing: 12) {
-                            ForEach(filteredInterests, id: \.id) { item in
-                                MediaCard(item: item)
-                                    .padding(.horizontal)
+                    if !filteredInterests.isEmpty {
+                        
+                        
+                        ScrollView {
+                            LazyVStack(spacing: 12) {
+                                ForEach(filteredInterests, id: \.id) { item in
+                                    MediaCard(item: item)
+                                        .padding(.horizontal)
+                                }
                             }
+                            .animation(.snappy, value: selectedCategory)
                         }
-                        .animation(.snappy, value: selectedCategory)
+                        
+                    } else {
+                        Spacer()
+                        Text("\(user.name ?? "This user") hasn’t added any interests of this type yet")
+                            .font(.archivo(14, weight: .regular))
+                            .foregroundStyle(.terciaryText)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                            .padding(.vertical)
+                        Spacer()
+                        
                     }
                 }
             }

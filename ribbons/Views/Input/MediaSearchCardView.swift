@@ -1,14 +1,14 @@
 //
-//  SearchMediaView.swift
+//  MediaSearchCardView.swift
 //  ribbons
 //
-//  Created by Jessica Rodrigues on 20/09/25.
+//  Created by Jessica Rodrigues on 21/09/25.
 //
 
 import SwiftUI
 import CloudKit
 
-struct SearchMediaView: View {
+struct MediaSearchCardView: View {
     let item: MediaItem
     let onTap: () -> Void
     

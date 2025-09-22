@@ -14,13 +14,8 @@ struct PermissionsView: View {
     var body: some View {
         Group {
             if showIntro {
-                ConnectYourPlatformsView()
+                ConnectYourPlatformsView(showIntro: $showIntro)
                     .transition(.move(edge: .bottom))
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                            withAnimation { showIntro = false }
-                        }
-                    }
             } else if musicViewModel.isMusicAuthorized == .undefined {
                 MusicView(musicViewModel: musicViewModel)
                     .transition(.move(edge: .bottom))
@@ -41,7 +36,7 @@ struct PermissionsView: View {
                     .transition(.move(edge: .trailing))
             }
         }
-        .animation(.easeInOut,
+        .animation(.easeInOut(duration: 0.35),
             value: musicViewModel.isMusicAuthorized != .undefined ||
                    gameViewModel.isGameAuthorized != .undefined ||
                    bookViewModel.isBookAuthorized != .undefined ||

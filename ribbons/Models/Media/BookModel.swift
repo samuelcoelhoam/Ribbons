@@ -20,11 +20,11 @@ struct BookDoc: Decodable, Identifiable {
     let author_name: [String]?
     let cover_i: Int?
     
-    var id: String { key } // chave única
+    var id: String { key }
     
     var coverURL: URL? {
         guard let coverID = cover_i else { return nil }
-        return URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-M.jpg")
+        return URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-L.jpg")
     }
 }
 

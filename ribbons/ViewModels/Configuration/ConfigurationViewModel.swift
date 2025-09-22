@@ -31,7 +31,9 @@ class ConfigurationViewModel: ObservableObject {
             if let url = URL(string: UIApplication.openSettingsURLString) {
                 UIApplication.shared.open(url)
             }
-            permissionsManager.deleteService(service: service)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                self.permissionsManager.deleteService(service: service)
+            }
         case .youtube:
             showYouTubeWebView = true
             permissionsManager.deleteService(service: service)

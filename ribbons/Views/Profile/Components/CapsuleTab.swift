@@ -13,7 +13,7 @@ struct CapsuleTab: View {
     let sections: [String]
     
     var body: some View {
-        HStack(spacing: 15) {
+        HStack(spacing: 10) {
             ForEach(sections, id: \.self) { section in
                 Button {
                     withAnimation(.spring()) {
@@ -23,8 +23,8 @@ struct CapsuleTab: View {
                     Text(section)
                         .font(.archivo(14, weight: .semiBold))
                         .foregroundColor(selectedSection == section ? .accent : .grayLight)
-                        .padding(.horizontal, 15)
-                        .padding(.vertical, 6)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
                         .background(
                             ZStack {
                                 if selectedSection == section {
@@ -38,11 +38,11 @@ struct CapsuleTab: View {
             }
             .padding(.horizontal)
         }
-        .padding(.vertical, 5)
+        .padding(.vertical, 10)
         .padding(.horizontal, 10)
         .background(
             Capsule()
-                .fill(.ultraThinMaterial)
+                .fill(.offWhite.opacity(0.6))
         )
         .overlay(
             Capsule()
@@ -59,7 +59,7 @@ struct CapsuleTab: View {
         var body: some View {
             CapsuleTab(
                 selectedSection: $selectedSection,
-                sections: sections // 🔹 passado de fora
+                sections: sections
             )
         }
     }

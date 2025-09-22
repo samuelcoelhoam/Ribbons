@@ -326,7 +326,7 @@ class UserRepository: ObservableObject {
         
     // MARK: - Deletar apenas interesses do usuário atual
     func deleteInterests(of user: User, completion: @escaping (Bool) -> Void) {
-            guard let currentUser = currentUser else {
+        guard currentUser != nil else {
                 log.error("deleteMyInterests() -> currentUser não definido")
                 completion(false)
                 return
@@ -349,7 +349,7 @@ class UserRepository: ObservableObject {
         
         // MARK: - Deletar apenas matches do usuário atual
     func deleteMatches(of user: User, completion: @escaping (Bool) -> Void) {
-            guard let currentUser = currentUser else {
+        guard currentUser != nil else {
                 log.error("deleteMyMatches() -> currentUser não definido")
                 completion(false)
                 return
@@ -369,6 +369,72 @@ class UserRepository: ObservableObject {
                 }
             }
         }
+    
+    func deleteSentFriendRequests(of user: User, completion: @escaping (Bool) -> Void) {
+        guard currentUser != nil else {
+                log.error("deleteMyMatches() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+            let predicate = NSPredicate(format: "fromUser == %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "FriendRequests", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteSentFriendRequests() -> FriendRequests deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteSentFriendRequests() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+    
+    func deleteReceivedFriendRequests(of user: User, completion: @escaping (Bool) -> Void) {
+        guard currentUser != nil else {
+                log.error("deleteMyMatches() -> currentUser não definido")
+                completion(false)
+                return
+            }
+            
+            let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+            let predicate = NSPredicate(format: "toUser == %@", userRef)
+            
+            CloudKitService.shared.deleteAll(recordType: "FriendRequests", predicate: predicate) { [weak self] result in
+                switch result {
+                case .success(let deletedRecords):
+                    self?.log.info("deleteReceivedFriendRequests() -> FriendRequests deletados: \(deletedRecords.count)")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteReceivedFriendRequests() -> Erro: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+    
+    private func deleteAllFriendRequests(of user: User, completion: @escaping (Bool) -> Void) {
+        let group = DispatchGroup()
+        var success = true
+        
+        group.enter()
+        deleteSentFriendRequests(of: user) { ok in
+            if !ok { success = false }
+            group.leave()
+        }
+        
+        group.enter()
+        deleteReceivedFriendRequests(of: user) { ok in
+            if !ok { success = false }
+            group.leave()
+        }
+        
+        group.notify(queue: .main) {
+            completion(success)
+        }
+    }
+
         
         // MARK: - Apagar tudo
         func deleteAllMyData(completion: @escaping (Bool) -> Void) {
@@ -411,7 +477,7 @@ class UserRepository: ObservableObject {
 
     
     func deleteAccount(completion: @escaping (Bool) -> Void) {
-        guard let currentUser = currentUser else {
+        guard let currentUser = currentUserModel else {
             log.error("deleteAccount() -> currentUser não definido")
             completion(false)
             return
@@ -422,35 +488,45 @@ class UserRepository: ObservableObject {
         
         log.info("deleteAccount() -> Iniciando exclusão de conta \(currentUser.recordID.recordName)")
         
-        deleteAllMyData { [weak self] success in
+
+        deleteAllFriendRequests(of: currentUser) { [weak self] success in
             guard let self = self else { return }
             
             if !success {
-                self.log.error("deleteAccount() -> Falha ao apagar dados (matches/interesses)")
+                self.log.error("deleteAccount() -> Falha ao apagar FriendRequests")
                 completion(false)
                 return
             }
             
-            log.info("deleteAccount() -> Dados apagados, deletando usuário...")
-            
-            CloudKitService.shared.delete(recordID: currentUser.recordID) { result in
-                switch result {
-                case .success:
-                    self.log.info("deleteAccount() -> Conta deletada com sucesso")
-                    DispatchQueue.main.async {
-                        self.currentUser = nil
-                        self.currentUserModel = nil
-                        self.currentUserID = nil
-                        self.friends = []
-                    }
-                    completion(true)
-                case .failure(let error):
-                    self.log.error("deleteAccount() -> Erro ao apagar conta: \(error, privacy: .public)")
+            self.deleteAllMyData { success in
+                if !success {
+                    self.log.error("deleteAccount() -> Falha ao apagar dados (matches/interesses)")
                     completion(false)
+                    return
+                }
+                
+                self.log.info("deleteAccount() -> Dados apagados, deletando usuário...")
+                
+                CloudKitService.shared.delete(recordID: currentUser.recordID) { result in
+                    switch result {
+                    case .success:
+                        self.log.info("deleteAccount() -> Conta deletada com sucesso")
+                        DispatchQueue.main.async {
+                            self.currentUser = nil
+                            self.currentUserModel = nil
+                            self.currentUserID = nil
+                            self.friends = []
+                        }
+                        completion(true)
+                    case .failure(let error):
+                        self.log.error("deleteAccount() -> Erro ao apagar conta: \(error, privacy: .public)")
+                        completion(false)
+                    }
                 }
             }
         }
     }
+
 
 
 }

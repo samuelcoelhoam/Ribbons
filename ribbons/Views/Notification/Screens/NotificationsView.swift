@@ -12,8 +12,11 @@ import CloudKit
 struct NotificationsView: View {
     @EnvironmentObject var friendRequestService: FriendRequestService
     @ObservedObject var notificationService = NotificationService()
-    @State var notifications: [any NotificationItem] = []
+    
+    @State private var notifications: [any NotificationItem] = []
     @State private var selectedType: NotificationType = .all
+    @State private var isLoading = true 
+    
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
@@ -25,6 +28,8 @@ struct NotificationsView: View {
             
             NavigationStack {
                 VStack(alignment: .center, spacing: 20) {
+                    
+                    // Header
                     ZStack(alignment: .leading) {
                         BackButton()
                             .padding(.leading)
@@ -41,71 +46,77 @@ struct NotificationsView: View {
                     .padding(.bottom, 20)
                     
                     
-                    
-                    
-                    if notifications.isEmpty {
+                    if isLoading {
                         Spacer()
-                        Text("No notifications")
-                            .font(.archivo(15, weight: .medium))
-                            .foregroundColor(.secondaryText)
-                            
+                        ProgressView() // ou animação custom
+                            .progressViewStyle(CircularProgressViewStyle(tint: .secondaryText))
                         Spacer()
                     } else {
                         
                         HStack(alignment: .center, spacing: 10) {
-                                ForEach(NotificationType.allCases) { type in
-                                    Button {
-                                        selectedType = type
-                                    } label: {
-                                        Text(type.title)
-                                            .font(.archivo(16, weight: .medium))
-                                            .padding(.horizontal, 30)
-                                            .padding(.vertical, 8)
-                                            .background(
-                                                selectedType == type ?
-                                                Color.primaryText.opacity(0.6) :
-                                                    Color.white.opacity(0.05)
-                                            )
-                                            .overlay(
-                                                Capsule()
-                                                    .stroke(selectedType == type ? Color.clear : Color.white.opacity(1.0), lineWidth: 1)
-                                            )
-                                            
-                                            .foregroundColor(.secondaryText)
-                                            .cornerRadius(20)
-                                    }
+                            ForEach(NotificationType.allCases) { type in
+                                Button {
+                                    selectedType = type
+                                } label: {
+                                    Text(type.title)
+                                        .font(.archivo(16, weight: .medium))
+                                        .padding(.horizontal, 30)
+                                        .padding(.vertical, 8)
+                                        .background(
+                                            selectedType == type ?
+                                            Color.primaryText.opacity(0.6) :
+                                                Color.white.opacity(0.05)
+                                        )
+                                        .overlay(
+                                            Capsule()
+                                                .stroke(selectedType == type ? Color.clear : Color.white.opacity(1.0), lineWidth: 1)
+                                        )
+                                        .foregroundColor(.secondaryText)
+                                        .cornerRadius(20)
                                 }
                             }
-                            .padding(.horizontal, 16)
-
-                        let filteredNotifications = filteredNotifications()
+                        }
+                        .padding(.horizontal, 16)
                         
-                        if filteredNotifications.isEmpty {
+                        
+                        
+                        if notifications.isEmpty {
                             Spacer()
-                            Text("No notifications of this type")
-                                .font(.archivo(14, weight: .medium))
+                            Text("No notifications")
+                                .font(.archivo(15, weight: .medium))
                                 .foregroundColor(.secondaryText)
-                                .padding()
                             Spacer()
                         } else {
-                            ScrollView {
-                                LazyVStack(spacing: 16) {
-                                    ForEach(filteredNotifications.indices, id: \.self) { index in
-                                        VStack(spacing: 0) {
-                                            switch filteredNotifications[index] {
-                                            case let request as FriendRequestNotification:
-                                                FriendRequestNotificationView(request: request)
-                                            case let match as MatchNotification:
-                                                MatchNotificationView(match: match)
-                                            default:
-                                                EmptyView()
+                            
+                            let filteredNotifications = filteredNotifications()
+                            
+                            if filteredNotifications.isEmpty {
+                                Spacer()
+                                Text("No notifications of this type")
+                                    .font(.archivo(14, weight: .medium))
+                                    .foregroundColor(.secondaryText)
+                                    .padding()
+                                Spacer()
+                            } else {
+                                ScrollView {
+                                    LazyVStack(spacing: 16) {
+                                        ForEach(filteredNotifications.indices, id: \.self) { index in
+                                            VStack(spacing: 0) {
+                                                switch filteredNotifications[index] {
+                                                case let request as FriendRequestNotification:
+                                                    FriendRequestNotificationView(request: request)
+                                                case let match as MatchNotification:
+                                                    MatchNotificationView(match: match)
+                                                default:
+                                                    EmptyView()
+                                                }
                                             }
+                                            .padding(.horizontal, 16)
                                         }
-                                        .padding(.horizontal, 16)
                                     }
+                                    .animation(.snappy, value: selectedType)
+                                    .padding(.vertical, 16)
                                 }
-                                .animation(.snappy, value: selectedType)
-                                .padding(.vertical, 16)
                             }
                         }
                     }
@@ -118,7 +129,6 @@ struct NotificationsView: View {
                 }
             }
             .navigationBarBackButtonHidden()
-                
         }
     }
     
@@ -140,6 +150,7 @@ struct NotificationsView: View {
     }
     
     private func loadNotifications() {
+        isLoading = true
         notificationService.getAllNotificationables { result in
             notifications = result.compactMap { item in
                 if let friendRequest = item as? FriendRequestNotification {
@@ -149,6 +160,7 @@ struct NotificationsView: View {
                 }
                 return nil
             }
+            isLoading = false
         }
         notificationService.updateLastSeenDate()
     }

@@ -14,6 +14,8 @@ struct ProfileView: View {
     @Environment(\.dismiss) var dismiss
     
     @StateObject var profileViewModel: ProfileViewModel
+    
+    
 
     @State var selectedSection: String = ""
     
@@ -118,6 +120,14 @@ struct ProfileView: View {
                             .resizable()
                             .scaledToFill()
                             .ignoresSafeArea()
+                    }
+                    .refreshable {
+                        selectedSection = sections.first ?? ""
+                        
+                        profileViewModel.configure(
+                            userRepository: userRepository,
+                            friendRequestService: friendRequestService
+                        )
                     }
                     .navigationBarBackButtonHidden(true)
                     .navigationBarTitleDisplayMode(.inline)

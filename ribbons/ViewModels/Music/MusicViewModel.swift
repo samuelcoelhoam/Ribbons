@@ -13,6 +13,7 @@ import CloudKit
 class MusicViewModel: ObservableObject {
     @Published var isMusicAuthorized: PermissionStatus
     @Published var statusMessage: String = "Aguardando autorização"
+    @Published var showNoAppleMusicAccountAlert: Bool = false
     
     private var userId: String?
     private let userDefaultsKey = PermissionAccess.musicPermission
@@ -43,6 +44,19 @@ class MusicViewModel: ObservableObject {
         statusMessage = (status == .allowed) ? "Acesso autorizado" : "Aguardando autorização"
     }
     
+    func verifyAppleMusicSubscription() async {
+        do {
+            let subscription = try await MusicSubscription.current
+            if subscription.canPlayCatalogContent == false {
+                showNoAppleMusicAccountAlert = true
+            }
+        } catch {
+            print("Erro ao verificar assinatura Apple Music: \(error)")
+            showNoAppleMusicAccountAlert = true
+        }
+    }
+
+    
     
     
     func requestAppleMusicAuthorization() async {
@@ -72,6 +86,7 @@ class MusicViewModel: ObservableObject {
         
         if appleMusicAuthorizationStatus == .authorized {
             UserDefaults.standard.setMusicService(.appleMusic, forKey: userDefaultsMusicService)
+            await verifyAppleMusicSubscription()
         }
     }
     

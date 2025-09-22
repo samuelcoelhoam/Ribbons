@@ -9,35 +9,9 @@ import Foundation
 import Combine
 import CryptoKit
 
-struct TwitchGame: Decodable {
-    let id: String
-    let name: String
-    let box_art_url: String?
-}
-
-extension TwitchGame {
-    
-    func toGameData() -> GameData {
-        let game = GameData(
-            id: self.id,
-            name: self.name,
-            imageUrl: self.box_art_url,
-            detail: "",
-            totalPlaytime: 1,
-            service: .twitch)
-        
-        return game
-        
-    }
-    
-}
-
-struct TwitchSearchCategoriesResponse: Decodable {
-    let data: [TwitchGame]
-}
-
 class TwitchGamesService {
     static let shared = TwitchGamesService()
+    let database = CloudKitService.shared
     
     private let clientID: String
     private let clientSecret: String
@@ -110,11 +84,4 @@ class TwitchGamesService {
             }
             .eraseToAnyPublisher()
     }
-}
-
-
-struct TwitchTokenResponse: Decodable {
-    let access_token: String
-    let expires_in: Int
-    let token_type: String
 }

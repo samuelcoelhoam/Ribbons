@@ -27,4 +27,15 @@ extension UserDefaults {
     func setMusicService(_ service: MusicService, forKey key: String) {
         set(service.rawValue, forKey: key)
     }
+    
+    func hasPermission(for service: Service) -> Bool {
+         let status = permissionStatus(forKey: service.permissionKey)
+        
+        if status == .allowed {
+            return true
+        } else {
+            return false
+        }
+    }
+    
 }

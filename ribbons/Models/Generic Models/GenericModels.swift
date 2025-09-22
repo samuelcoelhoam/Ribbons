@@ -6,6 +6,7 @@
 
 import Foundation
 import CloudKit
+import SwiftUICore
 
 //MARK: UI
 
@@ -16,6 +17,7 @@ enum Service: String, Codable, Identifiable {
     case steam = "Steam"
     case youtube = "Youtube"
     case googleBooks = "Google Books"
+    case openLibrary = "Open Library"
     case twitch = "Twitch"
     case unknown = "Unknown"
     
@@ -28,7 +30,7 @@ enum Service: String, Codable, Identifiable {
         case .youtube: return "YouTube"
         case .steam: return "Steam"
         case .twitch: return "Twitch"
-        case .spotify, .googleBooks, .unknown: return "??"
+        case .spotify, .googleBooks, .openLibrary, .unknown: return "??"
         }
     }
     
@@ -38,7 +40,7 @@ enum Service: String, Codable, Identifiable {
         case .steam: "steamURL"
         case .youtube: "youtubeToken"
         case .twitch: "twitchToken"
-        case .appleMusic, .googleBooks, .spotify, .unknown: ""
+        case .appleMusic, .googleBooks, .openLibrary, .spotify, .unknown: ""
         }
     }
     
@@ -48,7 +50,7 @@ enum Service: String, Codable, Identifiable {
         case .steam: "userURL"
         case .youtube: "userToken"
         case .twitch: "twitchToken"
-        case .appleMusic, .googleBooks, .spotify, .unknown: ""
+        case .appleMusic, .googleBooks, .openLibrary, .spotify, .unknown: ""
         }
     }
     
@@ -58,7 +60,7 @@ enum Service: String, Codable, Identifiable {
         case .steam: "gamePermission"
         case .youtube: "videoPermission"
         case .appleMusic: "musicPermission"
-        case .googleBooks, .spotify, .unknown, .twitch: ""
+        case .googleBooks, .spotify, .unknown, .openLibrary, .twitch: ""
         }
     }
     
@@ -68,7 +70,21 @@ enum Service: String, Codable, Identifiable {
         case .hardcover: return "hardcover"
         case .youtube: return "youtube"
         case .steam: return "steam"
-        case .spotify, .googleBooks, .unknown, .twitch: return "spotify"
+        case .twitch: return "twitch"
+        case .openLibrary: return "openLibrary"
+        case .spotify, .googleBooks, .unknown: return "spotify"
+        }
+    }
+    
+    var attribuition: LocalizedStringKey {
+        switch self {
+        case .appleMusic: return "results powered by __Apple Music__"
+        case .hardcover: return "results powered by __Hardcover__"
+        case .youtube: return "results powered by __Youtube__"
+        case .steam: return "results powered by __Steam__"
+        case .twitch: return "results powered by __IGDB__"
+        case .openLibrary: return "results powered by __OpenLibrary__"
+        case .spotify, .googleBooks, .unknown : return "spotify"
         }
     }
     
@@ -117,6 +133,15 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
         case .video: "watched"
         case .channel: "watched"
         case .game: "played"
+        }
+    }
+    
+    var attribuition: String {
+        switch self {
+        case .artist, .album, .track: return "results powered by Apple Music"
+        case .book: return "results powered by OpenLibrary"
+        case .game: return "results powered by IGDB"
+        case .channel, .video: return "results powered by Youtube"
         }
     }
 }
@@ -297,6 +322,18 @@ extension BookItem {
             authors: volumeInfo.authors,
             imageURL: volumeInfo.imageLinks?.secureThumbnailURL?.absoluteString,
             service: .googleBooks
+        )
+    }
+}
+
+extension BookDoc {
+    func toBook() -> Book {
+        Book(
+            id: self.id,
+            title: self.title ,
+            authors: self.author_name,
+            imageURL: self.coverURL?.absoluteString,
+            service: .openLibrary
         )
     }
 }

@@ -10,6 +10,15 @@ import SwiftUI
 struct ChatRow: View {
     let chat: Chat
     @EnvironmentObject var userRepository: UserRepository
+    @EnvironmentObject var chatService: ChatService
+    
+    private var lastMessage: Message? {
+        chatService.getLastMessage(for: chat)
+    }
+    
+    private var unreadCount: Int {
+        chatService.getUnreadMessageCount(for: chat)
+    }
     
     var body: some View {
         HStack {
@@ -20,11 +29,41 @@ struct ChatRow: View {
                         .frame(width: 60, height: 60)
                         .clipShape(Circle())
                 } else {
-                    Circle().fill(.gray).frame(width: 40, height: 40)
+                    Circle().fill(.gray).frame(width: 60, height: 60)
                 }
                 
-                Text(friend.name ?? "Sem nome")
-                    .font(.body)
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(friend.name ?? "Sem nome")
+                        .font(.archivo(18, weight: .bold))
+                        .foregroundStyle(.secondaryText)
+
+                    if let lastMessage = lastMessage {
+                        if lastMessage.type != .text {
+                            Text(lastMessage.type.rawValue)
+                                .font(.archivo(14, weight: .medium))
+                                .foregroundStyle(.terciaryText)
+                        } else {
+                            Text(lastMessage.text.prefix(30) + (lastMessage.text.count > 30 ? "..." : ""))
+                                .font(.archivo(14, weight: .medium))
+                                .foregroundStyle(.terciaryText)
+                        }
+                    } else {
+                        Text("Send a message")
+                            .font(.archivo(14, weight: .medium))
+                            .foregroundStyle(.terciaryText)
+                    }
+                }
+                
+                Spacer()
+                
+                if unreadCount > 0 {
+                    Text("\(unreadCount)")
+                        .font(.caption)
+                        .foregroundColor(.white)
+                        .padding(8)
+                        .background(Color.red)
+                        .clipShape(Circle())
+                }
             } else {
                 // fallback se não achou o friend no repositório
                 Image(systemName: "person.crop.circle.fill")
@@ -33,6 +72,8 @@ struct ChatRow: View {
                 Text("Unknown User")
             }
         }
+        .background(Color.clear)
+        .listRowBackground(Color.clear)
     }
     
     /// Retorna o amigo do chat (excluindo o currentUser)

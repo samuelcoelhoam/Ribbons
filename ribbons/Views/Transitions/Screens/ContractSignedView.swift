@@ -43,7 +43,7 @@ struct ContractSignedView: View {
             
         }
         .navigationDestination(isPresented: $shouldNavigate) {
-            ExploreView()
+            RootTabView()
                 .transition(.blurReplace())
                 .navigationBarBackButtonHidden()
         }

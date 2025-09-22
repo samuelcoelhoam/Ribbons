@@ -451,3 +451,107 @@ extension ChatService {
         }
     }
 }
+
+extension ChatService {
+    
+    // MARK: - Read Status Management
+    
+    /// Marcar mensagem como lida pelo usuário atual
+    func markMessageAsRead(_ message: Message, in chat: Chat) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        
+        // Se o usuário já marcou como lida, não fazer nada
+        if message.readBy.contains(currentUserId) || message.senderId == currentUserId {
+            return
+        }
+        
+        var updatedReadBy = message.readBy
+        updatedReadBy.append(currentUserId)
+        
+        updateMessageReadStatus(
+            messageId: message.id,
+            chatId: chat.id,
+            readBy: updatedReadBy
+        )
+    }
+    
+    /// Marcar todas as mensagens não lidas do chat como lidas
+    func markAllMessagesAsRead(in chat: Chat) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        
+        let unreadMessages = chat.messages.filter { message in
+            message.senderId != currentUserId && !message.readBy.contains(currentUserId)
+        }
+        
+        for message in unreadMessages {
+            var updatedReadBy = message.readBy
+            updatedReadBy.append(currentUserId)
+            
+            updateMessageReadStatus(
+                messageId: message.id,
+                chatId: chat.id,
+                readBy: updatedReadBy
+            )
+        }
+    }
+    
+    /// Atualizar o status de leitura no Firestore
+    private func updateMessageReadStatus(messageId: String, chatId: String, readBy: [String]) {
+        db.collection("chats")
+            .document(chatId)
+            .collection("messages")
+            .document(messageId)
+            .updateData([
+                "readBy": readBy
+            ]) { error in
+                if let error = error {
+                    print("Erro ao atualizar status de leitura: \(error)")
+                } else {
+                    print("Status de leitura atualizado para mensagem \(messageId)")
+                }
+            }
+    }
+    
+    // MARK: - Last Message Functions
+    
+    /// Obter a última mensagem de um chat específico
+    func getLastMessage(for chat: Chat) -> Message? {
+        return chat.messages
+            .sorted(by: { $0.timestamp > $1.timestamp })
+            .first
+    }
+    
+    /// Obter a última mensagem de todos os chats (útil para lista de conversas)
+    func getLastMessagesForAllChats() -> [String: Message] {
+        var lastMessages: [String: Message] = [:]
+        
+        for chat in chats {
+            if let lastMessage = getLastMessage(for: chat) {
+                lastMessages[chat.id] = lastMessage
+            }
+        }
+        
+        return lastMessages
+    }
+    
+    /// Obter o número de mensagens não lidas em um chat
+    func getUnreadMessageCount(for chat: Chat) -> Int {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return 0 }
+        
+        return chat.messages.filter { message in
+            message.senderId != currentUserId && !message.readBy.contains(currentUserId)
+        }.count
+    }
+    
+    /// Obter a última mensagem não lida de um chat
+    func getLastUnreadMessage(for chat: Chat) -> Message? {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return nil }
+        
+        return chat.messages
+            .filter { message in
+                message.senderId != currentUserId && !message.readBy.contains(currentUserId)
+            }
+            .sorted(by: { $0.timestamp > $1.timestamp })
+            .first
+    }
+}

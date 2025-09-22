@@ -71,7 +71,7 @@ struct FriendshipAgreementView: View {
         }
         
         .navigationDestination(isPresented: $shouldNavigate) {
-            ExploreView()
+            RootTabView()
         }
     }
 }

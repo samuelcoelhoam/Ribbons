@@ -28,6 +28,17 @@ struct Message: Identifiable, Codable, Equatable {
     var repliedToMessageFont: RepliedToType?
     var matchId: String?
     
+    // Propriedade computada para verificar se foi lida pelo usuário atual
+        func isReadBy(userId: String) -> Bool {
+            return readBy.contains(userId)
+        }
+        
+        // Propriedade computada para verificar se foi lida por todos os participantes
+        func isReadByAll(participants: [String]) -> Bool {
+            let otherParticipants = participants.filter { $0 != senderId }
+            return otherParticipants.allSatisfy { readBy.contains($0) }
+        }
+    
     // Implementação manual do Equatable para garantir comparação correta
     static func == (lhs: Message, rhs: Message) -> Bool {
         return lhs.id == rhs.id &&

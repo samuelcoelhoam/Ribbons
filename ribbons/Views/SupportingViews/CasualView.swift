@@ -14,7 +14,7 @@ struct CasualView: View {
     var body: some View {
         Group {
             if (casualViewModel.hasAllowedPermissions && casualViewModel.hasFinishedOnBoarding) {
-                ExploreView()
+                RootTabView()
                 } else {
                 PermissionsView()
                 }

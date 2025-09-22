@@ -57,7 +57,7 @@ struct AddFriendsView: View {
                 }
             
             NavigationLink {
-                ExploreView()
+                RootTabView()
             } label: {
                 Text("Next")
                     .font(.archivo(18, weight: .bold))

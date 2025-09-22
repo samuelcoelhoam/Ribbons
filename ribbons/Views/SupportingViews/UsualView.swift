@@ -27,7 +27,7 @@ struct UsualView: View {
                     AcceptFriendView()
                         .environmentObject(friendRequestService)
                 } else {
-                    ExploreView()
+                    RootTabView()
                 }
             }
             .navigationDestination(for: String.self) { value in

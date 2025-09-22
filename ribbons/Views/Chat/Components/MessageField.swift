@@ -18,12 +18,12 @@ struct MessageField: View {
     
     var body: some View {
         HStack {
-            NavigationLink(destination: CamControlView(chat: chat)
-                .environmentObject(chatService)
-                .navigationBarBackButtonHidden(true)) {
-                    Image(systemName: "camera.fill")
-                        .font(.system(size: 22))
-                }
+//            NavigationLink(destination: CamControlView(chat: chat)
+//                .environmentObject(chatService)
+//                .navigationBarBackButtonHidden(true)) {
+//                    Image(systemName: "camera.fill")
+//                        .font(.system(size: 22))
+//                }
             
             CustomTextField(placeholder: Text("Enter your message here"), text: $message)
                 .frame(height: 40)
@@ -37,20 +37,20 @@ struct MessageField: View {
                     .font(.system(size: 20))
                     .foregroundColor(audioRecorder.isRecording ? .red : .blue)
             }
-            .simultaneousGesture(
-                LongPressGesture(minimumDuration: 0.2)
-                    .onEnded { _ in
-                        audioRecorder.startRecording()
-                    }
-            )
-            .simultaneousGesture(
-                DragGesture(minimumDistance: 0)
-                    .onEnded { _ in
-                        if let url = audioRecorder.stopRecording() {
-                            sendAudioMessage(url: url)
-                        }
-                    }
-            )
+//            .simultaneousGesture(
+//                LongPressGesture(minimumDuration: 0.2)
+//                    .onEnded { _ in
+//                        audioRecorder.startRecording()
+//                    }
+//            )
+//            .simultaneousGesture(
+//                DragGesture(minimumDistance: 0)
+//                    .onEnded { _ in
+//                        if let url = audioRecorder.stopRecording() {
+//                            sendAudioMessage(url: url)
+//                        }
+//                    }
+//            )
         }
         .padding()
     }

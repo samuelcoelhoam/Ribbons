@@ -18,7 +18,7 @@ struct VerificationCodeView: View {
     @State private var navigateToName = false
     @State private var invalidCode = false
     @FocusState private var isTextFieldFocused: Bool
-
+    
     
     var body: some View {
         NavigationStack {
@@ -76,25 +76,6 @@ struct VerificationCodeView: View {
                                 .focused($isTextFieldFocused)
                                 .frame(width: 1, height: 1)
                                 .opacity(0.01)
-//                                .onChange(of: code) { oldValue, newValue in
-//                                    let filtered = newValue.filter { $0.isNumber }
-//                                    code = String(filtered.prefix(6))
-//                                    
-//                                    if code.count == 6 && code == "000000" {
-//                                        isLoading = true
-//                                        authViewModel.savePhoneNumberAndProceed(phoneNumber) { success in
-//                                            isLoading = false
-//                                            if success {
-//                                                navigateToName = true
-//                                            } else {
-//                                                showErrorAlert = true
-//                                            }
-//                                        }
-//                                    } else if code.count == 6 {
-//                                        invalidCode = true
-//                                    }
-//                                }
-
                             HStack(spacing: 12) {
                                 ForEach(0..<6, id: \.self) { index in
                                     ZStack {
@@ -142,26 +123,6 @@ struct VerificationCodeView: View {
                     .scaledToFill()
                     .ignoresSafeArea()
             }
-//            .onChange(of: code) { oldValue, newValue in
-//                // mantém só números e no máximo 6
-//                let filtered = newValue.filter { $0.isNumber }
-//                if filtered != newValue || filtered.count > 6 {
-//                    code = String(filtered.prefix(6))
-//                }
-//                
-//                // Quando atingir exatamente 6 dígitos, dispara a verificação
-//                if filtered.count == 6 && code == "000000" {
-//                    isLoading = true
-//                    authViewModel.savePhoneNumberAndProceed(phoneNumber) { success in
-//                        isLoading = false
-//                        if success {
-//                            navigateToName = true
-//                        } else {
-//                            showErrorAlert = true
-//                        }
-//                    }
-//                }
-//            }
             .onChange(of: code) { oldValue, newValue in
                 let filtered = newValue.filter { $0.isNumber }
                 code = String(filtered.prefix(6))

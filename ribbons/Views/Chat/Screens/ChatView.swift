@@ -41,6 +41,11 @@ struct ChatView: View {
                                 )
                                 .id(message.id)
                                 .environmentObject(exploreViewModel)
+                                .onAppear {
+                                    if message.senderId != currentUser && !message.isReadBy(userId: currentUser) {
+                                        chatService.markMessageAsRead(message, in: chat)
+                                    }
+                                }
                             }
                         }
                     }
@@ -62,6 +67,7 @@ struct ChatView: View {
                             proxy.scrollTo(lastMessage.id, anchor: .bottom)
                             hasScrolledToBottom = true
                         }
+                        chatService.markAllMessagesAsRead(in: chat)
                     }
                 }
             }
@@ -82,13 +88,13 @@ struct ChatView: View {
                 )
                 .transition(.slideAndFade)
             }
-
+            
             MessageField(chat: chat, replyViewModel: replyViewModel)
                 .environmentObject(chatService)
         }
         .onAppear {
             chatManager.currentChat = chat
-
+            
             if match != nil {
                 replyViewModel.startReplyingMatch(to: match!)
             }

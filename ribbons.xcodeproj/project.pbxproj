@@ -14,6 +14,7 @@
 		330663D82E4CE45D001BEF04 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 330663D72E4CE45D001BEF04 /* GoogleSignInSwift */; };
 		33393C702E6BDA8900F9ED6B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 33393C6F2E6BDA8900F9ED6B /* Localizable.xcstrings */; };
 		D3282AFF2E71BD3700EA06DE /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = D3282AFE2E71BD3700EA06DE /* FirebaseFirestore */; };
+		D3E6A5AC2E80FDDC00CD6EF0 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = D3E6A5AB2E80FDDC00CD6EF0 /* FirebaseAuth */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -80,6 +81,7 @@
 				330662C12E4968CD001BEF04 /* ApolloWebSocket in Frameworks */,
 				330662BF2E4968CD001BEF04 /* Apollo in Frameworks */,
 				D3282AFF2E71BD3700EA06DE /* FirebaseFirestore in Frameworks */,
+				D3E6A5AC2E80FDDC00CD6EF0 /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -130,6 +132,7 @@
 				330663D52E4CE45D001BEF04 /* GoogleSignIn */,
 				330663D72E4CE45D001BEF04 /* GoogleSignInSwift */,
 				D3282AFE2E71BD3700EA06DE /* FirebaseFirestore */,
+				D3E6A5AB2E80FDDC00CD6EF0 /* FirebaseAuth */,
 			);
 			productName = ribbons;
 			productReference = D37DFBFC2E3CE97E00F97C36 /* ribbons.app */;
@@ -503,6 +506,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D3282AFD2E71BD3700EA06DE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFirestore;
+		};
+		D3E6A5AB2E80FDDC00CD6EF0 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3282AFD2E71BD3700EA06DE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

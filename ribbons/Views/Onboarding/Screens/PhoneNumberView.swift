@@ -15,7 +15,7 @@ struct PhoneNumberView: View {
     @State private var showErrorAlert = false
     @StateObject var countryViewModel = CountrySelectorViewModel()
     @State private var fullPhone: String = ""
-
+    
     var body: some View {
         NavigationStack {
             
@@ -91,7 +91,16 @@ struct PhoneNumberView: View {
                 // Botão "Next"
                 Button(action: {
                     fullPhone = (countryViewModel.selectedCountry?.dial_code ?? "+") + phone
-                    navigateToVerification = true
+                    isLoading = true
+                    
+                    authViewModel.sendCode(to: fullPhone) { success in
+                        isLoading = false
+                        if success {
+                            navigateToVerification = true
+                        } else {
+                            showErrorAlert = true
+                        }
+                    }
                 }) {
                     Text("Next")
                         .font(.archivo(18, weight: .bold))
@@ -105,7 +114,9 @@ struct PhoneNumberView: View {
                 .disabled(phone.isEmpty || isLoading)
                 .padding(.bottom)
             }
-            
+            .onAppear {
+                requestNotificationPermission()
+            }
             .background {
                 Image(.backgroundStandard)
                     .resizable()
@@ -120,6 +131,29 @@ struct PhoneNumberView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text("Unable to save your phone number. Please try again.")
+            }
+        }
+    }
+    func requestNotificationPermission() {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            if settings.authorizationStatus != .authorized {
+                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+                    if let error = error {
+                        print("Erro ao solicitar permissão: \(error.localizedDescription)")
+                    } else {
+                        if granted {
+                            DispatchQueue.main.async {
+                                UIApplication.shared.registerForRemoteNotifications()
+                            }
+                        } else {
+                            print("Permissão de notificações não concedida")
+                        }
+                    }
+                }
+            } else {
+                DispatchQueue.main.async {
+                    UIApplication.shared.registerForRemoteNotifications()
+                }
             }
         }
     }

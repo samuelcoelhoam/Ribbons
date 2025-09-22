@@ -9,7 +9,7 @@ import SwiftUI
 import AuthenticationServices
 import AVFoundation
 import CloudKit
-
+import FirebaseAuth
 @MainActor
 final class AuthViewModel: ObservableObject {
     @Published var isAuthenticated = false
@@ -19,6 +19,7 @@ final class AuthViewModel: ObservableObject {
     @Published var wasInvitedByFriend = false
     @Published var didFinishPermissions = false
     @Published var currentUserRecordID: CKRecord.ID? = nil
+    @Published var verificationID: String?
     
     private let database = CKContainer.default().publicCloudDatabase
     
@@ -281,4 +282,48 @@ final class AuthViewModel: ObservableObject {
         }
     }
     
+    func sendCode(to phoneNumber: String, completion: @escaping (Bool) -> Void) {
+//        Auth.auth().settings?.isAppVerificationDisabledForTesting = true
+
+        var formattedNumber = phoneNumber
+                if !formattedNumber.hasPrefix("+") {
+                    formattedNumber = "+" + formattedNumber
+                }
+                formattedNumber = formattedNumber.filter { $0.isNumber || $0 == "+" }
+                
+                print("Tentando enviar SMS para: \(formattedNumber)")
+        
+        PhoneAuthProvider.provider().verifyPhoneNumber(formattedNumber, uiDelegate: nil) { verificationID, error in
+            if let error = error {
+                print("Erro ao enviar código: \(error.localizedDescription)")
+                completion(false)
+                return
+            }
+            self.verificationID = verificationID
+            completion(true)
+        }
+    }
+    
+    // Verifica código
+    func verifyCode(_ code: String, completion: @escaping (Bool) -> Void) {
+        guard let verificationID = verificationID else {
+            completion(false)
+            return
+        }
+        
+        let credential = PhoneAuthProvider.provider().credential(
+            withVerificationID: verificationID,
+            verificationCode: code
+        )
+        
+        Auth.auth().signIn(with: credential) { result, error in
+            if let error = error {
+                print("Erro ao verificar código: \(error.localizedDescription)")
+                completion(false)
+                return
+            }
+            self.isAuthenticated = true
+            completion(true)
+        }
+    }
 }

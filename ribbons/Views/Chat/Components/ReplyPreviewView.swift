@@ -45,7 +45,7 @@ struct ReplyPreviewView: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 4)
-        .background(Color.white)
+        .background(Color.clear)
         .transition(.move(edge: .bottom))
     }
     

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct MatchesSectionView: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var userRepository: UserRepository
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -21,7 +22,7 @@ struct MatchesSectionView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 20) {
                         ForEach(exploreViewModel.matches, id: \.id) { match in
-                            MatchCard(match: match)
+                            MatchCard(match: match, userRepository: userRepository)
                         }
                     }
                     .padding(.horizontal)

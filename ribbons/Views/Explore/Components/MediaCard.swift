@@ -120,13 +120,13 @@ struct MediaCard: View {
                             .padding(.horizontal, 14)
                         }
                         
-                        Button {
-                            print("Abrir emojis")
-                        } label: {
-                            Image(systemName: "plus")
-                                .foregroundStyle(.secondaryText)
-                        }
-                        .buttonStyle(.plain)
+//                        Button {
+//                            print("Abrir emojis")
+//                        } label: {
+//                            Image(systemName: "plus")
+//                                .foregroundStyle(.secondaryText)
+//                        }
+//                        .buttonStyle(.plain)
                     }
                     .padding(.vertical, 10)
                     .padding(.horizontal, 10)

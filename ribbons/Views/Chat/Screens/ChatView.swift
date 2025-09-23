@@ -7,11 +7,12 @@
 
 
 import SwiftUI
+
 struct ChatView: View {
     @EnvironmentObject var chatService: ChatService
     @EnvironmentObject var userRepository: UserRepository
     @StateObject private var replyViewModel = ReplyViewModel()
-    
+    @Environment(\.dismiss) private var dismiss
     @State private var hasScrolledToBottom = false
     var chat: Chat
     
@@ -26,72 +27,130 @@ struct ChatView: View {
     var body: some View {
         VStack {
             VStack {
-                if let friend = friend {
-                    TitleRow(image: friend.profilePic, name: friend.name ?? "Sem nome")
-                }
+                
                 
                 ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack {
-                            ForEach(chat.messages, id: \.id) { message in
-                                MessageRow(
-                                    message: message,
-                                    currentUser: currentUser,
-                                    replyViewModel: replyViewModel
-                                )
-                                .id(message.id)
-                                .environmentObject(exploreViewModel)
-                                .onAppear {
-                                    if message.senderId != currentUser && !message.isReadBy(userId: currentUser) {
-                                        chatService.markMessageAsRead(message, in: chat)
+                    ZStack (alignment: .top) {
+                        ScrollView {
+                            VStack {
+
+                                Spacer(minLength: 0)
+                                ForEach(chat.messages, id: \.id) { message in
+                                    MessageRow(
+                                        message: message,
+                                        currentUser: currentUser
+                                    )
+                                    .id(message.id)
+                                    .environmentObject(exploreViewModel)
+                                    .environmentObject(replyViewModel)
+                                    .onAppear {
+                                        if message.senderId != currentUser && !message.isReadBy(userId: currentUser) {
+                                            chatService.markMessageAsRead(message, in: chat)
+                                        }
                                     }
+                                }
+                                
+                            }
+                            .frame(minHeight: UIScreen.main.bounds.height)
+
+                        }
+                        .padding(.top, 10)
+                        .background(Color.clear)
+                        .cornerRadius(30, corners: [.topLeft, .topRight])
+                        .onTapGesture {
+                            hideKeyboard()
+                        }
+                        .onChange(of: chat.messages.last?.id) { oldValue, id in
+                            if let id = id {
+                                withAnimation {
+                                    proxy.scrollTo(id, anchor: .bottom)
                                 }
                             }
                         }
-                    }
-                    .padding(.top, 10)
-                    .background(.white)
-                    .cornerRadius(30, corners: [.topLeft, .topRight])
-                    .onTapGesture {
-                        hideKeyboard()
-                    }
-                    .onChange(of: chat.messages.last?.id) { oldValue, id in
-                        if let id = id {
-                            withAnimation {
-                                proxy.scrollTo(id, anchor: .bottom)
+                        .onAppear {
+                            if !hasScrolledToBottom, let lastMessage = chat.messages.last {
+                                proxy.scrollTo(lastMessage.id, anchor: .bottom)
+                                hasScrolledToBottom = true
                             }
+                            chatService.markAllMessagesAsRead(in: chat)
                         }
-                    }
-                    .onAppear {
-                        if !hasScrolledToBottom, let lastMessage = chat.messages.last {
-                            proxy.scrollTo(lastMessage.id, anchor: .bottom)
-                            hasScrolledToBottom = true
+                        if let friend = friend {
+                            ZStack {
+                                // Botão de voltar alinhado à esquerda
+                                
+                                HStack {
+                                    Button(action: {
+                                        dismiss()
+                                    }) {
+                                        Image(systemName: "chevron.left")
+                                            .font(.system(size: 19, weight: .semibold))
+                                            .foregroundColor(.primaryText)
+                                            .padding(12)
+                                            .background(Circle().fill(Color.white))
+                                            .shadow(radius: 2)
+                                    }
+                                    Spacer()
+                                    TitleRow(image: friend.profilePic, name: friend.name ?? "Sem nome")
+                                        .padding(.leading,60)
+                                }
+                                .padding(.horizontal, 20)
+                                
+                            }
+                            .background(
+                                
+                                Rectangle()
+                                    .fill(.ultraThinMaterial)
+                                    .cornerRadius(20, corners: [.bottomLeft, .bottomRight])
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 20)
+                                            .stroke(Color.white, lineWidth: 1)
+                                            .padding(.horizontal, 1)
+                                    )
+                                    .frame(height: 135)
+                                    .ignoresSafeArea(.all, edges: .top)
+                            )
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
                         }
-                        chatService.markAllMessagesAsRead(in: chat)
                     }
                 }
             }
-            .background(Color.white)
-            
-            if let match = match, replyViewModel.isReplying {
-                MatchReplyPreviewView(
-                    match: match,
-                    onCancel: {
-                        replyViewModel.cancelReply()
-                    }
-                )
-                .transition(.slideAndFade)
-            } else if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
-                ReplyPreviewView(
-                    message: repliedMessage,
-                    onCancel: { replyViewModel.cancelReply() }
-                )
-                .transition(.slideAndFade)
+            .background(
+                Image(.backgroundStandard)
+                    .ignoresSafeArea()
+                    .scaledToFill()
+            )
+            VStack (spacing: 0)  {
+                
+                
+                if let match = match, replyViewModel.isReplying, replyViewModel.replyingToMatch != nil {
+                    MatchReplyPreviewView(
+                        match: match,
+                        onCancel: {
+                            replyViewModel.cancelReply()
+                        }
+                        
+                    )
+                    .transition(.slideAndFade)
+                } else if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
+                    ReplyPreviewView(
+                        message: repliedMessage,
+                        onCancel: { replyViewModel.cancelReply() }
+                    )
+                    .transition(.slideAndFade)
+                }
+                MessageField(chat: chat, replyViewModel: replyViewModel)
+                    .environmentObject(chatService)
+                    .padding(.trailing)
             }
             
-            MessageField(chat: chat, replyViewModel: replyViewModel)
-                .environmentObject(chatService)
         }
+        .background(
+            Image(.backgroundStandard)
+                .ignoresSafeArea()
+                .scaledToFill()
+        )
+        .navigationBarBackButtonHidden(true)
         .onAppear {
             chatManager.currentChat = chat
             
@@ -102,7 +161,6 @@ struct ChatView: View {
         .onChange(of: chat.messages) {
             chatManager.currentChat = chat
         }
-        .navigationBarTitleDisplayMode(.inline)
     }
     
     private var friend: User? {

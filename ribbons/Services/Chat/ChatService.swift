@@ -39,38 +39,36 @@ class ChatService: ObservableObject{
     }
     
     //MARK: - Load all chats for the current user
-    func loadChats() {
+    func loadChats() async {
         guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
         
         // remove antigos listeners (para evitar duplicação)
         listeners.forEach { $0.remove() }
         listeners.removeAll()
         
-        db.collection("chats")
-            .whereField("userIds", arrayContains: currentUserId)
-            .addSnapshotListener { querySnapshot, error in
-                if let error = error {
-                    print("Error fetching chats: \(error)")
-                    return
-                }
-                
-                guard let documents = querySnapshot?.documents else { return }
-                
-                self.chats = documents.compactMap { doc in
-                    do {
-                        var chat = try doc.data(as: Chat.self)
-                        chat.id = doc.documentID
-                        
-                        // escuta as mensagens desse chat
-                        self.listenMessages(for: &chat)
-                        return chat
-                    } catch {
-                        return nil
-                    }
+        do {
+            let querySnapshot = try await db.collection("chats")
+                .whereField("userIds", arrayContains: currentUserId)
+                .getDocuments()
+            
+            guard !querySnapshot.documents.isEmpty else { return }
+            
+            self.chats = querySnapshot.documents.compactMap { doc in
+                do {
+                    var chat = try doc.data(as: Chat.self)
+                    chat.id = doc.documentID
+                    
+                    // escuta as mensagens desse chat
+                    self.listenMessages(for: &chat)
+                    return chat
+                } catch {
+                    return nil
                 }
             }
+        } catch {
+            print("Error fetching chats: \(error)")
+        }
     }
-    
     //MARK: - Listen to messages for one chat
     private func listenMessages(for chat: inout Chat) {
         let chatId = chat.id

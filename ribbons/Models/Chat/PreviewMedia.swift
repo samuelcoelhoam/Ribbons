@@ -6,6 +6,7 @@
 //
 
 import AVFoundation
+import UIKit
 
 struct PreviewMedia: Identifiable, Equatable {
     let id = UUID()

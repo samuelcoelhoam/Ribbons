@@ -33,6 +33,7 @@ struct RootTabView: View {
                         .environmentObject(interestService)
                         .environmentObject(backgroundService)
                         .environmentObject(chatService)
+                        
                 case .chat:
                     ChatListView()
                         .environmentObject(chatService)
@@ -103,17 +104,20 @@ struct RootTabView: View {
                 }
                 .padding(.horizontal, 20)
             }
+            .onAppear {
+                Task {
+                    await chatService.loadChats()
+                    
+                    if !didLoadFeed {
+                        exploreViewModel.loadFeed()
+                        didLoadFeed = true
+                    }
+                }
+            }
             .padding(.horizontal, 100)
             .frame(maxHeight: 62) // só altura máxima, sem fixar largura
         }
-        .onAppear {
-            chatService.loadChats()
-            if !didLoadFeed {
-                exploreViewModel.loadFeed()
-                didLoadFeed = true
-            }
-            
-        }
+        
         
     }
 }

@@ -72,20 +72,6 @@
         }
       }
     },
-    "%lld" : {
-
-    },
-    "⚡️Off" : {
-
-    },
-    "⚡️On" : {
-
-    },
-    "📷" : {
-
-    },
-    "🔄" : {
-        },
     "%@ don’t have any matches yet" : {
 
     },
@@ -93,6 +79,9 @@
 
     },
     "%@ hasn’t added any interests yet" : {
+
+    },
+    "%lld" : {
 
     },
     "• By using Ribbons, you accept these Terms.\n• **We may modify these Terms at any time**. Updates will be published within the app. Continued use after changes implies acceptance." : {
@@ -132,8 +121,18 @@
 
     },
     "• You must use Ribbons for personal, non-commercial purposes.\n•It is prohibited to use the app for illegal, offensive purposes, or in ways that violate third-party rights.\n•Ribbons relies on API keys and access tokens that you authorize directly with each platform." : {
+
     },
-    "• You must use Ribbons for personal, non-commercial purposes.\n•It is prohibited to use the app for illegal, offensive purposes, or in ways that violate third-party rights.\n•Ribbons relies on API keys and access tokens that you authorize directly with each platform." : {
+    "⚡️Off" : {
+
+    },
+    "⚡️On" : {
+
+    },
+    "📷" : {
+
+    },
+    "🔄" : {
 
     },
     "1. Go to your " : {
@@ -725,7 +724,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "i don’t use either"
+            "value" : "i don't use either"
           }
         },
         "pt-BR" : {
@@ -837,7 +836,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Let’s connect! Tap the link below to join:"
+            "value" : "Let's connect! Tap the link below to join:"
           }
         },
         "pt-BR" : {
@@ -848,12 +847,13 @@
         }
       }
     },
-    "Let’s start your new\njourney with your friends!" : {
+    "Let's start your new\njourney with your friends!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Let’s start your new journey with your friends!"
+            "value" : "Let's start your new journey with your friends!"
           }
         },
         "pt-BR" : {
@@ -863,6 +863,9 @@
           }
         }
       }
+    },
+    "Let’s start your new\njourney with your friends!" : {
+
     },
     "Loading interests..." : {
 
@@ -899,6 +902,9 @@
       }
     },
     "Logout" : {
+
+    },
+    "Match" : {
 
     },
     "Matches" : {
@@ -948,15 +954,15 @@
             "state" : "translated",
             "value" : "Sem amigos… ainda."
           }
-    "No unread messages." : {
+        }
       }
     },
-        "No notifications" : {
+    "No notifications" : {
 
-        },
-        "No notifications of this type" : {
+    },
+    "No notifications of this type" : {
 
-        },
+    },
     "No unread messages." : {
 
     },
@@ -1072,6 +1078,12 @@
         }
       }
     },
+    "Resend code" : {
+
+    },
+    "Respondendo a:" : {
+
+    },
     "results powered by __Apple Music__" : {
 
     },
@@ -1088,12 +1100,6 @@
 
     },
     "results powered by __Youtube__" : {
-
-    },
-    "Resend code" : {
-
-    },
-    "Respondendo a:" : {
 
     },
     "Ribbons Invite" : {
@@ -1154,6 +1160,9 @@
         }
       }
     },
+    "Search chats..." : {
+
+    },
     "Search country..." : {
 
     },
@@ -1182,9 +1191,6 @@
       }
     },
     "Send a message" : {
-
-    },
-    "Serviços" : {
 
     },
     "Settings" : {
@@ -1300,15 +1306,6 @@
         }
       }
     },
-    "Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música." : {
-
-    },
-    "We may update this Privacy Policy at any time. The latest version will always be published in the app. Continued use after changes implies acceptance." : {
-
-    },
-    "Welcome to" : {
-
-    },
     "Unable to save your phone number. Please try again." : {
       "localizations" : {
         "pt-BR" : {
@@ -1332,7 +1329,16 @@
     "Unknown User" : {
 
     },
+    "Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música." : {
+
+    },
     "Voltar" : {
+
+    },
+    "We may update this Privacy Policy at any time. The latest version will always be published in the app. Continued use after changes implies acceptance." : {
+
+    },
+    "Welcome to" : {
 
     },
     "What's your name?" : {

@@ -13,7 +13,7 @@ import AVKit
 struct MessageRow: View {
     let message: Message
     let currentUser: String
-    @ObservedObject var replyViewModel: ReplyViewModel
+    @EnvironmentObject var replyViewModel: ReplyViewModel
     @EnvironmentObject var chatManager: ChatManager
     @State private var loadedImage: UIImage?
     @State private var videoURL: URL?
@@ -68,6 +68,9 @@ struct MessageRow: View {
         VStack(alignment: isCurrentUser ? .trailing : .leading, spacing: 4) {
             // Show replied message or match preview
             if let preview = repliedMessagePreview {
+                if preview.type == .match {
+                    
+                }
                 HStack {
                     if isCurrentUser { Spacer() }
                     
@@ -132,9 +135,9 @@ struct MessageRow: View {
                     .padding(10)
                     .background(
                         RoundedRectangle(cornerRadius: 15)
-                            .fill(isCurrentUser ? Color.blue.opacity(0.8) : Color.gray.opacity(0.2))
+                            .fill(isCurrentUser ? Color.primaryText : Color.grayLight)
                     )
-                    .foregroundColor(isCurrentUser ? .white : .black)
+                    .foregroundColor(isCurrentUser ? .white : .secondaryText)
                 
             case .photo:
                 if let image = loadedImage {
@@ -204,7 +207,7 @@ struct MessageRow: View {
         case .photo: return "photo"
         case .video: return "video"
         case .audio: return "mic"
-        case .match: return "video"
+        case .match: return "person.2.fill"
         }
     }
     

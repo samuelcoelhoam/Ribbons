@@ -5,6 +5,8 @@
 //  Created by Jorge Samuel Silva Coelho on 19/09/25.
 //
 
+import Foundation
+
 
 class ReplyViewModel: ObservableObject {
     @Published var replyingToMessage: Message?
@@ -13,7 +15,6 @@ class ReplyViewModel: ObservableObject {
     @Published var isReplying: Bool = false
     
     func startReplying(to message: Message) {
-        replyingToMatch = nil
 
         replyingToMessage = message
         isReplying = true

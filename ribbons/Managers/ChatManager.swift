@@ -5,6 +5,8 @@
 //  Created by Jorge Samuel Silva Coelho on 19/09/25.
 //
 
+import Foundation
+
 
 class ChatManager: ObservableObject {
     @Published var currentChat: Chat?

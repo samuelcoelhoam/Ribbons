@@ -91,7 +91,7 @@ struct MatchView: View {
                 ScrollView {
                     LazyVStack(spacing: 12) {
                         ForEach(filteredMatches) { match in
-                            MatchCard(match: match)
+                            MatchCard(match: match, userRepository: userRepository)
                                 .padding(.horizontal)
                         }
                     }

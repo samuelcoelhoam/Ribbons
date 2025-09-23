@@ -29,86 +29,6 @@ struct ExploreView: View {
         NavigationStack {
             ZStack {
                 VStack(alignment: .leading) {
-//                    ScrollView(.horizontal) {
-//                                           HStack {
-//                                               Button {
-//                                                   shouldOpenInviteFriends = true
-//                                               } label: {
-//                                                   Text("Add Friends")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               
-//                                               Button {
-//                                                   shouldOpenFriendList = true
-//                                               } label: {
-//                                                   Text("See Friends")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               NavigationLink {
-//                                                   ChatListView()
-//                                                       .environmentObject(chatService)
-//                                                       .environmentObject(exploreViewModel)
-//                                               } label: {
-//                                                   Text("View Chats")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               Button {
-//                                                   Task {
-//                                                       await backgroundService.syncWithAPIS()
-//                                                   }
-//                                               } label: {
-//                                                   Text("Update")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               Button {
-//                                                   MatchService.shared.findMatchesAndNotify()
-//                                               } label: {
-//                                                   Text("Save Matches")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               NavigationLink {
-//                                                   FriendRequestView()
-//                                               } label: {
-//                                                   Text("See Friend Request")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               Button {
-//                                                   notifications.requestNotificationPermission()
-//                                               } label: {
-//                                                   Text("Notifications - Permission")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               Button {
-//                                                   notifications.subscribeToNotifications()
-//                                               } label: {
-//                                                   Text("Notifications - Subscription")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                               
-//                                               NavigationLink {
-//                                                   ConfigurationView()
-//                                               } label: {
-//                                                   Text("Open Configuration")
-//                                                       .foregroundStyle(.pink)
-//                                               }
-//                                               .buttonStyle(.bordered)
-//                                           }
-//                                       }
                     ExploreHeaderView(shouldOpenManualInput: $shouldOpenManualInput)
                     Spacer()
 
@@ -127,17 +47,15 @@ struct ExploreView: View {
                         }
                         .padding(.vertical)
                         .refreshable {
-                            chatService.loadChats()
-                            exploreViewModel.allMedia.removeAll()
-                            exploreViewModel.media.removeAll()
+                            Task {
+                                await chatService.loadChats()
+                                
+                                exploreViewModel.allMedia.removeAll()
+                                exploreViewModel.media.removeAll()
+                            }
+                            
                             Task { await backgroundService.syncWithAPIS() }
                             await MainActor.run { exploreViewModel.loadFeed() }
-                        }
-                        .onAppear {
-                            if !didLoadFeed {
-                                Task { exploreViewModel.loadFeed() }
-                                didLoadFeed = true
-                            }
                         }
                     }
                 }

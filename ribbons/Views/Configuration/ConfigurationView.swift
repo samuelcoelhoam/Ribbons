@@ -60,7 +60,7 @@ struct ConfigurationView: View {
                             }
                         }
                         .padding(.top, 15)
-                        .padding(.bottom, 30)
+                        .padding(.bottom, 15)
                         
                         
                         // MARK: Platforms

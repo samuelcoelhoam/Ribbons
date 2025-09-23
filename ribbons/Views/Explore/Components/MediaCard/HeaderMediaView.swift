@@ -41,7 +41,3 @@ struct HeaderMediaView: View {
         }
     }
 }
-
-#Preview {
-    HeaderMediaView()
-}

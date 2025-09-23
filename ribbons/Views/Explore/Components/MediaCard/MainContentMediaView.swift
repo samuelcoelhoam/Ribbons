@@ -43,7 +43,3 @@ struct MainContentMediaView: View {
         }
     }
 }
-
-#Preview {
-    MainContentMediaView()
-}

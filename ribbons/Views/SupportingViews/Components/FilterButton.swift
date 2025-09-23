@@ -21,10 +21,10 @@ struct FilterButton: View {
                 .padding(.vertical, 8)
                 .background(
                     Capsule()
-                        .fill(isSelected ? Color.primaryText : Color.white.opacity(0.1))
+                        .fill(isSelected ? Color.primaryText : Color.white.opacity(0.3))
                 )
                 .overlay(
-                    Capsule().stroke(.offWhite, lineWidth: 1)
+                    Capsule().stroke(isSelected ? Color.clear : Color.white, lineWidth: 1)
                 )
         }
     }

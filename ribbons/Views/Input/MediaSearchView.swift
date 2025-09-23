@@ -31,11 +31,6 @@ struct MediaSearchView: View {
                     .shadow(color:.secondaryText.opacity(0.4) ,radius: 2)
             )
             .frame(maxWidth: UIScreen.main.bounds.width * 0.9)
-            
-            Text("\(searchViewModel.category.attribuition)")
-                .font(.archivo(10, weight: .regular))
-                .foregroundStyle(.terciaryText)
-                .padding(.top, 15)
                 
             
             ScrollView(.horizontal, showsIndicators: false) {
@@ -51,7 +46,18 @@ struct MediaSearchView: View {
                 }
                 .padding(.horizontal)
             }
-            .padding(.vertical, 15)
+            .padding(.top, 10)
+            .padding(.bottom, 5)
+            
+            HStack {
+                Text("\(searchViewModel.category.attribuition)")
+                    .font(.archivo(10, weight: .regular))
+                    .foregroundStyle(.terciaryText)
+                    .padding(.leading, 20)
+                
+                Spacer()
+                
+            }
             
             if searchViewModel.isLoading {
                 Spacer()
@@ -64,15 +70,25 @@ struct MediaSearchView: View {
                     .foregroundColor(.red)
                 Spacer()
             } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        ForEach(searchViewModel.results, id: \.id) { item in
-                            MediaSearchCardView(item: item) {
-                                searchViewModel.save(media: item) { success in
-                                    if success {
-                                        toast = Toast(style: .success, message: "\(item.displayName ?? "It") was added to your catalogue!")
-                                    } else {
-                                        toast = Toast(style: .error, message: "There was an error while saving this media!")
+                if searchViewModel.results.isEmpty {
+                    VStack {
+                        Spacer()
+                        Text("Start searching for \(searchViewModel.category.rawValue)s")
+                            .foregroundStyle(.terciaryText)
+                            .font(.archivo(16, weight: .regular))
+                        Spacer()
+                    }
+                } else {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 20) {
+                            ForEach(searchViewModel.results, id: \.id) { item in
+                                MediaSearchCardView(item: item) {
+                                    searchViewModel.save(media: item) { success in
+                                        if success {
+                                            toast = Toast(style: .success, message: "\(item.displayName ?? "It") was added to your catalogue!")
+                                        } else {
+                                            toast = Toast(style: .error, message: "There was an error while saving this media!")
+                                        }
                                     }
                                 }
                             }

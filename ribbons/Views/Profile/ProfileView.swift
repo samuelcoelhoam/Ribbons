@@ -49,7 +49,8 @@ struct ProfileView: View {
                                     NavigationLink {
                                         CustomizeProfileView(user: user)
                                     } label: {
-                                        CircleIcon(systemName: "pencil")
+                                        CircleIcon(systemName: "applepencil.gen2")
+                                            .foregroundStyle(.primaryText)
                                     }
                                     
                                     // Configurações
@@ -57,6 +58,7 @@ struct ProfileView: View {
                                         ConfigurationView()
                                     } label: {
                                         CircleIcon(systemName: "gearshape.fill")
+                                            .foregroundStyle(.primaryText)
                                     }
                                     
                                 } else {
@@ -66,6 +68,7 @@ struct ProfileView: View {
                                         dismiss()
                                     } label: {
                                         CircleIcon(systemName: "heart.slash")
+                                            .foregroundStyle(.red)
                                     }
                                 }
                             }
@@ -97,6 +100,7 @@ struct ProfileView: View {
                             
                             // MARK: - Segment control
                             CapsuleTab(selectedSection: $selectedSection, sections: sections)
+                                .padding(.horizontal)
                             
                             // MARK: - Conteúdo
                             Group {

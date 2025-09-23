@@ -30,14 +30,17 @@ struct ConnectYourPlatformsView: View {
                 VStack(spacing: 28) {
                     
                     // Título
-                    VStack(spacing: 8) {
-                        Text("Connect your platforms")
+                        Spacer().frame(height: 80)
+                        
+                    Text("Connect your \nplatforms")
                             .font(.rowdies(40, weight: .bold))
                             .foregroundColor(.primaryText)
                             .padding(30)
-                    }
-                    .multilineTextAlignment(.center)
-                    .padding(.top, 120)
+                            .font(.rowdies(40, weight: .bold))
+                            .foregroundColor(.primaryText)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .padding(.horizontal, 30)
                     
                     VStack(spacing: 25) {
                         HStack(spacing: 40) {
@@ -52,10 +55,9 @@ struct ConnectYourPlatformsView: View {
                             }
                         }
                     }
-                    .padding()
                     .padding(.horizontal, 24)
                     
-                    VStack(spacing: 8) {
+                    VStack(alignment: .center, spacing: 8) {
                         Text("Stay updated on what your friends are listening to, watching, reading, and playing!")
                             .font(.archivo(16, weight: .regular))
                             .foregroundColor(.gray)
@@ -66,10 +68,10 @@ struct ConnectYourPlatformsView: View {
                     
 //                    Spacer()
                     
-                    SliderButton(text: "Connect") {
+                    SliderButton(height: 30, maxWidth: 320, text: "Connect"){
                         showTermsOfUse = true
                     }
-                    .padding(.bottom, 60)
+                    .padding(.bottom, 70)
                 }
             }
             .navigationBarBackButtonHidden(true)

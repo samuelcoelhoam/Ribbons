@@ -8,24 +8,17 @@
 import SwiftUI
 
 struct ExploreHeaderView: View {
-    @Binding var shouldOpenManualInput: Bool
     @EnvironmentObject var userRepository: UserRepository
 
     var body: some View {
         HStack {
-            Button {
-                shouldOpenManualInput = true
-            } label: {
-                CircleIcon(systemName: "plus")
-            }
-            .padding(.trailing, 20)
-
             Spacer()
 
             NavigationLink {
                 NotificationsView()
             } label: {
                 CircleIcon(systemName: "bell.fill")
+                    .foregroundStyle(.accent)
             }
 
             if let user = userRepository.currentUserModel {

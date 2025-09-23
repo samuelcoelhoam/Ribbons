@@ -20,29 +20,32 @@ struct CapsuleTab: View {
                         selectedSection = section
                     }
                 } label: {
-                    Text(section)
-                        .font(.archivo(14, weight: .semiBold))
-                        .foregroundColor(selectedSection == section ? .accent : .grayLight)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(
-                            ZStack {
-                                if selectedSection == section {
-                                    Capsule()
-                                        .fill(Color.gray.opacity(0.1))
-                                        .matchedGeometryEffect(id: "sectionCapsule", in: namespace)
-                                }
-                            }
-                        )
+                    ZStack {
+                        if selectedSection == section {
+                            Capsule()
+                                .fill(Color.gray.opacity(0.1))
+                                .matchedGeometryEffect(id: "sectionCapsule", in: namespace)
+                                .padding(.horizontal, -4)
+                                .padding(.vertical, -2)
+                        }
+
+                        Text(section)
+                            .font(.archivo(15, weight: .semiBold))
+                            .foregroundColor(selectedSection == section ? .accent : .grayLight)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                    }
+
                 }
             }
             .padding(.horizontal)
         }
+        .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
         .padding(.horizontal, 10)
         .background(
             Capsule()
-                .fill(.offWhite.opacity(0.6))
+                .fill(.offWhite.opacity(0.4))
         )
         .overlay(
             Capsule()

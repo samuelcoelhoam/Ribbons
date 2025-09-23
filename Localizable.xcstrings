@@ -392,6 +392,9 @@
         }
       }
     },
+    "Connect your \nplatforms" : {
+
+    },
     "Connect Your \nReading" : {
       "localizations" : {
         "pt-BR" : {
@@ -429,6 +432,7 @@
       }
     },
     "Connect your platforms" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1213,6 +1217,9 @@
 
     },
     "Start a conversation with your friends!" : {
+
+    },
+    "Start searching for %@s" : {
 
     },
     "Stay updated on what your friends are listening to, watching, reading, and playing!" : {

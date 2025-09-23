@@ -31,6 +31,7 @@ struct EmptyFeedView: View {
 
     var body: some View {
         VStack(alignment: .center) {
+            Spacer()
             Text("Connect your platforms and see what friends are enjoying")
                 .font(.archivo(14, weight: .regular))
                 .foregroundStyle(.terciaryText)
@@ -44,11 +45,13 @@ struct EmptyFeedView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 40, height: 40)
-                        .padding(14)
-                        .background(RoundedRectangle(cornerRadius: 30).fill(.white.opacity(0.3)))
-                        .overlay(RoundedRectangle(cornerRadius: 30).stroke(.white, lineWidth: 1))
+                        .padding(10)
+                        .background(RoundedRectangle(cornerRadius: 25).fill(.white.opacity(0.3)))
+                        .overlay(RoundedRectangle(cornerRadius: 25).stroke(.white, lineWidth: 1))
                 }
             }
+            
+            Spacer()
         }
         .frame(maxWidth: .infinity, alignment: .center)
         .padding()

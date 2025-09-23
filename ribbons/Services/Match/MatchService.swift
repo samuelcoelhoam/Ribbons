@@ -37,11 +37,11 @@ class MatchService: ObservableObject {
             return
         }
         
-        let userRef = CKRecord.Reference(recordID: user.recordID, action: .deleteSelf)
-        let friendRef = CKRecord.Reference(recordID: friend.recordID, action: .deleteSelf)
+        let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
+        let friendRef = CKRecord.Reference(recordID: friend.recordID, action: .none)
         
         let interestRefs = match.interests.map { interest in
-            CKRecord.Reference(recordID: interest.recordID, action: .deleteSelf)
+            CKRecord.Reference(recordID: interest.recordID, action: .none)
         }
         
         guard let interestRef = interestRefs.first else {

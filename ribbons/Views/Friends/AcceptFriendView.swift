@@ -34,8 +34,8 @@ struct AcceptFriendView: View {
                     .scaledToFill()
                 
                 VStack(spacing: 12) {
-                    if let user = sender,
-                       let request = currentInvite {
+                    if let user = effectiveSender,
+                       let request = effectiveInvite {
                         
                         VStack(alignment: .leading) {
                             if let name = user.name {
@@ -103,6 +103,9 @@ struct AcceptFriendView: View {
                         
                     } else {
                         ProgressView()
+                            .onAppear{
+                                print("trying something here")
+                            }
                     }
                 }
             }

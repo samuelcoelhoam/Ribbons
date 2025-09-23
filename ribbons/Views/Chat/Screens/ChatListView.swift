@@ -102,19 +102,9 @@ struct ChatListView: View {
                         Text("Chat")
                             .font(.archivo(17, weight: .semiBold))
                             .foregroundStyle(.terciaryText)
+                            .padding(.trailing, 70)
                         
                         Spacer()
-                        
-                        Button(action: {
-                            // Ação do botão add friends
-                        }) {
-                            Image("addMoreFriends")
-                                .font(.system(size: 19, weight: .semibold))
-                                .foregroundColor(.primaryText)
-                                .padding(12)
-                                .background(Circle().fill(.thickMaterial))
-                                .shadow(radius: 2)
-                        }
                     }
                 }
                 .padding(.top, 18)

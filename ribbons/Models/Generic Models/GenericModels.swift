@@ -236,9 +236,9 @@ extension MediaItem {
     func toInterest(owner: CKRecord.ID) -> Interest {
         Interest(
             id: self.id,
-            user: CKRecord.Reference(recordID: owner, action: .deleteSelf),
+            user: CKRecord.Reference(recordID: owner, action: .none),
             displayName: self.displayName ?? "Unknown",
-            details: self.details ?? ["unknown"],
+            details: self.details ?? ["\(category.rawValue.capitalized)"],
             imageURL: self.imageURL,
             service: self.service ?? .spotify,
             category: self.category,
@@ -251,7 +251,7 @@ extension MediaItem {
 extension Book: MediaItem {
     var owner: User? { nil }
     var displayName: String? { title ?? "Unknown" }
-    var details: [String]? { authors ?? ["Unknown"] }
+    var details: [String]? { authors ?? ["\(category.rawValue.capitalized)"] }
     var date: Date {Date.init()}
     var category: MediaCategory {.book}
     
@@ -261,7 +261,7 @@ extension GameData: MediaItem {
     var imageURL: String? { imageUrl }
     var owner: User? { nil }
     var displayName: String? { name }
-    var details: [String]? { ["Tempo jogado: \(totalPlaytime / 60) horas"] }
+    var details: [String]? { ["\(category.rawValue.capitalized)"] }
     var date: Date { Date() }
     var category: MediaCategory { .game }
 }
@@ -269,7 +269,7 @@ extension GameData: MediaItem {
 extension ArtistData: MediaItem {
     var owner: User? { nil }
     var displayName: String? { name }
-    var details: [String]? { [genre ?? "Unknown"] }
+    var details: [String]? { [genre?.capitalized ?? "\(category.rawValue.capitalized)"] }
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
     var category: MediaCategory {.artist}
@@ -279,7 +279,7 @@ extension ArtistData: MediaItem {
 extension AlbumData: MediaItem {
     var owner: User? { nil }
     var displayName: String? { name }
-    var details: [String]? { [artist ?? "Unknown"] }
+    var details: [String]? { [artist?.capitalized ?? "\(category.rawValue.capitalized)"] }
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
     var category: MediaCategory {.album}
@@ -288,7 +288,7 @@ extension AlbumData: MediaItem {
 extension TrackData: MediaItem {
     var owner: User? { nil }
     var displayName: String? { name }
-    var details: [String]? { [artist?.name ?? "Unknown"] }
+    var details: [String]? { [artist?.name.capitalized ?? "\(category.rawValue.capitalized)"] }
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
     var category: MediaCategory {.track}
@@ -298,7 +298,7 @@ extension TrackData: MediaItem {
 extension Video: MediaItem {
     var owner: User? { nil }
     var displayName: String? { title ?? "Unknown" }
-    var details: [String]? { [channel?.name ?? "Unknown"] }
+    var details: [String]? { [channel?.name ?? "\(category.rawValue.capitalized)"] }
     var imageURL: String? { thumbnail }
     var date: Date {Date.init()}
     var category: MediaCategory {.video}
@@ -307,7 +307,7 @@ extension Video: MediaItem {
 extension Channel: MediaItem {
     var owner: User? { nil }
     var displayName: String? {name ?? "Unknown" }
-    var details: [String]? { ["Unknown"] }
+    var details: [String]? { ["\(category.rawValue.capitalized)"] }
     var imageURL: String? { icon }
     var date: Date {Date.init()}
     var category: MediaCategory {.channel}

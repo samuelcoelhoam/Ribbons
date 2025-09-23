@@ -129,7 +129,7 @@ class BackgroundSyncService: ObservableObject {
             format: "displayName == %@ AND category == %@ AND user == %@",
             displayName,
             media.category.rawValue,
-            CKRecord.Reference(recordID: userRecord.recordID, action: .deleteSelf)
+            CKRecord.Reference(recordID: userRecord.recordID, action: .none)
         )
 
         CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
@@ -196,6 +196,71 @@ class BackgroundSyncService: ObservableObject {
             completion(savedReferences)
         }
     }
+    
+    func saveSingularInterest(media: MediaItem, completion: @escaping (Bool) -> Void) {
+        guard let currentUser = userRepository.currentUser else {
+            userRepository.ensureUser { result in
+                if result != nil {
+                    self.saveSingularInterest(media: media, completion: completion)
+                } else {
+                    completion(false)
+                }
+            }
+            return
+        }
+        
+        guard let displayName = media.displayName else {
+            completion(false)
+            return
+        }
+        
+        let predicate = NSPredicate(
+            format: "displayName == %@ AND category == %@ AND user == %@",
+            displayName,
+            media.category.rawValue,
+            CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        )
+        
+        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { result in
+            switch result {
+            case .success(let records):
+                if let existingRecord = records.first {
+                    let currentCount = existingRecord["playCount"] as? Int ?? 0
+                    existingRecord["playCount"] = (currentCount + 1) as CKRecordValue
+                    
+                    CloudKitService.shared.save(record: existingRecord) { updateResult in
+                        DispatchQueue.main.async {
+                            switch updateResult {
+                            case .success:
+                                completion(true)
+                            case .failure:
+                                completion(false)
+                            }
+                        }
+                    }
+                } else {
+                    let interest = media.toInterest(owner: currentUser.recordID)
+                    let record = interest.toCKRecord()
+                    
+                    CloudKitService.shared.save(record: record) { saveResult in
+                        DispatchQueue.main.async {
+                            switch saveResult {
+                            case .success:
+                                completion(true)
+                            case .failure:
+                                completion(false)
+                            }
+                        }
+                    }
+                }
+            case .failure:
+                DispatchQueue.main.async {
+                    completion(false)
+                }
+            }
+        }
+    }
+
     
     // MARK: Save new interests periodially
     

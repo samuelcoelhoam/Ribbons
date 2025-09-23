@@ -44,7 +44,7 @@ class PushNotificatioinViewModel: ObservableObject {
         
         guard let user = UserRepository.shared.currentUser else {return}
         
-        let predicate = NSPredicate(format: "toUser == %@", CKRecord.Reference(recordID: user.recordID, action: .deleteSelf))
+        let predicate = NSPredicate(format: "toUser == %@", CKRecord.Reference(recordID: user.recordID, action: .none))
         
         let subscription = CKQuerySubscription(recordType: "FriendRequests", predicate: predicate, subscriptionID: "new_request", options: .firesOnRecordCreation)
         
@@ -70,7 +70,7 @@ class PushNotificatioinViewModel: ObservableObject {
         
         guard let user = UserRepository.shared.currentUser else {return}
         
-        let predicate = NSPredicate(format: "users CONTAINS %@", CKRecord.Reference(recordID: user.recordID, action: .deleteSelf))
+        let predicate = NSPredicate(format: "users CONTAINS %@", CKRecord.Reference(recordID: user.recordID, action: .none))
         
         let subscription = CKQuerySubscription(recordType: "Match", predicate: predicate, subscriptionID: "new_match", options: .firesOnRecordCreation)
         

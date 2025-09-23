@@ -13,7 +13,7 @@ enum ActiveSheet {
 }
 
 struct ConnectYourPlatformsView: View {
-    let topRow = ["appleMusic", "spotify", "youtube"]
+    let topRow = ["appleMusic", "youtube"]
     let bottomRow = ["steam", "hardcover"]
     @Binding var showIntro : Bool
     @State var showTermsOfUse = false
@@ -43,19 +43,22 @@ struct ConnectYourPlatformsView: View {
                             .padding(.horizontal, 30)
                     
                     VStack(spacing: 25) {
-                        HStack(spacing: 40) {
+                        HStack(spacing: 80) {
                             ForEach(topRow, id: \.self) { name in
                                 PlatformIconView(imageName: name)
                             }
                         }
+                        .padding(.leading, -80)
                         
-                        HStack(spacing: 40) {
+                        HStack(spacing: 80) {
                             ForEach(bottomRow, id: \.self) { name in
                                 PlatformIconView(imageName: name)
                             }
                         }
+                        .padding(.leading, 80)
                     }
                     .padding(.horizontal, 24)
+                    .padding(.top, 30)
                     
                     VStack(alignment: .center, spacing: 8) {
                         Text("Stay updated on what your friends are listening to, watching, reading, and playing!")

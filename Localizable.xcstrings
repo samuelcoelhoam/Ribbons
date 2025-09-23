@@ -644,6 +644,7 @@
       }
     },
     "Friends on Ribbons" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

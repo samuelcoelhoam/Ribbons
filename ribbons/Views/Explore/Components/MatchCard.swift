@@ -133,12 +133,16 @@ struct MatchCard: View {
                 }
             }
             .padding(12)
+            .padding(12)
             .background(
                 RoundedRectangle(cornerRadius: 20)
-                    .fill(.thinMaterial)
+                    .fill(.white.opacity(0.3))
             )
-            .padding(.horizontal, 8)
-            // No MatchCard:
+            .overlay (
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(.white, lineWidth: 1)
+            )
+            .padding(.horizontal, 20)
             .navigationDestination(isPresented: $navigateToChat) {
                 
                 ChatView(chat: chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) })!, match: match)

@@ -12,7 +12,7 @@ struct MediaSearchView: View {
     @StateObject private var searchViewModel = MediaSearchViewModel()
     @State var toast: Toast? = nil
     @State var showAlert = false
-    var medias : [MediaCategory] = [.book, .artist, .album, .game]
+    var medias : [MediaCategory] = [.book, .artist, .album]
 
     var body: some View {
         VStack {

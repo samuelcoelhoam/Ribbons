@@ -88,23 +88,6 @@ class FriendRequestService: ObservableObject{
     }
     
     //função para pedidos abertos
-    func createChatCloudKit(between user1: CKRecord.ID, and user2: CKRecord.ID, chatId: String) {
-        
-        let requestRecord = CKRecord(recordType: "Chat")
-        requestRecord["id"] = chatId
-        requestRecord["userIds"] = [user1.recordName, user2.recordName]
-
-        CloudKitService.shared.save(record: requestRecord) { [weak self] result in
-            switch result {
-            case .success: break
-
-            case .failure(let error):
-                self?.log.error("error: createOpenFriendRequest() -> \(error.localizedDescription)")
-            }
-        }
-    }
-    
-    //função para pedidos abertos
     func createOpenFriendRequest(completion: @escaping (String?) -> Void) {
         guard let currentUser = userRepository.currentUser else {
             log.error("createOpenFriendRequest() -> usuário atual não existe")
@@ -174,7 +157,6 @@ class FriendRequestService: ObservableObject{
                     self?.addFriend(to: request.fromUser.recordID, friendID: request.toUser.recordID)
                     self?.addFriend(to: request.toUser.recordID, friendID: request.fromUser.recordID)
                     self?.createChat(between: request.fromUser.recordID, and: request.toUser.recordID, chatId: chatId)
-                    self?.createChatCloudKit(between: request.fromUser.recordID, and: request.toUser.recordID, chatId: chatId)
                     self?.log.info("info: updateFriendRequest() -> pedido aceito")
                 } else {
                     self?.log.info("info: updateFriendRequest() -> pedido negado")

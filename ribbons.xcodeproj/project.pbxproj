@@ -326,7 +326,8 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ribbons/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_CFBundleDisplayName = "Ribbons: Discover, Match, Enjoy";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Add friends to Ribbons";
@@ -376,7 +377,8 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ribbons/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_CFBundleDisplayName = "Ribbons: Discover, Match, Enjoy";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Add friends to Ribbons";

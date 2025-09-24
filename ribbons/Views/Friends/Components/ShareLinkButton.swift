@@ -18,7 +18,7 @@ struct ShareLinkButton: View {
                 ShareLink(
                     item: inviteURL,
                     subject: Text("Join me on Ribbons!"),
-                    message: Text("Let's connect! Tap the link below to join:"),
+                    message: Text("Let's connect! Tap the link to join:"),
                     preview: SharePreview(
                         "Ribbons Invite",
                         image: Image(.backgroundStandard)

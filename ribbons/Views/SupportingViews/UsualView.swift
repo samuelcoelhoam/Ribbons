@@ -9,38 +9,49 @@ import SwiftUI
 import Combine
 
 struct UsualView: View {
-    @State private var path = NavigationPath()
     @EnvironmentObject var casualViewModel: CasualViewModel
     @EnvironmentObject var friendRequestService: FriendRequestService
+    @EnvironmentObject var userRepository: UserRepository
+    
+    @State private var hasTriedLoading = false
 
     var body: some View {
-        NavigationStack(path: $path) {
-            Group {
-                if !casualViewModel.hasAllowedPermissions || !casualViewModel.hasFinishedOnBoarding {
-                    PermissionsView()
-                        .onChange(of: casualViewModel.hasAllowedPermissions) { _, allowed in
-                            if allowed && casualViewModel.hasFinishedOnBoarding {
-                                path.append("friends")
-                            }
+        Group {
+            if userRepository.isLoadingUser && !hasTriedLoading {
+                ProgressView("Loading...")
+                    .onAppear {
+                        loadUser()
+                    }
+            } else if userRepository.currentUser == nil {
+                ProgressView("Loading user...")
+                    .onAppear {
+                        if !hasTriedLoading {
+                            loadUser()
                         }
-                } else if friendRequestService.currentInvite != nil {
-                    AcceptFriendView()
-                        .environmentObject(friendRequestService)
-                } else {
-                    RootTabView()
-                }
+                    }
+            } else if !casualViewModel.hasAllowedPermissions || !casualViewModel.hasFinishedOnBoarding {
+                PermissionsView()
+            } else if friendRequestService.currentInvite != nil {
+                AcceptFriendView()
+                    .environmentObject(friendRequestService)
+            } else if !casualViewModel.hasAddedFriends {
+                AddFriendsView()
+                    .onDisappear {
+                        casualViewModel.completeAddFriends()
+                    }
+            } else {
+                RootTabView()
             }
-            .navigationDestination(for: String.self) { value in
-                if value == "friends" {
-                    AddFriendsView()
-                }
+        }
+        .onAppear {
+            if userRepository.currentUser == nil && !hasTriedLoading {
+                loadUser()
             }
         }
     }
+    
+    private func loadUser() {
+        hasTriedLoading = true
+        userRepository.ensureUser { _ in }
+    }
 }
-
-
-
-
-
-

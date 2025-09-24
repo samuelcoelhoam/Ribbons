@@ -50,7 +50,7 @@ struct ConfigurationView: View {
                             
                             HStack(alignment: .center) {
                                 Spacer()
-                        
+                                
                                 Text("Settings")
                                     .font(.archivo(17, weight: .semiBold))
                                     .foregroundColor(.secondaryText)
@@ -67,7 +67,7 @@ struct ConfigurationView: View {
                         Text("Platforms")
                             .font(.archivo(18, weight: .semiBold))
                             .foregroundStyle(.grayLight)
-                            
+                        
                         VStack(alignment: .leading, spacing: 12) {
                             
                             VStack(spacing: 0) {
@@ -130,7 +130,7 @@ struct ConfigurationView: View {
                                     .foregroundStyle(.secondaryText)
                                 }
                                 .padding(.vertical, 10)
-
+                                
                                 
                                 Button(action: {
                                     openLink("https://ribbons.team/politica-de-privacidade/")
@@ -164,7 +164,7 @@ struct ConfigurationView: View {
                                 }
                                 .padding(.vertical, 10)
                             }
-
+                            
                         }
                         .padding()
                         .background(.thinMaterial)
@@ -179,7 +179,7 @@ struct ConfigurationView: View {
                         Text("Account")
                             .font(.archivo(18, weight: .semiBold))
                             .foregroundStyle(.grayLight)
-                    
+                        
                         VStack(spacing: 12) {
                             Button(action: {
                                 authViewModel.signOut()
@@ -213,7 +213,7 @@ struct ConfigurationView: View {
                             .foregroundStyle(.red)
                             .padding(.vertical, 10)
                         }
-
+                        
                         .padding()
                         .background(.thinMaterial)
                         .overlay(
@@ -226,84 +226,100 @@ struct ConfigurationView: View {
                     .padding(.top, 60)
                 }
                 
-                // MARK: Alerts & Sheets
-                .alert(item: $configurationViewModel.showDisconnectAlert) { service in
-                    Alert(
-                        title: Text("Desconectar \(service.displayName)?"),
-                        message: Text("Todos os dados relacionados a este serviço serão apagados. Deseja continuar?"),
-                        primaryButton: .destructive(Text("Desconectar")) {
-                            configurationViewModel.confirmDisconnect(service)
-                        },
-                        secondaryButton: .cancel()
-                    )
-                }
-                .alert("There was an error while deleting you data/account. Try Again!", isPresented: $deleteError) {
-                    Button("OK", role: .cancel) { }
-                }
-
-                .alert("Delete", isPresented: Binding<Bool>(
-                    get: { showFinalDeleteAlert != nil },
-                    set: { if !$0 { showFinalDeleteAlert = nil } }
-                )) {
-                    if let option = showFinalDeleteAlert {
-                        switch option {
-                        case .data:
-                            Button("Delete", role: .destructive) {
-                                userRepository.deleteAllMyData { ok in
-                                    print("Data deleted:", ok)
-                                }
-                            }
-                            Button("Cancel", role: .cancel) {}
-                        case .account:
-                            Button("Delete Account", role: .destructive) {
-                                
-                                userRepository.deleteAccount { success in
-                                    if success {
-                                        authViewModel.saveRecordStatus(status: false)
-                                        casualViewModel.resetPermissions()
-                                        authViewModel.signOut()
-                                        
-                                    } else {
-                                        deleteError = true
-                                    }
-                                }
-                            }
-                            Button("Cancel", role: .cancel) {}
+                if configurationViewModel.isDeleting {
+                    ZStack {
+                        Color.black.opacity(0.4).ignoresSafeArea()
+                        VStack(spacing: 12) {
+                            ProgressView()
+                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                            Text("Deleting…")
+                                .foregroundColor(.white)
+                                .font(.archivo(16, weight: .medium))
                         }
+                        .padding(24)
+                        .background(Color.black.opacity(0.7))
+                        .cornerRadius(16)
                     }
-                } message: {
-                    if let option = showFinalDeleteAlert {
-                        switch option {
-                        case .data:
-                            Text("This will permanently remove all your interests and matches. Are you sure?")
-                        case .account:
-                            Text("This will permanently delete your account and all related data. Are you absolutely sure?")
-                        }
-                    }
+                    .transition(.opacity)
+                    .zIndex(1)
                 }
-                .confirmationDialog("Delete Options",
-                                    isPresented: $showDeleteOptions,
-                                    titleVisibility: .visible) {
-                    Button("Delete only my data") {
-                        showFinalDeleteAlert = .data
-                    }
-                    Button("Delete my account") {
-                        showFinalDeleteAlert = .account
-                    }
-                    Button("Cancel", role: .cancel) {}
-                }
-                .sheet(item: $configurationViewModel.showConnectionScreen) { service in
-                    ConnectionView(service: service)
-                }
-                .sheet(isPresented: $configurationViewModel.showYouTubeWebView) {
-                    WebView(URL(string: "https://myaccount.google.com/permissions")!)
-                }
-                .onChange(of: configurationViewModel.showDisconnectAlert) { oldValue, newValue in
-                    print("Alert state changed to: \(newValue?.displayName ?? "nil")")
-                }
-                .navigationBarBackButtonHidden()
             }
-        }
+            
+            .alert(item: $configurationViewModel.showDisconnectAlert) { service in
+                Alert(
+                    title: Text("Desconectar \(service.displayName)?"),
+                    message: Text("Todos os dados relacionados a este serviço serão apagados. Deseja continuar?"),
+                    primaryButton: .destructive(Text("Desconectar")) {
+                        configurationViewModel.confirmDisconnect(service)
+                    },
+                    secondaryButton: .cancel()
+                )
+            }
+            .alert("There was an error while deleting you data/account. Try Again!", isPresented: $deleteError) {
+                Button("OK", role: .cancel) { }
+            }
+            .alert("Delete", isPresented: Binding<Bool>(
+                get: { showFinalDeleteAlert != nil },
+                set: { if !$0 { showFinalDeleteAlert = nil } }
+            )) {
+                if let option = showFinalDeleteAlert {
+                    switch option {
+                    case .data:
+                        Button("Delete", role: .destructive) {
+                            configurationViewModel.isDeletingData = true
+                            userRepository.deleteAllMyData { ok in
+                                configurationViewModel.isDeletingData = false
+                                if !ok { deleteError = true }
+                            }
+                        }
+                        Button("Cancel", role: .cancel) {}
+                    case .account:
+                        Button("Delete Account", role: .destructive) {
+                            configurationViewModel.isDeletingAccount = true
+                            userRepository.deleteAccount { success in
+                                configurationViewModel.isDeletingAccount = false
+                                if success {
+                                    authViewModel.saveRecordStatus(status: false)
+                                    casualViewModel.resetPermissions()
+                                    authViewModel.signOut()
+                                } else {
+                                    deleteError = true
+                                }
+                            }
+                        }
+                        Button("Cancel", role: .cancel) {}
+                    }
+                }
+            } message: {
+                if let option = showFinalDeleteAlert {
+                    switch option {
+                    case .data:
+                        Text("This will permanently remove all your interests and matches. Are you sure?")
+                    case .account:
+                        Text("This will permanently delete your account and all related data. Are you absolutely sure?")
+                    }
+                }
+            }
+            .confirmationDialog("Delete Options",
+                                isPresented: $showDeleteOptions,
+                                titleVisibility: .visible) {
+                Button("Delete only my data") {
+                    showFinalDeleteAlert = .data
+                }
+                Button("Delete my account") {
+                    showFinalDeleteAlert = .account
+                }
+                Button("Cancel", role: .cancel) {}
+            }
+                                .sheet(item: $configurationViewModel.showConnectionScreen) { service in
+                                    ConnectionView(service: service)
+                                }
+                                .sheet(isPresented: $configurationViewModel.showYouTubeWebView) {
+                                    WebView(URL(string: "https://myaccount.google.com/permissions")!)
+                                }
+                                .navigationBarBackButtonHidden()
+            
+        }     
     }
     
     // MARK: - Helpers

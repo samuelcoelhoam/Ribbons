@@ -14,6 +14,7 @@ class UserRepository: ObservableObject {
     @Published var currentUser: CKRecord? = nil
     @Published var currentUserID: String? = nil
     @Published var currentUserModel: User? = nil
+    @Published var isLoadingUser = false
     @Published var friends: [User] = []
     
     public var log = Logger()
@@ -21,20 +22,68 @@ class UserRepository: ObservableObject {
     static let shared = UserRepository()
     
     init() {
-        Task {
+        // Carregar sincronamente o que for possível
+        self.currentUserID = self.returnUserID()
+        
+        // Iniciar carregamento assíncrono
+        self.loadCurrentUser()
+    }
+    
+    
+    private func loadCurrentUser() {
+            guard !isLoadingUser else { return }
+            
+            isLoadingUser = true
             returnUser { [weak self] record in
-                guard let self = self, let userRecord = record else { return }
-                
-                self.currentUserID = self.returnUserID()
-                self.currentUserModel = User(record: userRecord)
-                self.fetchFriends(of: userRecord.recordID) { friends in
-                    self.friends = friends
-                    self.log.info("Friends carregados: \(friends.count)")
+                DispatchQueue.main.async {
+                    self?.isLoadingUser = false
+                    guard let self = self else { return }
+                    
+                    if let userRecord = record {
+                        self.currentUser = userRecord
+                        self.currentUserModel = User(record: userRecord)
+                        
+                        // Carregar amigos APÓS garantir que o currentUserModel está montado
+                        self.fetchFriends(of: userRecord.recordID) { friends in
+                            self.friends = friends
+                            self.log.info("Friends carregados: \(friends.count)")
+                        }
+                    } else {
+                        self.log.error("Falha ao carregar usuário atual")
+                    }
                 }
             }
         }
+    
+    func ensureUserModel(completion: @escaping (User?) -> Void) {
+        // Se já temos o model, retornar imediatamente
+        if let currentUserModel = currentUserModel {
+            completion(currentUserModel)
+            return
+        }
+        
+        // Se não temos o model mas temos o record, criar o model
+        if let currentUser = currentUser {
+            self.currentUserModel = User(record: currentUser)
+            completion(self.currentUserModel)
+            return
+        }
+        
+        // Se não temos nada, carregar o usuário
+        ensureUser { [weak self] record in
+            guard let self = self else {
+                completion(nil)
+                return
+            }
+            
+            if let record = record {
+                self.currentUserModel = User(record: record)
+                completion(self.currentUserModel)
+            } else {
+                completion(nil)
+            }
+        }
     }
-
     
     func returnUserID() -> String? {
         if let userIdData = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
@@ -77,15 +126,38 @@ class UserRepository: ObservableObject {
     
     //helper para garantir a existentencia do user
     func ensureUser(completion: @escaping (CKRecord?) -> Void) {
-        if let currentUser {
-            completion(currentUser)
-            return
-        }
-        
-        returnUser { record in
-            completion(record)
-        }
-    }
+         if let currentUser = currentUser {
+             // Garantir que o model também existe
+             if currentUserModel == nil {
+                 currentUserModel = User(record: currentUser)
+             }
+             completion(currentUser)
+             return
+         }
+         
+         // Evitar múltiplas chamadas simultâneas
+         guard !isLoadingUser else {
+             // Se já está carregando, aguardar o resultado atual
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                 self.ensureUser(completion: completion)
+             }
+             return
+         }
+         
+         isLoadingUser = true
+         returnUser { [weak self] record in
+             DispatchQueue.main.async {
+                 self?.isLoadingUser = false
+                 
+                 if let record = record {
+                     // Garantir que o model seja criado
+                     self?.currentUserModel = User(record: record)
+                 }
+                 
+                 completion(record)
+             }
+         }
+     }
     
     //dar refresh no user
     func refreshCurrentUser(completion: ((Bool) -> Void)? = nil) {
@@ -96,7 +168,7 @@ class UserRepository: ObservableObject {
                 if let userRecord = record {
                     self.currentUser = userRecord
                     self.currentUserID = self.returnUserID()
-                    self.currentUserModel = User(record: userRecord)
+                    self.currentUserModel = User(record: userRecord) // Sempre recriar o model
                     
                     self.log.info("refreshCurrentUser() -> Usuário atualizado com sucesso")
                     completion?(true)

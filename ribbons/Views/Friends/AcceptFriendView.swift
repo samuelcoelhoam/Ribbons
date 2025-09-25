@@ -109,45 +109,13 @@ struct AcceptFriendView: View {
                     }
                 }
             }
-        }
-        .navigationDestination(isPresented: $shouldNavigate) {
-            FriendshipAgreementView()
-        }
-        .navigationDestination(isPresented: $shouldGoToExplore) {
-            RootTabView()
+            // Move BOTH navigationDestination modifiers inside the NavigationStack
+            .navigationDestination(isPresented: $shouldNavigate) {
+                FriendshipAgreementView()
+            }
+            .navigationDestination(isPresented: $shouldGoToExplore) {
+                RootTabView()
+            }
         }
     }
-}
-
-#Preview {
-    // Mock user
-    let mockUser = User(
-        userId: CKRecord.ID().recordName,
-        email: "test@example.com",
-        name: "Sabrina",
-        profilePic: UIImage(systemName: "person.crop.square.fill"),
-        interests: []
-    )
-    
-    // Mock CKRecord.Reference (usa record "dummy")
-    let dummyRecord = CKRecord(recordType: "User")
-    let fromUserRef = CKRecord.Reference(record: dummyRecord, action: .none)
-    let toUserRef = CKRecord.Reference(record: dummyRecord, action: .none)
-    
-    // Mock request
-    let mockRequest = FriendRequest(
-        id: CKRecord.ID(),
-        fromUser: fromUserRef,
-        toUser: toUserRef,
-        date: Date(),
-        status: .pending,
-        inviteToken: "mockToken123"
-    )
-    
-    // Mock service
-    let mockService = FriendRequestService(currentSender: mockUser, currentInvite: mockRequest)
-    
-    
-    AcceptFriendView()
-        .environmentObject(mockService) // Use o mockService em vez do shared
 }

@@ -11,6 +11,7 @@ import FirebaseFirestore
 import CloudKit
 import SwiftUI
 
+@MainActor
 class ChatService: ObservableObject{
     
     @Published var userRepository = UserRepository.shared
@@ -69,6 +70,7 @@ class ChatService: ObservableObject{
             print("Error fetching chats: \(error)")
         }
     }
+    
     //MARK: - Listen to messages for one chat
     private func listenMessages(for chat: inout Chat) {
         let chatId = chat.id

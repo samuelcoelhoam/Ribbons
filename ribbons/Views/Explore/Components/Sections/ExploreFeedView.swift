@@ -31,7 +31,7 @@ struct EmptyFeedView: View {
 
     var body: some View {
         VStack(alignment: .center) {
-            Spacer()
+            Spacer()                      
             Text("Connect your platforms and see what friends are enjoying")
                 .font(.archivo(14, weight: .regular))
                 .foregroundStyle(.terciaryText)

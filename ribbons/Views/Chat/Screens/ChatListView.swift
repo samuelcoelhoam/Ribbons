@@ -23,10 +23,6 @@ struct ChatListView: View {
         case unread = "Unread"
     }
     
-    
-    
-    
-    
     var filteredChats: [Chat] {
         var chats: [Chat]
         
@@ -198,6 +194,9 @@ struct ChatListView: View {
                         }
                     }
             )
+        }
+        .onAppear() {
+            userRepository.refreshFriends()
         }
     }
     private func getFriendInChat(_ chat: Chat) -> User? {

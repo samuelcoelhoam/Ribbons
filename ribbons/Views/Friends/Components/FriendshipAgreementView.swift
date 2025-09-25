@@ -9,6 +9,7 @@ import SwiftUI
 
 struct FriendshipAgreementView: View {
     @EnvironmentObject var friendRequestService: FriendRequestService
+    @EnvironmentObject var userRepository: UserRepository
     @State var shouldTransition = false
     @State var shouldNavigate = false
     
@@ -58,6 +59,7 @@ struct FriendshipAgreementView: View {
                         DigitalButton {
                             if let request = effectiveInvite {
                                 friendRequestService.updateFriendRequest(request, status: .accepted)
+                                userRepository.refreshFriends()
                                 shouldTransition = true
                             }
                         }

@@ -17,6 +17,8 @@ class UserRepository: ObservableObject {
     @Published var isLoadingUser = false
     @Published var friends: [User] = []
     
+    var firebase = FirebaseService()
+    
     public var log = Logger()
     
     static let shared = UserRepository()
@@ -609,6 +611,8 @@ class UserRepository: ObservableObject {
         KeychainHelper.shared.clearAll()
         clearUserDefaults()
         
+        firebase.deleteAllChats(forUserId: currentUser.userId)
+        
         log.info("deleteAccount() -> Iniciando exclusão de conta \(currentUser.recordID.recordName)")
         
         deleteAllFriendRequests(of: currentUser) { [weak self] success in
@@ -658,9 +662,21 @@ class UserRepository: ObservableObject {
             }
         }
     }
-
-
-
-
+    
+    func refreshFriends(completion: ((Bool) -> Void)? = nil) {
+        guard let currentUser = currentUser else {
+            log.error("refreshFriends() -> currentUser não definido")
+            completion?(false)
+            return
+        }
+        
+        fetchFriends(of: currentUser.recordID) { [weak self] friends in
+            DispatchQueue.main.async {
+                self?.friends = friends
+                self?.log.info("refreshFriends() -> Amigos atualizados: \(friends.count)")
+                completion?(true)
+            }
+        }
+    }
 }
 

@@ -62,10 +62,8 @@ struct ProfileView: View {
                                     }
                                     
                                 } else {
-                                    // Botão unfriend ou bloquear
                                     Button {
                                         profileViewModel.blockFriend(user)
-                                        dismiss()
                                     } label: {
                                         CircleIcon(systemName: "heart.slash")
                                             .foregroundStyle(.red)

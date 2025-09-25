@@ -38,6 +38,11 @@ struct RootTabView: View {
                             
                     case .chat:
                         ChatListView()
+                            .onAppear {
+                                Task {
+                                    await chatService.loadChats()
+                                }
+                            }
                             .environmentObject(chatService)
                             .environmentObject(exploreViewModel)
                     }

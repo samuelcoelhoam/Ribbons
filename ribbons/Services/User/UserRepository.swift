@@ -14,27 +14,78 @@ class UserRepository: ObservableObject {
     @Published var currentUser: CKRecord? = nil
     @Published var currentUserID: String? = nil
     @Published var currentUserModel: User? = nil
+    @Published var isLoadingUser = false
     @Published var friends: [User] = []
+    
+    var firebase = FirebaseService()
     
     public var log = Logger()
     
     static let shared = UserRepository()
     
     init() {
-        Task {
+        // Carregar sincronamente o que for possível
+        self.currentUserID = self.returnUserID()
+        
+        // Iniciar carregamento assíncrono
+        self.loadCurrentUser()
+    }
+    
+    
+    private func loadCurrentUser() {
+            guard !isLoadingUser else { return }
+            
+            isLoadingUser = true
             returnUser { [weak self] record in
-                guard let self = self, let userRecord = record else { return }
-                
-                self.currentUserID = self.returnUserID()
-                self.currentUserModel = User(record: userRecord)
-                self.fetchFriends(of: userRecord.recordID) { friends in
-                    self.friends = friends
-                    self.log.info("Friends carregados: \(friends.count)")
+                DispatchQueue.main.async {
+                    self?.isLoadingUser = false
+                    guard let self = self else { return }
+                    
+                    if let userRecord = record {
+                        self.currentUser = userRecord
+                        self.currentUserModel = User(record: userRecord)
+                        
+                        // Carregar amigos APÓS garantir que o currentUserModel está montado
+                        self.fetchFriends(of: userRecord.recordID) { friends in
+                            self.friends = friends
+                            self.log.info("Friends carregados: \(friends.count)")
+                        }
+                    } else {
+                        self.log.error("Falha ao carregar usuário atual")
+                    }
                 }
             }
         }
+    
+    func ensureUserModel(completion: @escaping (User?) -> Void) {
+        // Se já temos o model, retornar imediatamente
+        if let currentUserModel = currentUserModel {
+            completion(currentUserModel)
+            return
+        }
+        
+        // Se não temos o model mas temos o record, criar o model
+        if let currentUser = currentUser {
+            self.currentUserModel = User(record: currentUser)
+            completion(self.currentUserModel)
+            return
+        }
+        
+        // Se não temos nada, carregar o usuário
+        ensureUser { [weak self] record in
+            guard let self = self else {
+                completion(nil)
+                return
+            }
+            
+            if let record = record {
+                self.currentUserModel = User(record: record)
+                completion(self.currentUserModel)
+            } else {
+                completion(nil)
+            }
+        }
     }
-
     
     func returnUserID() -> String? {
         if let userIdData = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
@@ -77,15 +128,38 @@ class UserRepository: ObservableObject {
     
     //helper para garantir a existentencia do user
     func ensureUser(completion: @escaping (CKRecord?) -> Void) {
-        if let currentUser {
-            completion(currentUser)
-            return
-        }
-        
-        returnUser { record in
-            completion(record)
-        }
-    }
+         if let currentUser = currentUser {
+             // Garantir que o model também existe
+             if currentUserModel == nil {
+                 currentUserModel = User(record: currentUser)
+             }
+             completion(currentUser)
+             return
+         }
+         
+         // Evitar múltiplas chamadas simultâneas
+         guard !isLoadingUser else {
+             // Se já está carregando, aguardar o resultado atual
+             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                 self.ensureUser(completion: completion)
+             }
+             return
+         }
+         
+         isLoadingUser = true
+         returnUser { [weak self] record in
+             DispatchQueue.main.async {
+                 self?.isLoadingUser = false
+                 
+                 if let record = record {
+                     // Garantir que o model seja criado
+                     self?.currentUserModel = User(record: record)
+                 }
+                 
+                 completion(record)
+             }
+         }
+     }
     
     //dar refresh no user
     func refreshCurrentUser(completion: ((Bool) -> Void)? = nil) {
@@ -96,7 +170,7 @@ class UserRepository: ObservableObject {
                 if let userRecord = record {
                     self.currentUser = userRecord
                     self.currentUserID = self.returnUserID()
-                    self.currentUserModel = User(record: userRecord)
+                    self.currentUserModel = User(record: userRecord) // Sempre recriar o model
                     
                     self.log.info("refreshCurrentUser() -> Usuário atualizado com sucesso")
                     completion?(true)
@@ -206,7 +280,7 @@ class UserRepository: ObservableObject {
     
     //buscar interesses de um usuario
     func fetchInterest(of user: User, completion: @escaping ([InterestItem]) -> Void) {
-        let userRef = CKRecord.Reference(recordID: user.recordID, action: .deleteSelf)
+        let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
         let predicate = NSPredicate(format: "user == %@", userRef)
 
         log.debug("fetchFriendInterest() -> Buscando Interests de \(user.name ?? "ERROR") com predicate: \(predicate)")
@@ -434,6 +508,57 @@ class UserRepository: ObservableObject {
             completion(success)
         }
     }
+    
+    // MARK: - Remover o usuário deletado do array de amigos dos outros
+    private func removeCurrentUserFromFriends(completion: @escaping (Bool) -> Void) {
+        guard let currentUser = currentUserModel else {
+            log.error("removeCurrentUserFromFriends() -> currentUser não definido")
+            completion(false)
+            return
+        }
+        
+        let currentUserRef = CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        let group = DispatchGroup()
+        var success = true
+        
+        for friend in friends {
+            group.enter()
+            
+
+            CloudKitService.shared.fetch(recordID: friend.recordID) { result in
+                switch result {
+                case .success(let record):
+
+                    if var friendRefs = record["friends"] as? [CKRecord.Reference] {
+                        friendRefs.removeAll { $0.recordID == currentUser.recordID }
+                        record["friends"] = friendRefs
+                    }
+                    
+
+                    CloudKitService.shared.save(record: record) { saveResult in
+                        switch saveResult {
+                        case .success:
+                            self.log.info("removeCurrentUserFromFriends() -> Removido de \(friend.name ?? "Amigo")")
+                        case .failure(let error):
+                            self.log.error("removeCurrentUserFromFriends() -> Falha ao salvar amigo \(friend.name ?? "erro"): \(error.localizedDescription)")
+                            success = false
+                        }
+                        group.leave()
+                    }
+                    
+                case .failure(let error):
+                    self.log.error("removeCurrentUserFromFriends() -> Falha ao buscar amigo \(friend.name ?? "erro"): \(error.localizedDescription)")
+                    success = false
+                    group.leave()
+                }
+            }
+        }
+        
+        group.notify(queue: .main) {
+            completion(success)
+        }
+    }
+
 
         
         // MARK: - Apagar tudo
@@ -486,9 +611,10 @@ class UserRepository: ObservableObject {
         KeychainHelper.shared.clearAll()
         clearUserDefaults()
         
+        firebase.deleteAllChats(forUserId: currentUser.userId)
+        
         log.info("deleteAccount() -> Iniciando exclusão de conta \(currentUser.recordID.recordName)")
         
-
         deleteAllFriendRequests(of: currentUser) { [weak self] success in
             guard let self = self else { return }
             
@@ -505,29 +631,52 @@ class UserRepository: ObservableObject {
                     return
                 }
                 
-                self.log.info("deleteAccount() -> Dados apagados, deletando usuário...")
+                self.log.info("deleteAccount() -> Dados apagados, removendo usuário da lista de amigos...")
                 
-                CloudKitService.shared.delete(recordID: currentUser.recordID) { result in
-                    switch result {
-                    case .success:
-                        self.log.info("deleteAccount() -> Conta deletada com sucesso")
-                        DispatchQueue.main.async {
-                            self.currentUser = nil
-                            self.currentUserModel = nil
-                            self.currentUserID = nil
-                            self.friends = []
-                        }
-                        completion(true)
-                    case .failure(let error):
-                        self.log.error("deleteAccount() -> Erro ao apagar conta: \(error, privacy: .public)")
+                self.removeCurrentUserFromFriends { success in
+                    if !success {
+                        self.log.error("deleteAccount() -> Falha ao remover usuário da lista de amigos")
                         completion(false)
+                        return
+                    }
+                    
+                    self.log.info("deleteAccount() -> Usuário removido dos amigos, deletando conta...")
+                    
+                    CloudKitService.shared.delete(recordID: currentUser.recordID) { result in
+                        switch result {
+                        case .success:
+                            self.log.info("deleteAccount() -> Conta deletada com sucesso")
+                            DispatchQueue.main.async {
+                                self.currentUser = nil
+                                self.currentUserModel = nil
+                                self.currentUserID = nil
+                                self.friends = []
+                            }
+                            completion(true)
+                        case .failure(let error):
+                            self.log.error("deleteAccount() -> Erro ao apagar conta: \(error, privacy: .public)")
+                            completion(false)
+                        }
                     }
                 }
             }
         }
     }
-
-
-
+    
+    func refreshFriends(completion: ((Bool) -> Void)? = nil) {
+        guard let currentUser = currentUser else {
+            log.error("refreshFriends() -> currentUser não definido")
+            completion?(false)
+            return
+        }
+        
+        fetchFriends(of: currentUser.recordID) { [weak self] friends in
+            DispatchQueue.main.async {
+                self?.friends = friends
+                self?.log.info("refreshFriends() -> Amigos atualizados: \(friends.count)")
+                completion?(true)
+            }
+        }
+    }
 }
 

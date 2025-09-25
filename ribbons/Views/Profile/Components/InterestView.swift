@@ -30,7 +30,7 @@ struct InterestView: View {
         VStack(alignment: .center, spacing: 16) {
             
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
+                HStack(spacing: 10) {
                     Button {
                         selectedCategory = nil
                     } label: {
@@ -44,7 +44,7 @@ struct InterestView: View {
                                     .fill(selectedCategory == nil ? Color.primaryText : Color.white.opacity(0.1))
                             )
                             .overlay(
-                                Capsule().stroke(.offWhite, lineWidth: 1)
+                                Capsule().stroke(.offWhite, lineWidth: 1.5)
                             )
                     }
                     

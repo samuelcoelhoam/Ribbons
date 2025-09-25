@@ -17,22 +17,15 @@ struct PlatformIconView: View {
             RoundedRectangle(cornerRadius: 30)
                 .fill(.clear)
                 .background(
-                    GlassBackground(
-                        angle: 180,
-                        brightness: 100,
-                        refraction: 94,
-                        depth: 8,
-                        dispersion: 31,
-                        frost: 20
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 30))
+                   RoundedRectangle(cornerRadius: 20)
+                    .fill(Color.white.opacity(0.3))
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 30)
-                        .stroke(.white.opacity(0.3), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(.white, lineWidth: 1)
                 )
                 .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
-                .frame(width: 80, height: 80)
+                .frame(width: 70, height: 70)
             
             Image(imageName)
                 .resizable()

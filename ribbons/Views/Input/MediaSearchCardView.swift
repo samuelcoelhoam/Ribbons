@@ -11,6 +11,8 @@ import CloudKit
 struct MediaSearchCardView: View {
     let item: MediaItem
     let onTap: () -> Void
+    @State private var wasTapped: Bool = false
+    @State private var animateCheck = false
     
     @State private var toast: Toast?
     
@@ -43,11 +45,34 @@ struct MediaSearchCardView: View {
             Spacer()
             
             Button {
-                onTap()
+                if !wasTapped {
+                    onTap()
+                    
+                    withAnimation(.spring()) {
+                        wasTapped = true
+                    }
+                    
+                    withAnimation(.spring().delay(0.1)) {
+                        animateCheck = true
+                    }
+                }
             } label: {
-                CircleIcon(systemName: "plus")
+                CircleIcon(
+                    systemName: wasTapped ? "" : "plus",
+                    background: wasTapped ? Color.primaryText : .thickMaterial
+                )
+                .foregroundStyle(wasTapped ? Color.white : .primaryText)
+                .overlay {
+                    if wasTapped {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundColor(.white)
+                            .rotationEffect(.degrees(animateCheck ? 360 : 0))
+                            .scaleEffect(animateCheck ? 1.0 : 0.8)
+                    }
+                }
             }
-            
+            .sensoryFeedback(.success, trigger: wasTapped)
         }
         .padding(.horizontal, 40)
         .modifier(ToastModifier(toast: $toast))

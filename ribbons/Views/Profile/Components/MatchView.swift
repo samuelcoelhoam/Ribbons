@@ -35,7 +35,7 @@ struct MatchView: View {
             
             //
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
+                HStack(spacing: 10) {
                     Button {
                         selectedCategory = nil
                     } label: {
@@ -47,6 +47,9 @@ struct MatchView: View {
                             .background(
                                 Capsule()
                                     .fill(selectedCategory == nil ? Color.primaryText : Color.gray.opacity(0.1))
+                            )
+                            .overlay(
+                                Capsule().stroke(.offWhite, lineWidth: 1.5)
                             )
                     }
                     

@@ -14,8 +14,16 @@ import CloudKit
 final class CasualViewModel: ObservableObject {
     @Published var hasAllowedPermissions = UserDefaults.standard.bool(forKey: "hasAllowedPermissions")
     @Published var hasFinishedOnBoarding = UserDefaults.standard.bool(forKey: "hasFinishedOnBoarding")
+    @Published var hasAddedFriends = UserDefaults.standard.bool(forKey: "hasAddedFriends")
     @Published var wasInvitedByFriend = false
+    
+    init() {
+        print("CasualViewModel init - hasAllowedPermissions: \(hasAllowedPermissions)")
+        print("CasualViewModel init - hasFinishedOnBoarding: \(hasFinishedOnBoarding)")
+        print("CasualViewModel init - hasAddedFriends: \(hasAddedFriends)")
+    }
 
+    
     func allowPermissions() {
         hasAllowedPermissions = true
         UserDefaults.standard.set(true, forKey: "hasAllowedPermissions")
@@ -27,6 +35,9 @@ final class CasualViewModel: ObservableObject {
         
         hasFinishedOnBoarding = false
         UserDefaults.standard.set(false, forKey: "hasFinishedOnBoarding")
+        
+        hasAddedFriends = false
+        UserDefaults.standard.set(false, forKey: "hasAddedFriends")
     }
 
     func finishOnboarding() {
@@ -34,6 +45,11 @@ final class CasualViewModel: ObservableObject {
             hasFinishedOnBoarding = true
             UserDefaults.standard.set(true, forKey: "hasFinishedOnBoarding")
         }
+    }
+    
+    func completeAddFriends() {
+        hasAddedFriends = true
+        UserDefaults.standard.set(true, forKey: "hasAddedFriends")
     }
     
     func inviteByFriend() {

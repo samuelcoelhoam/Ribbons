@@ -8,7 +8,9 @@
 import SwiftUI
 
 struct SliderButton: View {
-
+    var height: CGFloat = 70
+    var maxWidth: CGFloat? = nil
+    
     @State var offset: CGFloat = .zero
     @State var widthOfSlide: CGFloat = .zero
     @State var userDragging: Bool = false
@@ -45,7 +47,7 @@ struct SliderButton: View {
                 ZStack(alignment: .center) {
                     RoundedRectangle(cornerRadius: 16)
                         .fill(.thinMaterial)
-                        .frame(height: 70)
+                        .frame(height: 60)
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
                                 .stroke(Color.white, lineWidth: 1)
@@ -70,7 +72,7 @@ struct SliderButton: View {
                         ZStack {
                             RoundedRectangle(cornerRadius: 20)
                                 .fill(.white)
-                                .frame(width: 60, height: 60)
+                                .frame(width: 50, height: 50)
 
                             Image(systemName: "chevron.right")
                                 .resizable()
@@ -84,8 +86,8 @@ struct SliderButton: View {
                         Spacer()
                     }
                 }
-                .frame(maxWidth: .infinity)
-                .frame(height: 70)
+                .frame(maxWidth: maxWidth ?? .infinity)
+                .frame(height: height)
                 .scaleEffect(userDragging ? 0.99 : 1.0)
                 .onTapGesture {
                     withAnimation {
@@ -104,6 +106,7 @@ struct SliderButton: View {
                     widthOfSlide = geometry.size.width - 50 - 10
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .center)
         }
         .padding()
     }

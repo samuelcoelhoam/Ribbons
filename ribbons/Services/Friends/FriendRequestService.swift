@@ -39,8 +39,8 @@ class FriendRequestService: ObservableObject{
         checkFriendshipRequest(toUser: toUserRecordID) { [weak self] isAvailable in
             if isAvailable {
                 if self?.userRepository.currentUser != nil {
-                    requestRecord["fromUser"] = CKRecord.Reference(recordID: fromUserRecordID, action: .deleteSelf)
-                    requestRecord["toUser"] = CKRecord.Reference(recordID: toUserRecordID, action: .deleteSelf)
+                    requestRecord["fromUser"] = CKRecord.Reference(recordID: fromUserRecordID, action: .none)
+                    requestRecord["toUser"] = CKRecord.Reference(recordID: toUserRecordID, action: .none)
                     
                     requestRecord["status"] = "pending" as CKRecordValue
                     requestRecord["inviteToken"] = UUID().uuidString as CKRecordValue
@@ -242,7 +242,7 @@ class FriendRequestService: ObservableObject{
                 return
             }
             
-            let userRef = CKRecord.Reference(recordID: user.recordID, action: .deleteSelf)
+            let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
             let predicate = NSPredicate(format: "toUser == %@", userRef)
             
             CloudKitService.shared.fetch(

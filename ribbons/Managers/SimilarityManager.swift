@@ -70,7 +70,7 @@ class SimilarityManager: ObservableObject {
     func findMatches(myRecords: [InterestItem],
                      friendRecords: [InterestItem],
                      topK: Int = 1,
-                     minSimilarity: Double = 1.0) -> [Match] {
+                     minSimilarity: Double = 0.99999999999999) -> [Match] {
 
         log.info("findMatches() -> Iniciando busca de matches. myRecords: \(myRecords.count), friendRecords: \(friendRecords.count), topK: \(topK), minSim: \(minSimilarity).")
 

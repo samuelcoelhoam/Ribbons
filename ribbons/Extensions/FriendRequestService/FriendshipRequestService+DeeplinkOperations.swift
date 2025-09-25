@@ -38,7 +38,7 @@ extension FriendRequestService {
                         recordID: requestRecord.recordID,
                         modify: { record in
                             record["toUser"] = CKRecord.Reference(recordID: user.recordID,
-                                                                  action: .deleteSelf)
+                                                                  action: .none)
                         },
                         completion: { result in
                             switch result {

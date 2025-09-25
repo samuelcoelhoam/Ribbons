@@ -29,7 +29,7 @@ struct ExploreView: View {
         NavigationStack {
             ZStack {
                 VStack(alignment: .leading) {
-                    ExploreHeaderView(shouldOpenManualInput: $shouldOpenManualInput)
+                    ExploreHeaderView()
                     Spacer()
 
                     if exploreViewModel.isLoading {
@@ -40,7 +40,7 @@ struct ExploreView: View {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 16) {
                                 MatchesSectionView()
-                                InterestFilterView(selectedCategory: $selectedCategory, filters: filters)
+                                InterestFilterView(shouldOpenManualInput: $shouldOpenManualInput, selectedCategory: $selectedCategory, filters: filters)
                                 FeedSection(selectedCategory: $selectedCategory, services: services)
                             }
                             

@@ -129,7 +129,7 @@ class BackgroundSyncService: ObservableObject {
             format: "displayName == %@ AND category == %@ AND user == %@",
             displayName,
             media.category.rawValue,
-            CKRecord.Reference(recordID: userRecord.recordID, action: .deleteSelf)
+            CKRecord.Reference(recordID: userRecord.recordID, action: .none)
         )
 
         CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { [weak self] result in
@@ -151,9 +151,13 @@ class BackgroundSyncService: ObservableObject {
     
     func saveNewInterests(newMedia: [MediaItem], completion: @escaping ([CKRecord.Reference]) -> Void) {
         var savedReferences: [CKRecord.Reference] = []
+        var updatedCount = 0
+        var createdCount = 0
         let group = DispatchGroup()
         
         guard let userRecord = userRepository.currentUser else {
+            logger.error("saveNewInterests -> User não encontrado")
+            completion([])
             return
         }
 
@@ -161,21 +165,22 @@ class BackgroundSyncService: ObservableObject {
             group.enter()
             checkExistenceInDatabase(media: media) { existingRecord in
                 if let existingRecord = existingRecord {
+                    // REGISTRO EXISTENTE - apenas atualiza
                     CloudKitService.shared.update(recordID: existingRecord.recordID, modify: { record in
                         let currentCount = record["playCount"] as? Int ?? 0
                         record["playCount"] = currentCount + 1 as CKRecordValue
-                        
                     }) { result in
                         switch result {
                         case .success(let updatedRecord):
-                            let ref = CKRecord.Reference(recordID: updatedRecord.recordID, action: .none)
-                            savedReferences.append(ref)
+                            updatedCount += 1
+                            self.logger.debug("Interest atualizado: \(media.displayName ?? "N/A")")
                         case .failure(let error):
                             self.logger.error("Erro ao atualizar Interest: \(error.localizedDescription)")
                         }
                         group.leave()
                     }
                 } else {
+                    // REGISTRO NOVO - cria e adiciona à lista
                     let interest = media.toInterest(owner: userRecord.recordID)
                     let record = interest.toCKRecord()
                     CloudKitService.shared.save(record: record) { result in
@@ -183,6 +188,8 @@ class BackgroundSyncService: ObservableObject {
                         case .success(let savedRecord):
                             let ref = CKRecord.Reference(recordID: savedRecord.recordID, action: .none)
                             savedReferences.append(ref)
+                            createdCount += 1
+                            self.logger.debug("Novo Interest criado: \(media.displayName ?? "N/A")")
                         case .failure(let error):
                             self.logger.error("Erro ao salvar Interest: \(error.localizedDescription)")
                         }
@@ -193,9 +200,75 @@ class BackgroundSyncService: ObservableObject {
         }
 
         group.notify(queue: .main) {
+            self.logger.info("saveNewInterests() -> \(createdCount) novos, \(updatedCount) atualizados, total de refs: \(savedReferences.count)")
             completion(savedReferences)
         }
     }
+    
+    func saveSingularInterest(media: MediaItem, completion: @escaping (Bool) -> Void) {
+        guard let currentUser = userRepository.currentUser else {
+            userRepository.ensureUser { result in
+                if result != nil {
+                    self.saveSingularInterest(media: media, completion: completion)
+                } else {
+                    completion(false)
+                }
+            }
+            return
+        }
+        
+        guard let displayName = media.displayName else {
+            completion(false)
+            return
+        }
+        
+        let predicate = NSPredicate(
+            format: "displayName == %@ AND category == %@ AND user == %@",
+            displayName,
+            media.category.rawValue,
+            CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        )
+        
+        CloudKitService.shared.fetch(recordType: "Interest", predicate: predicate) { result in
+            switch result {
+            case .success(let records):
+                if let existingRecord = records.first {
+                    let currentCount = existingRecord["playCount"] as? Int ?? 0
+                    existingRecord["playCount"] = (currentCount + 1) as CKRecordValue
+                    
+                    CloudKitService.shared.save(record: existingRecord) { updateResult in
+                        DispatchQueue.main.async {
+                            switch updateResult {
+                            case .success:
+                                completion(true)
+                            case .failure:
+                                completion(false)
+                            }
+                        }
+                    }
+                } else {
+                    let interest = media.toInterest(owner: currentUser.recordID)
+                    let record = interest.toCKRecord()
+                    
+                    CloudKitService.shared.save(record: record) { saveResult in
+                        DispatchQueue.main.async {
+                            switch saveResult {
+                            case .success:
+                                completion(true)
+                            case .failure:
+                                completion(false)
+                            }
+                        }
+                    }
+                }
+            case .failure:
+                DispatchQueue.main.async {
+                    completion(false)
+                }
+            }
+        }
+    }
+
     
     // MARK: Save new interests periodially
     

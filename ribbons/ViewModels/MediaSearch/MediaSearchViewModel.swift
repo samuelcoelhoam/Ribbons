@@ -22,6 +22,7 @@ class MediaSearchViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
     @Published var userRepository = UserRepository.shared
+    @Published var backgroundService = BackgroundSyncService.shared
     
     var database = CloudKitService.shared
     
@@ -31,18 +32,10 @@ class MediaSearchViewModel: ObservableObject {
         setupSearch()
     }
     
-    func save(media: MediaItem, completion: @escaping (Bool) -> Void) {
-        if let currentUser = userRepository.currentUser {
-            let interest = media.toInterest(owner: currentUser.recordID)
-            let record = interest.toCKRecord()
-            
-            database.save(record: record) { result in
-                switch result {
-                case .success:
-                    completion(true)
-                case .failure:
-                    completion(false)
-                }
+    @MainActor func save(media: MediaItem, completion: @escaping (Bool) -> Void) {
+        if let _ = userRepository.currentUser {
+            backgroundService.saveSingularInterest(media: media) { success in
+                completion(success)
             }
         } else {
             userRepository.ensureUser { result in
@@ -54,6 +47,7 @@ class MediaSearchViewModel: ObservableObject {
             }
         }
     }
+
 
 
     
@@ -99,13 +93,6 @@ class MediaSearchCoordinator {
             return OpenLibraryService.shared.searchBooks(query: query)
                 .map { items in
                     items.map { $0.toBook() }
-                }
-                .eraseToAnyPublisher()
-            
-        case .game:
-            return TwitchGamesService.shared.searchGames(query: query)
-                .map { games in
-                    games.map { $0.toGameData() }
                 }
                 .eraseToAnyPublisher()
             

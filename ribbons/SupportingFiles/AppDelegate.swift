@@ -13,17 +13,21 @@ import Firebase
 import UserNotifications
 
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    let pushVM = PushNotificatioinViewModel()
     
     // MARK: - App Launch
     func application(_ application: UIApplication,
-                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        registerBackgroundTasks()
+
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+         registerBackgroundTasks()
+         
+         let center = UNUserNotificationCenter.current()
+         center.delegate = self
         
-        let center = UNUserNotificationCenter.current()
-        center.delegate = self
-        
-        return true
-    }
+        pushVM.requestNotificationPermission()
+         
+         return true
+     }
     
     // MARK: - Remote Notifications
     func application(_ application: UIApplication,

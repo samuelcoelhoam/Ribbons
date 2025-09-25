@@ -24,7 +24,7 @@ struct ContactList: View {
         ZStack {
             
             RoundedRectangle(cornerRadius: 20)
-                .fill(.thinMaterial)
+                .fill(.white.opacity(0.3))
             
             if addFriendsViewModel.registeredContacts.isEmpty &&
                addFriendsViewModel.unregisteredContacts.isEmpty {
@@ -42,31 +42,31 @@ struct ContactList: View {
                     ZStack {
                         
                         VStack(alignment: .leading) {
-                            if !addFriendsViewModel.registeredContacts.isEmpty {
-                                Text("Friends on Ribbons")
-                                    .font(.archivo(18, weight: .semiBold))
-                                    .foregroundStyle(.accent)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding()
-                                
-                                ForEach(addFriendsViewModel.registeredContacts, id: \.userRecordID) { contact in
-                                    ContactCard(contact: contact.contact) {
-                                        if let currentUser = userRepository.currentUser {
-                                            friendRequestService.createFriendRequest(
-                                                to: contact.userRecordID,
-                                                from: currentUser.recordID
-                                            )
-
-                                            toast = Toast(
-                                                style: .success,
-                                                message: "You sent \(contact.contact.givenName) an invite!",
-                                                width: 260
-                                            )
-                                        }
-                                    }
-                                }
-
-                            }
+//                            if !addFriendsViewModel.registeredContacts.isEmpty {
+//                                Text("Friends on Ribbons")
+//                                    .font(.archivo(18, weight: .semiBold))
+//                                    .foregroundStyle(.accent)
+//                                    .frame(maxWidth: .infinity, alignment: .leading)
+//                                    .padding()
+//                                
+//                                ForEach(addFriendsViewModel.registeredContacts, id: \.userRecordID) { contact in
+//                                    ContactCard(contact: contact.contact) {
+//                                        if let currentUser = userRepository.currentUser {
+//                                            friendRequestService.createFriendRequest(
+//                                                to: contact.userRecordID,
+//                                                from: currentUser.recordID
+//                                            )
+//
+//                                            toast = Toast(
+//                                                style: .success,
+//                                                message: "You sent \(contact.contact.givenName) an invite!",
+//                                                width: 260
+//                                            )
+//                                        }
+//                                    }
+//                                }
+//
+//                            }
                             
                             if !addFriendsViewModel.unregisteredContacts.isEmpty {
                                 Text("Invite new friends")
@@ -101,6 +101,10 @@ struct ContactList: View {
                     .padding()
                 }
             }
+            
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(.white, lineWidth: 1)
+
         }
         .frame(height: UIScreen.main.bounds.height * 0.3)
     }

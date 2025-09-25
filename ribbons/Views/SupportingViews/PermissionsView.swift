@@ -10,45 +10,15 @@ struct PermissionsView: View {
     @StateObject private var gameViewModel = GameViewModel()
     @StateObject private var bookViewModel = HardcoverAPIViewModel()
     @StateObject private var youtubeViewModel = YoutubeViewModel()
-
+    
     var body: some View {
-        Group {
-            if showIntro {
-                ConnectYourPlatformsView(showIntro: $showIntro)
-                    .transition(.move(edge: .bottom))
-            } else if musicViewModel.isMusicAuthorized == .undefined {
-                MusicView(musicViewModel: musicViewModel)
-                    .transition(.move(edge: .bottom))
-            } else if youtubeViewModel.isVideoAuthorized == .undefined {
-                YoutubePermissionView(videoViewModel: youtubeViewModel)
-                    .transition(.move(edge: .trailing))
-            } else if bookViewModel.isBookAuthorized == .undefined {
-                BookPermissionView(bookViewModel: bookViewModel)
-                    .transition(.move(edge: .trailing))
-            } else if gameViewModel.isGameAuthorized == .undefined {
-                GameView(gameViewModel: gameViewModel)
-                    .transition(.move(edge: .trailing))
-            } else {
-                SuccessfulConnectionView()
-                    .environmentObject(authViewModel)
-                    .environmentObject(casualViewModel)
-                    .environmentObject(exploreViewModel)
-                    .transition(.move(edge: .trailing))
-            }
+        ZStack {
+            currentStepView()
+                .transition(.slideAndFade)
         }
-        .animation(.easeInOut(duration: 0.35),
-            value: musicViewModel.isMusicAuthorized != .undefined ||
-                   gameViewModel.isGameAuthorized != .undefined ||
-                   bookViewModel.isBookAuthorized != .undefined ||
-                   youtubeViewModel.isVideoAuthorized != .undefined
-        )
-
+        .animation(.easeInOut(duration: 0.35), value: stepKey())
         .onAppear {
-            let uid = authViewModel.userId ?? ""
-            musicViewModel.updateUserId(uid)
-            gameViewModel.updateUserId(uid)
-            bookViewModel.updateUserId(uid)
-            youtubeViewModel.updateUserId(uid)
+            updateUserIds()
         }
         .onReceive(NotificationCenter.default.publisher(for: .spotifyCallback)) { notification in
             if notification.object is URL {
@@ -56,4 +26,46 @@ struct PermissionsView: View {
             }
         }
     }
+    
+    // MARK: - Fluxo
+    
+    @ViewBuilder
+    private func currentStepView() -> some View {
+        if showIntro {
+            ConnectYourPlatformsView(showIntro: $showIntro)
+        } else if musicViewModel.isMusicAuthorized == .undefined {
+            MusicView(musicViewModel: musicViewModel)
+        } else if youtubeViewModel.isVideoAuthorized == .undefined {
+            YoutubePermissionView(videoViewModel: youtubeViewModel)
+        } else if bookViewModel.isBookAuthorized == .undefined {
+            BookPermissionView(bookViewModel: bookViewModel)
+        } else if gameViewModel.isGameAuthorized == .undefined {
+            GameView(gameViewModel: gameViewModel)
+        } else {
+            SuccessfulConnectionView()
+                .environmentObject(authViewModel)
+                .environmentObject(casualViewModel)
+                .environmentObject(exploreViewModel)
+                .onAppear {
+                    casualViewModel.allowPermissions()
+                }
+        }
+    }
+    private func stepKey() -> String {
+        if showIntro { return "intro" }
+        if musicViewModel.isMusicAuthorized == .undefined { return "music" }
+        if youtubeViewModel.isVideoAuthorized == .undefined { return "youtube" }
+        if bookViewModel.isBookAuthorized == .undefined { return "book" }
+        if gameViewModel.isGameAuthorized == .undefined { return "game" }
+        return "success"
+    }
+    
+    private func updateUserIds() {
+        let uid = authViewModel.userId ?? ""
+        musicViewModel.updateUserId(uid)
+        gameViewModel.updateUserId(uid)
+        bookViewModel.updateUserId(uid)
+        youtubeViewModel.updateUserId(uid)
+    }
 }
+

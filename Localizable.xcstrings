@@ -5,43 +5,134 @@
 
     },
     " menu." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "menu."
+          }
+        }
+      }
     },
     " on Hardcover." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no Hardcover"
+          }
+        }
+      }
     },
     " option." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "opção."
+          }
+        }
+      }
     },
     " Ribbons" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ribbons"
+          }
+        }
+      }
     },
     "__Last updated:__ September 12, 2025" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "__Última Atualização:__ 12 de Setembro, 2025"
+          }
+        }
+      }
     },
     "__Last updated:__ September 22, 2025" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "__Última Atualização:__ 22 de Setembro, 2025"
+          }
+        }
+      }
     },
     "__Ribbons respects your privacy.__ This Privacy Policy explains how we collect, use, and share information when you use our mobile app. It also details the control options you have over your data. \nOur commitment is to provide transparency and security, ensuring your information is used only for necessary purposes and within the ecosystem you authorize." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "__Ribbons respeita a sua privacidade.__ Esta Política de Privacidade explica como coletamos, usamos e compartilhamos informações quando você utiliza nosso aplicativo móvel. Ela também detalha as opções de controle que você possui sobre seus dados.\nNosso compromisso é fornecer transparência e segurança, garantindo que suas informações sejam usadas apenas para os propósitos necessários e dentro do ecossistema que você autorizar."
+          }
+        }
+      }
     },
     "__Specifically for YouTube: Our app uses YouTube API services.__ By using it, you are also subject to the YouTube Terms of Service and the Google Privacy Policy." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "__Especificamente para o YouTube: Nosso aplicativo utiliza os serviços da API do YouTube.__ Ao usá-lo, você também está sujeito aos Termos de Serviço do YouTube e à Política de Privacidade do Google."
+          }
+        }
+      }
     },
     "__We only collect limited information necessary for the functioning of Ribbons, including:__ \n\n• Account Information: when creating an account, you may provide your name, email address, profile picture, and other optional details. \n• Connected Services Information: when linking platforms like Apple Music, Steam, Hardcover, or YouTube, we may collect basic profile data (such as username, preferences, music, game, video, or reading history and subscribed channels). \n• Access Tokens: required to maintain integrations with services. Tokens are stored securely and are not shared with third parties. \n•  Content Shared in the App: when interacting with friends in Ribbons (e.g., sharing interests or sending messages), this information is only visible to your friends in the app. \n• Limited Automatic Collection: we may log basic technical information, such as device model, operating system, IP address, and usage logs, to improve performance and security." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Nós coletamos apenas informações limitadas, necessárias para o funcionamento do Ribbons, incluindo:**\n\n• **Informações da Conta:** ao criar uma conta, você pode fornecer seu nome, endereço de e-mail, foto de perfil e outros detalhes opcionais.\n• **Informações de Serviços Conectados:** ao vincular plataformas como Apple Music, Steam, Hardcover ou YouTube, podemos coletar dados básicos do perfil (como nome de usuário, preferências, histórico de músicas, jogos, vídeos ou leituras, e canais inscritos).\n• **Tokens de Acesso:** necessários para manter integrações com serviços. Os tokens são armazenados de forma segura e não são compartilhados com terceiros.\n• **Conteúdo Compartilhado no App:** ao interagir com amigos no Ribbons (por exemplo, compartilhando interesses ou enviando mensagens), essas informações são visíveis apenas para seus amigos no aplicativo.\n• **Coleta Automática Limitada:** podemos registrar informações técnicas básicas, como modelo do dispositivo, sistema operacional, endereço IP e logs de uso, para melhorar o desempenho e a segurança.\n"
+          }
+        }
+      }
     },
     "__You can, at any time:__ \n• Revoke access to connected platforms. \n• Delete your account and all data stored in Ribbons. \n• View and manage the data you share with friends. \n• Request privacy support by contacting us." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode, a qualquer momento:\n• Revogar o acesso às plataformas conectadas.\n• Excluir sua conta e todos os dados armazenados no Ribbons.\n• Visualizar e gerenciar os dados que você compartilha com amigos.\n• Solicitar suporte de privacidade entrando em contato conosco."
+          }
+        }
+      }
     },
     "__You have a right to:__ \n• Revoke Ribbons’ access to integrated platforms at any time; \n• Delete all your data stored in the app; \n• View what data is stored about you; \n• Request support or clarification regarding privacy. \n \n __You are responsible for:__ \n• Keeping your login credentials secure; \n• Not violating third-party rights when sharing your data; \n• Using the app in compliance with applicable law." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você tem o direito de:\n• Revogar o acesso do Ribbons às plataformas integradas a qualquer momento;\n• Excluir todos os seus dados armazenados no aplicativo;\n• Visualizar quais dados estão armazenados sobre você;\n• Solicitar suporte ou esclarecimentos relacionados à privacidade.\nVocê é responsável por:\n• Manter suas credenciais de login seguras;\n• Não violar direitos de terceiros ao compartilhar seus dados;\n• Usar o aplicativo em conformidade com a legislação aplicável."
+          }
+        }
+      }
     },
     "!" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "!"
+          }
+        }
+      }
     },
     "**%@**" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**%@**"
+          }
+        }
+      }
     },
     "**%@** %@" : {
       "localizations" : {
@@ -50,17 +141,44 @@
             "state" : "new",
             "value" : "**%1$@** %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**%@** %@"
+          }
         }
       }
     },
     "**%@** sent a friend request." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ enviou um pedido de amizade."
+          }
+        }
+      }
     },
     "**You** and **%@** matched on " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você e %@ deram match em"
+          }
+        }
+      }
     },
     "%@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
     },
     "%@ %@" : {
       "localizations" : {
@@ -69,59 +187,184 @@
             "state" : "new",
             "value" : "%1$@ %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
         }
       }
     },
     "%@ don’t have any matches yet" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ainda não tem nenhum match."
+          }
+        }
+      }
     },
     "%@ hasn’t added any interests of this type yet" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ainda não adicionou nenhum interesse deste tipo."
+          }
+        }
+      }
     },
     "%@ hasn’t added any interests yet" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ainda não adicionou nenhum interesse."
+          }
+        }
+      }
     },
     "%lld" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "• By using Ribbons, you accept these Terms.\n• **We may modify these Terms at any time**. Updates will be published within the app. Continued use after changes implies acceptance." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Ao usar o Ribbons, você aceita estes Termos.\n• Podemos modificar estes Termos a qualquer momento. As atualizações serão publicadas no aplicativo. O uso contínuo após alterações implica aceitação."
+          }
+        }
+      }
     },
     "• Here we detail the data collected from each integration, how we use and store it, and how you can control or delete it:" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Aqui detalhamos os dados coletados de cada integração, como os usamos e armazenamos, e como você pode controlá-los ou excluí-los:"
+          }
+        }
+      }
     },
     "• Provide Ribbons’ core features (such as interest-based matches, recommendations, and sharing with friends). \n• Facilitate integration with Apple Music, Steam, Hardcover, and YouTube. \n• Show only to your friends the data you choose to share. \n• Ensure account security and prevent misuse. \n• Improve app experience and develop new features. \n• Comply with legal requirements when necessary." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Fornecer os recursos principais do Ribbons (como matches baseados em interesses, recomendações e compartilhamento com amigos).\n• Facilitar a integração com Apple Music, Steam, Hardcover e YouTube.\n• Mostrar apenas aos seus amigos os dados que você escolher compartilhar.\n• Garantir a segurança da conta e prevenir uso indevido.\n• Melhorar a experiência do aplicativo e desenvolver novos recursos.\n• Cumprir requisitos legais quando necessário."
+          }
+        }
+      }
     },
     "• Ribbons collects limited data from integrated platforms, necessary to provide features such as interest sharing, recommendations, and friend comparisons. \n• All data is securely stored via CloudKit and __is not sold or shared for commercial purposes.__ \n• Collected data is only visible to your friends within the app, never to external third parties. \n• You may revoke access, delete your stored data, and manage permissions on integrated platforms at any time. \n• API keys or access tokens authorized by you are not redistributed or shared with third parties." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• O Ribbons coleta dados limitados das plataformas integradas, necessários para fornecer recursos como compartilhamento de interesses, recomendações e comparações entre amigos.\n• Todos os dados são armazenados de forma segura via CloudKit e não são vendidos nem compartilhados para fins comerciais.\n• Os dados coletados são visíveis apenas para seus amigos dentro do aplicativo, nunca para terceiros externos.\n• Você pode revogar o acesso, excluir seus dados armazenados e gerenciar permissões nas plataformas integradas a qualquer momento.\n• As chaves de API ou tokens de acesso autorizados por você não são redistribuídos nem compartilhados com terceiros."
+          }
+        }
+      }
     },
     "• Ribbons integrates with Apple Music, Steam, Hardcover, and YouTube. \n• By using these integrations, you are also subject to the Terms of Service and Privacy Policies of these platforms." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• O Ribbons integra-se com Apple Music, Steam, Hardcover e YouTube.\n• Ao usar essas integrações, você também está sujeito aos Termos de Serviço e às Políticas de Privacidade dessas plataformas."
+          }
+        }
+      }
     },
     "• Ribbons, including its software, design, features, and other components, are our property or licensed to us.\n• You may not copy, modify, distribute, or create derivative works of the app or service, except as expressly permitted by us." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• O Ribbons, incluindo seu software, design, recursos e outros componentes, é nossa propriedade ou licenciado para nós.\n• Você não pode copiar, modificar, distribuir ou criar trabalhos derivados do aplicativo ou serviço, exceto quando expressamente permitido por nós."
+          }
+        }
+      }
     },
     "• We do not guarantee that the service will be error-free, continuous, secure, or uninterrupted. \n• __YOU WILL NOT RESOLVE ANY CLAIMS AGAINST US THROUGH A JURY TRIAL OR IN A COURT OF LAW.__" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Não garantimos que o serviço será livre de erros, contínuo, seguro ou ininterrupto.\n• VOCÊ NÃO RESOLVERÁ NENHUMA RECLAMAÇÃO CONTRA NÓS ATRAVÉS DE JULGAMENTO POR JÚRI OU EM UM TRIBUNAL DE JUSTIÇA."
+          }
+        }
+      }
     },
     "• We may suspend or terminate your account or access to the service if you violate these Terms. \n• You may discontinue use of the app at any time." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Podemos suspender ou encerrar sua conta ou o acesso ao serviço se você violar estes Termos.\n• Você pode interromper o uso do aplicativo a qualquer momento."
+          }
+        }
+      }
     },
     "• We use Apple CloudKit to securely store data. \n• Access tokens are not redistributed or used outside of Ribbons. \n• We retain your information only while your account is active. Once deleted, your data is permanently removed." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Usamos o Apple CloudKit para armazenar dados de forma segura.\n• Os tokens de acesso não são redistribuídos nem usados fora do Ribbons.\n• Mantemos suas informações apenas enquanto sua conta estiver ativa. Uma vez excluída, seus dados são removidos permanentemente."
+          }
+        }
+      }
     },
     "• We use CloudKit to ensure secure storage.\n• We do not sell or share your data for commercial purposes." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Usamos o CloudKit para garantir o armazenamento seguro.\n• Não vendemos nem compartilhamos seus dados para fins comerciais."
+          }
+        }
+      }
     },
     "• With Friends in the App: only friends you add in Ribbons can see the interests and data you choose to share. \n• With Third Parties: we do not sell, trade, or share your data with third parties for marketing purposes. Only connected services (Apple Music, Steam, Hardcover, YouTube) have access to the data you authorize." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Com amigos no aplicativo: apenas os amigos que você adiciona no Ribbons podem ver os interesses e dados que você escolher compartilhar.\n• Com terceiros: não vendemos, trocamos ou compartilhamos seus dados com terceiros para fins de marketing. Apenas os serviços conectados (Apple Music, Steam, Hardcover, YouTube) têm acesso aos dados que você autorizar."
+          }
+        }
+      }
     },
     "• You must register to use the app.\n• You agree to provide accurate, current, and complete information." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Você deve se registrar para usar o aplicativo.\n• Você concorda em fornecer informações precisas, atualizadas e completas."
+          }
+        }
+      }
     },
     "• You must use Ribbons for personal, non-commercial purposes.\n•It is prohibited to use the app for illegal, offensive purposes, or in ways that violate third-party rights.\n•Ribbons relies on API keys and access tokens that you authorize directly with each platform." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Você deve usar o Ribbons para fins pessoais e não comerciais.\n• É proibido usar o aplicativo para fins ilegais, ofensivos ou de maneiras que violem direitos de terceiros.\n• O Ribbons depende de chaves de API e tokens de acesso que você autoriza diretamente em cada plataforma."
+          }
+        }
+      }
     },
     "⚡️Off" : {
 
@@ -136,46 +379,144 @@
 
     },
     "1. Go to your " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Vá para o seu"
+          }
+        }
+      }
     },
     "1. Make sure your " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Certifique-se de que seu"
+          }
+        }
+      }
     },
     "2. Open the " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Abra o"
+          }
+        }
+      }
     },
     "2. Paste your steam profile URL below." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Cole a URL do seu perfil do Steam abaixo."
+          }
+        }
+      }
     },
     "3. Select the " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Selecione o"
+          }
+        }
+      }
     },
     "4. Copy your " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Copie o"
+          }
+        }
+      }
     },
     "5. Paste your steam profile URL below." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Cole a URL do seu perfil do Steam abaixo."
+          }
+        }
+      }
     },
     "11 98765-4321" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "11 98765-4321"
+          }
+        }
+      }
     },
     "16 plays this week" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16 plays essa semana"
+          }
+        }
+      }
     },
     "About" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre"
+          }
+        }
+      }
     },
     "Accept" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceitar"
+          }
+        }
+      }
     },
     "Accept %@'s invite?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceitar o convite de %@"
+          }
+        }
+      }
     },
     "Access Key." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chave de Acesso."
+          }
+        }
+      }
     },
     "Account" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conta"
+          }
+        }
+      }
     },
     "Actions to %@" : {
       "localizations" : {
@@ -188,21 +529,11 @@
       }
     },
     "Add Friend" : {
-
-    },
-    "Add Friends" : {
-      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Friends"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicionar Amigos"
+            "value" : "Adicionar Amigo"
           }
         }
       }
@@ -224,16 +555,47 @@
       }
     },
     "Adicionar mensagem" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar Mensagem"
+          }
+        }
+      }
     },
     "All" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos"
+          }
+        }
+      }
+    },
+    "All data related to this service will be deleted. Continue?" : {
 
     },
     "and " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e"
+          }
+        }
+      }
     },
     "Apple Music não disponível" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music não dispon;ivel"
+          }
+        }
+      }
     },
     "Apps connected successfully!" : {
       "localizations" : {
@@ -252,7 +614,14 @@
       }
     },
     "Áudio" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Áudio"
+          }
+        }
+      }
     },
     "Block" : {
       "localizations" : {
@@ -270,8 +639,21 @@
         }
       }
     },
-    "By using our app, you agree to these Terms of Use. __PLEASE READ THEM CAREFULLY.__ " : {
+    "Block %@?" : {
 
+    },
+    "Blocking user..." : {
+
+    },
+    "By using our app, you agree to these Terms of Use. __PLEASE READ THEM CAREFULLY.__ " : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao usar nosso aplicativo, você concorda com estes Termos de Uso. POR FAVOR, LEIA-OS ATENTAMENTE."
+          }
+        }
+      }
     },
     "Camera access is required to take a photo. Please enable it in Settings." : {
       "localizations" : {
@@ -306,7 +688,14 @@
       }
     },
     "Chat" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat"
+          }
+        }
+      }
     },
     "Choose from Gallery" : {
       "localizations" : {
@@ -341,10 +730,24 @@
       }
     },
     "Code" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código"
+          }
+        }
+      }
     },
     "Code sent to " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código enviado para"
+          }
+        }
+      }
     },
     "Connect" : {
       "localizations" : {
@@ -392,6 +795,16 @@
         }
       }
     },
+    "Connect your \nplatforms" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte suas Plataformas"
+          }
+        }
+      }
+    },
     "Connect Your \nReading" : {
       "localizations" : {
         "pt-BR" : {
@@ -428,24 +841,15 @@
         }
       }
     },
-    "Connect your platforms" : {
+    "Connect your platforms and see what friends are enjoying" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect your platforms"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte suas plataformas"
+            "value" : "Conecte suas plataformas e veja o que seus amigos estão curtindo."
           }
         }
       }
-    },
-    "Connect your platforms and see what friends are enjoying" : {
-
     },
     "Connect your reading, show your style, and see what your friends are reading too." : {
       "localizations" : {
@@ -468,7 +872,14 @@
       }
     },
     "Connect your Steam account" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte sua conta Steam"
+          }
+        }
+      }
     },
     "Contract Signed!" : {
       "localizations" : {
@@ -480,42 +891,77 @@
         }
       }
     },
-    "De: %@" : {
-      "extractionState" : "stale",
+    "Decline" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From: %@"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De: %@"
+            "value" : "Recusar"
           }
         }
       }
     },
-    "Decline" : {
-
-    },
     "Delete" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletar"
+          }
+        }
+      }
     },
     "Delete Account" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletar Conta"
+          }
+        }
+      }
     },
     "Delete Account / Data" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletar Conta/ Dados"
+          }
+        }
+      }
     },
     "Delete my account" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletar minha conta"
+          }
+        }
+      }
     },
     "Delete only my data" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletar apenas os meus dados"
+          }
+        }
+      }
     },
     "Delete Options" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opções de Delete"
+          }
+        }
+      }
+    },
+    "Deleting…" : {
 
     },
     "Desconectar" : {
@@ -539,24 +985,20 @@
       }
     },
     "details are set to public" : {
-
-    },
-    "e" : {
-      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "and"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "e"
+            "value" : "detalhes estão públicos."
           }
         }
       }
+    },
+    "Disconnect" : {
+
+    },
+    "Disconnect %@?" : {
+
     },
     "Enter a Word" : {
       "localizations" : {
@@ -585,7 +1027,14 @@
       }
     },
     "Erro: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro: %@"
+          }
+        }
+      }
     },
     "Error" : {
       "localizations" : {
@@ -604,7 +1053,14 @@
       }
     },
     "Explore" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore"
+          }
+        }
+      }
     },
     "Feel free to use your nickname" : {
       "localizations" : {
@@ -623,34 +1079,21 @@
       }
     },
     "For questions or complaints related to these Terms, please contact us: \nE-mail: support@ribbons.team" : {
-
-    },
-    "For search and manual input, it is necessary to allow access to Apple Music – it will not connect to your music history, it is search purpose only." : {
-
-    },
-    "Friend Requests" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pedidos de Amizade"
+            "value" : "Para perguntas ou reclamações relacionadas a estes Termos, entre em contato conosco:\nE-mail: support@ribbons.team"
           }
         }
       }
     },
-    "Friends on Ribbons" : {
+    "For search and manual input, it is necessary to allow access to Apple Music – it will not connect to your music history, it is search purpose only." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Friends on Ribbons"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Amigos no Ribbons"
+            "value" : "Para pesquisa e entrada manual, é necessário permitir o acesso ao Apple Music – ele não se conectará ao seu histórico de músicas, sendo usado apenas para fins de pesquisa."
           }
         }
       }
@@ -666,7 +1109,14 @@
       }
     },
     "game " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jogo"
+          }
+        }
+      }
     },
     "Generating invite..." : {
       "localizations" : {
@@ -695,15 +1145,11 @@
       }
     },
     "I am aware" : {
-
-    },
-    "I don't" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eu não"
+            "value" : "Eu concordo"
           }
         }
       }
@@ -718,51 +1164,52 @@
         }
       }
     },
-    "I don't use either" : {
-      "extractionState" : "stale",
+    "I, %@, promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "i don't use either"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eu não uso nenhum"
+            "value" : "Eu, %@, prometo compartilhar com você um pedacinho do que me faz feliz: minhas músicas favoritas, vídeos engraçados, jogos divertidos e livros incríveis, para que possamos rir, nos inspirar e criar momentos especiais juntos."
           }
         }
       }
     },
-    "I, %@, promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together." : {
-
-    },
     "ii" : {
-
-    },
-    "Interest" : {
-
-    },
-    "Invalid code" : {
-
-    },
-    "Invalid Code" : {
-
-    },
-    "Invite" : {
-      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invite"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convite"
+            "value" : "ii"
+          }
+        }
+      }
+    },
+    "Interest" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "interesse"
+          }
+        }
+      }
+    },
+    "Invalid code" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código Inválido"
+          }
+        }
+      }
+    },
+    "Invalid Code" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código Inválido"
           }
         }
       }
@@ -832,6 +1279,7 @@
       }
     },
     "Let's connect! Tap the link below to join:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -847,71 +1295,84 @@
         }
       }
     },
-    "Let's start your new\njourney with your friends!" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Let's start your new journey with your friends!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vamos começar sua nova jornada com seus amigos!"
-          }
-        }
-      }
+    "Let's connect! Tap the link to join:" : {
+
     },
     "Let’s start your new\njourney with your friends!" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vamos começar sua nova\njornada com seus amigos!"
+          }
+        }
+      }
     },
     "Loading interests..." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando Interesses…"
+          }
+        }
+      }
     },
     "Loading matches..." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando Matches…"
+          }
+        }
+      }
+    },
+    "Loading user..." : {
 
     },
-    "Log out" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Log out"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sair"
-          }
-        }
-      }
-    },
-    "Login with Google" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entrar com o Google"
-          }
-        }
-      }
+    "Loading..." : {
+
     },
     "Logout" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logout"
+          }
+        }
+      }
     },
     "Match" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match"
+          }
+        }
+      }
     },
     "Matches" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macthes"
+          }
+        }
+      }
     },
     "Name" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        }
+      }
     },
     "Next" : {
       "localizations" : {
@@ -934,15 +1395,11 @@
       }
     },
     "No chats yet." : {
-
-    },
-    "No Friend Requests yet." : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem pedidos de amizade ainda."
+            "value" : "Sem chats."
           }
         }
       }
@@ -958,19 +1415,54 @@
       }
     },
     "No notifications" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem notificações."
+          }
+        }
+      }
     },
     "No notifications of this type" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem notificações."
+          }
+        }
+      }
     },
     "No unread messages." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem mensagens não lidas."
+          }
+        }
+      }
     },
     "Not" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não"
+          }
+        }
+      }
     },
     "Notifications" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações."
+          }
+        }
+      }
     },
     "OK" : {
       "localizations" : {
@@ -1013,7 +1505,14 @@
       }
     },
     "Paste Hardcover Access Key" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cole a chave de acesso do Hardcover"
+          }
+        }
+      }
     },
     "Paste Steam profile URL" : {
       "localizations" : {
@@ -1046,10 +1545,24 @@
       }
     },
     "Platforms" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plataformas"
+          }
+        }
+      }
     },
     "Privacy" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        }
+      }
     },
     "Privacy Policy" : {
       "localizations" : {
@@ -1062,45 +1575,110 @@
       }
     },
     "Profile" : {
-
-    },
-    "profile " : {
-
-    },
-    "reload" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recarregar"
+            "value" : "Perfil"
+          }
+        }
+      }
+    },
+    "profile " : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "perfil"
           }
         }
       }
     },
     "Resend code" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Re-enviar código"
+          }
+        }
+      }
     },
     "Respondendo a:" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answering:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respondendo a:"
+          }
+        }
+      }
     },
     "results powered by __Apple Music__" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados fornecidos por __Apple Music__"
+          }
+        }
+      }
     },
     "results powered by __Hardcover__" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados fornecidos por __Hardcover__"
+          }
+        }
+      }
     },
     "results powered by __IGDB__" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados fornecidos por __IGDB__"
+          }
+        }
+      }
     },
     "results powered by __OpenLibrary__" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados fornecidos por __OpenLibrary__"
+          }
+        }
+      }
     },
     "results powered by __Steam__" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados fornecidos por __Steam__"
+          }
+        }
+      }
     },
     "results powered by __Youtube__" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados fornecidos por __Youtube__"
+          }
+        }
+      }
     },
     "Ribbons Invite" : {
       "localizations" : {
@@ -1113,7 +1691,14 @@
       }
     },
     "Ribbons is an application designed to make it easier to share interests with friends and create connections based on common tastes. To do so, it integrates information from different services, such as Apple Music, Steam, Hardcover, and YouTube." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Ribbons é um aplicativo projetado para facilitar o compartilhamento de interesses com amigos e criar conexões baseadas em gostos em comum. Para isso, ele integra informações de diferentes serviços, como Apple Music, Steam, Hardcover e YouTube."
+          }
+        }
+      }
     },
     "Sam" : {
       "localizations" : {
@@ -1126,26 +1711,11 @@
       }
     },
     "Save" : {
-
-    },
-    "Save from Clipboard" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvar do Clipboard"
-          }
-        }
-      }
-    },
-    "Save your Hardcover API Key" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salva sua chave do Hardcover"
+            "value" : "Salvar"
           }
         }
       }
@@ -1161,21 +1731,31 @@
       }
     },
     "Search chats..." : {
-
-    },
-    "Search country..." : {
-
-    },
-    "Search music, shows, books, games..." : {
-
-    },
-    "See Friends" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver amigos"
+            "value" : "Procurar chats…"
+          }
+        }
+      }
+    },
+    "Search country..." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurar país.."
+          }
+        }
+      }
+    },
+    "Search music, shows, books, games..." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurar músicas, livros, jogos…"
           }
         }
       }
@@ -1191,13 +1771,34 @@
       }
     },
     "Send a message" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envie uma mensagem"
+          }
+        }
+      }
     },
     "Settings" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurações"
+          }
+        }
+      }
     },
     "Share Link with Friends" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhe com amigos"
+          }
+        }
+      }
     },
     "Skip" : {
       "localizations" : {
@@ -1209,11 +1810,38 @@
         }
       }
     },
-    "spotify" : {
+    "Something went wrong while blocking this user." : {
 
     },
+    "spotify" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spotify"
+          }
+        }
+      }
+    },
     "Start a conversation with your friends!" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicie uma conversa com seus amigos"
+          }
+        }
+      }
+    },
+    "Start searching for %@s" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comece a procurar por %@s"
+          }
+        }
+      }
     },
     "Stay updated on what your friends are listening to, watching, reading, and playing!" : {
       "localizations" : {
@@ -1226,10 +1854,24 @@
       }
     },
     "Support" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suporte"
+          }
+        }
+      }
     },
     "Sync with Steam and automatically share your games." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronize com o Steam e compartilhe automaticamente seus jogos."
+          }
+        }
+      }
     },
     "Take Photo" : {
       "localizations" : {
@@ -1242,7 +1884,14 @@
       }
     },
     "Tap and hold your fingerprint to confirm" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque e segure seu dedo para confirmar."
+          }
+        }
+      }
     },
     "Tap to share with your friends." : {
       "localizations" : {
@@ -1265,36 +1914,73 @@
       }
     },
     "Terms of Use" : {
-
-    },
-    "The verification code you entered is incorrect. Please try again." : {
-
-    },
-    "There was an error while deleting you data/account. Try Again!" : {
-
-    },
-    "This will permanently delete your account and all related data. Are you absolutely sure?" : {
-
-    },
-    "This will permanently remove all your interests and matches. Are you sure?" : {
-
-    },
-    "Time total: %lld minutes" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tempo total: %lld minutos."
+            "value" : "Termos de uso."
           }
         }
       }
+    },
+    "The verification code you entered is incorrect. Please try again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O código de verificação que você digitou está incorreto. Por favor, tente novamente."
+          }
+        }
+      }
+    },
+    "There was an error while deleting you data/account. Try Again!" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocorreu um erro ao excluir seus dados/conta. Tente novamente!"
+          }
+        }
+      }
+    },
+    "There was an error while deleting your data/account. Try again!" : {
+
+    },
+    "This will permanently delete your account and all related data. Are you absolutely sure?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso excluirá permanentemente sua conta e todos os dados relacionados. Você tem certeza absoluta?"
+          }
+        }
+      }
+    },
+    "This will permanently remove all your interests and matches. Are you sure?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso removerá permanentemente todos os seus interesses e matches. Você tem certeza?\n"
+          }
+        }
+      }
+    },
+    "This will remove them from your friends and delete all chats." : {
+
     },
     "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
 
     },
     "Type the code we sent" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite o código que enviamos"
+          }
+        }
+      }
     },
     "Unable to save your name. Please try again." : {
       "localizations" : {
@@ -1327,19 +2013,66 @@
       }
     },
     "Unknown User" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuário Desconhecido"
+          }
+        }
+      }
     },
     "Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You need to have an active Apple Music account to search for artists and connect your music.\n"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You need to have an active Apple Music account to search for artists and connect your music.\n"
+          }
+        }
+      }
     },
     "Voltar" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voltar"
+          }
+        }
+      }
     },
     "We may update this Privacy Policy at any time. The latest version will always be published in the app. Continued use after changes implies acceptance." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podemos atualizar esta Política de Privacidade a qualquer momento. A versão mais recente estará sempre publicada no aplicativo. O uso contínuo após alterações implica aceitação.\n"
+          }
+        }
+      }
     },
     "Welcome to" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seja bem-vindo a"
+          }
+        }
+      }
     },
     "What's your name?" : {
       "localizations" : {
@@ -1362,27 +2095,44 @@
       }
     },
     "When someone has an affinity with you, matches will appear here" : {
-
-    },
-    "Yes" : {
-
-    },
-    "You are not logged in." : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você não está logado."
+            "value" : "Quando alguém tiver afinidade com você, os matches aparecerão aqui.\n"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
           }
         }
       }
     },
     "You can send an URL invite to your friends in ther apps." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode enviar um convite por URL para seus amigos em outros aplicativos.\n"
+          }
+        }
+      }
     },
     "You need to authorize Apple Music." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você precisa autorizar o Apple Music.\n"
+          }
+        }
+      }
     },
     "You will receive a verification code" : {
       "localizations" : {
@@ -1395,29 +2145,21 @@
       }
     },
     "You're all caught up!" : {
-
-    },
-    "You're logged in" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você está logado."
+            "value" : "Você está em dia!\n"
           }
         }
       }
     },
     "Your friend wants to share some of their favorites with you. Dive into %@'s world and have fun together!" : {
-
-    },
-    "YouTube Login" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Login do Youtube"
+            "value" : "Seu amigo quer compartilhar alguns de seus favoritos com você. Mergulhe no mundo de **%@** e divirta-se juntos!\n"
           }
         }
       }

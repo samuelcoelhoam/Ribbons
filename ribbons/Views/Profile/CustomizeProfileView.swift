@@ -23,6 +23,8 @@ struct CustomizeProfileView: View {
     @State private var showCamera = false
     @State private var showGallery = false
     
+    @State var toast: Toast? = nil
+    
     let user: User
     
     @State private var name: String
@@ -57,7 +59,6 @@ struct CustomizeProfileView: View {
                     
                     Spacer(minLength: 150)
                     
-                    ScrollView {
                         VStack(spacing: 24) {
                             // Foto centralizada
                             ZStack(alignment: .bottomTrailing) {
@@ -86,7 +87,8 @@ struct CustomizeProfileView: View {
                                     showActionSheet = true
                                     print("editar foto")
                                 } label: {
-                                    CircleIcon(systemName: "pencil")
+                                    CircleIcon(systemName: "pencil", background: Color.white.opacity(0.8))
+                                        .foregroundStyle(.primaryText)
                                 }
                                 .padding(-10)
                             }
@@ -115,7 +117,7 @@ struct CustomizeProfileView: View {
                             Spacer(minLength: 100)
                         }
                         .padding(.top, 20)
-                    }
+                    
                     
                     VStack {
                         Button {
@@ -127,6 +129,7 @@ struct CustomizeProfileView: View {
                                 if !success {
                                     showErrorAlert = true
                                 } else {
+                                    toast = Toast(style: .success, message: "Your profile was updated!")
                                     authViewModel.saveRecordStatus(status: true)
                                     userRepository.refreshCurrentUser { _ in }
                                 }
@@ -216,6 +219,7 @@ struct CustomizeProfileView: View {
                 }
             }
             .navigationBarBackButtonHidden()
+            .modifier(ToastModifier(toast: $toast))
         }
     }
 }

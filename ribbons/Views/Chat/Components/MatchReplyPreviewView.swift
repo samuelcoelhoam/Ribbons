@@ -15,12 +15,12 @@ struct MatchReplyPreviewView: View {
         VStack(alignment: .leading, spacing: 12) {
             
             // Título lateral + Card
-            HStack(alignment: .top, spacing: 8) {
+            HStack(alignment: .center, spacing: 8) {
                 // Barra + Texto "Match"
                 VStack {
                     Capsule()
-                        .fill(Color.pink)
-                        .frame(width: 4, height: 130)
+                        .fill(Color.accentColor)
+                        .frame(width: 4, height: 170)
                 }
                 ZStack (alignment: .topTrailing){
                     VStack (alignment: .leading) {
@@ -30,7 +30,7 @@ struct MatchReplyPreviewView: View {
                             
                             Text("Match")
                                 .font(.system(size: 20, weight: .bold))
-                                .foregroundColor(.pink)
+                                .foregroundColor(.accent)
                                 .padding(.leading, 4)
                            
                         }

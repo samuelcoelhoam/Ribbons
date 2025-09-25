@@ -12,11 +12,18 @@ import GoogleSignIn
 
 class ConfigurationViewModel: ObservableObject {
     
+    @Published var isDeletingData = false
+    @Published var isDeletingAccount = false
+    
     @Published var showDisconnectAlert: Service? = nil
     @Published var showYouTubeWebView = false
     @Published var showConnectionScreen: Service? = nil
     
     var permissionsManager = PermissionsManager()
+    
+    var isDeleting: Bool {
+        isDeletingData || isDeletingAccount
+    }
     
     
     func handleDisconnect(service: Service) {
@@ -24,6 +31,7 @@ class ConfigurationViewModel: ObservableObject {
             self.showDisconnectAlert = service
         }
     }
+    
 
     func confirmDisconnect(_ service: Service) {
         switch service {

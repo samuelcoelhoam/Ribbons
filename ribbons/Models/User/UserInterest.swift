@@ -19,8 +19,8 @@ struct UserInterest {
         let record = CKRecord(recordType: "UserInterest", recordID: recordID)
         
 
-        record["user"] = CKRecord.Reference(recordID: user.recordID, action: .deleteSelf)
-        record["interest"] = CKRecord.Reference(recordID: interest.recordID, action: .deleteSelf)
+        record["user"] = CKRecord.Reference(recordID: user.recordID, action: .none)
+        record["interest"] = CKRecord.Reference(recordID: interest.recordID, action: .none)
         
 
         record["date"] = date as CKRecordValue

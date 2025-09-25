@@ -27,6 +27,7 @@ struct MessageField: View {
             
             CustomTextField(placeholder: Text("Enter your message here"), text: $message)
                 .frame(height: 40)
+                .padding(.horizontal, 20)
             
             Button(action: {
                 if !message.isEmpty {
@@ -35,13 +36,13 @@ struct MessageField: View {
             }) {
                 
                 Image(systemName: audioRecorder.isRecording ? "mic.fill" : "paperplane.fill")
-                    .font(.system(size: 20))
+                    .font(.system(size: 12))
                     .foregroundColor(audioRecorder.isRecording ? .red : .white)
                     .background(
                         RoundedRectangle(cornerRadius: 30)
                             .fill(.primaryText)
                             .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 2)
-                            .frame(width: 56, height: 50)
+                            .frame(width: 40, height: 40)
                     )
             }
 //            .simultaneousGesture(

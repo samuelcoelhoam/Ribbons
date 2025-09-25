@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Rectangle 24.png",
+      "filename" : "RibbonsAppIcon.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -13,7 +13,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Rectangle 25.png",
+      "filename" : "RibbonsAppIcon 1.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -25,7 +25,7 @@
           "value" : "tinted"
         }
       ],
-      "filename" : "Rectangle 26.png",
+      "filename" : "RibbonsAppIcon 2.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"

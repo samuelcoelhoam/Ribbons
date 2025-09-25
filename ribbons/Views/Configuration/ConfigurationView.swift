@@ -5,13 +5,6 @@
 //  Created by Jessica Rodrigues on 13/09/25.
 //
 
-//
-//  ConfigurationView.swift
-//  ribbons
-//
-//  Created by Jessica Rodrigues on 13/09/25.
-//
-
 import SwiftUI
 import WebKit
 
@@ -37,10 +30,6 @@ struct ConfigurationView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Image(.backgroundStandard)
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
                 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -222,9 +211,12 @@ struct ConfigurationView: View {
                         )
                         .cornerRadius(16)
                     }
+                    .frame(maxWidth: .infinity)
                     .padding(.horizontal, 20)
                     .padding(.top, 60)
+                    .padding(.bottom)
                 }
+                
                 
                 if configurationViewModel.isDeleting {
                     ZStack {
@@ -244,6 +236,11 @@ struct ConfigurationView: View {
                     .zIndex(1)
                 }
             }
+            .background(
+                Image(.backgroundStandard)
+                    .ignoresSafeArea()
+                    .scaledToFill()
+            )
             
             .alert(item: $configurationViewModel.showDisconnectAlert) { service in
                 Alert(
@@ -319,7 +316,7 @@ struct ConfigurationView: View {
                                 }
                                 .navigationBarBackButtonHidden()
             
-        }     
+        }
     }
     
     // MARK: - Helpers

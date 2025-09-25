@@ -40,6 +40,7 @@ struct RootTabView: View {
                         ChatListView()
                             .environmentObject(chatService)
                             .environmentObject(exploreViewModel)
+                            .navigationBarBackButtonHidden()
                     }
                 }
                 

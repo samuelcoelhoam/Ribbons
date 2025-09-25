@@ -207,7 +207,7 @@ class FriendRequestService: ObservableObject{
                         friends.removeAll { $0.recordID == userID }
                         friendRecord["friends"] = friends as CKRecordValue
                     }
-                } completion: { friendResult in
+                   } completion: { friendResult in
                     switch friendResult {
                     case .success(let updatedFriend):
                         self.log.info("info: removeFriend() -> Removido \(userID.recordName) da lista de \(updatedFriend.recordID.recordName)")

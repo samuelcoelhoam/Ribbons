@@ -197,7 +197,13 @@ struct ChatListView: View {
         }
         .onAppear() {
             userRepository.refreshFriends()
+                
+            Task {
+                await chatService.loadChats()
+            }
+                
         }
+            
     }
     private func getFriendInChat(_ chat: Chat) -> User? {
         guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }

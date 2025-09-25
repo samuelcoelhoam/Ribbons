@@ -42,4 +42,23 @@ class ProfileViewModel: ObservableObject {
         }
     }
     
+    func blockFriendAsync(_ friend: User) async throws {
+        try await withCheckedThrowingContinuation { continuation in
+            if let currentUser = userRepository?.currentUser, let service = friendRequestService {
+                service.removeFriend(userID: currentUser.recordID, friendID: friend.recordID)
+                firebase.deleteAllChatsWithFriend(forUserId: currentUser.recordID.recordName, forFriendID: friend.userId)
+                
+                userRepository?.refreshFriends { success in
+                    if success {
+                        continuation.resume()
+                    } else {
+                        continuation.resume(throwing: NSError(domain: "BlockFriend", code: -1))
+                    }
+                }
+            } else {
+                continuation.resume(throwing: NSError(domain: "BlockFriend", code: -2))
+            }
+        }
+    }
+    
 }

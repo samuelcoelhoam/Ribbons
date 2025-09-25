@@ -639,6 +639,12 @@
         }
       }
     },
+    "Block %@?" : {
+
+    },
+    "Blocking user..." : {
+
+    },
     "By using our app, you agree to these Terms of Use. __PLEASE READ THEM CAREFULLY.__ " : {
       "localizations" : {
         "pt-BR" : {
@@ -1804,6 +1810,9 @@
         }
       }
     },
+    "Something went wrong while blocking this user." : {
+
+    },
     "spotify" : {
       "localizations" : {
         "pt-BR" : {
@@ -1956,6 +1965,9 @@
           }
         }
       }
+    },
+    "This will remove them from your friends and delete all chats." : {
+
     },
     "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
 

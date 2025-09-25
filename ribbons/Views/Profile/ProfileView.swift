@@ -15,9 +15,12 @@ struct ProfileView: View {
     
     @StateObject var profileViewModel: ProfileViewModel
     
-    
-
     @State var selectedSection: String = ""
+    
+    // Controle do diálogo
+    @State private var showBlockConfirmation = false
+    @State private var isBlocking = false
+    @State private var showError = false
     
     var isCurrentUser: Bool {
         if let id = user?.userId {
@@ -33,7 +36,6 @@ struct ProfileView: View {
     
     var body: some View {
         if let user = user {
-            
             ZStack {
                 NavigationStack {
                     ScrollView {
@@ -45,7 +47,6 @@ struct ProfileView: View {
                                 Spacer()
                                 
                                 if isCurrentUser {
-                                    // Editar perfil
                                     NavigationLink {
                                         CustomizeProfileView(user: user)
                                     } label: {
@@ -53,7 +54,6 @@ struct ProfileView: View {
                                             .foregroundStyle(.primaryText)
                                     }
                                     
-                                    // Configurações
                                     NavigationLink {
                                         ConfigurationView()
                                     } label: {
@@ -63,7 +63,7 @@ struct ProfileView: View {
                                     
                                 } else {
                                     Button {
-                                        profileViewModel.blockFriend(user)
+                                        showBlockConfirmation = true
                                     } label: {
                                         CircleIcon(systemName: "heart.slash")
                                             .foregroundStyle(.red)
@@ -134,20 +134,56 @@ struct ProfileView: View {
                     .navigationBarBackButtonHidden(true)
                     .navigationBarTitleDisplayMode(.inline)
                 }
+                
+                // MARK: - Loading overlay
+                if isBlocking {
+                    Color.black.opacity(0.4)
+                        .ignoresSafeArea()
+                    
+                    ProgressView("Blocking user...")
+                        .padding()
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
+                }
             }
             .onAppear {
                 selectedSection = sections.first ?? ""
-                
                 profileViewModel.configure(
                     userRepository: userRepository,
                     friendRequestService: friendRequestService
                 )
             }
-            
+            // MARK: - Alert confirmação
+            .alert("Block \(user.name ?? "this user")?", isPresented: $showBlockConfirmation) {
+                Button("Cancel", role: .cancel) {}
+                Button("Block", role: .destructive) {
+                    Task {
+                        await blockAndDismiss(user: user)
+                    }
+                }
+            } message: {
+                Text("This will remove them from your friends and delete all chats.")
+            }
+            // MARK: - Erro
+            .alert("Error", isPresented: $showError) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Something went wrong while blocking this user.")
+            }
             
         } else {
             EmptyView()
         }
     }
+    
+    private func blockAndDismiss(user: User) async {
+        isBlocking = true
+        do {
+            try await profileViewModel.blockFriendAsync(user)
+            isBlocking = false
+            dismiss()
+        } catch {
+            isBlocking = false
+            showError = true
+        }
+    }
 }
-

@@ -19,7 +19,7 @@ struct InterestFilterView: View {
             HStack(alignment: .bottom) {
                 Text("Interest")
                     .font(.archivo(24, weight: .bold))
-                    .foregroundStyle(.terciaryText.opacity(0.4))
+                    .foregroundStyle(.titleText)
                     .padding(.horizontal)
                     .padding(.top)
                 

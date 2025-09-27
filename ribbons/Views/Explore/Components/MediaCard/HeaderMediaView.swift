@@ -18,7 +18,7 @@ struct HeaderMediaView: View {
                 if let profilePic = item.owner?.profilePic {
                     Image(uiImage: profilePic)
                         .resizable()
-                        .scaledToFit()
+                        .scaledToFill()
                         .frame(width: 25, height: 25)
                         .clipShape(Circle())
                 } else {

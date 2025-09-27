@@ -78,7 +78,7 @@ struct FriendRequestNotificationView: View {
             // MARK: - Timestamp
             Text(request.createdAt.timeAgoDisplay())
                 .font(.archivo(12, weight: .regular))
-                .foregroundStyle(.grayLight)
+                .foregroundStyle(.secondaryText)
         }
         .padding(.horizontal)
         .padding(.vertical, 12)

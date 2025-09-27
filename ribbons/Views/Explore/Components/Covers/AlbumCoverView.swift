@@ -43,6 +43,7 @@ struct AlbumCoverView: View {
                 .offset(x: -20)
             }
         }
+        .padding()
         .rotationEffect(.degrees(rotate ? 360 : 0))
     }
 }

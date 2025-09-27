@@ -12,6 +12,7 @@ struct FriendshipAgreementView: View {
     @EnvironmentObject var userRepository: UserRepository
     @State var shouldTransition = false
     @State var shouldNavigate = false
+    @Environment(\.dismiss) private var dismiss
     
     var sender: User?
     var currentInvite: FriendRequest?
@@ -30,6 +31,8 @@ struct FriendshipAgreementView: View {
             ZStack {
                 VStack {
                     VStack(alignment: .leading) {
+                        BackButton()
+                            .padding(.bottom, 15)
                         
                         if let user = effectiveSender,
                            let name = user.name {
@@ -82,5 +85,6 @@ struct FriendshipAgreementView: View {
         .navigationDestination(isPresented: $shouldNavigate) {
             RootTabView()
         }
+        .navigationBarBackButtonHidden()
     }
 }

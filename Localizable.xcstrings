@@ -1189,7 +1189,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "interesse"
+            "value" : "Interesses"
           }
         }
       }
@@ -1362,7 +1362,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Macthes"
+            "value" : "Matches"
           }
         }
       }

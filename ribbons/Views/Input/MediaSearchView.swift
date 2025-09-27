@@ -26,7 +26,7 @@ struct MediaSearchView: View {
             }
             .padding(12)
             .background(
-                RoundedRectangle(cornerRadius: 8)
+                RoundedRectangle(cornerRadius: 20)
                     .foregroundStyle(.white)
                     .shadow(color:.secondaryText.opacity(0.4) ,radius: 2)
             )

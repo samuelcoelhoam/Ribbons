@@ -52,7 +52,7 @@ struct MatchNotificationView: View {
                 
                 Text(match.createdAt.timeAgoDisplay())
                     .font(.archivo(12, weight: .regular))
-                    .foregroundStyle(.grayLight)
+                    .foregroundStyle(.secondaryText)
                     .padding(.trailing, 16)
                     .padding(.bottom, 4)
             }

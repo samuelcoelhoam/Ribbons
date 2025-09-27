@@ -15,7 +15,7 @@ struct MatchesSectionView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Matches")
                 .font(.archivo(24, weight: .bold))
-                .foregroundStyle(.terciaryText.opacity(0.4))
+                .foregroundStyle(.titleText)
                 .padding(.horizontal)
 
             if !exploreViewModel.matches.isEmpty {

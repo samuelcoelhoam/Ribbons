@@ -8,17 +8,21 @@
 import SwiftUI
 
 struct CircleIcon: View {
-    let systemName: String
+    let image: Image
     let size: CGFloat
     let frameSize: CGFloat
     let background: AnyShapeStyle
     let lineOpacity: CGFloat
     
-    init(systemName: String, size: CGFloat = 20, frameSize: CGFloat = 36, background: (any ShapeStyle)? = nil) {
-        self.systemName = systemName
+    init(
+        image: Image,
+        size: CGFloat = 20,
+        frameSize: CGFloat = 36,
+        background: (any ShapeStyle)? = nil
+    ) {
+        self.image = image
         self.size = size
         self.frameSize = frameSize
-        
         
         if let background = background {
             self.background = AnyShapeStyle(background)
@@ -30,8 +34,10 @@ struct CircleIcon: View {
     }
 
     var body: some View {
-        Image(systemName: systemName)
-            .font(.system(size: size, weight: .semibold))
+        image
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
             .frame(width: frameSize, height: frameSize)
             .background(Circle().fill(background))
             .overlay(Circle().stroke(.white.opacity(lineOpacity), lineWidth: 1))

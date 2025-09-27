@@ -80,27 +80,31 @@ struct ChatListView: View {
                         
                     } else {
                         // Botão de search normal
-                        Button(action: {
+                        Button {
                             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                                 isSearching = true
                             }
-                        }) {
-                            Image(systemName: "magnifyingglass")
-                                .font(.system(size: 19, weight: .semibold))
-                                .foregroundColor(.secondaryText)
+                        } label: {
+                            CircleIcon(image: Image(systemName: "magnifyingglass"))
+                                .font(.system(size: 24, weight: .semibold))
+                                .foregroundStyle(.secondaryText)
                                 .padding(12)
-                                .background(Circle().fill(.thickMaterial))
-                                .shadow(radius: 2)
                         }
-                        
+
                         Spacer()
-                        
+
                         Text("Chat")
                             .font(.archivo(17, weight: .semiBold))
                             .foregroundStyle(.terciaryText)
-                            .padding(.trailing, 70)
-                        
+
                         Spacer()
+                        
+                        NavigationLink {
+                            AddFriendsView()
+                        } label: {
+                            CircleIcon(image: Image("add_friend"))
+                                .padding(12)
+                        }
                     }
                 }
                 .padding(.top, 18)

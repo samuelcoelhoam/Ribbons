@@ -28,7 +28,7 @@ struct InterestFilterView: View {
                 Button {
                     shouldOpenManualInput = true
                 } label: {
-                    CircleIcon(systemName: "plus", size: 20, frameSize: 28, background: Color.white)
+                    CircleIcon(image: Image(systemName: "plus"), size: 20, frameSize: 28, background: Color.white)
                         .foregroundStyle(.accent)
                 }
                 .padding(.top, 12)

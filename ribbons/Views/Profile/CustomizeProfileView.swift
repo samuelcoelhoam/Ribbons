@@ -87,7 +87,7 @@ struct CustomizeProfileView: View {
                                     showActionSheet = true
                                     print("editar foto")
                                 } label: {
-                                    CircleIcon(systemName: "pencil", background: Color.white.opacity(0.8))
+                                    CircleIcon(image: Image(systemName: "pencil"), background: Color.white.opacity(0.8))
                                         .foregroundStyle(.primaryText)
                                 }
                                 .padding(-10)

@@ -20,13 +20,18 @@ struct MatchesSectionView: View {
 
             if !exploreViewModel.matches.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 20) {
+                    LazyHStack(spacing: 5) {
                         ForEach(exploreViewModel.matches, id: \.id) { match in
                             MatchCard(match: match, userRepository: userRepository)
+                                .frame(width: UIScreen.main.bounds.width * 0.90)
                         }
                     }
                     .padding(.horizontal)
                 }
+                .ignoresSafeArea()
+                .scrollTargetLayout()
+                .scrollTargetBehavior(.viewAligned)
+                .scrollBounceBehavior(.basedOnSize)
             } else {
                 EmptyMatchesView()
             }

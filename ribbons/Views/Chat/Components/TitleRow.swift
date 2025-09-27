@@ -27,15 +27,14 @@ struct TitleRow: View {
                         }
 
             Text(name)
-                .font(.headline)
-                .bold()
+                .font(.archivo(18, weight: .bold))
                 .lineLimit(1)
+                .foregroundStyle(.secondaryText)
                 .truncationMode(.tail)
 
             Spacer()
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .background(Color("White"))
     }
 }

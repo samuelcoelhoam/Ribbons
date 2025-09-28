@@ -35,7 +35,7 @@ struct BookPermissionView: View {
                     
                     // Título
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Connect Your \nReading")
+                        Text("Connect your \nreading")
                             .font(.rowdies(38, weight: .bold))
                             .foregroundColor(.primaryText)
                             .multilineTextAlignment(.leading)

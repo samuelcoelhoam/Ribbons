@@ -765,7 +765,11 @@
         }
       }
     },
+    "Connect what \nyou watch" : {
+
+    },
     "Connect What \nYou Watch" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -775,7 +779,11 @@
         }
       }
     },
+    "Connect your\ngames" : {
+
+    },
     "Connect Your\nGames" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -785,7 +793,11 @@
         }
       }
     },
+    "Connect your\nmusic" : {
+
+    },
     "Connect Your\nMusic" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -805,7 +817,11 @@
         }
       }
     },
+    "Connect your \nreading" : {
+
+    },
     "Connect Your \nReading" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

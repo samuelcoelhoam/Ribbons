@@ -41,7 +41,7 @@ struct GameView: View {
                     
                     // Título
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Connect Your\nGames")
+                        Text("Connect your\ngames")
                             .font(.rowdies(38, weight: .bold))
                             .foregroundColor(.primaryText)
                             .multilineTextAlignment(.leading)

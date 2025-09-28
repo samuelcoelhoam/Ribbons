@@ -46,6 +46,7 @@ struct BookPermissionView: View {
                             .foregroundColor(.terciaryText)
                             .padding(.trailing, 20)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .padding(.top, 20)
                     

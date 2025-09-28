@@ -48,11 +48,13 @@ struct MusicView: View {
                             .foregroundColor(.terciaryText)
                             .padding(.trailing, 20)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .padding(.top, 20)
                     
                     TrackView()
                         .padding(.top, 75)
+                        .padding(.bottom, 20)
                     
                     VStack {
                         HStack {

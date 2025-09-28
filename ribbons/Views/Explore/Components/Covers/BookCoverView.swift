@@ -32,7 +32,7 @@ struct BookCoverView: View {
                         image
                             .resizable()
                             .scaledToFill()
-                            .frame(width: size * 0.6, height: size)
+                            .frame(width: size * 0.7, height: size)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                     case .failure:
                         Image(systemName: "book.closed.fill")
@@ -58,4 +58,37 @@ struct BookCoverView: View {
         size: 230,
         imageURL: "https://assets.hardcover.app/external_data/41528500/299508f5a4c3d4c93d708b107a45f5573e530804.jpeg"
     )
+}
+
+struct BookCoverImageView: View {
+    var size: CGFloat
+    var image: Image?
+
+    var body: some View {
+        ZStack {
+            Image(.bookMockPages)
+                .resizable()
+                .scaledToFit()
+                .frame(width: size * 0.8, height: size)
+                .offset(x: 5)
+
+            if let bookImage = image {
+                bookImage
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size * 0.7, height: size)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .mask {
+                        RoundedRectangle(cornerRadius: 10)
+                            .frame(width: size * 0.8, height: size)
+                    }
+            } else {
+                Image(systemName: "book.closed.fill")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: size * 0.4, height: size * 0.4)
+                    .foregroundColor(.gray)
+            }
+        }
+    }
 }

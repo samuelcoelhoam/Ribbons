@@ -48,7 +48,7 @@ struct ConfigurationView: View {
                                 
                             }
                         }
-                        .padding(.top, 15)
+                        .padding(.top, -10)
                         .padding(.bottom, 15)
                         
                         

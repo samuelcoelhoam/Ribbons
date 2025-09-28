@@ -34,6 +34,11 @@ struct FilterView: View {
                 VStack(spacing: 12) {
                     ForEach(exploreVM.media, id: \.id) { item in
                         MediaCard(item: item)
+                        { deleted in
+                            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                                exploreVM.media.removeAll { $0.id == deleted.id }
+                            }
+                        }
                             .padding(.horizontal)
                     }
                 }

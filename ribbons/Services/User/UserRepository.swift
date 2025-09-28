@@ -663,6 +663,29 @@ class UserRepository: ObservableObject {
         }
     }
     
+    func deleteInterest(_ interest: InterestItem, completion: @escaping (Bool) -> Void) {
+        let matchService = MatchService.shared
+        
+        matchService.deleteMatches(withInterest: interest.recordID) { success in
+            if !success {
+                self.log.error("deleteInterest() -> Erro ao deletar matches relacionados ao interesse \(interest.displayName ?? "sem nome")")
+                completion(false)
+                return
+            }
+            
+            CloudKitService.shared.delete(recordID: interest.recordID) { [weak self] result in
+                switch result {
+                case .success:
+                    self?.log.info("deleteInterest() -> Interesse e matches deletados com sucesso: \(interest.displayName ?? "sem nome")")
+                    completion(true)
+                case .failure(let error):
+                    self?.log.error("deleteInterest() -> Erro ao deletar interesse: \(error.localizedDescription)")
+                    completion(false)
+                }
+            }
+        }
+    }
+    
     func refreshFriends(completion: ((Bool) -> Void)? = nil) {
         guard let currentUser = currentUser else {
             log.error("refreshFriends() -> currentUser não definido")

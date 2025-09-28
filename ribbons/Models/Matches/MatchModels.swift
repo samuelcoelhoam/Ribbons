@@ -40,6 +40,7 @@ struct Match: Identifiable {
         }
         record["interests"] = interestRefs as CKRecordValue
         record["createdAt"] = Date.now
+        record["id"] = self.id as? CKRecordValue
 
         logger.debug("toCKRecord() -> Total de interesses associados: \(interestRefs.count)")
 

@@ -171,7 +171,7 @@ class BackgroundSyncService: ObservableObject {
                         record["playCount"] = currentCount + 1 as CKRecordValue
                     }) { result in
                         switch result {
-                        case .success(let updatedRecord):
+                        case .success(_):
                             updatedCount += 1
                             self.logger.debug("Interest atualizado: \(media.displayName ?? "N/A")")
                         case .failure(let error):

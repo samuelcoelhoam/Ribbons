@@ -61,7 +61,7 @@ struct ChatRow: View {
                         .font(.caption)
                         .foregroundColor(.white)
                         .padding(8)
-                        .background(Color.red)
+                        .background(Color.primaryText)
                         .clipShape(Circle())
                 }
             } else {

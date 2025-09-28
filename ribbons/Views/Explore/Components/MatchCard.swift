@@ -52,6 +52,15 @@ struct MatchCard: View {
             }
         }
     }
+    
+    private var me: User? {
+        match.users.first(where: { $0.recordID.recordName == currentUserId })
+    }
+
+    private var friend: User? {
+        match.users.first(where: { $0.recordID.recordName != currentUserId })
+    }
+
 }
 
 // MARK: - Subviews
@@ -59,7 +68,7 @@ private extension MatchCard {
     
     var header: some View {
         HStack {
-            userProfileView(user: match.users.first, fallbackName: "Você")
+            userProfileView(user: me, fallbackName: "Você")
             
             Spacer(minLength: 0)
             
@@ -71,7 +80,7 @@ private extension MatchCard {
             
             Spacer(minLength: 0)
             
-            userProfileView(user: match.users.last, fallbackName: "Amigo")
+            userProfileView(user: friend, fallbackName: "Amigo")
         }
     }
     
@@ -155,8 +164,8 @@ private extension MatchCard {
                         .resizable()
                         .frame(width: 65, height: 65)
                 }
-                
-                Text(user?.name ?? fallbackName)
+
+                Text(user?.recordID.recordName == currentUserId ? "You" : (user?.name ?? fallbackName))
                     .font(.archivo(16, weight: .medium))
                     .lineLimit(1)
             }

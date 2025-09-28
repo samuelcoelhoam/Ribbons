@@ -73,7 +73,7 @@ class PermissionsManager: ObservableObject {
                 
                 // Apagar Matches relacionados
                 for interest in deletedRecords {
-                    self.logger.info("📡 Apagando matches relacionados ao Interest \(interest.recordID.recordName)")
+                    self.logger.info("Apagando matches relacionados ao Interest \(interest.recordID.recordName)")
                     MatchService.shared.deleteMatch(withInterest: interest) { result in
                         switch result {
                         case .success(let matchesApagados):

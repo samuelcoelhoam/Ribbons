@@ -9,6 +9,7 @@ import SwiftUI
 import Firebase
 
 struct RootView: View {
+    @StateObject private var chatService = ChatService()
     @StateObject private var authViewModel = AuthViewModel()
     @StateObject private var exploreViewModel = ExploreViewModel()
     @StateObject private var casualViewModel = CasualViewModel()
@@ -55,5 +56,6 @@ struct RootView: View {
         .environmentObject(backgroundService)
         .environmentObject(chatManager)
         .environmentObject(matchService)
+        .environmentObject(chatService)
     }
 }

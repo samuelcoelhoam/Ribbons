@@ -55,7 +55,7 @@ struct MatchView: View {
                     
                     ForEach(filters, id: \.self) { category in
                         FilterButton(
-                            category: category,
+                            label: category.label,
                             isSelected: selectedCategory == category
                         ) {
                             selectedCategory = category
@@ -116,7 +116,6 @@ struct MatchView: View {
                     }
                 }
             } else {
-                
                 matchService.fetchDualMatchesAsModel(friend: user) { result in
                     switch result {
                     case .success(let records):

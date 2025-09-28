@@ -241,6 +241,9 @@
         }
       }
     },
+    "%lld plays this week." : {
+
+    },
     "• By using Ribbons, you accept these Terms.\n• **We may modify these Terms at any time**. Updates will be published within the app. Continued use after changes implies acceptance." : {
       "localizations" : {
         "pt-BR" : {
@@ -464,6 +467,7 @@
       }
     },
     "16 plays this week" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -617,6 +621,9 @@
           }
         }
       }
+    },
+    "Are you sure you want to delete %@?" : {
+
     },
     "Are you sure you want to log out?" : {
 
@@ -957,6 +964,9 @@
           }
         }
       }
+    },
+    "Delete interest?" : {
+
     },
     "Delete my account" : {
       "localizations" : {

@@ -123,7 +123,7 @@ struct ChatListView: View {
                                 HStack(spacing: 6) {
                                     Text(filter.rawValue)
                                         .font(.archivo(16, weight: .medium))
-                                        .foregroundStyle(selectedFilter == filter ? .secondaryText : .terciaryText)
+                                        .foregroundStyle(selectedFilter == filter ? .white : .secondaryText)
                                     if filter == .unread {
                                         let unreadCount = chatService.chats.reduce(0) { count, chat in
                                             count + chatService.getUnreadMessageCount(for: chat)
@@ -132,7 +132,8 @@ struct ChatListView: View {
                                         if unreadCount > 0 {
                                             Text("\(unreadCount)")
                                                 .font(.archivo(16, weight: .medium))
-                                                .foregroundStyle(selectedFilter == filter ? .terciaryText : .grayLight)                                            .padding(.horizontal, 6)
+                                                .foregroundStyle(selectedFilter == filter ? .terciaryText : .grayLight)
+                                                .padding(.horizontal, 6)
                                                 .padding(.vertical, 2)
                                                 .clipShape(Capsule())
                                         }
@@ -140,7 +141,7 @@ struct ChatListView: View {
                                 }
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 10)
-                                .background(selectedFilter == filter ? .primaryText.opacity(0.43) : Color.white)
+                                .background(selectedFilter == filter ? .primaryText : Color.white.opacity(0.3))
                                 .clipShape(Capsule())
                             }
                         }

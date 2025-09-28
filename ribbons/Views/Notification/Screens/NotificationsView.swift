@@ -75,19 +75,15 @@ struct NotificationsView: View {
                                 } label: {
                                     Text(type.title)
                                         .font(.archivo(16, weight: .medium))
+                                        .foregroundStyle( selectedType == type ? Color.white : Color.gray.opacity(0.9))
                                         .padding(.horizontal, 30)
                                         .padding(.vertical, 8)
                                         .background(
-                                            selectedType == type ?
-                                            Color.primaryText.opacity(0.6) :
-                                            Color.white.opacity(0.05)
+                                            Capsule().fill( selectedType == type ? Color.primaryText :  Color.white.opacity(0.3))
                                         )
                                         .overlay(
-                                            Capsule()
-                                                .stroke(selectedType == type ? Color.clear : Color.white.opacity(1.0), lineWidth: 1)
+                                            Capsule().stroke(.offWhite, lineWidth: 1.5)
                                         )
-                                        .foregroundColor(.secondaryText)
-                                        .cornerRadius(20)
                                 }
                             }
                         }

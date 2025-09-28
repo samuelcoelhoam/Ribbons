@@ -14,6 +14,7 @@ struct InterestView: View {
     @EnvironmentObject var userRepository: UserRepository
     @State private var interests: [InterestItem] = []
     @State private var isLoading = true
+    @State private var shouldShowDelete = false
     @State private var selectedCategory: MediaCategory? = nil
     
     var filters: [MediaCategory] = [.album, .artist, .channel, .game, .book, .video]
@@ -66,7 +67,7 @@ struct InterestView: View {
                                     .padding(.vertical, 8)
                                     .background(
                                         Capsule()
-                                            .fill(selectedCategory == nil ? Color.primaryText : Color.white.opacity(0.1))
+                                            .fill(selectedCategory == nil ? Color.primaryText : Color.white.opacity(0.3))
                                     )
                                     .overlay(
                                         Capsule().stroke(.offWhite, lineWidth: 1.5)
@@ -75,7 +76,7 @@ struct InterestView: View {
                             
                             ForEach(filters, id: \.self) { category in
                                 FilterButton(
-                                    category: category,
+                                    label: category.label,
                                     isSelected: selectedCategory == category
                                 ) {
                                     selectedCategory = category
@@ -90,6 +91,11 @@ struct InterestView: View {
                             LazyVStack(spacing: 12) {
                                 ForEach(filteredInterests, id: \.id) { item in
                                     MediaCard(item: item)
+                                    { deleted in
+                                        withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                                            interests.removeAll { $0.id == deleted.id }
+                                        }
+                                    }
                                         .padding(.horizontal)
                                 }
                             }

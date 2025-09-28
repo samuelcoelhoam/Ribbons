@@ -111,18 +111,23 @@ class MatchService: ObservableObject {
     }
     
     //encontra matches entre os interesses do __usuario__ e dos seus __amigos__
-    func findMatches() {
+    func findMatches(completion: @escaping ([Match]) -> Void) {
         if let user = userRepository.currentUserModel {
             userRepository.fetchInterest(of: user) { myInterests in
                 self.userRepository.fetchAllFriendsInterests { friendsInterests in
-                    self.matches = self.matchMaker.findMatches(myRecords: myInterests,
-                                                               friendRecords: friendsInterests)
+                    let foundMatches = self.matchMaker.findMatches(myRecords: myInterests,
+                                                                   friendRecords: friendsInterests)
                     
-                    self.saveNewMatches(matches: self.matches) { savedRefs in
+                    self.matches = foundMatches
+                    
+                    self.saveNewMatches(matches: foundMatches) { savedRefs in
                         self.logger.info("findMatches() -> \(savedRefs.count) matches novos salvos no banco.")
+                        completion(foundMatches)
                     }
                 }
             }
+        } else {
+            completion([])
         }
     }
     
@@ -184,10 +189,10 @@ class MatchService: ObservableObject {
     }
     
     //busca matches baseados em um interesse
-    func fetchMatches(withInterest interest: CKRecord,
+    func fetchMatches(withInterest interest: CKRecord.ID,
                       completion: @escaping (Result<[CKRecord], Error>) -> Void) {
         
-        let interestRef = CKRecord.Reference(recordID: interest.recordID, action: .none)
+        let interestRef = CKRecord.Reference(recordID: interest, action: .none)
         let predicate = NSPredicate(format: "interests CONTAINS %@", interestRef)
         
         CloudKitService.shared.fetch(recordType: "Match", predicate: predicate, resultsLimit: 200) { result in
@@ -262,7 +267,7 @@ class MatchService: ObservableObject {
                     
                     for ref in interestRefs {
                         innerGroup.enter()
-                        self.userRepository.fetchInterestInfo(userRef: ref) { interest in
+                        self.userRepository.fetchInterest(id: ref.recordID) { interest in
                             if let interest = interest {
                                 interests.append(interest)
                             }
@@ -318,19 +323,50 @@ class MatchService: ObservableObject {
     
     
     //deleta matches com um interesse especifico -> utilizado para desconectar de plataformas
-    func deleteMatch(withInterest interest: CKRecord,
-                     completion: @escaping (Result<[CKRecord], Error>) -> Void) {
-        
-        
-        
-        var interests : [CKRecord] = []
-        
+    func deleteMatches(withInterest interest: CKRecord.ID, completion: @escaping (Bool) -> Void) {
         fetchMatches(withInterest: interest) { result in
             switch result {
             case .success(let records):
-                interests = records
-            case .failure(_):
-                self.logger.error("deleteMatch() -> erro no fetch dos interesses")
+                guard !records.isEmpty else {
+                    self.logger.info("deleteMatches(withInterest:) -> Nenhum match para apagar")
+                    completion(true)
+                    return
+                }
+
+                let group = DispatchGroup()
+                var success = true
+
+                for record in records {
+                    group.enter()
+                    self.database.delete(recordID: record.recordID) { deleteResult in
+                        switch deleteResult {
+                        case .success:
+                            self.logger.info("deleteMatches(withInterest:) -> Match apagado \(record.recordID.recordName)")
+                        case .failure(let error):
+                            self.logger.error("deleteMatches(withInterest:) -> Erro: \(error.localizedDescription)")
+                            success = false
+                        }
+                        group.leave()
+                    }
+                }
+
+                group.notify(queue: .main) {
+                    completion(success)
+                }
+
+            case .failure(let error):
+                self.logger.error("deleteMatches(withInterest:) -> Falha ao buscar matches: \(error.localizedDescription)")
+                completion(false)
+            }
+        }
+    }
+    
+    func deleteMatch(withInterest interest: CKRecord, completion: @escaping (Result<[CKRecord], Error>) -> Void) {
+        var interests : [CKRecord] = []
+        
+        fetchMatches(withInterest: interest.recordID) {
+            result in switch result {
+            case .success(let records): interests = records case .failure(_): self.logger.error("deleteMatch() -> erro no fetch dos interesses")
             }
         }
         
@@ -345,6 +381,28 @@ class MatchService: ObservableObject {
             }
         }
     }
+
+    
+    func deleteMatch(match: Match, completion: @escaping (Result<Void, Error>) -> Void) {
+        checkMatchExistenceInDatabase(match: match) { existingRecord in
+            if let record = existingRecord {
+                self.database.delete(recordID: record.recordID) { result in
+                    switch result {
+                    case .success(_):
+                        self.logger.info("deleteMatch(match:) -> sucesso ao deletar \(record.recordID.recordName)")
+                        completion(.success(()))
+                    case .failure(let error):
+                        self.logger.error("deleteMatch(match:) -> erro: \(error.localizedDescription)")
+                        completion(.failure(error))
+                    }
+                }
+            } else {
+                self.logger.warning("deleteMatch(match:) -> Match não encontrado no banco")
+                completion(.failure(NSError(domain: "MatchService", code: 404, userInfo: [NSLocalizedDescriptionKey: "Match não encontrado"])))
+            }
+        }
+    }
+
     
     //buscar como notificacao
     func fetchMatchesAsNotification(completion: @escaping (Result<[MatchNotification], Error>) -> Void) {

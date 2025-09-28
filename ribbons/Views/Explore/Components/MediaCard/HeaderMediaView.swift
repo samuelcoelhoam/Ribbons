@@ -41,6 +41,11 @@ struct HeaderMediaView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 25, height: 25)
+                    .onTapGesture {
+                        if let url = URL(string: service.link) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
             }
         }
     }

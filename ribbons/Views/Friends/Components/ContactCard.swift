@@ -45,7 +45,7 @@ struct ContactCard: View {
                     onSendInvite?()
                 } label: {
                     Image(systemName: "paperplane.fill")
-                        .font(.system(size: 24))
+                        .font(.system(size: 20))
                         .foregroundStyle(.accent)
                 }
                 .padding(.trailing)

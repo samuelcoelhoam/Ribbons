@@ -37,7 +37,7 @@ struct MediaSearchView: View {
                 HStack(spacing: 8) {
                     ForEach(medias, id: \.self) { category in
                         FilterButton(
-                            category: category,
+                            label: category.label,
                             isSelected: searchViewModel.category == category
                         ) {
                             searchViewModel.category = category

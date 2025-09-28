@@ -12,71 +12,69 @@ struct AddFriendsView: View {
     @State var toast: Toast? = nil
     
     var body: some View {
-        
         NavigationStack {
             ZStack {
-                
                 Image(.backgroundStandard)
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
                 
-                VStack(alignment: .center, spacing: 12) {
-                    Text("Invite your Friends")
-                        .font(.rowdies(34, weight: .bold))
-                        .foregroundColor(.primaryText)
-                        .lineLimit(nil)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.top, 60)
+                ScrollView {
+                    VStack(alignment: .center, spacing: 24) {
+                        Spacer(minLength: 0)
                         
-
-                    ContactList(toast: $toast)
-                        .frame(maxWidth: .infinity)
-                        .frame(minHeight: UIScreen.main.bounds.height * 0.3,
-                               maxHeight: UIScreen.main.bounds.height * 0.3)
-                        .padding(10)
-                        .environmentObject(addFriendsViewModel)
-                        .padding(.vertical, 30)
-                    
-                    Text("or")
-                        .font(.archivo(20))
-                        .foregroundStyle(.terciaryText)
-                    
-                    
-                    ShareLinkButton(inviteURL: $inviteURL, user: userRepo.currentUserModel)
-                        .accessibilityLabel("Share Link with Friends")
-                        .accessibilityHint("You can send an URL invite to your friends in ther apps.")
-                        .padding(.vertical, 30)
-                        .task {
-                            FriendRequestService.shared.createOpenFriendRequest { token in
-                                if let token,
-                                   let url = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(token)") {
-                                    inviteURL = url
+                        
+                        Text("Invite your Friends")
+                            .font(.rowdies(34, weight: .bold))
+                            .foregroundColor(.primaryText)
+                            .multilineTextAlignment(.center)
+                            .padding(.top)
+                        
+                        ContactList(toast: $toast)
+                            .environmentObject(addFriendsViewModel)
+                            .frame(maxWidth: .infinity, minHeight: 200)
+                            .padding(.horizontal)
+                        
+                        Text("or")
+                            .font(.archivo(20))
+                            .foregroundStyle(.terciaryText)
+                        
+                        ShareLinkButton(inviteURL: $inviteURL, user: userRepo.currentUserModel)
+                            .accessibilityLabel("Share Link with Friends")
+                            .accessibilityHint("You can send an URL invite to your friends in other apps.")
+                            .padding(.vertical)
+                            .task {
+                                FriendRequestService.shared.createOpenFriendRequest { token in
+                                    if let token,
+                                       let url = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(token)") {
+                                        inviteURL = url
+                                    }
                                 }
                             }
+                        
+                        NavigationLink {
+                            RootTabView()
+                                .onAppear {
+                                    casualViewModel.completeAddFriends()
+                                }
+                        } label: {
+                            Text(UserDefaults.standard.bool(forKey: "hasAddedFriends") ? "Invite" : "Next")
+                                .font(.archivo(18, weight: .bold))
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.white)
+                                .foregroundColor(.primaryText)
+                                .cornerRadius(20)
                         }
-                    
-                    NavigationLink {
-                        RootTabView()
-                            .onAppear {
-                                casualViewModel.completeAddFriends()
-                            }
-                    } label: {
-                        Text(UserDefaults.standard.bool(forKey: "hasAddedFriends") ? "Invite" : "Next")
-                            .font(.archivo(18, weight: .bold))
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.white)
-                            .foregroundColor(.primaryText)
-                            .cornerRadius(20)
-                            .padding(.horizontal, 20)
+                        .padding(.horizontal)
+                        
+                        Spacer(minLength: 0)
                     }
+                    .frame(minHeight: UIScreen.main.bounds.height) 
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 40)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 60)
-                .onAppear() {
+                .onAppear {
                     casualViewModel.finishOnboarding()
                 }
                 .sheet(item: $addFriendsViewModel.selectedContact) { contact in
@@ -96,7 +94,6 @@ struct AddFriendsView: View {
                 }
                 .toastView(toast: $toast)
                 .navigationBarBackButtonHidden(true)
-                
             }
         }
     }

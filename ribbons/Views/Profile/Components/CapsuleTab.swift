@@ -34,6 +34,7 @@ struct CapsuleTab: View {
                             .foregroundColor(selectedSection == section ? .accent : .grayLight)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 8)
+                            .lineLimit(1)
                     }
 
                 }

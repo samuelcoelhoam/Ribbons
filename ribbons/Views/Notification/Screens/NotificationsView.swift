@@ -17,6 +17,7 @@ struct NotificationsView: View {
     @State private var selectedType: NotificationType = .all
     @State private var isLoading = true
     
+    @Environment(\.sizeCategory) var sizeCategory
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
@@ -68,26 +69,24 @@ struct NotificationsView: View {
                         }
                         Spacer()
                     } else {
-                        HStack(alignment: .center, spacing: 10) {
-                            ForEach(NotificationType.allCases) { type in
-                                Button {
-                                    selectedType = type
-                                } label: {
-                                    Text(type.title)
-                                        .font(.archivo(16, weight: .medium))
-                                        .foregroundStyle( selectedType == type ? Color.white : Color.gray.opacity(0.9))
-                                        .padding(.horizontal, 30)
-                                        .padding(.vertical, 8)
-                                        .background(
-                                            Capsule().fill( selectedType == type ? Color.primaryText :  Color.white.opacity(0.3))
-                                        )
-                                        .overlay(
-                                            Capsule().stroke(.offWhite, lineWidth: 1.5)
-                                        )
+                        
+                        if sizeCategory > .large {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 10) {
+                                    ForEach(NotificationType.allCases) { type in
+                                        buttonFor(type)
+                                    }
+                                }
+                                .padding(.horizontal, 16)
+                            }
+                        } else {
+                            HStack(spacing: 10) {
+                                ForEach(NotificationType.allCases) { type in
+                                    buttonFor(type)
                                 }
                             }
+                            .padding(.horizontal, 16)
                         }
-                        .padding(.horizontal, 16)
                         
                         let filtered = filteredNotifications()
                         
@@ -126,11 +125,11 @@ struct NotificationsView: View {
                                 .animation(.snappy, value: selectedType)
                                 .padding(.vertical, 16)
                             }
+                            .refreshable {
+                                loadNotifications()
+                            }
                         }
                     }
-                }
-                .refreshable {
-                    loadNotifications()
                 }
                 .onAppear {
                     loadNotifications()
@@ -171,5 +170,23 @@ struct NotificationsView: View {
             isLoading = false
         }
         notificationService.updateLastSeenDate()
+    }
+    
+    private func buttonFor(_ type: NotificationType) -> some View {
+        Button {
+            selectedType = type
+        } label: {
+            Text(type.title)
+                .font(.archivo(16, weight: .medium))
+                .foregroundStyle(selectedType == type ? Color.white : Color.gray.opacity(0.9))
+                .padding(.horizontal, 30)
+                .padding(.vertical, 8)
+                .background(
+                    Capsule().fill(selectedType == type ? Color.primaryText : Color.white.opacity(0.3))
+                )
+                .overlay(
+                    Capsule().stroke(.offWhite, lineWidth: 1.5)
+                )
+        }
     }
 }

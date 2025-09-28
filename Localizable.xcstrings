@@ -4,6 +4,12 @@
     "" : {
 
     },
+    " Delete Account / Data" : {
+
+    },
+    " Logout" : {
+
+    },
     " menu." : {
       "localizations" : {
         "pt-BR" : {
@@ -34,6 +40,9 @@
         }
       }
     },
+    " Privacy" : {
+
+    },
     " Ribbons" : {
       "localizations" : {
         "pt-BR" : {
@@ -43,6 +52,12 @@
           }
         }
       }
+    },
+    " Support" : {
+
+    },
+    " Terms of use" : {
+
     },
     "__Last updated:__ September 12, 2025" : {
       "localizations" : {
@@ -956,6 +971,7 @@
       }
     },
     "Delete Account / Data" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1595,6 +1611,7 @@
       }
     },
     "Privacy" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1894,6 +1911,7 @@
       }
     },
     "Support" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1944,6 +1962,7 @@
       }
     },
     "Terms of use" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2157,7 +2176,11 @@
         }
       }
     },
+    "You can send an URL invite to your friends in other apps." : {
+
+    },
     "You can send an URL invite to your friends in ther apps." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

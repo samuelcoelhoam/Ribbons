@@ -43,7 +43,7 @@ struct ConfigurationView: View {
                                 
                                 Text("Settings")
                                     .font(.archivo(17, weight: .semiBold))
-                                    .foregroundColor(.secondaryText)
+                                    .foregroundColor(.secondary)
                                 
                                 Spacer()
                                 
@@ -56,7 +56,7 @@ struct ConfigurationView: View {
                         // MARK: Platforms
                         Text("Platforms")
                             .font(.archivo(18, weight: .semiBold))
-                            .foregroundStyle(.grayLight)
+                            .foregroundStyle(.titleText)
                         
                         VStack(alignment: .leading, spacing: 12) {
                             
@@ -100,7 +100,7 @@ struct ConfigurationView: View {
                         // MARK: About
                         Text("About")
                             .font(.archivo(18, weight: .semiBold))
-                            .foregroundStyle(.grayLight)
+                            .foregroundStyle(.titleText)
                         
                         VStack(alignment: .leading, spacing: 12) {
                             
@@ -112,7 +112,7 @@ struct ConfigurationView: View {
                                         Image(systemName: "info.circle")
                                             .frame(width: 22)
                                         
-                                        Text("Terms of use")
+                                        Text(" Terms of use")
                                             .font(.archivo(16, weight: .regular))
                                         
                                         Spacer()
@@ -129,7 +129,7 @@ struct ConfigurationView: View {
                                         Image(systemName: "lock")
                                             .frame(width: 22)
                                         
-                                        Text("Privacy")
+                                        Text(" Privacy")
                                             .font(.archivo(16, weight: .regular))
                                         
                                         Spacer()
@@ -145,7 +145,7 @@ struct ConfigurationView: View {
                                         Image(systemName: "exclamationmark.triangle")
                                             .frame(width: 22)
                                         
-                                        Text("Support")
+                                        Text(" Support")
                                             .font(.archivo(16, weight: .regular))
                                         
                                         Spacer()
@@ -168,7 +168,7 @@ struct ConfigurationView: View {
                         // MARK: Account
                         Text("Account")
                             .font(.archivo(18, weight: .semiBold))
-                            .foregroundStyle(.grayLight)
+                            .foregroundStyle(.titleText)
                         
                         VStack(spacing: 12) {
                             Button(action: {
@@ -178,7 +178,7 @@ struct ConfigurationView: View {
                                     Image(systemName: "rectangle.portrait.and.arrow.right")
                                         .frame(width: 22)
                                     
-                                    Text("Logout")
+                                    Text(" Logout")
                                         .font(.archivo(16, weight: .regular))
                                     
                                     Spacer()
@@ -194,7 +194,7 @@ struct ConfigurationView: View {
                                     Image(systemName: "trash")
                                         .frame(width: 22)
                                     
-                                    Text("Delete Account / Data")
+                                    Text(" Delete Account / Data")
                                         .font(.archivo(16, weight: .regular))
                                     
                                     Spacer()

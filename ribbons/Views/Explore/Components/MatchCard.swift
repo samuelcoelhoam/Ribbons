@@ -107,7 +107,9 @@ private extension MatchCard {
                         chatService.sendReplyMatch(text: tappedEmoji ?? "", to: chat, repliedToMatch: match)
                     }
                 } label: {
-                    Text(emoji).font(.body)
+                    Text(emoji)
+                        .font(.body)
+                        .frame(maxWidth: 28)
                 }
                 .buttonStyle(.plain)
                 .sensoryFeedback(.success, trigger: tappedEmoji)
@@ -117,6 +119,7 @@ private extension MatchCard {
                 print("Abrir emojis")
             } label: {
                 Image("happy")
+                    .frame(maxWidth: 28)
                     .foregroundStyle(.secondaryText)
             }
             .buttonStyle(.plain)

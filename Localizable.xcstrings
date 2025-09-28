@@ -618,6 +618,9 @@
         }
       }
     },
+    "Are you sure you want to log out?" : {
+
+    },
     "Áudio" : {
       "localizations" : {
         "pt-BR" : {

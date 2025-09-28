@@ -207,6 +207,7 @@
       }
     },
     "%@ hasn’t added any interests of this type yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -217,6 +218,7 @@
       }
     },
     "%@ hasn’t added any interests yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -225,6 +227,9 @@
           }
         }
       }
+    },
+    "%@ still doesn't have any interests :(" : {
+
     },
     "%lld" : {
       "localizations" : {
@@ -866,6 +871,9 @@
           }
         }
       }
+    },
+    "Connect your platforms to share your recent interests." : {
+
     },
     "Connect your reading, show your style, and see what your friends are reading too." : {
       "localizations" : {
@@ -1991,6 +1999,9 @@
     "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
 
     },
+    "Try selecting another filter." : {
+
+    },
     "Type the code we sent" : {
       "localizations" : {
         "pt-BR" : {
@@ -2142,6 +2153,9 @@
           }
         }
       }
+    },
+    "You don’t have any notifications yet." : {
+
     },
     "You need to authorize Apple Music." : {
       "localizations" : {

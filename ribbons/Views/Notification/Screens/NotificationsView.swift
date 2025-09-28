@@ -15,7 +15,7 @@ struct NotificationsView: View {
     
     @State private var notifications: [any NotificationItem] = []
     @State private var selectedType: NotificationType = .all
-    @State private var isLoading = true 
+    @State private var isLoading = true
     
     @Environment(\.dismiss) var dismiss
     
@@ -48,11 +48,26 @@ struct NotificationsView: View {
                     
                     if isLoading {
                         Spacer()
-                        ProgressView() // ou animação custom
+                        ProgressView()
                             .progressViewStyle(CircularProgressViewStyle(tint: .secondaryText))
                         Spacer()
+                    } else if notifications.isEmpty {
+                        Spacer()
+                        ContentUnavailableView {
+                            Label {
+                                Text("No notifications")
+                                    .font(.archivo(16, weight: .semiBold))
+                                    .foregroundColor(.secondaryText)
+                            } icon: {
+                                Image(systemName: "bell.slash")
+                                    .foregroundColor(.secondaryText)
+                            }
+                        } description: {
+                            Text("You don’t have any notifications yet.")
+                                .foregroundColor(.secondaryText.opacity(0.8))
+                        }
+                        Spacer()
                     } else {
-                        
                         HStack(alignment: .center, spacing: 10) {
                             ForEach(NotificationType.allCases) { type in
                                 Button {
@@ -65,7 +80,7 @@ struct NotificationsView: View {
                                         .background(
                                             selectedType == type ?
                                             Color.primaryText.opacity(0.6) :
-                                                Color.white.opacity(0.05)
+                                            Color.white.opacity(0.05)
                                         )
                                         .overlay(
                                             Capsule()
@@ -78,45 +93,42 @@ struct NotificationsView: View {
                         }
                         .padding(.horizontal, 16)
                         
+                        let filtered = filteredNotifications()
                         
-                        
-                        if notifications.isEmpty {
-                            Spacer()
-                            Text("No notifications")
-                                .font(.archivo(15, weight: .medium))
-                                .foregroundColor(.secondaryText)
+                        if filtered.isEmpty {
+                            ContentUnavailableView {
+                                Label {
+                                    Text("No notifications of this type")
+                                        .font(.archivo(15, weight: .medium))
+                                        .foregroundColor(.secondaryText)
+                                } icon: {
+                                    Image(systemName: "tray")
+                                        .foregroundColor(.secondaryText)
+                                }
+                            } description: {
+                                Text("Try selecting another filter.")
+                                    .foregroundColor(.secondaryText.opacity(0.8))
+                            }
                             Spacer()
                         } else {
-                            
-                            let filteredNotifications = filteredNotifications()
-                            
-                            if filteredNotifications.isEmpty {
-                                Spacer()
-                                Text("No notifications of this type")
-                                    .font(.archivo(14, weight: .medium))
-                                    .foregroundColor(.secondaryText)
-                                    .padding()
-                                Spacer()
-                            } else {
-                                ScrollView {
-                                    LazyVStack(spacing: 16) {
-                                        ForEach(filteredNotifications.indices, id: \.self) { index in
-                                            VStack(spacing: 0) {
-                                                switch filteredNotifications[index] {
-                                                case let request as FriendRequestNotification:
-                                                    FriendRequestNotificationView(request: request)
-                                                case let match as MatchNotification:
-                                                    MatchNotificationView(match: match)
-                                                default:
-                                                    EmptyView()
-                                                }
+                            ScrollView {
+                                LazyVStack(spacing: 16) {
+                                    ForEach(filtered.indices, id: \.self) { index in
+                                        VStack(spacing: 0) {
+                                            switch filtered[index] {
+                                            case let request as FriendRequestNotification:
+                                                FriendRequestNotificationView(request: request)
+                                            case let match as MatchNotification:
+                                                MatchNotificationView(match: match)
+                                            default:
+                                                EmptyView()
                                             }
-                                            .padding(.horizontal, 16)
                                         }
+                                        .padding(.horizontal, 16)
                                     }
-                                    .animation(.snappy, value: selectedType)
-                                    .padding(.vertical, 16)
                                 }
+                                .animation(.snappy, value: selectedType)
+                                .padding(.vertical, 16)
                             }
                         }
                     }

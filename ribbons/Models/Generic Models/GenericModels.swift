@@ -144,6 +144,42 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
         case .channel, .video: return "results powered by Youtube"
         }
     }
+    
+    var emptyTitle: String {
+        switch self {
+        case .book: "No books found"
+        case .album: "No albums found"
+        case .artist: "No artists found"
+        case .track: "No tracks found"
+        case .video: "No videos found"
+        case .channel: "No channels found"
+        case .game: "No games found"
+        }
+    }
+    
+    var emptyIcon: String {
+        switch self {
+        case .book: "book"
+        case .album: "music.note.list"
+        case .artist: "person.crop.square"
+        case .track: "music.note"
+        case .video: "play.rectangle"
+        case .channel: "tv"
+        case .game: "gamecontroller"
+        }
+    }
+    
+    var emptyDescription: String {
+        switch self {
+        case .book: "Discover new books to read."
+        case .album: "Find albums to listen to."
+        case .artist: "Explore artists you may like."
+        case .track: "Search for tracks to enjoy."
+        case .video: "Watch videos and explore new content."
+        case .channel: "Follow channels you’re interested in."
+        case .game: "Find new games to play."
+        }
+    }
 }
 
 struct InterestItem: MediaItem {

@@ -33,6 +33,7 @@ struct ShareLinkButton: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity)
         .padding(.horizontal)
     }
 }
@@ -83,10 +84,15 @@ private struct ShareLinkCard: View {
                 .font(.system(size: 30))
                 .foregroundStyle(.accent)
         }
+        .frame(maxWidth: .infinity)
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(.thinMaterial)
+                .fill(.white.opacity(0.3))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(.white, lineWidth: 1)
         )
     }
 }

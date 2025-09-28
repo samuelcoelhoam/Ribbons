@@ -21,28 +21,24 @@ struct AddFriendsView: View {
                     .scaledToFill()
                     .ignoresSafeArea()
                 
-                VStack(spacing: 12) {
-                    
-                    VStack(alignment: .center, spacing: 12) {
-                        Text("Invite your Friends")
-                            .font(.rowdies(38, weight: .bold))
-                            .foregroundColor(.primaryText)
-                            .multilineTextAlignment(.leading)
-                            
-                    }
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                    .padding(.top, 60)
-                    .padding()
+                VStack(alignment: .center, spacing: 12) {
+                    Text("Invite your Friends")
+                        .font(.rowdies(34, weight: .bold))
+                        .foregroundColor(.primaryText)
+                        .lineLimit(nil)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 60)
+                        
 
-                    ZStack {
-                        ContactList(toast: $toast)
-                            .frame(maxWidth: .infinity)
-                            .frame(minHeight: UIScreen.main.bounds.height * 0.3, maxHeight: UIScreen.main.bounds.height * 0.3)
-                            .environmentObject(addFriendsViewModel)
-                    }
-                    .padding(.vertical, 30)
-        
+                    ContactList(toast: $toast)
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: UIScreen.main.bounds.height * 0.3,
+                               maxHeight: UIScreen.main.bounds.height * 0.3)
+                        .padding(10)
+                        .environmentObject(addFriendsViewModel)
+                        .padding(.vertical, 30)
                     
                     Text("or")
                         .font(.archivo(20))
@@ -68,7 +64,7 @@ struct AddFriendsView: View {
                                 casualViewModel.completeAddFriends()
                             }
                     } label: {
-                        Text("Next")
+                        Text(UserDefaults.standard.bool(forKey: "hasAddedFriends") ? "Invite" : "Next")
                             .font(.archivo(18, weight: .bold))
                             .frame(maxWidth: .infinity)
                             .padding()

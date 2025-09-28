@@ -50,14 +50,14 @@ struct ProfileView: View {
                                     NavigationLink {
                                         CustomizeProfileView(user: user)
                                     } label: {
-                                        CircleIcon(systemName: "applepencil.gen2")
+                                        CircleIcon(image: Image("edit"))
                                             .foregroundStyle(.primaryText)
                                     }
                                     
                                     NavigationLink {
                                         ConfigurationView()
                                     } label: {
-                                        CircleIcon(systemName: "gearshape.fill")
+                                        CircleIcon(image: Image(systemName: "gearshape.fill"))
                                             .foregroundStyle(.primaryText)
                                     }
                                     
@@ -65,7 +65,7 @@ struct ProfileView: View {
                                     Button {
                                         showBlockConfirmation = true
                                     } label: {
-                                        CircleIcon(systemName: "heart.slash")
+                                        CircleIcon(image: Image(systemName: "heart.slash"))
                                             .foregroundStyle(.red)
                                     }
                                 }

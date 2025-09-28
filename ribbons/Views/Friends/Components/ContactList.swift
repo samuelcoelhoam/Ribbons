@@ -77,7 +77,7 @@ struct ContactList: View {
                                 
                                 ForEach(addFriendsViewModel.unregisteredContacts, id: \.id) { contact in
                                     ContactCard(contact: contact) {
-                                        addFriendsViewModel.selectedContact = contact  // ← adicione isto
+                                        addFriendsViewModel.selectedContact = contact
                                         friendRequestService.createOpenFriendRequest { token in
                                             if token != nil {
                                                 toast = Toast(

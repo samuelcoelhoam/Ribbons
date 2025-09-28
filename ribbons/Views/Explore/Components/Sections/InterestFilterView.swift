@@ -19,7 +19,7 @@ struct InterestFilterView: View {
             HStack(alignment: .bottom) {
                 Text("Interest")
                     .font(.archivo(24, weight: .bold))
-                    .foregroundStyle(.terciaryText.opacity(0.4))
+                    .foregroundStyle(.titleText)
                     .padding(.horizontal)
                     .padding(.top)
                 
@@ -28,7 +28,7 @@ struct InterestFilterView: View {
                 Button {
                     shouldOpenManualInput = true
                 } label: {
-                    CircleIcon(systemName: "plus", size: 20, frameSize: 28, background: Color.white)
+                    CircleIcon(image: Image(systemName: "plus"), size: 16, frameSize: 28, background: Color.white)
                         .foregroundStyle(.accent)
                 }
                 .padding(.top, 12)
@@ -45,7 +45,7 @@ struct InterestFilterView: View {
                             .padding(.horizontal, 15)
                             .padding(.vertical, 8)
                             .background(
-                                Capsule().fill(selectedCategory == nil ? Color.primaryText :  Color.white.opacity(0.1))
+                                Capsule().fill(selectedCategory == nil ? Color.primaryText :  Color.white.opacity(0.3))
                             )
                             .overlay(
                                 Capsule().stroke(.offWhite, lineWidth: 1.5)
@@ -54,7 +54,7 @@ struct InterestFilterView: View {
 
                     ForEach(filters, id: \.self) { media in
                         FilterButton(
-                            category: media,
+                            label: media.label,
                             isSelected: selectedCategory == media
                         ) {
                             selectedCategory = media

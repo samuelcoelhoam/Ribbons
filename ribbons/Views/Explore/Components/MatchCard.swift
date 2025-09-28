@@ -32,14 +32,15 @@ struct MatchCard: View {
                 header
                 footer
             }
-            .padding(12)
+            .frame(maxWidth: .infinity, maxHeight: 190)
+            .padding(20)
             .background(
                 RoundedRectangle(cornerRadius: 20)
                     .fill(.white.opacity(0.3))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 20)
-                    .stroke(.white, lineWidth: 1)
+                    .stroke(.white, lineWidth: 2)
             )
             .padding(.horizontal, 8)
             .navigationDestination(isPresented: $navigateToChat) {
@@ -51,14 +52,25 @@ struct MatchCard: View {
             }
         }
     }
+    
+    private var me: User? {
+        match.users.first(where: { $0.recordID.recordName == currentUserId })
+    }
+
+    private var friend: User? {
+        match.users.first(where: { $0.recordID.recordName != currentUserId })
+    }
+
 }
 
 // MARK: - Subviews
 private extension MatchCard {
     
     var header: some View {
-        HStack(spacing: 40) {
-            userProfileView(user: match.users.first, fallbackName: "Você")
+        HStack {
+            userProfileView(user: me, fallbackName: "Você")
+            
+            Spacer(minLength: 0)
             
             VStack(spacing: 8) {
                 if let item = match.interests.first {
@@ -66,19 +78,28 @@ private extension MatchCard {
                 }
             }
             
-            userProfileView(user: match.users.last, fallbackName: "Amigo")
+            Spacer(minLength: 0)
+            
+            userProfileView(user: friend, fallbackName: "Amigo")
         }
     }
     
     var footer: some View {
-        HStack(spacing: 20) {
+        HStack {
             emojiBar
+                .frame(maxWidth: .infinity, alignment: .leading)
+            
+            Spacer(minLength: 0)
+            
             chatButton
+            
+            Spacer(minLength: 0)
         }
     }
+
     
     var emojiBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 15) {
             ForEach(["🪩", "🤩", "😭", "👀"], id: \.self) { emoji in
                 GeometryReader { geo in
                     Button {
@@ -96,38 +117,39 @@ private extension MatchCard {
                     .sensoryFeedback(.success, trigger: tappedEmoji)
                 }
             }
-            
+
             Button {
                 print("abrir emojis")
             } label: {
-                Image(systemName: "plus")
+                Image("happy")
                     .foregroundStyle(.secondaryText)
             }
             .buttonStyle(.plain)
+            .frame(alignment: .top)
         }
-        .padding(.horizontal, 25)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
         .background(
             Capsule()
-                .foregroundStyle(.accent)
-                .opacity(0.3)
+                .foregroundStyle(.accent.opacity(0.2))
         )
     }
+
     
     var chatButton: some View {
         Button {
             openOrCreateChat()
         } label: {
             Image(systemName: "message")
+                .font(.system(size: 16))
                 .foregroundStyle(.white)
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 20)
-        .padding(.vertical, 8)
+        .padding(.vertical, 12)
         .background(
             Capsule()
-                .foregroundStyle(.accent)
-                .opacity(0.7)
+                .foregroundStyle(.accent.opacity(0.6))
         )
     }
     
@@ -140,16 +162,16 @@ private extension MatchCard {
                     Image(uiImage: profile)
                         .resizable()
                         .scaledToFill()
-                        .frame(width: 60, height: 60)
+                        .frame(width: 65, height: 65)
                         .clipShape(Circle())
                 } else {
                     Image(systemName: "person.circle.fill")
                         .resizable()
-                        .frame(width: 60, height: 60)
+                        .frame(width: 65, height: 65)
                 }
-                
-                Text(user?.name ?? fallbackName)
-                    .font(.archivo(14, weight: .medium))
+
+                Text(user?.recordID.recordName == currentUserId ? "You" : (user?.name ?? fallbackName))
+                    .font(.archivo(16, weight: .medium))
                     .lineLimit(1)
             }
         }
@@ -162,10 +184,10 @@ private extension MatchCard {
                     .position(x: geometry.size.width/2, y: geometry.size.height/2)
                     .scaleEffect(geometry.size.height / 210)
             }
-            .frame(width: 80, height: 80)
+            .frame(width: 65, height: 65)
             
             Text(item.displayName ?? "")
-                .font(.archivo(14, weight: .semiBold))
+                .font(.archivo(16, weight: .semiBold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.accent)
                 .lineLimit(2)

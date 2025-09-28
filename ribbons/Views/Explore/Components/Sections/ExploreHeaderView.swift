@@ -17,7 +17,7 @@ struct ExploreHeaderView: View {
             NavigationLink {
                 NotificationsView()
             } label: {
-                CircleIcon(systemName: "bell.fill")
+                CircleIcon(image: Image(systemName: "bell.fill"))
                     .foregroundStyle(.accent)
             }
 

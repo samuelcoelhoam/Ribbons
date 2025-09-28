@@ -58,7 +58,7 @@ struct MediaSearchCardView: View {
                 }
             } label: {
                 CircleIcon(
-                    systemName: wasTapped ? "" : "plus",
+                    image: Image(systemName: wasTapped ? "" : "plus"),
                     background: wasTapped ? Color.primaryText : .thickMaterial
                 )
                 .foregroundStyle(wasTapped ? Color.white : .primaryText)

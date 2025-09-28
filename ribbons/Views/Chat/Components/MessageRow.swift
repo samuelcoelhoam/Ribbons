@@ -135,7 +135,7 @@ struct MessageRow: View {
                     .padding(10)
                     .background(
                         RoundedRectangle(cornerRadius: 15)
-                            .fill(isCurrentUser ? Color.primaryText : Color.grayLight)
+                            .fill(isCurrentUser ? Color.primaryText : Color.white)
                     )
                     .foregroundColor(isCurrentUser ? .white : .secondaryText)
                 

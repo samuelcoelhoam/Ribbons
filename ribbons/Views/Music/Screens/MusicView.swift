@@ -15,8 +15,6 @@ struct MusicView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                
-                
                 VStack(spacing: 12) {
                     // Header com progresso e Skip
                     HStack {
@@ -40,24 +38,26 @@ struct MusicView: View {
                     
                     // Título
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Connect Your\nMusic")
-                            .font(.rowdies(34, weight: .bold))
+                        Text("Connect your\nmusic")
+                            .font(.rowdies(38, weight: .bold))
                             .foregroundColor(.primaryText)
+                            .multilineTextAlignment(.leading)
                         
                         Text("Connect your music service with just one tap, automatic updates to your shelf, no hassle.")
                             .font(.archivo(16, weight: .medium))
                             .foregroundColor(.terciaryText)
+                            .padding(.trailing, 20)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .padding(.top, 20)
                     
                     TrackView()
-                        .padding(.top, 70)
+                        .padding(.top, 75)
+                        .padding(.bottom, 20)
                     
                     VStack {
-                        // Botões Spotify e Apple Music
-                        HStack () {
-                            
+                        HStack {
                             Button {
                                 Task {
                                     await musicViewModel.requestAppleMusicAuthorization()
@@ -76,21 +76,20 @@ struct MusicView: View {
                         }
                         .padding()
                     }
-                    .padding(.horizontal, 36)
                 }
-                .background {
-                    Image(.backgrounSecondary)
-                        .resizable()
-                        .scaledToFill()
-                        .ignoresSafeArea()
-                }
-                .alert("Apple Music não disponível", isPresented: $musicViewModel.showNoAppleMusicAccountAlert) {
-                    Button("OK", role: .cancel) {}
-                } message: {
-                    Text("Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música.")
-                }
+                .padding(.horizontal, 36)
+            }
+            .background {
+                Image(.backgrounSecondary)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            }
+            .alert("Apple Music não disponível", isPresented: $musicViewModel.showNoAppleMusicAccountAlert) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música.")
             }
         }
     }
 }
-

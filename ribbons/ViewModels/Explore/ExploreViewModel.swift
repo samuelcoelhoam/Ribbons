@@ -17,6 +17,7 @@ import Combine
 class ExploreViewModel: ObservableObject {
     @ObservedObject var userRepository = UserRepository.shared
     @ObservedObject var matchMaker = SimilarityManager()
+    @ObservedObject var matchService = MatchService()
     @Published var allMedia: [any MediaItem] = []
     @Published var media: [any MediaItem] = []
     @Published var matches: [Match] = []
@@ -56,11 +57,10 @@ class ExploreViewModel: ObservableObject {
                     tempMedia.append(contentsOf: friendsInterests)
                     
                     DispatchQueue.main.async {
-                        self.allMedia = tempMedia.shuffled()
-                        self.matches = self.matchMaker.findMatches(
-                            myRecords: myInterests,
-                            friendRecords: friendsInterests
-                        )
+                        self.allMedia = tempMedia.sorted(by: { $0.date < $1.date })
+                        self.matchService.findMatches(completion: { result in
+                            self.matches = result
+                        })
                         self.isLoading = false
                     }
                 }

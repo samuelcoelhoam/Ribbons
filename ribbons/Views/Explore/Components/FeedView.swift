@@ -16,6 +16,11 @@ struct FeedView: View {
         LazyVStack(spacing: 12) {
             ForEach(exploreVM.allMedia, id: \.id) { item in
                 MediaCard(item: item)
+                { deleted in
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                        exploreVM.allMedia.removeAll { $0.id == deleted.id }
+                    }
+                }
                     .padding(.horizontal)
             }
         }

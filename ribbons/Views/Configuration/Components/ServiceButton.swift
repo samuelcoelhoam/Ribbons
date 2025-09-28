@@ -23,17 +23,17 @@ struct ServiceButton: View {
         .buttonStyle(PlainButtonStyle())
         .background {
             if isActive {
-                Color.primaryText
-                    .clipShape(Capsule())
-            } else {
                 Capsule()
-                    .fill(.ultraThickMaterial)
+                    .fill(.white.opacity(0.3))
                     .overlay(
                         Capsule().stroke(Color.white, lineWidth: 1)
                     )
+            } else {
+                Color.primaryText
+                    .clipShape(Capsule())
             }
         }
-        .foregroundColor(isActive ? .white : .primary)
+        .foregroundColor(isActive ? .secondary : .white)
     }
 }
 

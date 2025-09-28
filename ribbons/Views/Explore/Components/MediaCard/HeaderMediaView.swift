@@ -18,7 +18,7 @@ struct HeaderMediaView: View {
                 if let profilePic = item.owner?.profilePic {
                     Image(uiImage: profilePic)
                         .resizable()
-                        .scaledToFit()
+                        .scaledToFill()
                         .frame(width: 25, height: 25)
                         .clipShape(Circle())
                 } else {
@@ -41,6 +41,11 @@ struct HeaderMediaView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 25, height: 25)
+                    .onTapGesture {
+                        if let url = URL(string: service.link) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
             }
         }
     }

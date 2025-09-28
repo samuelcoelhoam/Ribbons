@@ -20,7 +20,7 @@ extension FriendRequestService {
                 return
             }
             
-            let predicate = NSPredicate(format: "inviteToken == %@", inviteToken)
+            let predicate = NSPredicate(format: "inviteToken == %@ AND NOT (fromUser == %@)", inviteToken, user.recordID)
             
             CloudKitService.shared.fetch(
                 recordType: "FriendRequests",

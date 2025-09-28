@@ -98,6 +98,18 @@ enum Service: String, Codable, Identifiable {
             return false
         }
     }
+    
+    var link: String {
+        switch self {
+        case .appleMusic: return "music://music.apple.com/library"
+        case .hardcover: return "https://hardcover.app"
+        case .youtube: return "https://www.youtube.com"
+        case .steam: return "https://store.steampowered.com"
+        case .twitch: return "https://www.igdb.com"
+        case .openLibrary: return "https://openlibrary.org"
+        case .spotify, .googleBooks, .unknown: return ""
+        }
+    }
 }
 
 //MARK: CLOUDKIT
@@ -144,6 +156,42 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
         case .channel, .video: return "results powered by Youtube"
         }
     }
+    
+    var emptyTitle: String {
+        switch self {
+        case .book: "No books found"
+        case .album: "No albums found"
+        case .artist: "No artists found"
+        case .track: "No tracks found"
+        case .video: "No videos found"
+        case .channel: "No channels found"
+        case .game: "No games found"
+        }
+    }
+    
+    var emptyIcon: String {
+        switch self {
+        case .book: "book"
+        case .album: "music.note.list"
+        case .artist: "person.crop.square"
+        case .track: "music.note"
+        case .video: "play.rectangle"
+        case .channel: "tv"
+        case .game: "gamecontroller"
+        }
+    }
+    
+    var emptyDescription: String {
+        switch self {
+        case .book: "Discover new books to read."
+        case .album: "Find albums to listen to."
+        case .artist: "Explore artists you may like."
+        case .track: "Search for tracks to enjoy."
+        case .video: "Watch videos and explore new content."
+        case .channel: "Follow channels you’re interested in."
+        case .game: "Find new games to play."
+        }
+    }
 }
 
 struct InterestItem: MediaItem {
@@ -156,6 +204,7 @@ struct InterestItem: MediaItem {
     let service: Service?
     let category: MediaCategory
     let date: Date
+    let playCount : Int?
     
     init(
           owner: User? = nil,
@@ -177,6 +226,7 @@ struct InterestItem: MediaItem {
           self.service = service
           self.category = category
           self.date = date
+          self.playCount = 1
       }
     
 
@@ -190,6 +240,7 @@ struct InterestItem: MediaItem {
         self.category = interest.category
         self.date = interest.date
         self.recordID = interest.recordID
+        self.playCount = interest.playCount
     }
     
     init?(record: CKRecord, user: User?) {
@@ -198,6 +249,7 @@ struct InterestItem: MediaItem {
         guard let categoryString = record["category"] as? String,
               let category = MediaCategory(rawValue: categoryString),
               let displayName = record["displayName"] as? String,
+              let playCount = record["playCount"] as? Int,
               let date = record["date"] as? Date else {
             return nil
         }
@@ -211,6 +263,7 @@ struct InterestItem: MediaItem {
         self.imageURL = record["imageURL"] as? String
         self.date = date
         self.recordID = record.recordID
+        self.playCount = playCount
     }
 
 }
@@ -227,6 +280,7 @@ protocol MediaItem: DisplayableItem {
     var service: Service? { get }
     var category: MediaCategory {get}
     var date: Date { get }
+    var playCount : Int? { get }
     
     func toInterest(owner: CKRecord.ID) -> Interest
 }
@@ -254,6 +308,7 @@ extension Book: MediaItem {
     var details: [String]? { authors ?? ["\(category.rawValue.capitalized)"] }
     var date: Date {Date.init()}
     var category: MediaCategory {.book}
+    var playCount : Int? { 1 }
     
 }
 
@@ -264,6 +319,7 @@ extension GameData: MediaItem {
     var details: [String]? { ["\(category.rawValue.capitalized)"] }
     var date: Date { Date() }
     var category: MediaCategory { .game }
+    var playCount : Int? { 1 }
 }
 
 extension ArtistData: MediaItem {
@@ -273,6 +329,7 @@ extension ArtistData: MediaItem {
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
     var category: MediaCategory {.artist}
+    var playCount : Int? { 1 }
 }
 
 
@@ -283,6 +340,7 @@ extension AlbumData: MediaItem {
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
     var category: MediaCategory {.album}
+    var playCount : Int? { 1 }
 }
 
 extension TrackData: MediaItem {
@@ -292,6 +350,7 @@ extension TrackData: MediaItem {
     var imageURL: String? { imageUrl }
     var date: Date {Date.init()}
     var category: MediaCategory {.track}
+    var playCount : Int? { 1 }
 }
 
 
@@ -302,6 +361,7 @@ extension Video: MediaItem {
     var imageURL: String? { thumbnail }
     var date: Date {Date.init()}
     var category: MediaCategory {.video}
+    var playCount : Int? { 1 }
 }
 
 extension Channel: MediaItem {
@@ -311,6 +371,7 @@ extension Channel: MediaItem {
     var imageURL: String? { icon }
     var date: Date {Date.init()}
     var category: MediaCategory {.channel}
+    var playCount : Int? { 1 }
 }
 
 //input manual

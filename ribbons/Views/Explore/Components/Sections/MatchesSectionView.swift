@@ -15,18 +15,23 @@ struct MatchesSectionView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Matches")
                 .font(.archivo(24, weight: .bold))
-                .foregroundStyle(.terciaryText.opacity(0.4))
+                .foregroundStyle(.titleText)
                 .padding(.horizontal)
 
             if !exploreViewModel.matches.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 20) {
+                    LazyHStack(spacing: 5) {
                         ForEach(exploreViewModel.matches, id: \.id) { match in
                             MatchCard(match: match, userRepository: userRepository)
+                                .frame(width: UIScreen.main.bounds.width * 0.90)
                         }
                     }
                     .padding(.horizontal)
                 }
+                .ignoresSafeArea()
+                .scrollTargetLayout()
+                .scrollTargetBehavior(.viewAligned)
+                .scrollBounceBehavior(.basedOnSize)
             } else {
                 EmptyMatchesView()
             }

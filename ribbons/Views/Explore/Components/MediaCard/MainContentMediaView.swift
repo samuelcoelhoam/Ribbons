@@ -33,13 +33,14 @@ struct MainContentMediaView: View {
                         .rotationEffect(.degrees(90))
                         .font(.archivo(12, weight: .regular))
                         .foregroundStyle(.primaryText)
-                    Text("16 plays this week")
+                    Text("\(item.playCount ?? 0) plays this week.")
                         .font(.archivo(12, weight: .regular))
                         .foregroundStyle(.primaryText)
                 }
                 .padding(.top, 5)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            
         }
     }
 }

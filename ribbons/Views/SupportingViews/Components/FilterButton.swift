@@ -8,16 +8,16 @@
 import SwiftUI
 
 struct FilterButton: View {
-    let category: MediaCategory
+    let label: String
     let isSelected: Bool
     let onTap: () -> Void
     
     var body: some View {
         Button(action: onTap) {
-            Text(category.label)
+            Text(label)
                 .font(.archivo(16, weight: .medium))
                 .foregroundStyle(isSelected ? Color.white : Color.gray.opacity(0.9))
-                .padding(.horizontal, 8)
+                .padding(.horizontal, 12)
                 .padding(.vertical, 8)
                 .background(
                     Capsule()

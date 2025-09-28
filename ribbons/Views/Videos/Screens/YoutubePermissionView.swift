@@ -38,7 +38,7 @@ struct YoutubePermissionView: View {
                     
                     // Título
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Connect What \nYou Watch")
+                        Text("Connect what \nyou watch")
                             .font(.rowdies(38, weight: .bold))
                             .foregroundColor(.primaryText)
                             .multilineTextAlignment(.leading)
@@ -49,11 +49,12 @@ struct YoutubePermissionView: View {
                             .foregroundColor(.terciaryText)
                             .padding(.trailing, 20)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .padding(.top, 20)
                     
                     YoutubeTrackView()
-                        .padding(.top, 70)
+                        .padding(.top, 75)
                     
                     VStack {
                         HStack {

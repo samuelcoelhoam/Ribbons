@@ -25,13 +25,8 @@ struct HardCoverTrackView: View {
     var body: some View {
         ZStack {
             ForEach((imagens + imagens).indices, id: \.self) { i in
-                Image(imagens[i % imagens.count])
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 91, height: 131)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .offset(x: offsetFor(i),
-                            y: yOffsetFor(i))
+                BookCoverImageView(size: 131, image: Image(imagens[i % imagens.count]))
+                    .offset(x: offsetFor(i), y: yOffsetFor(i))
             }
         }
         .frame(height: 300)
@@ -51,3 +46,4 @@ struct HardCoverTrackView: View {
         return values[index % values.count]
     }
 }
+

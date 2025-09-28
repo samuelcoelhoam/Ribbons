@@ -16,6 +16,7 @@ struct ConfigurationView: View {
     @ObservedObject var userRepository = UserRepository.shared
     
     @State private var showDeleteOptions = false
+    @State private var showLogoutAlert = false
     @State private var deleteError = false
     @State private var showFinalDeleteAlert: DeleteOption? = nil
     
@@ -48,7 +49,7 @@ struct ConfigurationView: View {
                                 
                             }
                         }
-                        .padding(.top, 15)
+                        .padding(.top, -10)
                         .padding(.bottom, 15)
                         
                         
@@ -171,7 +172,7 @@ struct ConfigurationView: View {
                         
                         VStack(spacing: 12) {
                             Button(action: {
-                                authViewModel.signOut()
+                                showLogoutAlert = true
                             }) {
                                 HStack {
                                     Image(systemName: "rectangle.portrait.and.arrow.right")
@@ -241,7 +242,14 @@ struct ConfigurationView: View {
                     .ignoresSafeArea()
                     .scaledToFill()
             )
-            
+            .alert("Logout", isPresented: $showLogoutAlert) {
+                Button("Logout", role: .destructive) {
+                    authViewModel.signOut()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Are you sure you want to log out?")
+            }
             .alert(item: $configurationViewModel.showDisconnectAlert) { service in
                 Alert(
                     title: Text("Desconectar \(service.displayName)?"),

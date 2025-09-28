@@ -14,6 +14,7 @@ struct InterestView: View {
     @EnvironmentObject var userRepository: UserRepository
     @State private var interests: [InterestItem] = []
     @State private var isLoading = true
+    @State private var shouldShowDelete = false
     @State private var selectedCategory: MediaCategory? = nil
     
     var filters: [MediaCategory] = [.album, .artist, .channel, .game, .book, .video]
@@ -28,38 +29,6 @@ struct InterestView: View {
     
     var body: some View {
         VStack(alignment: .center, spacing: 16) {
-            
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    Button {
-                        selectedCategory = nil
-                    } label: {
-                        Text("All")
-                            .font(.archivo(16, weight: .medium))
-                            .foregroundStyle(selectedCategory == nil ? Color.white : Color.gray.opacity(0.9))
-                            .padding(.horizontal, 15)
-                            .padding(.vertical, 8)
-                            .background(
-                                Capsule()
-                                    .fill(selectedCategory == nil ? Color.primaryText : Color.white.opacity(0.1))
-                            )
-                            .overlay(
-                                Capsule().stroke(.offWhite, lineWidth: 1.5)
-                            )
-                    }
-                    
-                    ForEach(filters, id: \.self) { category in
-                        FilterButton(
-                            category: category,
-                            isSelected: selectedCategory == category
-                        ) {
-                            selectedCategory = category
-                        }
-                    }
-                }
-                .padding(.horizontal)
-            }
-                
                 if isLoading {
                     VStack {
                         Text("Loading interests...")
@@ -71,21 +40,62 @@ struct InterestView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if interests.isEmpty {
                     VStack(alignment: .center) {
-                        Text("\(user.name ?? "This user") hasn’t added any interests yet")
-                            .font(.archivo(14, weight: .regular))
-                            .foregroundStyle(.terciaryText)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
-                            .padding(.vertical)
+                        ContentUnavailableView {
+                            Label {
+                                Text("\(user.name ?? "this user") still doesn't have any interests :(")
+                                    .font(.archivo(15, weight: .medium))
+                                    .foregroundColor(.secondaryText)
+                            } icon: {
+                                Image(systemName: "circle.slash")
+                                    .foregroundColor(.secondaryText)
+                            }
+                        } description: {
+                            Text("Connect your platforms to share your recent interests.")
+                                .foregroundColor(.secondaryText.opacity(0.8))
+                        }
                     }
                 } else {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            Button {
+                                selectedCategory = nil
+                            } label: {
+                                Text("All")
+                                    .font(.archivo(16, weight: .medium))
+                                    .foregroundStyle(selectedCategory == nil ? Color.white : Color.gray.opacity(0.9))
+                                    .padding(.horizontal, 15)
+                                    .padding(.vertical, 8)
+                                    .background(
+                                        Capsule()
+                                            .fill(selectedCategory == nil ? Color.primaryText : Color.white.opacity(0.3))
+                                    )
+                                    .overlay(
+                                        Capsule().stroke(.offWhite, lineWidth: 1.5)
+                                    )
+                            }
+                            
+                            ForEach(filters, id: \.self) { category in
+                                FilterButton(
+                                    label: category.label,
+                                    isSelected: selectedCategory == category
+                                ) {
+                                    selectedCategory = category
+                                }
+                            }
+                        }
+                        .padding(.horizontal)
+                    }
+                    
                     if !filteredInterests.isEmpty {
-                        
-                        
                         ScrollView {
                             LazyVStack(spacing: 12) {
                                 ForEach(filteredInterests, id: \.id) { item in
                                     MediaCard(item: item)
+                                    { deleted in
+                                        withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                                            interests.removeAll { $0.id == deleted.id }
+                                        }
+                                    }
                                         .padding(.horizontal)
                                 }
                             }
@@ -93,15 +103,22 @@ struct InterestView: View {
                         }
                         
                     } else {
-                        Spacer()
-                        Text("\(user.name ?? "This user") hasn’t added any interests of this type yet")
-                            .font(.archivo(14, weight: .regular))
-                            .foregroundStyle(.terciaryText)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
-                            .padding(.vertical)
-                        Spacer()
-                        
+                        if let selectedCategory = selectedCategory {
+                            ContentUnavailableView {
+                                Label {
+                                    Text(selectedCategory.emptyTitle)
+                                        .font(.archivo(15, weight: .medium))
+                                        .foregroundColor(.secondaryText)
+                                } icon: {
+                                    Image(systemName: selectedCategory.emptyIcon)
+                                        .foregroundColor(.secondaryText)
+                                }
+                            } description: {
+                                Text(selectedCategory.emptyDescription)
+                                    .foregroundColor(.secondaryText.opacity(0.8))
+                            }
+                            .padding()
+                        }
                     }
                 }
             }

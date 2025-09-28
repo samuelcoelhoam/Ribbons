@@ -50,7 +50,7 @@ struct ProfileView: View {
                                     NavigationLink {
                                         CustomizeProfileView(user: user)
                                     } label: {
-                                        CircleIcon(image: Image(systemName: "applepencil.gen2"))
+                                        CircleIcon(image: Image("edit"))
                                             .foregroundStyle(.primaryText)
                                     }
                                     

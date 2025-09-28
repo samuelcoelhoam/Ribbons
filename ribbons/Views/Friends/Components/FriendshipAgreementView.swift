@@ -37,6 +37,8 @@ struct FriendshipAgreementView: View {
                         if let user = effectiveSender,
                            let name = user.name {
                             
+                            Spacer()
+                            
                             Text("Friendship Agreement")
                                 .font(.rowdies(26, weight: .bold))
                                 .foregroundColor(.primaryText)
@@ -45,12 +47,14 @@ struct FriendshipAgreementView: View {
                             Text("I, \(name), promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
                                 .font(.archivo(16, weight: .medium))
                                 .foregroundColor(.secondaryText)
+                            
+                            Spacer()
                         }
                         
                         Spacer()
                     }
                     .padding(.horizontal, 30)
-                    .padding(.vertical, 200)
+                    .padding(.top, 40)
                     
                     Text("Tap and hold your fingerprint to confirm")
                         .font(.archivo(16, weight: .regular))

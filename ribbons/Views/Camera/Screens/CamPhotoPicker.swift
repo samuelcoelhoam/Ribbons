@@ -10,7 +10,7 @@ import AVFoundation
 
 struct CamPhotoPicker: View {
     @Environment(\.presentationMode) var presentationMode
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     @State private var isFlashOn = false
     @StateObject private var cameraManager = CameraManager()
     @State private var showGallery = false

@@ -9,14 +9,15 @@ import SwiftUI
 import CloudKit
 
 struct ChatListView: View {
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     @EnvironmentObject var userRepository: UserRepository
     @State private var showingActions = false
     @State private var selectedChat: Chat? = nil
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @State private var selectedFilter: ChatFilter = .all
-    @State private var isSearching = false
+    @EnvironmentObject var uiState: UIState
     @State private var searchText = ""
+    @FocusState private var isSearchFieldFocused: Bool
     
     enum ChatFilter: String, CaseIterable {
         case all = "All"
@@ -36,7 +37,7 @@ struct ChatListView: View {
         }
         
         // Aplicar filtro de pesquisa se estiver ativo
-        if isSearching && !searchText.isEmpty {
+        if uiState.isSearching && !searchText.isEmpty {
             chats = chats.filter { chat in
                 // Buscar pelo nome do amigo no chat
                 if let friend = getFriendInChat(chat) {
@@ -53,7 +54,7 @@ struct ChatListView: View {
         NavigationStack {
             VStack {
                 HStack {
-                    if isSearching {
+                    if uiState.isSearching {
                         // Search field expandido
                         HStack {
                             Image(systemName: "magnifyingglass")
@@ -62,6 +63,14 @@ struct ChatListView: View {
                             TextField("Search chats...", text: $searchText)
                                 .foregroundColor(.primaryText)
                                 .submitLabel(.search)
+                                .focused($isSearchFieldFocused)
+                                .onAppear {
+                                    if uiState.isSearching {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                                            isSearchFieldFocused = true
+                                        }
+                                    }
+                                }
                             
                             if !searchText.isEmpty {
                                 Button(action: {
@@ -82,7 +91,7 @@ struct ChatListView: View {
                         // Botão de search normal
                         Button(action: {
                             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                                isSearching = true
+                                uiState.isSearching = true
                             }
                         }) {
                             Image(systemName: "magnifyingglass")
@@ -90,7 +99,6 @@ struct ChatListView: View {
                                 .foregroundColor(.secondaryText)
                                 .padding(12)
                                 .background(Circle().fill(.thickMaterial))
-                                .shadow(radius: 2)
                         }
                         
                         Spacer()
@@ -107,7 +115,7 @@ struct ChatListView: View {
                 .padding(.horizontal, 24)
                 .padding(.bottom, 34)
                 
-                if !isSearching {
+                if !uiState.isSearching {
                     
                     HStack  {
                         ForEach(ChatFilter.allCases, id: \.self) { filter in
@@ -156,37 +164,39 @@ struct ChatListView: View {
                                              )
                         )
                     } else {
-                        List(filteredChats, id: \.id) { chat in
-                            NavigationLink {
-                                ChatView(chat: chat)
-                                    .environmentObject(chatService)
-                                    .environmentObject(exploreViewModel)
-                            } label: {
-                                ChatRow(chat: chat)
-                                    .background(Color.clear)
+                        ScrollView {
+                            LazyVStack(spacing: 0) {
+                                ForEach(filteredChats, id: \.id) { chat in
+                                    NavigationLink {
+                                        ChatView(chat: chat)
+                                            .environmentObject(exploreViewModel)
+                                    } label: {
+                                        ChatRow(chat: chat)
+                                            .background(Color.clear)
+                                            .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(PlainButtonStyle())
+                                    .padding(.horizontal, 20)
+                                    .padding(.bottom, 30)
+                                }
                             }
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 30, trailing: 20))
-                            .buttonStyle(PlainButtonStyle())
-                            .labelsHidden()
                         }
-                        .scrollContentBackground(.hidden)
-                        .background(Color.clear)
-                        .listStyle(PlainListStyle())
                     }
                 }
                 
-                
+            }
+            .onTapGesture {
+                UIApplication.shared.endEditing()
+                uiState.isSearching = false
             }
             .background(
                 Image(.backgroundStandard)
                     .ignoresSafeArea()
                     .scaledToFill()
                     .onTapGesture {
-                        if isSearching {
+                        if uiState.isSearching {
                             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                                isSearching = false
+                                uiState.isSearching = false
                                 searchText = ""
                                 // Esconder teclado
                                 UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
@@ -197,13 +207,13 @@ struct ChatListView: View {
         }
         .onAppear() {
             userRepository.refreshFriends()
-                
+            
             Task {
                 await chatService.loadChats()
             }
-                
-        }
             
+        }
+        
     }
     private func getFriendInChat(_ chat: Chat) -> User? {
         guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }

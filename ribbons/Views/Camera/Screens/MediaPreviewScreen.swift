@@ -11,7 +11,7 @@ import AVKit
 
 struct MediaPreviewScreen: View {
     @Environment(\.presentationMode) var presentationMode
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     var chat: Chat
     
     @State var medias: [PreviewMedia]

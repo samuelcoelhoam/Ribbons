@@ -9,7 +9,7 @@ import SwiftUI
 
 struct MatchCard: View {
     var match: Match
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @State private var navigateToChat = false
@@ -80,20 +80,25 @@ private extension MatchCard {
     var emojiBar: some View {
         HStack(spacing: 12) {
             ForEach(["🪩", "🤩", "😭", "👀"], id: \.self) { emoji in
-                Button {
-                    tappedEmoji = emoji
-                    if let chat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
-                        chatService.sendReplyMatch(text: tappedEmoji ?? "", to: chat, repliedToMatch: match)
+                GeometryReader { geo in
+                    Button {
+                        let frame = geo.frame(in: .global)
+                        exploreViewModel.explode(emoji: emoji, from: frame)
+                        
+                        tappedEmoji = emoji
+                        if let chat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
+                            chatService.sendReplyMatch(text: tappedEmoji ?? "", to: chat, repliedToMatch: match)
+                        }
+                    } label: {
+                        Text(emoji).font(.body)
                     }
-                } label: {
-                    Text(emoji).font(.body)
+                    .buttonStyle(.plain)
+                    .sensoryFeedback(.success, trigger: tappedEmoji)
                 }
-                .buttonStyle(.plain)
-                .sensoryFeedback(.success, trigger: tappedEmoji)
             }
             
             Button {
-                print("Abrir emojis")
+                print("abrir emojis")
             } label: {
                 Image(systemName: "plus")
                     .foregroundStyle(.secondaryText)

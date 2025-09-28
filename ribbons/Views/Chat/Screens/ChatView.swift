@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct ChatView: View {
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     @EnvironmentObject var userRepository: UserRepository
     @StateObject private var replyViewModel = ReplyViewModel()
     @Environment(\.dismiss) private var dismiss
@@ -57,9 +57,7 @@ struct ChatView: View {
                         .padding(.top, 10)
                         .background(Color.clear)
                         .cornerRadius(30, corners: [.topLeft, .topRight])
-                        .onTapGesture {
-                            hideKeyboard()
-                        }
+                       
                         .onChange(of: chat.messages.last?.id) { oldValue, id in
                             if let id = id {
                                 withAnimation {
@@ -115,6 +113,18 @@ struct ChatView: View {
                     }
                 }
             }
+            .onTapGesture {
+                hideKeyboard()
+            }
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 0)
+                        .onEnded { value in
+                            // Verifica se é um deslize para baixo com duração suficiente
+                            if value.translation.height > 50 { // deslize para baixo de pelo menos 50 pontos
+                                hideKeyboard()
+                            }
+                        }
+                                    )
             .background(
                 Image(.backgroundStandard)
                     .ignoresSafeArea()

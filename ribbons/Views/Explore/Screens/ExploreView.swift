@@ -12,7 +12,7 @@ struct ExploreView: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var interestService: InterestService
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     @EnvironmentObject var backgroundService: BackgroundSyncService
 
     @State private var selectedCategory: MediaCategory? = nil
@@ -59,6 +59,13 @@ struct ExploreView: View {
                         }
                     }
                 }
+                ForEach(exploreViewModel.explosions) { explosion in
+                        Text(explosion.emoji)
+                            .font(.largeTitle)
+                            .position(explosion.origin)
+                            .offset(explosion.offset)
+                            .opacity(explosion.opacity)
+                    }
             }
             .background(
                 Image(.backgroundStandard)

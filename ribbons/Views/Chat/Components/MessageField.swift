@@ -9,7 +9,7 @@ import SwiftUI
 import UIKit
 
 struct MessageField: View {
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     @ObservedObject var chatViewModel = ChatViewModel()
     var chat: Chat
     @ObservedObject var replyViewModel: ReplyViewModel

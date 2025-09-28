@@ -21,10 +21,11 @@ class ExploreViewModel: ObservableObject {
     @Published var media: [any MediaItem] = []
     @Published var matches: [Match] = []
     @Published var isLoading = false
+    @Published var explosions: [EmojiExplosion] = []
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")
     @Published var userId: String
-
+    
     init() {
         let userId = UserRepository.shared.returnUserID() ?? ""
         self.userId = userId
@@ -46,7 +47,7 @@ class ExploreViewModel: ObservableObject {
         
         isLoading = true
         allMedia.removeAll()
-
+        
         if let user = userRepository.currentUserModel {
             userRepository.fetchInterest(of: user) { myInterests in
                 var tempMedia: [any MediaItem] = myInterests
@@ -66,10 +67,10 @@ class ExploreViewModel: ObservableObject {
             }
         }
     }
-
-
-
-
+    
+    
+    
+    
     
     // MARK: - Filter
     
@@ -77,4 +78,40 @@ class ExploreViewModel: ObservableObject {
         media.removeAll()
         media = allMedia.filter { $0.category == category }
     }
+    
+    func explode(emoji: String, from frame: CGRect) {
+        let origin = CGPoint(x: frame.midX, y: frame.midY)
+        let screen = UIScreen.main.bounds
+        
+        var newExplosions: [EmojiExplosion] = []
+        
+        for _ in 0..<15 {
+            let explosion = EmojiExplosion(emoji: emoji, origin: origin)
+            newExplosions.append(explosion)
+        }
+        
+        // Adiciona todas de uma vez
+        explosions.append(contentsOf: newExplosions)
+        
+        // Depois animamos cada uma separadamente
+        for explosion in newExplosions {
+            let randomX = CGFloat.random(in: -screen.width/2 ... screen.width/2)
+            let randomY = CGFloat.random(in: -screen.height/2 ... screen.height/2)
+            
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) {
+                withAnimation(.easeOut(duration: 1.2)) {
+                    if let idx = self.explosions.firstIndex(where: { $0.id == explosion.id }) {
+                        self.explosions[idx].offset = CGSize(width: randomX, height: randomY)
+                        self.explosions[idx].opacity = 0
+                    }
+                }
+            }
+            
+            // limpa depois da animação
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
+                self.explosions.removeAll { $0.id == explosion.id }
+            }
+        }
+    }
+    
 }

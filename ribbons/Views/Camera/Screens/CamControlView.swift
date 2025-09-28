@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct CamControlView: View {
-    @EnvironmentObject var chatService: ChatService
+    let chatService = ChatService.shared
     @Environment(\.presentationMode) var presentationMode
     var chat: Chat
     
@@ -38,7 +38,6 @@ struct CamControlView: View {
                     },
                     chat: chat
                 )
-                .environmentObject(chatService)
                 .transition(.opacity)
             } else {
                 MediaPreviewScreen(
@@ -53,7 +52,6 @@ struct CamControlView: View {
                         presentationMode.wrappedValue.dismiss() // Volta para MessageField
                     }
                 )
-                .environmentObject(chatService)
                 .transition(.opacity)
             }
         }

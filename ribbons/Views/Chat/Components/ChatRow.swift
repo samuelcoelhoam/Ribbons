@@ -10,8 +10,8 @@ import SwiftUI
 struct ChatRow: View {
     let chat: Chat
     @EnvironmentObject var userRepository: UserRepository
-    @EnvironmentObject var chatService: ChatService
-    
+    let chatService = ChatService.shared
+
     private var lastMessage: Message? {
         chatService.getLastMessage(for: chat)
     }

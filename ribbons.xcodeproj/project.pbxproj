@@ -329,7 +329,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Ribbons: Discover, Match, Enjoy";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Add friends to Ribbons";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Precisamos acessar seu microfone para que você possa enviar mensagens de voz";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";
@@ -380,7 +380,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Ribbons: Discover, Match, Enjoy";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "";
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nWe need access to your camera to take your profile picture.\nour camera to take your profile picture.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take your profile picture.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Add friends to Ribbons";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Precisamos acessar seu microfone para que você possa enviar mensagens de voz";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select a profile picture.\nWe need access to your photo library to select a profile picture.";

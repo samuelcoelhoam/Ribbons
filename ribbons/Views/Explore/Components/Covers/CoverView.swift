@@ -20,8 +20,9 @@ struct CoverView: View {
             case .artist:
                 ArtistCoverView(size: size, imageURL: item.imageURL)
             case .track, .video, .channel, .game:
-                DefaultCoverView(size: size, imageURL: item.imageURL)
+                DefaultCoverView(size: size, imageURL: item.imageURL, service: item.category)
             }
+            
         }
     }
 }

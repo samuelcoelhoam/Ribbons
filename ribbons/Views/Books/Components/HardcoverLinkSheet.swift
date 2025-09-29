@@ -56,14 +56,15 @@ struct HardcoverLinkSheet: View {
                     }) {
                         Text("Paste Hardcover Access Key")
                             .font(.archivo(16, weight: .regular))
+                            .frame(maxWidth: .infinity)
                             .padding()
-                            .padding(.horizontal, 36)
-
                             .background(Color.white)
-                            .foregroundColor(.primaryText)
                             .cornerRadius(20)
+                            .foregroundColor(.primaryText)
                     }
                 }
+                .padding(.horizontal, 36)
+
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
        

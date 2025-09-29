@@ -11,7 +11,19 @@ import SwiftUI
 struct DefaultCoverView: View {
     var size: CGFloat
     var imageURL: String?
-
+    var service: MediaCategory?
+    private var height: CGFloat
+    
+    // MARK: - Init
+    init(size: CGFloat, imageURL: String? = nil, service: MediaCategory? = nil) {
+        self.size = size
+        self.imageURL = imageURL
+        self.service = service
+        // Se for Steam, altura = metade da largura, senão quadrado
+        self.height = (service == .game) ? size / 2 : size
+    }
+    
+    
     var body: some View {
         if let urlString = imageURL,
            let url = URL(string: urlString) {
@@ -24,7 +36,7 @@ struct DefaultCoverView: View {
                     image
                         .resizable()
                         .scaledToFill()
-                        .frame(width: size, height: size)
+                        .frame(width: size, height: height)
                 case .failure:
                     Image(systemName: "photo")
                         .resizable()

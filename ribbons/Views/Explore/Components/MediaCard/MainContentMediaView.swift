@@ -16,11 +16,21 @@ struct MainContentMediaView: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             GeometryReader { geometry in
-                CoverView(size: 200, item: item)
-                    .position(x: geometry.frame(in: .local).midX, y: geometry.frame(in: .local).midY)
-                    .scaleEffect(geometry.size.height / 210)
-            }
-            .frame(width: 120, height: 120)
+                if item.service == .steam {
+                    // Mantém proporção da Steam
+                    CoverView(size: geometry.size.width, item: item)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .clipped()
+                        .position(x: geometry.frame(in: .local).midX,
+                                  y: geometry.frame(in: .local).midY)
+                } else {
+                    // Mantém quadrado para os outros
+                    CoverView(size: 200, item: item)
+                        .position(x: geometry.frame(in: .local).midX,
+                                  y: geometry.frame(in: .local).midY)
+                        .scaleEffect(geometry.size.height / 210)
+                }
+            }            .frame(width: 120, height: 120)
             .padding()
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Album cover for \(item.displayName ?? "Unknown Title")")

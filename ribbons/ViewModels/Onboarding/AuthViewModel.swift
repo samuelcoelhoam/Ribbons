@@ -20,8 +20,15 @@ final class AuthViewModel: ObservableObject {
     @Published var didFinishPermissions = false
     @Published var currentUserRecordID: CKRecord.ID? = nil
     @Published var verificationID: String?
+    @StateObject var musicViewModel = MusicViewModel()
+    @StateObject var gameViewModel = GameViewModel()
+    @Published  var showSteamSheet = false
+    @StateObject var bookViewModel = HardcoverAPIViewModel()
+    @Published  var showHardcoverSheet = false
+    @StateObject var videoViewModel = YoutubeViewModel()
     
     private let database = CKContainer.default().publicCloudDatabase
+    
     
     
     var hasProfile: Bool {
@@ -38,6 +45,18 @@ final class AuthViewModel: ObservableObject {
     
     init() {
         checkAuth()
+    }
+    
+    func conectaPlataformas(service: Service) async {
+        if service == .appleMusic {
+            await musicViewModel.requestAppleMusicAuthorization()
+        } else if service == .steam {
+            showSteamSheet = true
+        } else if service == .hardcover {
+            showHardcoverSheet = true
+        } else {
+            videoViewModel.signIn()
+        }
     }
     
     func requestNotificationPermission() {

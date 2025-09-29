@@ -105,7 +105,7 @@ private extension MatchCard {
 
     var emojiBar: some View {
         HStack(spacing: 15) {
-            ForEach(["🪩", "🤩", "😭", "👀"], id: \.self) { emoji in
+            ForEach(["🪩", "🤩", "😭", "👀", "🥰"], id: \.self) { emoji in
                 GeometryReader { geo in
                     Button {
                         let frame = geo.frame(in: .global)
@@ -129,17 +129,17 @@ private extension MatchCard {
                 .accessibilityLabel("React with \(emojiDescription(emoji))")
                 .accessibilityHint("Sends this emoji as a reaction")
             }
-            Button {
-                print("abrir emojis")
-            } label: {
-                Image("happy")
-                    .frame(maxWidth: 28)
-                    .foregroundStyle(.secondaryText)
-            }
-            .buttonStyle(.plain)
-            .frame(alignment: .top)
-            .accessibilityLabel("More emojis")
-            .accessibilityHint("Double tap to open emoji picker")
+//            Button {
+//                print("abrir emojis")
+//            } label: {
+//                Image("happy")
+//                    .frame(maxWidth: 28)
+//                    .foregroundStyle(.secondaryText)
+//            }
+//            .buttonStyle(.plain)
+//            .frame(alignment: .top)
+//            .accessibilityLabel("More emojis")
+//            .accessibilityHint("Double tap to open emoji picker")
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)

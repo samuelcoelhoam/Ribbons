@@ -97,7 +97,6 @@ struct ChatListView: View {
                             CircleIcon(image: Image(systemName: "magnifyingglass"))
                                 .font(.system(size: 24, weight: .semibold))
                                 .foregroundStyle(.secondaryText)
-                                .padding(12)
                                 .background(Circle().fill(.thickMaterial))
                         }
 

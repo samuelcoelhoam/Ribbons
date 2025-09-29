@@ -28,9 +28,7 @@ struct SteamLinkSheet: View {
                     
                     VStack (alignment: .leading, spacing: 16) {
                         (Text("1. Make sure your ") +
-                        Text("profile ").fontWeight(.bold) +
-                         Text("and ").fontWeight(.bold) +
-                         Text("game ").fontWeight(.bold) +
+                        Text("profile and game ").fontWeight(.bold) +
                         Text("details are set to public"))
                             .foregroundColor(.secondaryText)
                         

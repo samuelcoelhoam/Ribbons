@@ -46,6 +46,7 @@ struct ExploreView: View {
                             }
                             
                         }
+                        .ignoresSafeArea(.keyboard, edges: .bottom)
                         .padding(.vertical)
                         .refreshable {
                             Task {

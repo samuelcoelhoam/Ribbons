@@ -127,21 +127,11 @@ private extension MatchCard {
                     }
                 }
                 .buttonStyle(.plain)
+                .frame(alignment: .center)
                 .sensoryFeedback(.success, trigger: tappedEmoji)
                 .accessibilityLabel("React with \(emojiDescription(emoji))")
                 .accessibilityHint("Sends this emoji as a reaction")
             }
-            //            Button {
-            //                print("abrir emojis")
-            //            } label: {
-            //                Image("happy")
-            //                    .frame(maxWidth: 28)
-            //                    .foregroundStyle(.secondaryText)
-            //            }
-            //            .buttonStyle(.plain)
-            //            .frame(alignment: .top)
-            //            .accessibilityLabel("More emojis")
-            //            .accessibilityHint("Double tap to open emoji picker")
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 12) // <- mesmo padding vertical do chatButton

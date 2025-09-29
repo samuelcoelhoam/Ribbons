@@ -14,6 +14,7 @@ struct ArtistData {
     let genre: String?
     let totalPlays: Int
     var service: Service?
+    var comment: String?
     
 
     init(data: SpotifyArtist) {
@@ -50,6 +51,7 @@ struct AlbumData {
     let imageUrl: String?
     let totalPlays: Int?
     var service: Service?
+    var comment: String?
     
 
     init(data: SpotifyAlbum) {
@@ -87,6 +89,7 @@ struct TrackData {
     let imageUrl: String?
     let totalPlays: Int?
     var service: Service?
+    var comment: String?
     
 
     init(

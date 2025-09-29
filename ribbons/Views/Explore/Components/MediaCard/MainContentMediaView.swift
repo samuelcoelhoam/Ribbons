@@ -14,23 +14,22 @@ struct MainContentMediaView: View {
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
     
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: 8) {
             GeometryReader { geometry in
                 if item.service == .steam {
-                    // Mantém proporção da Steam
                     CoverView(size: geometry.size.width, item: item)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .clipped()
                         .position(x: geometry.frame(in: .local).midX,
                                   y: geometry.frame(in: .local).midY)
                 } else {
-                    // Mantém quadrado para os outros
                     CoverView(size: 200, item: item)
                         .position(x: geometry.frame(in: .local).midX,
                                   y: geometry.frame(in: .local).midY)
                         .scaleEffect(geometry.size.height / 210)
                 }
-            }            .frame(width: 120, height: 120)
+            }
+            .frame(width: 100, height: 100)
             .padding()
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Album cover for \(item.displayName ?? "Unknown Title")")
@@ -64,6 +63,9 @@ struct MainContentMediaView: View {
                 .padding(.top, 5)
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("\(item.playCount ?? 0) plays this week")
+        
+                    FooterMediaView(item: item)
+                
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

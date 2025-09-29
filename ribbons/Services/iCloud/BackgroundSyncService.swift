@@ -46,7 +46,7 @@ class BackgroundSyncService: ObservableObject {
             }
         }
         
-        return allMedia.sorted(by: { $0.date < $1.date })
+        return allMedia.sorted(by: { $0.date > $1.date })
     }
 
     

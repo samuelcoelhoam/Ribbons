@@ -701,5 +701,20 @@ class UserRepository: ObservableObject {
             }
         }
     }
+    
+    func updateComment(for interest: InterestItem, newComment: String, completion: @escaping (Bool) -> Void) {
+        CloudKitService.shared.update(recordID: interest.recordID, modify: { record in
+            record["comment"] = newComment as CKRecordValue
+        }, completion: { result in
+            switch result {
+            case .success:
+                self.log.info("updateComment() -> Comentário atualizado em \(interest.displayName ?? "sem nome")")
+                completion(true)
+            case .failure(let error):
+                self.log.error("updateComment() -> Falha ao atualizar comentário: \(error.localizedDescription)")
+                completion(false)
+            }
+        })
+    }
 }
 

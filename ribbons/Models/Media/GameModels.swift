@@ -121,6 +121,7 @@ struct GameData {
     let detail: String?
     let totalPlaytime: Int
     var service: Service?
+    var comment: String?
 }
 enum SteamError: Error {
     case invalidURL

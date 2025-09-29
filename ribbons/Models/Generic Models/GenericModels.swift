@@ -205,6 +205,7 @@ struct InterestItem: MediaItem {
     let category: MediaCategory
     let date: Date
     let playCount : Int?
+    var comment: String?
     
     init(
           owner: User? = nil,
@@ -227,6 +228,7 @@ struct InterestItem: MediaItem {
           self.category = category
           self.date = date
           self.playCount = 1
+          self.comment = nil
       }
     
 
@@ -241,6 +243,7 @@ struct InterestItem: MediaItem {
         self.date = interest.date
         self.recordID = interest.recordID
         self.playCount = interest.playCount
+        self.comment = nil
     }
     
     init?(record: CKRecord, user: User?) {
@@ -249,6 +252,7 @@ struct InterestItem: MediaItem {
         guard let categoryString = record["category"] as? String,
               let category = MediaCategory(rawValue: categoryString),
               let displayName = record["displayName"] as? String,
+              let comment = record["comment"] as? String?,
               let playCount = record["playCount"] as? Int,
               let date = record["date"] as? Date else {
             return nil
@@ -264,6 +268,7 @@ struct InterestItem: MediaItem {
         self.date = date
         self.recordID = record.recordID
         self.playCount = playCount
+        self.comment = comment
     }
 
 }
@@ -281,6 +286,7 @@ protocol MediaItem: DisplayableItem {
     var category: MediaCategory {get}
     var date: Date { get }
     var playCount : Int? { get }
+    var comment: String? { get set }
     
     func toInterest(owner: CKRecord.ID) -> Interest
 }

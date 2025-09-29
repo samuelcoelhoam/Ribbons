@@ -14,6 +14,7 @@ struct Video: Codable, Identifiable {
     let thumbnail: String?
     let description: String?
     var service: Service?
+    var comment: String?
 }
 
 struct Channel: Codable, Identifiable {
@@ -21,4 +22,5 @@ struct Channel: Codable, Identifiable {
     let name: String?
     let icon: String?
     var service: Service?
+    var comment: String?
 }

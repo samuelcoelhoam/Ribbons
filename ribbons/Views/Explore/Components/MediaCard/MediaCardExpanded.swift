@@ -86,7 +86,6 @@ struct MediaCardExpanded: View {
                 RoundedRectangle(cornerRadius: 20)
                     .stroke(.white, lineWidth: 1)
             )
-            
             FooterMediaExpandedView(item: item)
                 .padding(.horizontal, 35)
             
@@ -94,7 +93,6 @@ struct MediaCardExpanded: View {
         .padding(.horizontal, 40)
     }
 }
-
 
 struct FooterMediaExpandedView: View {
     @State var item: MediaItem

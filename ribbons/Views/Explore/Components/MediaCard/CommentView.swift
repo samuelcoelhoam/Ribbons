@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+
 struct ExpandedCommentCapsule<Content: View>: View {
     let content: Content
     
@@ -66,7 +67,6 @@ struct CommentView: View {
         }
     }
 }
-
 
 struct ExpandedCommentView: View {
     let comment: String

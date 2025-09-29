@@ -19,6 +19,7 @@ struct ServiceButton: View {
                 .padding(.vertical, 8)
                 .padding(.horizontal, 14)
                 .frame(minWidth: 80)
+                .lineLimit(1)
         }
         .buttonStyle(PlainButtonStyle())
         .background {

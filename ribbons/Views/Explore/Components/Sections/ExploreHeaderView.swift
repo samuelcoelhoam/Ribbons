@@ -20,6 +20,8 @@ struct ExploreHeaderView: View {
                 CircleIcon(image: Image(systemName: "bell.fill"))
                     .foregroundStyle(.accent)
             }
+            .accessibilityLabel("Notifications Button")
+            .accessibilityHint("Touch to see your notifications")
 
             if let user = userRepository.currentUserModel {
                 NavigationLink {
@@ -42,6 +44,8 @@ struct ExploreHeaderView: View {
                             .background(Circle().fill(.thickMaterial))
                     }
                 }
+                .accessibilityLabel("Profile")
+                .accessibilityHint("Touch to see your profile")
             }
         }
         .padding()

@@ -17,6 +17,7 @@ struct NotificationsView: View {
     @State private var selectedType: NotificationType = .all
     @State private var isLoading = true
     
+    @Environment(\.sizeCategory) var sizeCategory
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
@@ -25,6 +26,7 @@ struct NotificationsView: View {
                 .resizable()
                 .ignoresSafeArea()
                 .scaledToFill()
+                .accessibilityHidden(true)
             
             NavigationStack {
                 VStack(alignment: .center, spacing: 20) {
@@ -33,6 +35,8 @@ struct NotificationsView: View {
                     ZStack(alignment: .leading) {
                         BackButton()
                             .padding(.leading)
+                            .accessibilityLabel("Back button")
+                            .accessibilityHint("Double tap to go back")
                         
                         HStack {
                             Spacer()
@@ -44,12 +48,15 @@ struct NotificationsView: View {
                     }
                     .padding(.top, 60)
                     .padding(.bottom, 20)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Notifications screen header")
                     
                     
                     if isLoading {
                         Spacer()
                         ProgressView()
                             .progressViewStyle(CircularProgressViewStyle(tint: .secondaryText))
+                            .accessibilityLabel("Loading notifications")
                         Spacer()
                     } else if notifications.isEmpty {
                         Spacer()
@@ -63,31 +70,37 @@ struct NotificationsView: View {
                                     .foregroundColor(.secondaryText)
                             }
                         } description: {
-                            Text("You don’t have any notifications yet.")
+                            Text("You don't have any notifications yet.")
                                 .foregroundColor(.secondaryText.opacity(0.8))
                         }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel("No notifications available")
+                        .accessibilityHint("You will see notifications here when you receive friend requests or matches")
                         Spacer()
                     } else {
-                        HStack(alignment: .center, spacing: 10) {
-                            ForEach(NotificationType.allCases) { type in
-                                Button {
-                                    selectedType = type
-                                } label: {
-                                    Text(type.title)
-                                        .font(.archivo(16, weight: .medium))
-                                        .foregroundStyle( selectedType == type ? Color.white : Color.gray.opacity(0.9))
-                                        .padding(.horizontal, 30)
-                                        .padding(.vertical, 8)
-                                        .background(
-                                            Capsule().fill( selectedType == type ? Color.primaryText :  Color.white.opacity(0.3))
-                                        )
-                                        .overlay(
-                                            Capsule().stroke(.offWhite, lineWidth: 1.5)
-                                        )
+                        
+                        // Filter Buttons
+                        if sizeCategory > .large {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 10) {
+                                    ForEach(NotificationType.allCases) { type in
+                                        buttonFor(type)
+                                    }
+                                }
+                                .padding(.horizontal, 16)
+                            }
+                            .accessibilityElement(children: .contain)
+                            .accessibilityLabel("Notification filter options")
+                        } else {
+                            HStack(spacing: 10) {
+                                ForEach(NotificationType.allCases) { type in
+                                    buttonFor(type)
                                 }
                             }
+                            .padding(.horizontal, 16)
+                            .accessibilityElement(children: .contain)
+                            .accessibilityLabel("Notification filter options")
                         }
-                        .padding(.horizontal, 16)
                         
                         let filtered = filteredNotifications()
                         
@@ -105,6 +118,9 @@ struct NotificationsView: View {
                                 Text("Try selecting another filter.")
                                     .foregroundColor(.secondaryText.opacity(0.8))
                             }
+                            .accessibilityElement(children: .combine)
+                            .accessibilityLabel("No \(selectedType.title) notifications")
+                            .accessibilityHint("Try selecting a different filter to see other notification types")
                             Spacer()
                         } else {
                             ScrollView {
@@ -114,8 +130,12 @@ struct NotificationsView: View {
                                             switch filtered[index] {
                                             case let request as FriendRequestNotification:
                                                 FriendRequestNotificationView(request: request)
+                                                    .accessibilityElement(children: .combine)
+                                                    .accessibilityLabel("Friend request notification")
                                             case let match as MatchNotification:
                                                 MatchNotificationView(match: match)
+                                                    .accessibilityElement(children: .combine)
+                                                    .accessibilityLabel("Match notification")
                                             default:
                                                 EmptyView()
                                             }
@@ -126,15 +146,20 @@ struct NotificationsView: View {
                                 .animation(.snappy, value: selectedType)
                                 .padding(.vertical, 16)
                             }
+                            .refreshable {
+                                loadNotifications()
+                            }
+                            .accessibilityElement(children: .contain)
+                            .accessibilityLabel("Notifications list")
+                            .accessibilityHint("Swipe down to refresh notifications")
                         }
                     }
-                }
-                .refreshable {
-                    loadNotifications()
                 }
                 .onAppear {
                     loadNotifications()
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Notifications screen")
             }
             .navigationBarBackButtonHidden()
         }
@@ -171,5 +196,26 @@ struct NotificationsView: View {
             isLoading = false
         }
         notificationService.updateLastSeenDate()
+    }
+    
+    private func buttonFor(_ type: NotificationType) -> some View {
+        Button {
+            selectedType = type
+        } label: {
+            Text(type.title)
+                .font(.archivo(16, weight: .medium))
+                .foregroundStyle(selectedType == type ? Color.white : Color.gray.opacity(0.9))
+                .padding(.horizontal, 30)
+                .padding(.vertical, 8)
+                .background(
+                    Capsule().fill(selectedType == type ? Color.primaryText : Color.white.opacity(0.3))
+                )
+                .overlay(
+                    Capsule().stroke(.offWhite, lineWidth: 1.5)
+                )
+        }
+        .accessibilityLabel("\(type.title) filter")
+        .accessibilityHint(selectedType == type ? "Currently selected. Double tap to deselect" : "Double tap to filter by \(type.title)")
+        .accessibilityAddTraits(selectedType == type ? [.isSelected, .isButton] : .isButton)
     }
 }

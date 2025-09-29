@@ -28,19 +28,25 @@ struct MediaSearchCardView: View {
             .frame(width: 0, height: 120)
             .padding(.trailing, 40)
             .padding(.leading, 20)
-            
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Cover image for \(item.displayName ?? "Unknown")")
             
             VStack(alignment: .leading, spacing: 10) {
                 Text(item.displayName ?? "Unknown")
                     .font(.archivo(16, weight: .medium))
                     .lineLimit(2)
+                    .accessibilityAddTraits(.isStaticText)
+                
                 if let details = item.details {
                     Text(details.joined(separator: ", "))
                         .font(.archivo(12, weight: .regular))
                         .foregroundColor(.secondary)
                         .lineLimit(2)
+                        .accessibilityLabel("Details: \(details.joined(separator: ", "))")
                 }
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(createContentAccessibilityLabel())
             
             Spacer()
             
@@ -73,9 +79,25 @@ struct MediaSearchCardView: View {
                 }
             }
             .sensoryFeedback(.success, trigger: wasTapped)
+            .accessibilityLabel(wasTapped ? "Added to catalogue" : "Add to catalogue")
+            .accessibilityHint(wasTapped ? "Item has been added successfully" : "Double tap to add this item to your catalogue")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityRemoveTraits(wasTapped ? .isButton : [])
+            .accessibilityAddTraits(wasTapped ? .isSelected : [])
         }
         .padding(.horizontal, 40)
         .modifier(ToastModifier(toast: $toast))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Media item: \(item.displayName ?? "Unknown")")
     }
     
+    private func createContentAccessibilityLabel() -> String {
+        var label = item.displayName ?? "Unknown"
+        
+        if let details = item.details, !details.isEmpty {
+            label += ". Details: \(details.joined(separator: ", "))"
+        }
+        
+        return label
+    }
 }

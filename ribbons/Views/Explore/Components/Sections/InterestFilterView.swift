@@ -22,22 +22,28 @@ struct InterestFilterView: View {
                     .foregroundStyle(.titleText)
                     .padding(.horizontal)
                     .padding(.top)
+                    .accessibilityAddTraits(.isHeader)
                 
                 Spacer()
                 
                 Button {
                     shouldOpenManualInput = true
                 } label: {
-                    CircleIcon(image: Image(systemName: "plus"), size: 16, frameSize: 28, background: Color.white)
+                    CircleIcon(image: Image(systemName: "plus"),
+                               size: 16,
+                               frameSize: 28,
+                               background: Color.white)
                         .foregroundStyle(.accent)
                 }
                 .padding(.top, 12)
                 .padding(.trailing, 20)
-                
+                .accessibilityLabel("Add interest")
+                .accessibilityHint("Tap here to add new interests.")
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
+                    
                     Button { selectedCategory = nil } label: {
                         Text("All")
                             .font(.archivo(16, weight: .medium))
@@ -51,7 +57,9 @@ struct InterestFilterView: View {
                                 Capsule().stroke(.offWhite, lineWidth: 1.5)
                             )
                     }
-
+                    .accessibilityLabel("All interests")
+                    .accessibilityAddTraits(selectedCategory == nil ? .isSelected : [])
+                    
                     ForEach(filters, id: \.self) { media in
                         FilterButton(
                             label: media.label,
@@ -60,6 +68,8 @@ struct InterestFilterView: View {
                             selectedCategory = media
                             exploreViewModel.filter(category: media)
                         }
+                        .accessibilityLabel(media.label)
+                        .accessibilityAddTraits(selectedCategory == media ? .isSelected : [])
                     }
                 }
                 .padding(.horizontal)

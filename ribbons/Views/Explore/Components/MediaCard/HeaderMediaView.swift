@@ -6,9 +6,9 @@
 //
 
 import SwiftUI
-
 struct HeaderMediaView: View {
     var item: MediaItem
+    @EnvironmentObject var userRepository: UserRepository
     
     var body: some View {
         HStack(spacing: 6) {
@@ -21,14 +21,19 @@ struct HeaderMediaView: View {
                         .scaledToFill()
                         .frame(width: 25, height: 25)
                         .clipShape(Circle())
+                        .accessibilityLabel("\(item.owner?.name ?? "The user's") profile picture")
+                        .accessibilityHint("Touch to see profile")
                 } else {
                     Image(systemName: "person.circle.fill")
                         .foregroundStyle(.pink)
                         .frame(width: 25, height: 25)
                 }
-                
-                if let ownerName = item.owner?.name {
-                    Text("**\(ownerName)** \(item.category.action)")
+
+                if let owner = item.owner {
+                    let isCurrentUser = owner.recordID.recordName == userRepository.currentUser?.recordID.recordName
+                    let displayName = isCurrentUser ? "You" : owner.name ?? "Unknown"
+                    
+                    Text("**\(displayName)** \(item.category.action)")
                         .font(.archivo(14, weight: .medium))
                         .foregroundColor(.secondary)
                 }
@@ -46,6 +51,8 @@ struct HeaderMediaView: View {
                             UIApplication.shared.open(url)
                         }
                     }
+                    .accessibilityLabel("\(service.displayName) icon")
+                    .accessibilityHint("Touch to go.")
             }
         }
     }

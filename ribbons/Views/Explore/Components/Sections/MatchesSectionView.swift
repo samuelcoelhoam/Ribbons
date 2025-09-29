@@ -17,19 +17,20 @@ struct MatchesSectionView: View {
                 .font(.archivo(24, weight: .bold))
                 .foregroundStyle(.titleText)
                 .padding(.horizontal)
+                .accessibilityLabel("Matches Section")
+                .accessibilityHint("Here you can see your matches")
 
             if !exploreViewModel.matches.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 5) {
+                    LazyHStack(spacing: 10) {
                         ForEach(exploreViewModel.matches, id: \.id) { match in
                             MatchCard(match: match, userRepository: userRepository)
-                                .frame(width: UIScreen.main.bounds.width * 0.90)
+                                .frame(width: UIScreen.main.bounds.width - 40)
                         }
                     }
-                    .padding(.horizontal)
+                    .padding(.horizontal, 10)
+                    .scrollTargetLayout()
                 }
-                .ignoresSafeArea()
-                .scrollTargetLayout()
                 .scrollTargetBehavior(.viewAligned)
                 .scrollBounceBehavior(.basedOnSize)
             } else {

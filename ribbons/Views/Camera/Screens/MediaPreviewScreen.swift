@@ -96,7 +96,7 @@ struct MediaPreviewScreen: View {
                     VStack {
                         HStack {
                             CustomTextField(
-                                placeholder: Text("Adicionar mensagem"),
+                                placeholder: Text("Add message"),
                                 text: $messageText
                             )
                             .frame(height: 40)

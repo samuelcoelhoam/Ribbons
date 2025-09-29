@@ -30,6 +30,7 @@ struct ExploreView: View {
             ZStack {
                 VStack(alignment: .leading) {
                     ExploreHeaderView()
+                        .accessibilityLabel("Explore Header")
                     Spacer()
 
                     if exploreViewModel.isLoading {

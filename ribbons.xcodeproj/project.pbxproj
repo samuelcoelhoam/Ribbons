@@ -343,7 +343,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				NEW_SETTING = "";
 				OTHER_LDFLAGS = "\"-ObjC\"";
 				PRODUCT_BUNDLE_IDENTIFIER = jessicasouza.ribbonss;
@@ -394,7 +394,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				NEW_SETTING = "";
 				OTHER_LDFLAGS = "\"-ObjC\"";
 				PRODUCT_BUNDLE_IDENTIFIER = jessicasouza.ribbonss;

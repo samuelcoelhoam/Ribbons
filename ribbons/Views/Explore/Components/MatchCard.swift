@@ -59,7 +59,7 @@ struct MatchCard: View {
     private var me: User? {
         match.users.first(where: { $0.recordID.recordName == currentUserId })
     }
-
+    
     private var friend: User? {
         match.users.first(where: { $0.recordID.recordName != currentUserId })
     }
@@ -93,7 +93,7 @@ private extension MatchCard {
                 .accessibilityLabel("Reaction bar")
                 .accessibilityHint("Double tap an emoji to send a quick reaction")
             
-            Spacer(minLength: 0)
+            Spacer(minLength: 8)
             
             chatButton
                 .accessibilityLabel("Open chat")
@@ -102,53 +102,56 @@ private extension MatchCard {
             Spacer(minLength: 0)
         }
     }
-
+    
     var emojiBar: some View {
         HStack(spacing: 15) {
+            
             ForEach(["🪩", "🤩", "😭", "👀", "🥰"], id: \.self) { emoji in
                 GeometryReader { geo in
-                    Button {
-                        let frame = geo.frame(in: .global)
-                        exploreViewModel.explode(emoji: emoji, from: frame)
-                        
-                        tappedEmoji = emoji
-                        if let chat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
-                            chatService.sendReplyMatch(text: tappedEmoji ?? "", to: chat, repliedToMatch: match)
+                    ZStack {
+                        Button {
+                            let frame = geo.frame(in: .global)
+                            exploreViewModel.explode(emoji: emoji, from: frame)
+                            
+                            tappedEmoji = emoji
+                            if let chat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
+                                chatService.sendReplyMatch(text: tappedEmoji ?? "", to: chat, repliedToMatch: match)
+                            }
+                        } label: {
+                            Text(emoji)
+                                .font(.body)
+                                .frame(maxWidth: 28, maxHeight: 28)
                         }
-                    } label: {
-                        Text(emoji)
-                            .font(.body)
-                            .frame(maxWidth: 28)
+                        .buttonStyle(.plain)
+                        .sensoryFeedback(.success, trigger: tappedEmoji)
                     }
-                    .buttonStyle(.plain)
-                    .sensoryFeedback(.success, trigger: tappedEmoji)
                 }
                 .buttonStyle(.plain)
                 .sensoryFeedback(.success, trigger: tappedEmoji)
-                // 🔊 Torna a reação clara em inglês
                 .accessibilityLabel("React with \(emojiDescription(emoji))")
                 .accessibilityHint("Sends this emoji as a reaction")
             }
-//            Button {
-//                print("abrir emojis")
-//            } label: {
-//                Image("happy")
-//                    .frame(maxWidth: 28)
-//                    .foregroundStyle(.secondaryText)
-//            }
-//            .buttonStyle(.plain)
-//            .frame(alignment: .top)
-//            .accessibilityLabel("More emojis")
-//            .accessibilityHint("Double tap to open emoji picker")
+            //            Button {
+            //                print("abrir emojis")
+            //            } label: {
+            //                Image("happy")
+            //                    .frame(maxWidth: 28)
+            //                    .foregroundStyle(.secondaryText)
+            //            }
+            //            .buttonStyle(.plain)
+            //            .frame(alignment: .top)
+            //            .accessibilityLabel("More emojis")
+            //            .accessibilityHint("Double tap to open emoji picker")
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.vertical, 12) // <- mesmo padding vertical do chatButton
+        .frame(height: 44)
         .background(
             Capsule()
                 .foregroundStyle(.accent.opacity(0.2))
         )
     }
-
+    
     var chatButton: some View {
         Button {
             openOrCreateChat()
@@ -182,7 +185,7 @@ private extension MatchCard {
                         .resizable()
                         .frame(width: 65, height: 65)
                 }
-
+                
                 Text(user?.recordID.recordName == currentUserId ? "You" : (user?.name ?? fallbackName))
                     .font(.archivo(16, weight: .medium))
                     .lineLimit(1)

@@ -13,6 +13,7 @@ import CloudKit
 struct MediaCard: View {
     var item: MediaItem
     var onDelete: ((InterestItem) -> Void)? = nil
+    var onSelect: ((MediaItem) -> Void)? = nil
     
     @EnvironmentObject var userRepository: UserRepository
     @State private var shouldShowDelete = false
@@ -24,12 +25,10 @@ struct MediaCard: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            // MARK: - Header
             HeaderMediaView(item: item)
                 .padding(.horizontal, 15)
                 .padding(.top, 10)
             
-            // MARK: - Main Content
             MainContentMediaView(item: item, detailText: detailText)
                 .padding(.horizontal)
                 .padding(.vertical, 12)
@@ -42,7 +41,6 @@ struct MediaCard: View {
             RoundedRectangle(cornerRadius: 20)
                 .stroke(.white, lineWidth: 1)
         )
-
         .contextMenu {
             if let interest = item as? InterestItem,
                interest.owner == userRepository.currentUserModel {
@@ -54,10 +52,6 @@ struct MediaCard: View {
                 }
             }
         }
-        .transition(.asymmetric(
-            insertion: .opacity.combined(with: .scale),
-            removal: .opacity.combined(with: .slide)
-        ))
         .alert("Delete interest?",
                isPresented: $shouldShowDelete,
                presenting: interestToDelete) { interest in
@@ -65,7 +59,6 @@ struct MediaCard: View {
             Button("Delete", role: .destructive) {
                 userRepository.deleteInterest(interest) { success in
                     if success {
-                        print("Deleted \(interest.displayName ?? "")")
                         onDelete?(interest)
                     }
                 }

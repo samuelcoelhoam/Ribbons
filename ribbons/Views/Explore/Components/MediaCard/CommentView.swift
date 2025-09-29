@@ -7,6 +7,31 @@
 
 import SwiftUI
 
+struct ExpandedCommentCapsule<Content: View>: View {
+    let content: Content
+    
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+    
+    var body: some View {
+        HStack {
+            content
+                .font(.archivo(16, weight: .regular))
+                .foregroundStyle(.secondaryText.opacity(1.5))
+                .lineLimit(4)
+                .padding(.horizontal, 20)
+                .multilineTextAlignment(.center)
+        }
+        .frame(minHeight: 40)
+        .frame(maxWidth: .infinity, alignment: .center)
+        .background(
+            Capsule()
+                .fill(Color.primaryText.opacity(0.4))
+        )
+    }
+}
+
 struct CommentCapsule<Content: View>: View {
     let content: Content
     
@@ -17,8 +42,8 @@ struct CommentCapsule<Content: View>: View {
     var body: some View {
         HStack {
             content
-                .font(.archivo(14, weight: .regular))
-                .foregroundStyle(.secondaryText)
+                .font(.archivo(16, weight: .regular))
+                .foregroundStyle(.secondaryText.opacity(1.5))
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .padding(.horizontal, 20)
@@ -27,7 +52,7 @@ struct CommentCapsule<Content: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             Capsule()
-                .fill(Color.primaryText.opacity(0.2))
+                .fill(Color.primaryText.opacity(0.4))
         )
     }
 }
@@ -37,6 +62,17 @@ struct CommentView: View {
     
     var body: some View {
         CommentCapsule {
+            Text(comment)
+        }
+    }
+}
+
+
+struct ExpandedCommentView: View {
+    let comment: String
+    
+    var body: some View {
+        ExpandedCommentCapsule {
             Text(comment)
         }
     }

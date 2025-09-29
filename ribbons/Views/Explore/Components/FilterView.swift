@@ -13,6 +13,9 @@ struct FilterView: View {
     @EnvironmentObject var exploreVM: ExploreViewModel
     var category: MediaCategory
     
+    @Binding var showExpanded: Bool
+    @Binding var selectedItem: MediaItem?
+    
     var body: some View {
         ZStack {
             if exploreVM.media.isEmpty {
@@ -40,6 +43,12 @@ struct FilterView: View {
                             }
                         }
                             .padding(.horizontal)
+                            .onTapGesture {
+                                selectedItem = item
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                    showExpanded = true
+                                }
+                            }
                     }
                 }
             }

@@ -55,5 +55,6 @@ struct HeaderMediaView: View {
                     .accessibilityHint("Touch to go.")
             }
         }
+        .frame(maxWidth: .infinity)
     }
 }

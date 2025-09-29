@@ -12,6 +12,9 @@ import MusicKit
 struct FeedView: View {
     @EnvironmentObject var exploreVM : ExploreViewModel
     
+    @Binding var showExpanded: Bool
+    @Binding var selectedItem: MediaItem?
+    
     var body: some View {
         LazyVStack(spacing: 12) {
             ForEach(exploreVM.allMedia, id: \.id) { item in
@@ -22,6 +25,12 @@ struct FeedView: View {
                     }
                 }
                     .padding(.horizontal)
+                    .onTapGesture {
+                        selectedItem = item
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                            showExpanded = true
+                        }
+                    }
             }
         }
     }

@@ -17,6 +17,9 @@ struct InterestView: View {
     @State private var shouldShowDelete = false
     @State private var selectedCategory: MediaCategory? = nil
     
+    @Binding var showExpanded: Bool
+    @Binding var selectedItem: MediaItem?
+    
     var filters: [MediaCategory] = [.album, .artist, .channel, .game, .book, .video]
     
     var filteredInterests: [InterestItem] {
@@ -97,6 +100,12 @@ struct InterestView: View {
                                         }
                                     }
                                         .padding(.horizontal)
+                                        .onTapGesture {
+                                            selectedItem = item
+                                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                                showExpanded = true
+                                            }
+                                        }
                                 }
                             }
                             .animation(.snappy, value: selectedCategory)

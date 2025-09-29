@@ -22,6 +22,9 @@ struct ProfileView: View {
     @State private var isBlocking = false
     @State private var showError = false
     
+    @State var showExpanded = false
+    @State var selectedItem: MediaItem? = nil
+    
     var isCurrentUser: Bool {
         if let id = user?.userId {
             return id == userRepository.currentUserModel?.userId
@@ -122,7 +125,7 @@ struct ProfileView: View {
                             Group {
                                 switch selectedSection {
                                 case sections.first:
-                                    InterestView(user: user)
+                                    InterestView(user: user, showExpanded: $showExpanded, selectedItem: $selectedItem)
                                         .accessibilityLabel("\(isCurrentUser ? "My Interests" : "Interests") section")
                                 case sections.last:
                                     MatchView(user: user)
@@ -172,6 +175,19 @@ struct ProfileView: View {
                         .accessibilityLabel("Blocking user, please wait")
                 }
             }
+            .sheet(isPresented: $showExpanded) {
+                if let item = selectedItem {
+                    VStack {
+                        Spacer()
+                        MediaCardExpanded(item: item)
+                            .padding(.vertical, 40)
+                            .presentationDetents([.medium, .large])
+                            .presentationBackground(.thinMaterial)
+                            .presentationDragIndicator(.visible)
+                        Spacer()
+                    }
+                }
+            }
             .onAppear {
                 selectedSection = sections.first ?? ""
                 profileViewModel.configure(
@@ -201,6 +217,7 @@ struct ProfileView: View {
                 Text("Something went wrong while blocking this user.")
             }
             .accessibilityLabel("Block user error")
+            
             
         } else {
             EmptyView()

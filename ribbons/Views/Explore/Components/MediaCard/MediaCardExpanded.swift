@@ -9,7 +9,7 @@ import SwiftUI
 import CloudKit
 
 struct MediaCardExpanded: View {
-    var item: MediaItem
+    @State var item: MediaItem
     @EnvironmentObject var userRepository: UserRepository
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
     
@@ -18,13 +18,12 @@ struct MediaCardExpanded: View {
     }
     
     var body: some View {
-        VStack(spacing: 15) {
+        VStack(spacing: 10) {
             
             VStack {
-                
                 HeaderMediaView(item: item)
-                    .padding(.horizontal, 15)
-                    .padding(.top, 10)
+                    .padding(.horizontal, 5)
+                    .padding(.top, 3)
                 
                 GeometryReader { geometry in
                     if item.service == .steam {
@@ -48,14 +47,17 @@ struct MediaCardExpanded: View {
                 Text(item.displayName ?? "Unknown Title")
                     .font(.archivo(18, weight: .medium))
                     .foregroundStyle(.secondaryText)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
+                    .lineLimit(nil)
+                    .multilineTextAlignment(.center)
                     .accessibilityLabel("Title: \(item.displayName ?? "Unknown Title")")
+                    .padding(.bottom, 5)
                 
                 if !detailText.isEmpty {
                     Text(detailText)
                         .font(.archivo(16, weight: .medium))
                         .foregroundColor(.secondary)
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
+                        .lineLimit(nil)
+                        .multilineTextAlignment(.center)
                         .accessibilityLabel("Details: \(detailText)")
                     
                 }
@@ -85,23 +87,131 @@ struct MediaCardExpanded: View {
                     .stroke(.white, lineWidth: 1)
             )
             
-            FooterMediaView(item: item)
+            FooterMediaExpandedView(item: item)
+                .padding(.horizontal, 35)
             
         }
         .padding(.horizontal, 40)
     }
 }
 
-#Preview {
-    let user = User(
-        userId: CKRecord.ID().recordName,
-        email: "test@example.com",
-        name: "Sabrina",
-        profilePic: UIImage(named: "music-ShortNSweet"),
-        interests: []
-    )
+
+struct FooterMediaExpandedView: View {
+    @State var item: MediaItem
+    @EnvironmentObject var userRepository: UserRepository
+    @State private var editingComment = false
+    @State private var newComment: String = ""
     
-    let interest = InterestItem(owner: user, recordID: CKRecord.ID(), id: "", displayName: "My Chemical Romance", details: ["Emo"], imageURL: "https://www.emp-online.com/dw/image/v2/BBQV_PRD/on/demandware.static/-/Sites-master-emp/default/dw46b9c038/images/4/2/9/9/429990.jpg?sfrm=png", service: .appleMusic, category: .album, date: Date.now)
+    var isOwner: Bool {
+        guard let currentUser = userRepository.currentUserModel else { return false }
+        return item.owner?.recordID == currentUser.recordID
+    }
     
-    MediaCardExpanded(item: interest)
+    var body: some View {
+        HStack {
+            if isOwner {
+                // Sou o dono do item
+                if let comment = item.comment, !comment.isEmpty {
+                    ExpandedCommentView(comment: comment)
+                        .onTapGesture {
+                            editingComment = true
+                            newComment = comment
+                        }
+                } else {
+                    if editingComment {
+                        TextField("Add a comment...", text: $newComment, onCommit: {
+                            saveComment(newComment)
+                        })
+                        .font(.archivo(16, weight: .regular))
+                        .foregroundStyle(.secondaryText.opacity(1.5))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .padding(.horizontal, 12)
+                        .frame(height: 40)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            Capsule()
+                                .fill(Color.primaryText.opacity(0.2))
+                        )
+                    } else {
+                        Button {
+                            editingComment = true
+                        } label: {
+                            ExpandedCommentCapsule {
+                                HStack {
+                                    Text("Add comment...")
+                                        .font(.archivo(16, weight: .regular))
+                                        .foregroundStyle(.secondaryText.opacity(1.5))
+                                        .lineLimit(1)
+                                }
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            } else {
+                // Não sou o dono do item
+                if let comment = item.comment, !comment.isEmpty {
+                    HStack {
+                        CommentView(comment: comment)
+                        
+                        Button {
+                            print("abrir chat")
+                        } label: {
+                            Image(systemName: "message")
+                                .foregroundStyle(.white)
+                        }
+                        .padding(.vertical, 10)
+                        .padding(.horizontal, 15)
+                        .background(
+                            Capsule()
+                                .foregroundStyle(.accent.opacity(0.5))
+                                .shadow(radius: 2)
+                        )
+                    }
+                } else {
+                    HStack(spacing: 15) {
+                        ForEach(["🤩", "😤" , "😍", "👀", "✌️"], id: \.self) { emoji in
+                            Button { print(emoji) } label: {
+                                Text(emoji).font(.system(size: 20))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 10)
+                    .background(
+                        Capsule()
+                            .foregroundStyle(.accent.opacity(0.2))
+                            .shadow(radius: 2)
+                    )
+                    
+                    Spacer()
+                    
+                    Button {
+                        print("abrir chat")
+                    } label: {
+                        Image(systemName: "message")
+                            .foregroundStyle(.white)
+                    }
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 15)
+                    .background(
+                        Capsule()
+                            .foregroundStyle(.accent.opacity(0.5))
+                            .shadow(radius: 2)
+                    )
+                }
+            }
+        }
+    }
+    
+    private func saveComment(_ text: String) {
+        userRepository.updateComment(for: item as! InterestItem, newComment: text) { success in
+            if success {
+                item.comment = text
+                editingComment = false
+            }
+        }
+    }
 }

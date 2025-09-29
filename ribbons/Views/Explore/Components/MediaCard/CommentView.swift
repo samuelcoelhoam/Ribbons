@@ -22,12 +22,13 @@ struct ExpandedCommentCapsule<Content: View>: View {
                 .foregroundStyle(.secondaryText.opacity(1.5))
                 .lineLimit(4)
                 .padding(.horizontal, 20)
+                .padding(.vertical, 10)
                 .multilineTextAlignment(.center)
         }
         .frame(minHeight: 40)
         .frame(maxWidth: .infinity, alignment: .center)
         .background(
-            Capsule()
+            RoundedRectangle(cornerRadius: 20)
                 .fill(Color.primaryText.opacity(0.4))
         )
     }

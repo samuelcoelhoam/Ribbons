@@ -151,7 +151,7 @@ struct FooterMediaExpandedView: View {
                 // Não sou o dono do item
                 if let comment = item.comment, !comment.isEmpty {
                     HStack {
-                        CommentView(comment: comment)
+                        ExpandedCommentView(comment: comment)
                         
                         Button {
                             print("abrir chat")
@@ -162,7 +162,7 @@ struct FooterMediaExpandedView: View {
                         .padding(.vertical, 10)
                         .padding(.horizontal, 15)
                         .background(
-                            Capsule()
+                            RoundedRectangle(cornerRadius: 20)
                                 .foregroundStyle(.accent.opacity(0.5))
                                 .shadow(radius: 2)
                         )
@@ -195,7 +195,7 @@ struct FooterMediaExpandedView: View {
                     .padding(.vertical, 10)
                     .padding(.horizontal, 15)
                     .background(
-                        Capsule()
+                        RoundedRectangle(cornerRadius: 20)
                             .foregroundStyle(.accent.opacity(0.5))
                             .shadow(radius: 2)
                     )

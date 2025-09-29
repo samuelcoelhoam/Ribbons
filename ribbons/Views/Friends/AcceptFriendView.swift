@@ -32,6 +32,7 @@ struct AcceptFriendView: View {
                     .resizable()
                     .ignoresSafeArea()
                     .scaledToFill()
+                    .accessibilityHidden(true)
                 
                 VStack(spacing: 12) {
                     if let user = effectiveSender,
@@ -43,13 +44,18 @@ struct AcceptFriendView: View {
                                     .font(.rowdies(38, weight: .bold))
                                     .foregroundColor(.primaryText)
                                     .padding(.bottom)
+                                    .accessibilityAddTraits(.isHeader)
+                                    .accessibilityLabel("Accept \(name)'s friend invite?")
                                 
                                 Text("Your friend wants to share some of their favorites with you. Dive into \(name)'s world and have fun together!")
                                     .font(.archivo(16, weight: .regular))
                                     .foregroundColor(.terciaryText)
+                                    .accessibilityLabel("Your friend \(name) wants to share some of their favorites with you. Dive into their world and have fun together!")
                             }
                         }
                         .padding(.horizontal, 30)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityLabel("Friend invitation details")
                         
                         if let profilePic = user.profilePic {
                             Image(uiImage: profilePic)
@@ -58,15 +64,16 @@ struct AcceptFriendView: View {
                                 .frame(width: 150, height: 150)
                                 .clipShape(RoundedRectangle(cornerRadius: 20))
                                 .padding(120)
+                                .accessibilityLabel("\(user.name ?? "Friend")'s profile picture")
                         } else {
-                            
                             Image(systemName: "person.crop.square.fill")
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 150, height: 150)
                                 .clipShape(RoundedRectangle(cornerRadius: 20))
                                 .padding(120)
-                            
+                                .accessibilityLabel("Default profile picture")
+                                .accessibilityHint("Friend has no profile picture set")
                         }
                         
                         HStack {
@@ -84,6 +91,8 @@ struct AcceptFriendView: View {
                                 }
                             }
                             .frame(maxWidth: .infinity, maxHeight: 52)
+                            .accessibilityLabel("Decline friend request")
+                            .accessibilityHint("Double tap to decline the friend invitation")
                             
                             Button {
                                 shouldNavigate = true
@@ -98,18 +107,21 @@ struct AcceptFriendView: View {
                                 }
                             }
                             .frame(maxWidth: .infinity, maxHeight: 52)
+                            .accessibilityLabel("Accept friend request")
+                            .accessibilityHint("Double tap to accept the friend invitation and continue to agreement")
                         }
                         .padding(.horizontal, 30)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityLabel("Friend request action buttons")
                         
                     } else {
                         ProgressView()
-                            .onAppear{
-                                print("trying something here")
-                            }
+                            .accessibilityLabel("Loading friend request")
                     }
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Friend invitation screen")
             }
-            // Move BOTH navigationDestination modifiers inside the NavigationStack
             .navigationDestination(isPresented: $shouldNavigate) {
                 FriendshipAgreementView()
             }

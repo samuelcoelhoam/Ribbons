@@ -26,6 +26,7 @@ struct MatchNotificationView: View {
                             .frame(width: 50, height: 50)
                             .clipShape(Circle())
                             .alignmentGuide(.top) { d in d[.top] }
+                            .accessibilityHidden(true)
                     }
                     
                     if let profilePic2 = match.match.users.last?.profilePic {
@@ -34,9 +35,12 @@ struct MatchNotificationView: View {
                             .scaledToFill()
                             .frame(width: 50, height: 50)
                             .clipShape(Circle())
+                            .accessibilityHidden(true)
                     }
                 }
                 .padding(.leading, 4)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Profile pictures of you and your friend")
                 
                 // MARK: - Texto
                 if let friendName = match.friend.name, let interestName = match.match.interests.first?.displayName {
@@ -55,10 +59,28 @@ struct MatchNotificationView: View {
                     .foregroundStyle(.secondaryText)
                     .padding(.trailing, 16)
                     .padding(.bottom, 4)
+                    .accessibilityLabel("Time: \(match.createdAt.timeAgoDisplay())")
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(createAccessibilityLabel())
 
         }
         .padding(.leading)
         .padding(.vertical, 12)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Match notification")
+        .accessibilityHint("You and a friend have a common interest")
+    }
+    
+    private func createAccessibilityLabel() -> String {
+        var label = "Match notification. "
+        
+        if let friendName = match.friend.name, let interestName = match.match.interests.first?.displayName {
+            label += "You and \(friendName) matched on \(interestName). "
+        }
+        
+        label += "Time: \(match.createdAt.timeAgoDisplay())"
+        
+        return label
     }
 }

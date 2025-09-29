@@ -25,6 +25,7 @@ struct FriendRequestNotificationView: View {
                         .scaledToFill()
                         .frame(width: 50, height: 50)
                         .clipShape(Circle())
+                        .accessibilityLabel("\(request.sender.name ?? "User")'s profile picture")
                 }
 
                 // MARK: - Name + Buttons
@@ -35,6 +36,7 @@ struct FriendRequestNotificationView: View {
                             .foregroundStyle(.secondaryText)
                             .lineLimit(2)
                             .multilineTextAlignment(.leading)
+                            .accessibilityLabel("\(name) sent a friend request")
                     }
 
                     if request.request.status == .pending {
@@ -53,6 +55,8 @@ struct FriendRequestNotificationView: View {
                                     )
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Accept friend request from \(request.sender.name ?? "user")")
+                            .accessibilityHint("Double tap to view and accept the friend request")
 
                             Button {
                                 withAnimation(.easeInOut(duration: 0.3)) {
@@ -74,19 +78,43 @@ struct FriendRequestNotificationView: View {
                                     )
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Decline friend request from \(request.sender.name ?? "user")")
+                            .accessibilityHint("Double tap to decline and remove this request")
                         }
+                        .accessibilityElement(children: .contain)
+                        .accessibilityLabel("Friend request actions")
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(createContentAccessibilityLabel())
 
                 // MARK: - Timestamp
                 Text(request.createdAt.timeAgoDisplay())
                     .font(.archivo(12, weight: .regular))
                     .foregroundStyle(.secondaryText)
+                    .accessibilityLabel("Received \(request.createdAt.timeAgoDisplay())")
             }
             .padding(.horizontal)
             .padding(.vertical, 12)
             .transition(.move(edge: .trailing).combined(with: .opacity))
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Friend request notification")
+            .accessibilityHint("Pending friend request waiting for your response")
         }
+    }
+    
+    private func createContentAccessibilityLabel() -> String {
+        var label = ""
+        
+        if let name = request.sender.name {
+            label += "\(name) sent a friend request. "
+        }
+        
+        if request.request.status == .pending {
+            label += "Request is pending your response."
+        }
+        
+        return label
     }
 }

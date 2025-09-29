@@ -46,6 +46,8 @@ struct CustomizeProfileView: View {
                     // Top Bar
                     HStack {
                         BackButton()
+                            .accessibilityLabel("Back button")
+                            .accessibilityHint("Double tap to go back")
                         Spacer()
                     }
                     .padding(.horizontal)
@@ -56,72 +58,83 @@ struct CustomizeProfileView: View {
                             .padding(.trailing, 10)
                     }
                     .padding(.top, 8)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Profile customization screen")
                     
                     Spacer(minLength: 150)
                     
-                        VStack(spacing: 24) {
-                            // Foto centralizada
-                            ZStack(alignment: .bottomTrailing) {
-                                if let data = selectedImageData, let image = UIImage(data: data) {
-                                    Image(uiImage: image)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 150, height: 150)
-                                        .clipShape(RoundedRectangle(cornerRadius: 20))
-                                } else if let profilePic = user.profilePic {
-                                    Image(uiImage: profilePic)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 150, height: 150)
-                                        .clipShape(RoundedRectangle(cornerRadius: 20))
-                                } else {
-                                    Image(systemName: "person.crop.square.fill")
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 150, height: 150)
-                                        .clipShape(RoundedRectangle(cornerRadius: 20))
-                                        .foregroundStyle(.accent.opacity(0.5))
-                                }
-                                
-                                Button {
-                                    showActionSheet = true
-                                    print("editar foto")
-                                } label: {
-                                    CircleIcon(image: Image(systemName: "pencil"), background: Color.white.opacity(0.8))
-                                        .foregroundStyle(.primaryText)
-                                }
-                                .padding(-10)
+                    VStack(spacing: 24) {
+                        // Foto centralizada
+                        ZStack(alignment: .bottomTrailing) {
+                            if let data = selectedImageData, let image = UIImage(data: data) {
+                                Image(uiImage: image)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 150, height: 150)
+                                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                                    .accessibilityLabel("Selected profile picture")
+                            } else if let profilePic = user.profilePic {
+                                Image(uiImage: profilePic)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 150, height: 150)
+                                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                                    .accessibilityLabel("Current profile picture")
+                            } else {
+                                Image(systemName: "person.crop.square.fill")
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 150, height: 150)
+                                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                                    .foregroundStyle(.accent.opacity(0.5))
+                                    .accessibilityLabel("Default profile picture")
                             }
-                            .frame(maxWidth: .infinity)
                             
-
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("Name")
-                                    .font(.archivo(14, weight: .medium))
-                                    .foregroundStyle(.secondaryText)
-                                
-                                TextField("", text: $name)
-                                    .font(.archivo(16, weight: .medium))
-                                    .foregroundStyle(.terciaryText)
-                                    .padding(12)
-                                    .background(
-                                            RoundedRectangle(cornerRadius: 8)
-                                                .foregroundStyle(.white)
-                                        )
-                                    .onChange(of: name) {oldValue, newValue in
-                                        isModified = (newValue != user.name)
-                                    }
+                            Button {
+                                showActionSheet = true
+                                print("editar foto")
+                            } label: {
+                                CircleIcon(image: Image(systemName: "pencil"), background: Color.white.opacity(0.8))
+                                    .foregroundStyle(.primaryText)
                             }
-                            .padding(.horizontal, 45)
-                            
-                            Spacer(minLength: 100)
+                            .padding(-10)
+                            .accessibilityLabel("Edit profile picture")
+                            .accessibilityHint("Double tap to change your profile picture")
                         }
-                        .padding(.top, 20)
-                    
+                        .frame(maxWidth: .infinity)
+                        
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Name")
+                                .font(.archivo(14, weight: .medium))
+                                .foregroundStyle(.secondaryText)
+                                .accessibilityAddTraits(.isStaticText)
+                            
+                            TextField("", text: $name)
+                                .font(.archivo(16, weight: .medium))
+                                .foregroundStyle(.terciaryText)
+                                .padding(12)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .foregroundStyle(.white)
+                                )
+                                .accessibilityLabel("Name field")
+                                .accessibilityHint("Enter your name")
+                                .accessibilityValue(name.isEmpty ? "Empty" : name)
+                                .onChange(of: name) {oldValue, newValue in
+                                    isModified = (newValue != user.name)
+                                }
+                        }
+                        .padding(.horizontal, 45)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityLabel("Name input section")
+                        
+                        Spacer(minLength: 100)
+                    }
+                    .padding(.top, 20)
                     
                     VStack {
                         Button {
-                                                        
                             isLoading = true
                             
                             // Salvar nome
@@ -164,6 +177,10 @@ struct CustomizeProfileView: View {
                         .disabled(!isModified)
                         .padding(.horizontal, 45)
                         .padding(.bottom, 20)
+                        .accessibilityLabel("Save profile changes")
+                        .accessibilityHint(isModified ? "Double tap to save your profile changes" : "Save button disabled until changes are made")
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityRemoveTraits(!isModified ? .isButton : [])
                     }
                 }
                 .background(
@@ -171,12 +188,14 @@ struct CustomizeProfileView: View {
                         .resizable()
                         .ignoresSafeArea()
                         .scaledToFill()
+                        .accessibilityHidden(true)
                 )
                 
                 .sheet(isPresented: $showCamera) {
                     CameraPicker { image in
                         selectedImageData = image.jpegData(compressionQuality: 0.8)
                     }
+                    .accessibilityLabel("Camera picker")
                 }
                 // Abre a galeria
                 .photosPicker(isPresented: $showGallery, selection: $selectedItem, matching: .images, photoLibrary: .shared())
@@ -190,24 +209,33 @@ struct CustomizeProfileView: View {
                             }
                         }
                     }
+                    .accessibilityLabel("Take photo with camera")
                     Button("Choose from Gallery") { showGallery = true }
+                        .accessibilityLabel("Choose photo from gallery")
                     Button("Cancel", role: .cancel) {}
+                        .accessibilityLabel("Cancel photo selection")
                 }
+                .accessibilityLabel("Photo selection options")
                 .alert("Error", isPresented: $showErrorAlert) {
                     Button("OK", role: .cancel) {}
+                        .accessibilityLabel("OK")
                 } message: {
                     Text("Unable to save your profile picture. Please try again.")
                 }
+                .accessibilityLabel("Profile save error")
                 .alert("Error", isPresented: $showPermissionAlert) {
                     Button("Open Settings") {
                         if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                             UIApplication.shared.open(settingsURL)
                         }
                     }
+                    .accessibilityLabel("Open settings to enable camera access")
                     Button("Cancel", role: .cancel) {}
+                    .accessibilityLabel("Cancel and stay in app")
                 } message: {
                     Text("Camera access is required to take a photo. Please enable it in Settings.")
                 }
+                .accessibilityLabel("Camera permission required")
                 .padding(.bottom, 40)
                 .onChange(of: selectedItem) {
                     Task {
@@ -220,6 +248,8 @@ struct CustomizeProfileView: View {
             }
             .navigationBarBackButtonHidden()
             .modifier(ToastModifier(toast: $toast))
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Profile customization screen")
         }
     }
 }

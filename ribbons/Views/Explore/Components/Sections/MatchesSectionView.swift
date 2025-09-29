@@ -17,6 +17,8 @@ struct MatchesSectionView: View {
                 .font(.archivo(24, weight: .bold))
                 .foregroundStyle(.titleText)
                 .padding(.horizontal)
+                .accessibilityLabel("Matches Section")
+                .accessibilityHint("Here you can see your matches")
 
             if !exploreViewModel.matches.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {

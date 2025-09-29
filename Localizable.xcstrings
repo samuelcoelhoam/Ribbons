@@ -119,7 +119,11 @@
         }
       }
     },
+    "__You have a right to:__ \n• Revoke Ribbons' access to integrated platforms at any time; \n• Delete all your data stored in the app; \n• View what data is stored about you; \n• Request support or clarification regarding privacy. \n \n __You are responsible for:__ \n• Keeping your login credentials secure; \n• Not violating third-party rights when sharing your data; \n• Using the app in compliance with applicable law." : {
+
+    },
     "__You have a right to:__ \n• Revoke Ribbons’ access to integrated platforms at any time; \n• Delete all your data stored in the app; \n• View what data is stored about you; \n• Request support or clarification regarding privacy. \n \n __You are responsible for:__ \n• Keeping your login credentials secure; \n• Not violating third-party rights when sharing your data; \n• Using the app in compliance with applicable law." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -211,6 +215,9 @@
         }
       }
     },
+    "%@ column header" : {
+
+    },
     "%@ don’t have any matches yet" : {
       "localizations" : {
         "pt-BR" : {
@@ -220,6 +227,9 @@
           }
         }
       }
+    },
+    "%@ filter" : {
+
     },
     "%@ hasn’t added any interests of this type yet" : {
       "extractionState" : "stale",
@@ -243,7 +253,51 @@
         }
       }
     },
+    "%@ icon" : {
+
+    },
+    "%@ platform icon" : {
+
+    },
+    "%@ profile picture" : {
+
+    },
+    "%@ section" : {
+
+    },
+    "%@ sent a friend request" : {
+
+    },
     "%@ still doesn't have any interests :(" : {
+
+    },
+    "%@ tab" : {
+
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@'s profile" : {
+
+    },
+    "%@'s profile picture" : {
 
     },
     "%lld" : {
@@ -255,6 +309,9 @@
           }
         }
       }
+    },
+    "%lld plays this week" : {
+
     },
     "%lld plays this week." : {
 
@@ -279,7 +336,11 @@
         }
       }
     },
+    "• Provide Ribbons' core features (such as interest-based matches, recommendations, and sharing with friends). \n• Facilitate integration with Apple Music, Steam, Hardcover, and YouTube. \n• Show only to your friends the data you choose to share. \n• Ensure account security and prevent misuse. \n• Improve app experience and develop new features. \n• Comply with legal requirements when necessary." : {
+
+    },
     "• Provide Ribbons’ core features (such as interest-based matches, recommendations, and sharing with friends). \n• Facilitate integration with Apple Music, Steam, Hardcover, and YouTube. \n• Show only to your friends the data you choose to share. \n• Ensure account security and prevent misuse. \n• Improve app experience and develop new features. \n• Comply with legal requirements when necessary." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -339,7 +400,11 @@
         }
       }
     },
+    "• We use Apple CloudKit to securely store data. \n• Access tokens are not redistributed or used outside of Ribbons. \n• We retain your information only while your account is active. Once deleted, your data is permanently removed." : {
+
+    },
     "• We use Apple CloudKit to securely store data. \n• Access tokens are not redistributed or used outside of Ribbons. \n• We retain your information only while your account is active. Once deleted, your data is permanently removed." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -502,6 +567,12 @@
         }
       }
     },
+    "About and support options" : {
+
+    },
+    "About section" : {
+
+    },
     "Accept" : {
       "localizations" : {
         "pt-BR" : {
@@ -512,6 +583,9 @@
         }
       }
     },
+    "Accept %@'s friend invite?" : {
+
+    },
     "Accept %@'s invite?" : {
       "localizations" : {
         "pt-BR" : {
@@ -521,6 +595,12 @@
           }
         }
       }
+    },
+    "Accept friend request" : {
+
+    },
+    "Accept friend request from %@" : {
+
     },
     "Access Key." : {
       "localizations" : {
@@ -542,6 +622,12 @@
         }
       }
     },
+    "Account management options" : {
+
+    },
+    "Account section" : {
+
+    },
     "Actions to %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -562,6 +648,9 @@
         }
       }
     },
+    "Add friends screen" : {
+
+    },
     "Add friends so you can see them here!" : {
       "localizations" : {
         "en" : {
@@ -578,6 +667,15 @@
         }
       }
     },
+    "Add to catalogue" : {
+
+    },
+    "Added to catalogue" : {
+
+    },
+    "Adicionar interesse" : {
+
+    },
     "Adicionar mensagem" : {
       "localizations" : {
         "pt-BR" : {
@@ -587,6 +685,9 @@
           }
         }
       }
+    },
+    "Album cover for %@" : {
+
     },
     "All" : {
       "localizations" : {
@@ -599,6 +700,9 @@
       }
     },
     "All data related to this service will be deleted. Continue?" : {
+
+    },
+    "All data related to this service will be deleted. Do you want to continue?" : {
 
     },
     "and " : {
@@ -653,6 +757,12 @@
         }
       }
     },
+    "Available streaming platforms: %@" : {
+
+    },
+    "Back button" : {
+
+    },
     "Block" : {
       "localizations" : {
         "en" : {
@@ -672,7 +782,25 @@
     "Block %@?" : {
 
     },
+    "Block user" : {
+
+    },
+    "Block user confirmation" : {
+
+    },
+    "Block user error" : {
+
+    },
+    "Blocking user overlay" : {
+
+    },
+    "Blocking user, please wait" : {
+
+    },
     "Blocking user..." : {
+
+    },
+    "Browse through your contacts to invite friends" : {
 
     },
     "By using our app, you agree to these Terms of Use. __PLEASE READ THEM CAREFULLY.__ " : {
@@ -684,6 +812,9 @@
           }
         }
       }
+    },
+    "By using our app, you agree to these Terms of Use. Please read them carefully." : {
+
     },
     "Camera access is required to take a photo. Please enable it in Settings." : {
       "localizations" : {
@@ -701,6 +832,12 @@
         }
       }
     },
+    "Camera permission required" : {
+
+    },
+    "Camera picker" : {
+
+    },
     "Cancel" : {
       "localizations" : {
         "en" : {
@@ -716,6 +853,27 @@
           }
         }
       }
+    },
+    "Cancel and stay in app" : {
+
+    },
+    "Cancel block" : {
+
+    },
+    "Cancel delete account" : {
+
+    },
+    "Cancel delete data" : {
+
+    },
+    "Cancel deletion" : {
+
+    },
+    "Cancel logout" : {
+
+    },
+    "Cancel photo selection" : {
+
     },
     "Chat" : {
       "localizations" : {
@@ -759,6 +917,9 @@
         }
       }
     },
+    "Choose photo from gallery" : {
+
+    },
     "Code" : {
       "localizations" : {
         "pt-BR" : {
@@ -779,6 +940,18 @@
         }
       }
     },
+    "Confirm block user" : {
+
+    },
+    "Confirm delete account" : {
+
+    },
+    "Confirm delete data" : {
+
+    },
+    "Confirm logout" : {
+
+    },
     "Connect" : {
       "localizations" : {
         "en" : {
@@ -794,6 +967,12 @@
           }
         }
       }
+    },
+    "Connect %@" : {
+
+    },
+    "Connect to streaming platforms to see content from friends" : {
+
     },
     "Connect what \nyou watch" : {
 
@@ -930,6 +1109,15 @@
         }
       }
     },
+    "Connected platforms section" : {
+
+    },
+    "Contacts list" : {
+
+    },
+    "Contains shared interest, reaction options, and chat button" : {
+
+    },
     "Contract Signed!" : {
       "localizations" : {
         "pt-BR" : {
@@ -940,6 +1128,27 @@
         }
       }
     },
+    "Cover image for %@" : {
+
+    },
+    "Current profile picture" : {
+
+    },
+    "Currently selected. Double tap to deselect" : {
+
+    },
+    "Currently selected. Double tap to switch to another tab" : {
+
+    },
+    "Data collection details table for integrated platforms" : {
+
+    },
+    "Data collection table headers: %@" : {
+
+    },
+    "Data provided by %@" : {
+
+    },
     "Decline" : {
       "localizations" : {
         "pt-BR" : {
@@ -949,6 +1158,15 @@
           }
         }
       }
+    },
+    "Decline friend request" : {
+
+    },
+    "Decline friend request from %@" : {
+
+    },
+    "Default profile picture" : {
+
     },
     "Delete" : {
       "localizations" : {
@@ -980,6 +1198,12 @@
           }
         }
       }
+    },
+    "Delete account or data" : {
+
+    },
+    "Delete confirmation dialog" : {
+
     },
     "Delete interest?" : {
 
@@ -1014,10 +1238,20 @@
         }
       }
     },
+    "Delete options selection" : {
+
+    },
+    "Deleting, please wait" : {
+
+    },
     "Deleting…" : {
 
     },
+    "Deletion error" : {
+
+    },
     "Desconectar" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1028,6 +1262,7 @@
       }
     },
     "Desconectar %@?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1047,10 +1282,127 @@
         }
       }
     },
+    "Details: %@" : {
+
+    },
     "Disconnect" : {
 
     },
+    "Disconnect %@" : {
+
+    },
     "Disconnect %@?" : {
+
+    },
+    "Disconnect service confirmation" : {
+
+    },
+    "Double tap an emoji to send a quick reaction" : {
+
+    },
+    "Double tap and hold to accept the friendship agreement" : {
+
+    },
+    "Double tap to accept the friend invitation and continue to agreement" : {
+
+    },
+    "Double tap to acknowledge the privacy policy and continue" : {
+
+    },
+    "Double tap to acknowledge the terms and continue to privacy policy" : {
+
+    },
+    "Double tap to add this item to your catalogue" : {
+
+    },
+    "Double tap to add to your catalogue" : {
+
+    },
+    "Double tap to block %@" : {
+
+    },
+    "Double tap to change your profile picture" : {
+
+    },
+    "Double tap to connect %@" : {
+
+    },
+    "Double tap to contact support" : {
+
+    },
+    "Double tap to customize your profile" : {
+
+    },
+    "Double tap to decline and remove this request" : {
+
+    },
+    "Double tap to decline the friend invitation" : {
+
+    },
+    "Double tap to delete your account or data" : {
+
+    },
+    "Double tap to disconnect from %@" : {
+
+    },
+    "Double tap to filter by %@" : {
+
+    },
+    "Double tap to go back" : {
+
+    },
+    "Double tap to log out of your account" : {
+
+    },
+    "Double tap to open details" : {
+
+    },
+    "Double tap to open emoji picker" : {
+
+    },
+    "Double tap to open settings" : {
+
+    },
+    "Double tap to proceed to the next screen" : {
+
+    },
+    "Double tap to save your profile changes" : {
+
+    },
+    "Double tap to select %@" : {
+
+    },
+    "Double tap to share an URL invite to your friends through other apps" : {
+
+    },
+    "Double tap to start or continue a conversation with this match" : {
+
+    },
+    "Double tap to view and accept the friend request" : {
+
+    },
+    "Double tap to view more details" : {
+
+    },
+    "Double tap to view privacy policy" : {
+
+    },
+    "Double tap to view profile details" : {
+
+    },
+    "Double tap to view terms of use" : {
+
+    },
+    "Edit profile" : {
+
+    },
+    "Edit profile picture" : {
+
+    },
+    "Empty feed" : {
+
+    },
+    "Empty search results" : {
 
     },
     "Enter a Word" : {
@@ -1079,7 +1431,11 @@
         }
       }
     },
+    "Enter your name" : {
+
+    },
     "Erro: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1105,6 +1461,9 @@
         }
       }
     },
+    "Error: %@" : {
+
+    },
     "Explore" : {
       "localizations" : {
         "pt-BR" : {
@@ -1114,6 +1473,9 @@
           }
         }
       }
+    },
+    "Explore Header" : {
+
     },
     "Feel free to use your nickname" : {
       "localizations" : {
@@ -1130,6 +1492,9 @@
           }
         }
       }
+    },
+    "Fingerprint confirmation button" : {
+
     },
     "For questions or complaints related to these Terms, please contact us: \nE-mail: support@ribbons.team" : {
       "localizations" : {
@@ -1151,6 +1516,24 @@
         }
       }
     },
+    "Friend has no profile picture set" : {
+
+    },
+    "Friend invitation details" : {
+
+    },
+    "Friend invitation screen" : {
+
+    },
+    "Friend request action buttons" : {
+
+    },
+    "Friend request actions" : {
+
+    },
+    "Friend request notification" : {
+
+    },
     "Friendship Agreement" : {
       "localizations" : {
         "pt-BR" : {
@@ -1160,6 +1543,15 @@
           }
         }
       }
+    },
+    "Friendship agreement content" : {
+
+    },
+    "Friendship Agreement Screen" : {
+
+    },
+    "Friendship promise from %@: I promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together." : {
+
     },
     "game " : {
       "localizations" : {
@@ -1197,6 +1589,9 @@
         }
       }
     },
+    "Here you can see your matches" : {
+
+    },
     "I am aware" : {
       "localizations" : {
         "pt-BR" : {
@@ -1206,6 +1601,9 @@
           }
         }
       }
+    },
+    "I am aware button" : {
+
     },
     "I don't use" : {
       "localizations" : {
@@ -1236,6 +1634,12 @@
           }
         }
       }
+    },
+    "Important note: Specifically for YouTube: Our app uses YouTube API services. By using it, you are also subject to the YouTube Terms of Service and the Google Privacy Policy." : {
+
+    },
+    "Instructions: Tap and hold your fingerprint to confirm the friendship agreement" : {
+
     },
     "Interest" : {
       "localizations" : {
@@ -1318,6 +1722,9 @@
         }
       }
     },
+    "Item has been added successfully" : {
+
+    },
     "Join me on Ribbons!" : {
       "localizations" : {
         "en" : {
@@ -1333,6 +1740,12 @@
           }
         }
       }
+    },
+    "Last updated: September 12, 2025" : {
+
+    },
+    "Last updated: September 22, 2025" : {
+
     },
     "Let's connect! Tap the link below to join:" : {
       "extractionState" : "stale",
@@ -1364,6 +1777,9 @@
         }
       }
     },
+    "Loading friend request" : {
+
+    },
     "Loading interests..." : {
       "localizations" : {
         "pt-BR" : {
@@ -1384,6 +1800,9 @@
         }
       }
     },
+    "Loading notifications" : {
+
+    },
     "Loading user..." : {
 
     },
@@ -1400,6 +1819,12 @@
         }
       }
     },
+    "Logout confirmation" : {
+
+    },
+    "Main title for the add friends screen" : {
+
+    },
     "Match" : {
       "localizations" : {
         "pt-BR" : {
@@ -1409,6 +1834,12 @@
           }
         }
       }
+    },
+    "Match card with %@" : {
+
+    },
+    "Match notification" : {
+
     },
     "Matches" : {
       "localizations" : {
@@ -1420,6 +1851,21 @@
         }
       }
     },
+    "Matches Section" : {
+
+    },
+    "Media category filters" : {
+
+    },
+    "Media item: %@" : {
+
+    },
+    "Media search screen" : {
+
+    },
+    "More emojis" : {
+
+    },
     "Name" : {
       "localizations" : {
         "pt-BR" : {
@@ -1429,6 +1875,12 @@
           }
         }
       }
+    },
+    "Name field" : {
+
+    },
+    "Name input section" : {
+
     },
     "Next" : {
       "localizations" : {
@@ -1440,6 +1892,9 @@
         }
       }
     },
+    "Next step" : {
+
+    },
     "Nickname" : {
       "localizations" : {
         "pt-BR" : {
@@ -1449,6 +1904,9 @@
           }
         }
       }
+    },
+    "No %@ notifications" : {
+
     },
     "No chats yet." : {
       "localizations" : {
@@ -1480,6 +1938,9 @@
         }
       }
     },
+    "No notifications available" : {
+
+    },
     "No notifications of this type" : {
       "localizations" : {
         "pt-BR" : {
@@ -1489,6 +1950,9 @@
           }
         }
       }
+    },
+    "No results. Start searching for %@s" : {
+
     },
     "No unread messages." : {
       "localizations" : {
@@ -1510,6 +1974,9 @@
         }
       }
     },
+    "Notification filter options" : {
+
+    },
     "Notifications" : {
       "localizations" : {
         "pt-BR" : {
@@ -1519,6 +1986,18 @@
           }
         }
       }
+    },
+    "Notifications Button" : {
+
+    },
+    "Notifications list" : {
+
+    },
+    "Notifications screen" : {
+
+    },
+    "Notifications screen header" : {
+
     },
     "OK" : {
       "localizations" : {
@@ -1540,6 +2019,12 @@
         }
       }
     },
+    "Open chat" : {
+
+    },
+    "Open settings" : {
+
+    },
     "Open Settings" : {
       "localizations" : {
         "pt-BR" : {
@@ -1550,6 +2035,9 @@
         }
       }
     },
+    "Open settings to enable camera access" : {
+
+    },
     "or" : {
       "localizations" : {
         "pt-BR" : {
@@ -1559,6 +2047,9 @@
           }
         }
       }
+    },
+    "Or use alternative method" : {
+
     },
     "Paste Hardcover Access Key" : {
       "localizations" : {
@@ -1580,6 +2071,9 @@
         }
       }
     },
+    "Pending friend request waiting for your response" : {
+
+    },
     "Phone number" : {
       "localizations" : {
         "pt-BR" : {
@@ -1589,6 +2083,9 @@
           }
         }
       }
+    },
+    "Photo selection options" : {
+
     },
     "Pick a profile picture" : {
       "localizations" : {
@@ -1600,6 +2097,9 @@
         }
       }
     },
+    "Platform: %@" : {
+
+    },
     "Platforms" : {
       "localizations" : {
         "pt-BR" : {
@@ -1609,6 +2109,9 @@
           }
         }
       }
+    },
+    "Platforms settings" : {
+
     },
     "Privacy" : {
       "extractionState" : "stale",
@@ -1621,6 +2124,9 @@
         }
       }
     },
+    "Privacy policy" : {
+
+    },
     "Privacy Policy" : {
       "localizations" : {
         "pt-BR" : {
@@ -1630,6 +2136,12 @@
           }
         }
       }
+    },
+    "Privacy Policy document" : {
+
+    },
+    "Processing" : {
+
     },
     "Profile" : {
       "localizations" : {
@@ -1650,6 +2162,39 @@
           }
         }
       }
+    },
+    "Profile content sections" : {
+
+    },
+    "Profile customization screen" : {
+
+    },
+    "Profile header section" : {
+
+    },
+    "Profile navigation bar" : {
+
+    },
+    "Profile of %@" : {
+
+    },
+    "Profile pictures of you and your friend" : {
+
+    },
+    "Profile save error" : {
+
+    },
+    "Profile screen" : {
+
+    },
+    "React with %@" : {
+
+    },
+    "Reaction bar" : {
+
+    },
+    "Received %@" : {
+
     },
     "Resend code" : {
       "localizations" : {
@@ -1757,6 +2302,9 @@
         }
       }
     },
+    "Ribbons respects your privacy. This Privacy Policy explains how we collect, use, and share information when you use our mobile app. It also details the control options you have over your data. Our commitment is to provide transparency and security, ensuring your information is used only for necessary purposes and within the ecosystem you authorize." : {
+
+    },
     "Sam" : {
       "localizations" : {
         "pt-BR" : {
@@ -1777,6 +2325,12 @@
         }
       }
     },
+    "Save button disabled until changes are made" : {
+
+    },
+    "Save profile changes" : {
+
+    },
     "Saving..." : {
       "localizations" : {
         "pt-BR" : {
@@ -1786,6 +2340,12 @@
           }
         }
       }
+    },
+    "Search attribution information" : {
+
+    },
+    "Search bar" : {
+
     },
     "Search chats..." : {
       "localizations" : {
@@ -1807,6 +2367,12 @@
         }
       }
     },
+    "Search error: %@" : {
+
+    },
+    "Search field" : {
+
+    },
     "Search music, shows, books, games..." : {
       "localizations" : {
         "pt-BR" : {
@@ -1816,6 +2382,15 @@
           }
         }
       }
+    },
+    "Search results for %@s" : {
+
+    },
+    "Searching for %@s" : {
+
+    },
+    "Section selector" : {
+
     },
     "Select a photo that shows who you are." : {
       "localizations" : {
@@ -1827,6 +2402,9 @@
         }
       }
     },
+    "Selected profile picture" : {
+
+    },
     "Send a message" : {
       "localizations" : {
         "pt-BR" : {
@@ -1836,6 +2414,12 @@
           }
         }
       }
+    },
+    "Send SMS to %@" : {
+
+    },
+    "Sends this emoji as a reaction" : {
+
     },
     "Settings" : {
       "localizations" : {
@@ -1847,7 +2431,17 @@
         }
       }
     },
+    "Settings navigation" : {
+
+    },
+    "Settings screen" : {
+
+    },
+    "Share invite link with friends" : {
+
+    },
     "Share Link with Friends" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1856,6 +2450,9 @@
           }
         }
       }
+    },
+    "Shared interest: %@" : {
+
     },
     "Skip" : {
       "localizations" : {
@@ -1911,7 +2508,6 @@
       }
     },
     "Support" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1920,6 +2516,12 @@
           }
         }
       }
+    },
+    "Swipe down to refresh notifications" : {
+
+    },
+    "Swipe left or right to navigate between tabs" : {
+
     },
     "Sync with Steam and automatically share your games." : {
       "localizations" : {
@@ -1940,6 +2542,9 @@
           }
         }
       }
+    },
+    "Take photo with camera" : {
+
     },
     "Tap and hold your fingerprint to confirm" : {
       "localizations" : {
@@ -1962,7 +2567,6 @@
       }
     },
     "Terms of use" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1981,6 +2585,9 @@
           }
         }
       }
+    },
+    "Terms of Use document" : {
+
     },
     "The verification code you entered is incorrect. Please try again." : {
       "localizations" : {
@@ -2028,7 +2635,31 @@
     "This will remove them from your friends and delete all chats." : {
 
     },
-    "Todos os dados relacionados a este serviço serão apagados. Deseja continuar?" : {
+    "Time: %@" : {
+
+    },
+    "Title: %@" : {
+
+    },
+    "Todos os interesses" : {
+
+    },
+    "Toque para inserir um interesse manualmente" : {
+
+    },
+    "Touch to go." : {
+
+    },
+    "Touch to see profile" : {
+
+    },
+    "Touch to see your notifications" : {
+
+    },
+    "Touch to see your profile" : {
+
+    },
+    "Try selecting a different filter to see other notification types" : {
 
     },
     "Try selecting another filter." : {
@@ -2043,6 +2674,9 @@
           }
         }
       }
+    },
+    "Type to search for music, shows, books, or games" : {
+
     },
     "Unable to save your name. Please try again." : {
       "localizations" : {
@@ -2083,6 +2717,9 @@
           }
         }
       }
+    },
+    "User not available" : {
+
     },
     "Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música." : {
       "localizations" : {
@@ -2136,6 +2773,9 @@
         }
       }
     },
+    "Welcome to Ribbons!" : {
+
+    },
     "What's your name?" : {
       "localizations" : {
         "pt-BR" : {
@@ -2176,7 +2816,7 @@
         }
       }
     },
-    "You can send an URL invite to your friends in other apps." : {
+    "You and a friend have a common interest" : {
 
     },
     "You can send an URL invite to your friends in ther apps." : {
@@ -2190,7 +2830,7 @@
         }
       }
     },
-    "You don’t have any notifications yet." : {
+    "You don't have any notifications yet." : {
 
     },
     "You need to authorize Apple Music." : {
@@ -2213,6 +2853,9 @@
         }
       }
     },
+    "You will see notifications here when you receive friend requests or matches" : {
+
+    },
     "You're all caught up!" : {
       "localizations" : {
         "pt-BR" : {
@@ -2223,6 +2866,9 @@
         }
       }
     },
+    "Your friend %@ wants to share some of their favorites with you. Dive into their world and have fun together!" : {
+
+    },
     "Your friend wants to share some of their favorites with you. Dive into %@'s world and have fun together!" : {
       "localizations" : {
         "pt-BR" : {
@@ -2232,6 +2878,12 @@
           }
         }
       }
+    },
+    "Your profile" : {
+
+    },
+    "YouTube permissions web view" : {
+
     }
   },
   "version" : "1.0"

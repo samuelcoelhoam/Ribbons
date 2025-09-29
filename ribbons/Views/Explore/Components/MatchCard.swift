@@ -43,6 +43,9 @@ struct MatchCard: View {
                     .stroke(.white, lineWidth: 2)
             )
             .padding(.horizontal, 8)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Match card with \(friend?.name ?? "a friend")")
+            .accessibilityHint("Contains shared interest, reaction options, and chat button")
             .navigationDestination(isPresented: $navigateToChat) {
                 if let chat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
                     ChatView(chat: chat, match: match)
@@ -60,7 +63,6 @@ struct MatchCard: View {
     private var friend: User? {
         match.users.first(where: { $0.recordID.recordName != currentUserId })
     }
-
 }
 
 // MARK: - Subviews
@@ -68,19 +70,19 @@ private extension MatchCard {
     
     var header: some View {
         HStack {
-            userProfileView(user: me, fallbackName: "Você")
-            
+            userProfileView(user: me, fallbackName: "You")
             Spacer(minLength: 0)
             
             VStack(spacing: 8) {
                 if let item = match.interests.first {
                     interestView(item: item)
+                        .accessibilityLabel("Shared interest: \(item.displayName ?? "Unknown")")
+                        .accessibilityHint("Double tap to open details")
                 }
             }
             
             Spacer(minLength: 0)
-            
-            userProfileView(user: friend, fallbackName: "Amigo")
+            userProfileView(user: friend, fallbackName: "Friend")
         }
     }
     
@@ -88,16 +90,19 @@ private extension MatchCard {
         HStack {
             emojiBar
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityLabel("Reaction bar")
+                .accessibilityHint("Double tap an emoji to send a quick reaction")
             
             Spacer(minLength: 0)
             
             chatButton
+                .accessibilityLabel("Open chat")
+                .accessibilityHint("Double tap to start or continue a conversation with this match")
             
             Spacer(minLength: 0)
         }
     }
 
-    
     var emojiBar: some View {
         HStack(spacing: 15) {
             ForEach(["🪩", "🤩", "😭", "👀"], id: \.self) { emoji in
@@ -113,10 +118,13 @@ private extension MatchCard {
                 }
                 .buttonStyle(.plain)
                 .sensoryFeedback(.success, trigger: tappedEmoji)
+                // 🔊 Torna a reação clara em inglês
+                .accessibilityLabel("React with \(emojiDescription(emoji))")
+                .accessibilityHint("Sends this emoji as a reaction")
             }
 
             Button {
-                print("Abrir emojis")
+                print("Open emoji picker")
             } label: {
                 Image("happy")
                     .frame(maxWidth: 28)
@@ -124,6 +132,8 @@ private extension MatchCard {
             }
             .buttonStyle(.plain)
             .frame(alignment: .top)
+            .accessibilityLabel("More emojis")
+            .accessibilityHint("Double tap to open emoji picker")
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -133,7 +143,6 @@ private extension MatchCard {
         )
     }
 
-    
     var chatButton: some View {
         Button {
             openOrCreateChat()
@@ -173,6 +182,10 @@ private extension MatchCard {
                     .lineLimit(1)
             }
         }
+        .accessibilityLabel(user?.recordID.recordName == currentUserId
+                            ? "Your profile"
+                            : "\(user?.name ?? fallbackName)'s profile")
+        .accessibilityHint("Double tap to view profile details")
     }
     
     func interestView(item: InterestItem) -> some View {
@@ -204,5 +217,15 @@ private extension MatchCard {
         
         targetChat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) })
         navigateToChat = true
+    }
+    
+    func emojiDescription(_ emoji: String) -> String {
+        switch emoji {
+        case "🪩": return "Disco ball"
+        case "🤩": return "Star eyes"
+        case "😭": return "Crying face"
+        case "👀": return "Eyes"
+        default: return "Emoji"
+        }
     }
 }

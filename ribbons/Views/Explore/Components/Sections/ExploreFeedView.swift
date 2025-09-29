@@ -31,13 +31,14 @@ struct EmptyFeedView: View {
 
     var body: some View {
         VStack(alignment: .center) {
-            Spacer()                      
+            Spacer()
             Text("Connect your platforms and see what friends are enjoying")
                 .font(.archivo(14, weight: .regular))
                 .foregroundStyle(.terciaryText)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 50)
                 .padding(.vertical)
+                .accessibilityLabel("Connect your platforms and see what friends are enjoying")
 
             HStack(spacing: 8) {
                 ForEach(services, id: \.id) { service in
@@ -48,12 +49,18 @@ struct EmptyFeedView: View {
                         .padding(10)
                         .background(RoundedRectangle(cornerRadius: 25).fill(.white.opacity(0.3)))
                         .overlay(RoundedRectangle(cornerRadius: 25).stroke(.white, lineWidth: 1))
+                        .accessibilityLabel("\(service.displayName) platform icon")
                 }
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Available streaming platforms: \(services.map { $0.displayName }.joined(separator: ", "))")
             
             Spacer()
         }
         .frame(maxWidth: .infinity, alignment: .center)
         .padding()
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Empty feed")
+        .accessibilityHint("Connect to streaming platforms to see content from friends")
     }
 }

@@ -33,6 +33,8 @@ struct FriendshipAgreementView: View {
                     VStack(alignment: .leading) {
                         BackButton()
                             .padding(.bottom, 15)
+                            .accessibilityLabel("Back button")
+                            .accessibilityHint("Double tap to go back")
                         
                         if let user = effectiveSender,
                            let name = user.name {
@@ -43,10 +45,13 @@ struct FriendshipAgreementView: View {
                                 .font(.rowdies(26, weight: .bold))
                                 .foregroundColor(.primaryText)
                                 .padding(.bottom)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityLabel("Friendship Agreement")
                             
                             Text("I, \(name), promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
                                 .font(.archivo(16, weight: .medium))
                                 .foregroundColor(.secondaryText)
+                                .accessibilityLabel("Friendship promise from \(name): I promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together.")
                             
                             Spacer()
                         }
@@ -55,11 +60,14 @@ struct FriendshipAgreementView: View {
                     }
                     .padding(.horizontal, 30)
                     .padding(.top, 40)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Friendship agreement content")
                     
                     Text("Tap and hold your fingerprint to confirm")
                         .font(.archivo(16, weight: .regular))
                         .foregroundColor(.terciaryText)
                         .padding()
+                        .accessibilityLabel("Instructions: Tap and hold your fingerprint to confirm the friendship agreement")
                 }
                 .overlay(
                     ZStack {
@@ -70,6 +78,8 @@ struct FriendshipAgreementView: View {
                                 shouldTransition = true
                             }
                         }
+                        .accessibilityLabel("Fingerprint confirmation button")
+                        .accessibilityHint("Double tap and hold to accept the friendship agreement")
                         .offset(y: UIScreen.main.bounds.midY - 230)
                     }
                 )
@@ -79,7 +89,10 @@ struct FriendshipAgreementView: View {
                     .resizable()
                     .ignoresSafeArea()
                     .scaledToFill()
+                    .accessibilityHidden(true)
             )
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Friendship Agreement Screen")
         }
         .navigationDestination(isPresented: $shouldTransition) {
             ContractSignedView()

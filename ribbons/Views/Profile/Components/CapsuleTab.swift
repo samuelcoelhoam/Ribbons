@@ -38,6 +38,9 @@ struct CapsuleTab: View {
                     }
 
                 }
+                .accessibilityLabel("\(section) tab")
+                .accessibilityHint(selectedSection == section ? "Currently selected. Double tap to switch to another tab" : "Double tap to select \(section)")
+                .accessibilityAddTraits(selectedSection == section ? [.isSelected, .isButton] : .isButton)
             }
             .padding(.horizontal)
         }
@@ -52,6 +55,9 @@ struct CapsuleTab: View {
             Capsule()
                 .stroke(Color.white, lineWidth: 1)
         )
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Section selector")
+        .accessibilityHint("Swipe left or right to navigate between tabs")
     }
 }
 

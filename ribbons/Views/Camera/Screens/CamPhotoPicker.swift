@@ -31,7 +31,7 @@ struct CamPhotoPicker: View {
             VStack {
                 HStack {
                     // Botão voltar - comportamento condicional
-                    Button("Voltar") {
+                    Button("Back") {
                         onDismiss?() // Chama o callback para decidir o comportamento
                     }
                     .padding()

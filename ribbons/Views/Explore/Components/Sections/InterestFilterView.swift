@@ -37,8 +37,8 @@ struct InterestFilterView: View {
                 }
                 .padding(.top, 12)
                 .padding(.trailing, 20)
-                .accessibilityLabel("Adicionar interesse")
-                .accessibilityHint("Toque para inserir um interesse manualmente")
+                .accessibilityLabel("Add interest")
+                .accessibilityHint("Tap here to add new interests.")
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -57,7 +57,7 @@ struct InterestFilterView: View {
                                 Capsule().stroke(.offWhite, lineWidth: 1.5)
                             )
                     }
-                    .accessibilityLabel("Todos os interesses")
+                    .accessibilityLabel("All interests")
                     .accessibilityAddTraits(selectedCategory == nil ? .isSelected : [])
                     
                     ForEach(filters, id: \.self) { media in

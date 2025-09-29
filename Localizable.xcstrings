@@ -5,10 +5,24 @@
 
     },
     " Delete Account / Data" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Conta/ Dados"
+          }
+        }
+      }
     },
     " Logout" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logout"
+          }
+        }
+      }
     },
     " menu." : {
       "localizations" : {
@@ -41,7 +55,14 @@
       }
     },
     " Privacy" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        }
+      }
     },
     " Ribbons" : {
       "localizations" : {
@@ -54,10 +75,24 @@
       }
     },
     " Support" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suporte"
+          }
+        }
+      }
     },
     " Terms of use" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos de uso"
+          }
+        }
+      }
     },
     "__Last updated:__ September 12, 2025" : {
       "localizations" : {
@@ -120,15 +155,11 @@
       }
     },
     "__You have a right to:__ \n• Revoke Ribbons' access to integrated platforms at any time; \n• Delete all your data stored in the app; \n• View what data is stored about you; \n• Request support or clarification regarding privacy. \n \n __You are responsible for:__ \n• Keeping your login credentials secure; \n• Not violating third-party rights when sharing your data; \n• Using the app in compliance with applicable law." : {
-
-    },
-    "__You have a right to:__ \n• Revoke Ribbons’ access to integrated platforms at any time; \n• Delete all your data stored in the app; \n• View what data is stored about you; \n• Request support or clarification regarding privacy. \n \n __You are responsible for:__ \n• Keeping your login credentials secure; \n• Not violating third-party rights when sharing your data; \n• Using the app in compliance with applicable law." : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você tem o direito de:\n• Revogar o acesso do Ribbons às plataformas integradas a qualquer momento;\n• Excluir todos os seus dados armazenados no aplicativo;\n• Visualizar quais dados estão armazenados sobre você;\n• Solicitar suporte ou esclarecimentos relacionados à privacidade.\nVocê é responsável por:\n• Manter suas credenciais de login seguras;\n• Não violar direitos de terceiros ao compartilhar seus dados;\n• Usar o aplicativo em conformidade com a legislação aplicável."
+            "value" : "__Você tem o direito de:__  \n• Revogar o acesso do Ribbons às plataformas integradas a qualquer momento;  \n• Excluir todos os seus dados armazenados no app;  \n• Consultar quais dados estão armazenados sobre você;  \n• Solicitar suporte ou esclarecimentos sobre privacidade.  \n\n__Você é responsável por:__  \n• Manter suas credenciais de login seguras;  \n• Não violar direitos de terceiros ao compartilhar seus dados;  \n• Utilizar o app em conformidade com a legislação aplicável."
           }
         }
       }
@@ -216,7 +247,14 @@
       }
     },
     "%@ column header" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cabeçalho da coluna"
+          }
+        }
+      }
     },
     "%@ don’t have any matches yet" : {
       "localizations" : {
@@ -229,56 +267,96 @@
       }
     },
     "%@ filter" : {
-
-    },
-    "%@ hasn’t added any interests of this type yet" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ainda não adicionou nenhum interesse deste tipo."
-          }
-        }
-      }
-    },
-    "%@ hasn’t added any interests yet" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ainda não adicionou nenhum interesse."
+            "value" : "filtro de %@"
           }
         }
       }
     },
     "%@ icon" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ícone de %@"
+          }
+        }
+      }
     },
     "%@ platform icon" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ícone da plataforma %@"
+          }
+        }
+      }
     },
     "%@ profile picture" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "foto de perfil de %@"
+          }
+        }
+      }
     },
     "%@ section" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seção de %@"
+          }
+        }
+      }
     },
     "%@ sent a friend request" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ enviou um pedido de amizade."
+          }
+        }
+      }
     },
     "%@ still doesn't have any interests :(" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ainda não tem nenhum interesse :("
+          }
+        }
+      }
     },
     "%@ tab" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ "
+          }
+        }
+      }
     },
     "%@, %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "%1$@, %2$@"
           }
         }
@@ -291,14 +369,34 @@
             "state" : "new",
             "value" : "%1$@: %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
         }
       }
     },
     "%@'s profile" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "perfil de %@"
+          }
+        }
+      }
     },
     "%@'s profile picture" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "foto de perfil de %@"
+          }
+        }
+      }
     },
     "%lld" : {
       "localizations" : {
@@ -311,10 +409,24 @@
       }
     },
     "%lld plays this week" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld plays essa semana"
+          }
+        }
+      }
     },
     "%lld plays this week." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld plays essa semana."
+          }
+        }
+      }
     },
     "• By using Ribbons, you accept these Terms.\n• **We may modify these Terms at any time**. Updates will be published within the app. Continued use after changes implies acceptance." : {
       "localizations" : {
@@ -337,10 +449,6 @@
       }
     },
     "• Provide Ribbons' core features (such as interest-based matches, recommendations, and sharing with friends). \n• Facilitate integration with Apple Music, Steam, Hardcover, and YouTube. \n• Show only to your friends the data you choose to share. \n• Ensure account security and prevent misuse. \n• Improve app experience and develop new features. \n• Comply with legal requirements when necessary." : {
-
-    },
-    "• Provide Ribbons’ core features (such as interest-based matches, recommendations, and sharing with friends). \n• Facilitate integration with Apple Music, Steam, Hardcover, and YouTube. \n• Show only to your friends the data you choose to share. \n• Ensure account security and prevent misuse. \n• Improve app experience and develop new features. \n• Comply with legal requirements when necessary." : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -401,10 +509,6 @@
       }
     },
     "• We use Apple CloudKit to securely store data. \n• Access tokens are not redistributed or used outside of Ribbons. \n• We retain your information only while your account is active. Once deleted, your data is permanently removed." : {
-
-    },
-    "• We use Apple CloudKit to securely store data. \n• Access tokens are not redistributed or used outside of Ribbons. \n• We retain your information only while your account is active. Once deleted, your data is permanently removed." : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -546,17 +650,6 @@
         }
       }
     },
-    "16 plays this week" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "16 plays essa semana"
-          }
-        }
-      }
-    },
     "About" : {
       "localizations" : {
         "pt-BR" : {
@@ -568,10 +661,24 @@
       }
     },
     "About and support options" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre opções de suporte"
+          }
+        }
+      }
     },
     "About section" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção Sobre"
+          }
+        }
+      }
     },
     "Accept" : {
       "localizations" : {
@@ -584,7 +691,14 @@
       }
     },
     "Accept %@'s friend invite?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceitar o pedido de amizade de %@?"
+          }
+        }
+      }
     },
     "Accept %@'s invite?" : {
       "localizations" : {
@@ -597,10 +711,24 @@
       }
     },
     "Accept friend request" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceitar pedido de amizade"
+          }
+        }
+      }
     },
     "Accept friend request from %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceitar pedido de amizade de %@"
+          }
+        }
+      }
     },
     "Access Key." : {
       "localizations" : {
@@ -623,10 +751,24 @@
       }
     },
     "Account management options" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção de gerenciamento de conta"
+          }
+        }
+      }
     },
     "Account section" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção de conta"
+          }
+        }
+      }
     },
     "Actions to %@" : {
       "localizations" : {
@@ -649,7 +791,14 @@
       }
     },
     "Add friends screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de adicionar amigos"
+          }
+        }
+      }
     },
     "Add friends so you can see them here!" : {
       "localizations" : {
@@ -667,27 +816,59 @@
         }
       }
     },
-    "Add to catalogue" : {
-
-    },
-    "Added to catalogue" : {
-
-    },
-    "Adicionar interesse" : {
-
-    },
-    "Adicionar mensagem" : {
+    "Add interest" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicionar Mensagem"
+            "value" : "Add interests"
+          }
+        }
+      }
+    },
+    "Add message" : {
+
+    },
+    "Add to catalogue" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione ao catálogo"
+          }
+        }
+      }
+    },
+    "Added to catalogue" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionado ao catálago"
+          }
+        }
+      }
+    },
+    "Adicionar interesse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar interesse"
           }
         }
       }
     },
     "Album cover for %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capa do álbum %@"
+          }
+        }
+      }
     },
     "All" : {
       "localizations" : {
@@ -700,9 +881,26 @@
       }
     },
     "All data related to this service will be deleted. Continue?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os dados relacionados a este serviço serão apagados. Continuar?"
+          }
+        }
+      }
     },
     "All data related to this service will be deleted. Do you want to continue?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os dados relacionados a este serviço serão apagados. Continuar?"
+          }
+        }
+      }
+    },
+    "All interests" : {
 
     },
     "and " : {
@@ -742,10 +940,24 @@
       }
     },
     "Are you sure you want to delete %@?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você tem certeza que quer deletar %@?"
+          }
+        }
+      }
     },
     "Are you sure you want to log out?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você tem certeza que quer deslogar?"
+          }
+        }
+      }
     },
     "Áudio" : {
       "localizations" : {
@@ -758,10 +970,27 @@
       }
     },
     "Available streaming platforms: %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plataformas disponíveis: %@"
+          }
+        }
+      }
+    },
+    "Back" : {
 
     },
     "Back button" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botão de voltar"
+          }
+        }
+      }
     },
     "Block" : {
       "localizations" : {
@@ -780,28 +1009,84 @@
       }
     },
     "Block %@?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear %@?"
+          }
+        }
+      }
     },
     "Block user" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear usuário?"
+          }
+        }
+      }
     },
     "Block user confirmation" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmação ao bloquear um usuário"
+          }
+        }
+      }
     },
     "Block user error" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro ao bloquear um usuário"
+          }
+        }
+      }
     },
     "Blocking user overlay" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueando usuário"
+          }
+        }
+      }
     },
     "Blocking user, please wait" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueando usuário, por favor espere."
+          }
+        }
+      }
     },
     "Blocking user..." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueando usuário…"
+          }
+        }
+      }
     },
     "Browse through your contacts to invite friends" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegue pelos seus contatos para convidar amigos\n"
+          }
+        }
+      }
     },
     "By using our app, you agree to these Terms of Use. __PLEASE READ THEM CAREFULLY.__ " : {
       "localizations" : {
@@ -814,7 +1099,14 @@
       }
     },
     "By using our app, you agree to these Terms of Use. Please read them carefully." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao usar nosso app, você concorda com estes Termos de Uso. Por favor, leia-os com atenção."
+          }
+        }
+      }
     },
     "Camera access is required to take a photo. Please enable it in Settings." : {
       "localizations" : {
@@ -833,10 +1125,24 @@
       }
     },
     "Camera permission required" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissão da câmera garantida"
+          }
+        }
+      }
     },
     "Camera picker" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Galeria"
+          }
+        }
+      }
     },
     "Cancel" : {
       "localizations" : {
@@ -855,25 +1161,74 @@
       }
     },
     "Cancel and stay in app" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar e continuar no app"
+          }
+        }
+      }
     },
     "Cancel block" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar Block"
+          }
+        }
+      }
     },
     "Cancel delete account" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar Deletar Conta"
+          }
+        }
+      }
     },
     "Cancel delete data" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar Deletar Dados"
+          }
+        }
+      }
     },
     "Cancel deletion" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar Deletar"
+          }
+        }
+      }
     },
     "Cancel logout" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar Logout"
+          }
+        }
+      }
     },
     "Cancel photo selection" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar Seção de Foto"
+          }
+        }
+      }
     },
     "Chat" : {
       "localizations" : {
@@ -918,7 +1273,14 @@
       }
     },
     "Choose photo from gallery" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma foto da galeria"
+          }
+        }
+      }
     },
     "Code" : {
       "localizations" : {
@@ -941,16 +1303,44 @@
       }
     },
     "Confirm block user" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar Bloquear Usuário"
+          }
+        }
+      }
     },
     "Confirm delete account" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar Deletar Conta"
+          }
+        }
+      }
     },
     "Confirm delete data" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar Deletar Dados"
+          }
+        }
+      }
     },
     "Confirm logout" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar Logout"
+          }
+        }
+      }
     },
     "Connect" : {
       "localizations" : {
@@ -969,49 +1359,51 @@
       }
     },
     "Connect %@" : {
-
-    },
-    "Connect to streaming platforms to see content from friends" : {
-
-    },
-    "Connect what \nyou watch" : {
-
-    },
-    "Connect What \nYou Watch" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte o que Você Assiste"
+            "value" : "Conectar %@"
+          }
+        }
+      }
+    },
+    "Connect to streaming platforms to see content from friends" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte-se às plataformas de streaming para ver conteúdos de amigos"
+          }
+        }
+      }
+    },
+    "Connect what \nyou watch" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte o que \nvocê assiste"
           }
         }
       }
     },
     "Connect your\ngames" : {
-
-    },
-    "Connect Your\nGames" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte Seus Jogos"
+            "value" : "Conecte seus\njogos"
           }
         }
       }
     },
     "Connect your\nmusic" : {
-
-    },
-    "Connect Your\nMusic" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte Suas Músicas"
+            "value" : "Conecte sua\nmúsica"
           }
         }
       }
@@ -1027,15 +1419,11 @@
       }
     },
     "Connect your \nreading" : {
-
-    },
-    "Connect Your \nReading" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte Suas Leituras"
+            "value" : "Conecte suas\nleituras"
           }
         }
       }
@@ -1077,7 +1465,14 @@
       }
     },
     "Connect your platforms to share your recent interests." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte suas plataformas para compartilhar seus interesses recentes."
+          }
+        }
+      }
     },
     "Connect your reading, show your style, and see what your friends are reading too." : {
       "localizations" : {
@@ -1110,13 +1505,34 @@
       }
     },
     "Connected platforms section" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção de plataformas conectadas\n"
+          }
+        }
+      }
     },
     "Contacts list" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista de Contatos"
+          }
+        }
+      }
     },
     "Contains shared interest, reaction options, and chat button" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contém interesse compartilhado, opções de reação e botão de chat"
+          }
+        }
+      }
     },
     "Contract Signed!" : {
       "localizations" : {
@@ -1129,25 +1545,74 @@
       }
     },
     "Cover image for %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagem de capa para %@"
+          }
+        }
+      }
     },
     "Current profile picture" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto de perfil atual"
+          }
+        }
+      }
     },
     "Currently selected. Double tap to deselect" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecionado. Clique duas vezes para deselecionar"
+          }
+        }
+      }
     },
     "Currently selected. Double tap to switch to another tab" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecionado. Clique duas vezes para trocar de aba"
+          }
+        }
+      }
     },
     "Data collection details table for integrated platforms" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabela de detalhes de coleta de dados das plataformas integradas"
+          }
+        }
+      }
     },
     "Data collection table headers: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabeçalho da tabela de coleta de dados: %@"
+          }
+        }
+      }
     },
     "Data provided by %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados providos por %@"
+          }
+        }
+      }
     },
     "Decline" : {
       "localizations" : {
@@ -1160,13 +1625,34 @@
       }
     },
     "Decline friend request" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recusar pedido de amizar"
+          }
+        }
+      }
     },
     "Decline friend request from %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recusar pedido de amizade de %@"
+          }
+        }
+      }
     },
     "Default profile picture" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto de perfil automática"
+          }
+        }
+      }
     },
     "Delete" : {
       "localizations" : {
@@ -1188,25 +1674,35 @@
         }
       }
     },
-    "Delete Account / Data" : {
-      "extractionState" : "stale",
+    "Delete account or data" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deletar Conta/ Dados"
+            "value" : "Deletar sua conta ou dados"
           }
         }
       }
     },
-    "Delete account or data" : {
-
-    },
     "Delete confirmation dialog" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diálogo de confirmação para deletar"
+          }
+        }
+      }
     },
     "Delete interest?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletar interesse?"
+          }
+        }
+      }
     },
     "Delete my account" : {
       "localizations" : {
@@ -1239,35 +1735,41 @@
       }
     },
     "Delete options selection" : {
-
-    },
-    "Deleting, please wait" : {
-
-    },
-    "Deleting…" : {
-
-    },
-    "Deletion error" : {
-
-    },
-    "Desconectar" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desconectar"
+            "value" : "Seleção de opções de deletar"
           }
         }
       }
     },
-    "Desconectar %@?" : {
-      "extractionState" : "stale",
+    "Deleting, please wait" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desconectar %@?"
+            "value" : "Deletando, por favor espere"
+          }
+        }
+      }
+    },
+    "Deleting…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletando…"
+          }
+        }
+      }
+    },
+    "Deletion error" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro ao deletar"
           }
         }
       }
@@ -1283,127 +1785,414 @@
       }
     },
     "Details: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes: %@ "
+          }
+        }
+      }
     },
     "Disconnect" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconecte"
+          }
+        }
+      }
     },
     "Disconnect %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar %@"
+          }
+        }
+      }
     },
     "Disconnect %@?" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar %@?"
+          }
+        }
+      }
     },
     "Disconnect service confirmation" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmação para desconectar o serviço."
+          }
+        }
+      }
     },
     "Double tap an emoji to send a quick reaction" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques e envie um emoji como reação."
+          }
+        }
+      }
     },
     "Double tap and hold to accept the friendship agreement" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques e aceite o pedido de amizade"
+          }
+        }
+      }
     },
     "Double tap to accept the friend invitation and continue to agreement" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques e continue para aceitar o pedido de amizade"
+          }
+        }
+      }
     },
     "Double tap to acknowledge the privacy policy and continue" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para aceitar a política de privacidade e continuar"
+          }
+        }
+      }
     },
     "Double tap to acknowledge the terms and continue to privacy policy" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para aceitar os termos de uso e continuar para política de privacidade"
+          }
+        }
+      }
     },
     "Double tap to add this item to your catalogue" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para adicionar esse item ao seu cat"
+          }
+        }
+      }
     },
     "Double tap to add to your catalogue" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para adicionar esse item ao seu catálogo."
+          }
+        }
+      }
     },
     "Double tap to block %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para bloquear %@"
+          }
+        }
+      }
     },
     "Double tap to change your profile picture" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para mudar sua foto de perfil"
+          }
+        }
+      }
     },
     "Double tap to connect %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para conectar %@"
+          }
+        }
+      }
     },
     "Double tap to contact support" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para contactar o suporte."
+          }
+        }
+      }
     },
     "Double tap to customize your profile" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para customizar seu perfil"
+          }
+        }
+      }
     },
     "Double tap to decline and remove this request" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para negar e remover esse pedido de amizade"
+          }
+        }
+      }
     },
     "Double tap to decline the friend invitation" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para negar esse pedido de amizade"
+          }
+        }
+      }
     },
     "Double tap to delete your account or data" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para deletar sua conta ou dados."
+          }
+        }
+      }
     },
     "Double tap to disconnect from %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para desconectar de %@"
+          }
+        }
+      }
     },
     "Double tap to filter by %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para filtrar por %@"
+          }
+        }
+      }
     },
     "Double tap to go back" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para voltar"
+          }
+        }
+      }
     },
     "Double tap to log out of your account" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para deslogar de sua conta"
+          }
+        }
+      }
     },
     "Double tap to open details" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para abrir os detalhes"
+          }
+        }
+      }
     },
     "Double tap to open emoji picker" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para abrir a aba de emojis"
+          }
+        }
+      }
     },
     "Double tap to open settings" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para abrir ajustes"
+          }
+        }
+      }
     },
     "Double tap to proceed to the next screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para seguir para a próxima tela"
+          }
+        }
+      }
     },
     "Double tap to save your profile changes" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para salvar suas mudanças no perfil"
+          }
+        }
+      }
     },
     "Double tap to select %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para selecionar %@"
+          }
+        }
+      }
     },
     "Double tap to share an URL invite to your friends through other apps" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê dois cliques para compartilhar um link de convite com seus amigos  por outros apps"
+          }
+        }
+      }
     },
     "Double tap to start or continue a conversation with this match" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque duas vezes para iniciar ou continuar uma conversa com este match"
+          }
+        }
+      }
     },
     "Double tap to view and accept the friend request" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque duas vezes para ver e aceitar o pedido de amizade\n"
+          }
+        }
+      }
     },
     "Double tap to view more details" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque duas vezes para ver mais detalhes"
+          }
+        }
+      }
     },
     "Double tap to view privacy policy" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque duas vezes para ver a política de privacidade"
+          }
+        }
+      }
     },
     "Double tap to view profile details" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque duas vezes para ver os detalhes do perfil"
+          }
+        }
+      }
     },
     "Double tap to view terms of use" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque duas vezes para ver os Termos de Uso"
+          }
+        }
+      }
     },
     "Edit profile" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar perfil"
+          }
+        }
+      }
     },
     "Edit profile picture" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar foto de perfil"
+          }
+        }
+      }
     },
     "Empty feed" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feed vazio"
+          }
+        }
+      }
     },
     "Empty search results" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum resultado encontrado"
+          }
+        }
+      }
     },
     "Enter a Word" : {
       "localizations" : {
@@ -1432,15 +2221,11 @@
       }
     },
     "Enter your name" : {
-
-    },
-    "Erro: %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erro: %@"
+            "value" : "Digite seu nome"
           }
         }
       }
@@ -1462,7 +2247,14 @@
       }
     },
     "Error: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro: %@"
+          }
+        }
+      }
     },
     "Explore" : {
       "localizations" : {
@@ -1475,7 +2267,14 @@
       }
     },
     "Explore Header" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabeçalho Explorar"
+          }
+        }
+      }
     },
     "Feel free to use your nickname" : {
       "localizations" : {
@@ -1494,7 +2293,14 @@
       }
     },
     "Fingerprint confirmation button" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botão de confirmação por impressão digital"
+          }
+        }
+      }
     },
     "For questions or complaints related to these Terms, please contact us: \nE-mail: support@ribbons.team" : {
       "localizations" : {
@@ -1517,22 +2323,64 @@
       }
     },
     "Friend has no profile picture set" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O amigo não definiu uma foto de perfil"
+          }
+        }
+      }
     },
     "Friend invitation details" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes do convite de amizade"
+          }
+        }
+      }
     },
     "Friend invitation screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de convite de amizade"
+          }
+        }
+      }
     },
     "Friend request action buttons" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botões de ação do pedido de amizade"
+          }
+        }
+      }
     },
     "Friend request actions" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ações do pedido de amizade"
+          }
+        }
+      }
     },
     "Friend request notification" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificação de pedido de amizade"
+          }
+        }
+      }
     },
     "Friendship Agreement" : {
       "localizations" : {
@@ -1545,13 +2393,34 @@
       }
     },
     "Friendship agreement content" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conteúdo do acordo de amizade"
+          }
+        }
+      }
     },
     "Friendship Agreement Screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela do Acordo de Amizade"
+          }
+        }
+      }
     },
     "Friendship promise from %@: I promise to share with you a little piece of what makes me happy: my favorite songs, funny videos, fun games, and amazing books, so we can laugh, get inspired, and create special moments together." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promessa de amizade de %@: Eu prometo compartilhar com você um pedacinho do que me faz feliz: minhas músicas favoritas, vídeos engraçados, jogos divertidos e livros incríveis, para que possamos rir, nos inspirar e criar momentos especiais juntos."
+          }
+        }
+      }
     },
     "game " : {
       "localizations" : {
@@ -1590,7 +2459,14 @@
       }
     },
     "Here you can see your matches" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aqui você pode ver seus matches"
+          }
+        }
+      }
     },
     "I am aware" : {
       "localizations" : {
@@ -1603,7 +2479,14 @@
       }
     },
     "I am aware button" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botão \"Estou ciente\""
+          }
+        }
+      }
     },
     "I don't use" : {
       "localizations" : {
@@ -1636,10 +2519,24 @@
       }
     },
     "Important note: Specifically for YouTube: Our app uses YouTube API services. By using it, you are also subject to the YouTube Terms of Service and the Google Privacy Policy." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observação importante: Especificamente para o YouTube: Nosso app utiliza os serviços da API do YouTube. Ao utilizá-lo, você também está sujeito aos Termos de Serviço do YouTube e à Política de Privacidade do Google."
+          }
+        }
+      }
     },
     "Instructions: Tap and hold your fingerprint to confirm the friendship agreement" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instruções: Toque e segure sua impressão digital para confirmar o acordo de amizade"
+          }
+        }
+      }
     },
     "Interest" : {
       "localizations" : {
@@ -1672,7 +2569,14 @@
       }
     },
     "Invite" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convite"
+          }
+        }
+      }
     },
     "Invite friends" : {
       "localizations" : {
@@ -1723,7 +2627,14 @@
       }
     },
     "Item has been added successfully" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Item adicionado com sucesso"
+          }
+        }
+      }
     },
     "Join me on Ribbons!" : {
       "localizations" : {
@@ -1742,30 +2653,34 @@
       }
     },
     "Last updated: September 12, 2025" : {
-
-    },
-    "Last updated: September 22, 2025" : {
-
-    },
-    "Let's connect! Tap the link below to join:" : {
-      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Let's connect! Tap the link below to join:"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vamos nos conectar! Clique no link abaixo para entrar:"
+            "value" : "Última atualização: 12 de setembro de 2025\n"
+          }
+        }
+      }
+    },
+    "Last updated: September 22, 2025" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última atualização: 22 de setembro de 2025"
           }
         }
       }
     },
     "Let's connect! Tap the link to join:" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vamos nos conectar! Toque no link para participar:"
+          }
+        }
+      }
     },
     "Let’s start your new\njourney with your friends!" : {
       "localizations" : {
@@ -1778,7 +2693,14 @@
       }
     },
     "Loading friend request" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando pedido de amizade"
+          }
+        }
+      }
     },
     "Loading interests..." : {
       "localizations" : {
@@ -1801,13 +2723,34 @@
       }
     },
     "Loading notifications" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando notificações"
+          }
+        }
+      }
     },
     "Loading user..." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando usuário..."
+          }
+        }
+      }
     },
     "Loading..." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando..."
+          }
+        }
+      }
     },
     "Logout" : {
       "localizations" : {
@@ -1820,10 +2763,24 @@
       }
     },
     "Logout confirmation" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmação de logout"
+          }
+        }
+      }
     },
     "Main title for the add friends screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título principal da tela de adicionar amigos"
+          }
+        }
+      }
     },
     "Match" : {
       "localizations" : {
@@ -1836,10 +2793,24 @@
       }
     },
     "Match card with %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartão de match com %@"
+          }
+        }
+      }
     },
     "Match notification" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificação de match"
+          }
+        }
+      }
     },
     "Matches" : {
       "localizations" : {
@@ -1852,19 +2823,54 @@
       }
     },
     "Matches Section" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção de matches"
+          }
+        }
+      }
     },
     "Media category filters" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtros de categorias de mídia"
+          }
+        }
+      }
     },
     "Media item: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item de mídia: %@"
+          }
+        }
+      }
     },
     "Media search screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de busca de mídia"
+          }
+        }
+      }
     },
     "More emojis" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais emojis"
+          }
+        }
+      }
     },
     "Name" : {
       "localizations" : {
@@ -1877,10 +2883,24 @@
       }
     },
     "Name field" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campo de nome"
+          }
+        }
+      }
     },
     "Name input section" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção de inserção de nome"
+          }
+        }
+      }
     },
     "Next" : {
       "localizations" : {
@@ -1893,7 +2913,14 @@
       }
     },
     "Next step" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo passo"
+          }
+        }
+      }
     },
     "Nickname" : {
       "localizations" : {
@@ -1906,7 +2933,14 @@
       }
     },
     "No %@ notifications" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem notificações de %@"
+          }
+        }
+      }
     },
     "No chats yet." : {
       "localizations" : {
@@ -1939,7 +2973,14 @@
       }
     },
     "No notifications available" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem notificações disponíveis"
+          }
+        }
+      }
     },
     "No notifications of this type" : {
       "localizations" : {
@@ -1952,7 +2993,14 @@
       }
     },
     "No results. Start searching for %@s" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum resultado. Comece a buscar por %@s"
+          }
+        }
+      }
     },
     "No unread messages." : {
       "localizations" : {
@@ -1975,7 +3023,14 @@
       }
     },
     "Notification filter options" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opções de filtro de notificações"
+          }
+        }
+      }
     },
     "Notifications" : {
       "localizations" : {
@@ -1988,16 +3043,44 @@
       }
     },
     "Notifications Button" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botão de Notificações"
+          }
+        }
+      }
     },
     "Notifications list" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista de Notificações"
+          }
+        }
+      }
     },
     "Notifications screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de Notificações"
+          }
+        }
+      }
     },
     "Notifications screen header" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabeçalho Noitifcações"
+          }
+        }
+      }
     },
     "OK" : {
       "localizations" : {
@@ -2020,23 +3103,44 @@
       }
     },
     "Open chat" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir chat"
+          }
+        }
+      }
     },
     "Open settings" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ajustes"
+          }
+        }
+      }
     },
     "Open Settings" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir Ajustes."
+            "value" : "Abrir Ajustes"
           }
         }
       }
     },
     "Open settings to enable camera access" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ajustes para permitir o acesso a câmera"
+          }
+        }
+      }
     },
     "or" : {
       "localizations" : {
@@ -2049,7 +3153,14 @@
       }
     },
     "Or use alternative method" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou use um método alternativo"
+          }
+        }
+      }
     },
     "Paste Hardcover Access Key" : {
       "localizations" : {
@@ -2072,7 +3183,14 @@
       }
     },
     "Pending friend request waiting for your response" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedido de amizade pendente aguardando sua resposta"
+          }
+        }
+      }
     },
     "Phone number" : {
       "localizations" : {
@@ -2085,7 +3203,14 @@
       }
     },
     "Photo selection options" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opções de seleção de foto"
+          }
+        }
+      }
     },
     "Pick a profile picture" : {
       "localizations" : {
@@ -2098,7 +3223,14 @@
       }
     },
     "Platform: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plataforma: %@"
+          }
+        }
+      }
     },
     "Platforms" : {
       "localizations" : {
@@ -2111,21 +3243,24 @@
       }
     },
     "Platforms settings" : {
-
-    },
-    "Privacy" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacidade"
+            "value" : "Configurações de plataformas"
           }
         }
       }
     },
     "Privacy policy" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidade"
+          }
+        }
+      }
     },
     "Privacy Policy" : {
       "localizations" : {
@@ -2138,10 +3273,24 @@
       }
     },
     "Privacy Policy document" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documento da Política de Privacidade"
+          }
+        }
+      }
     },
     "Processing" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processando"
+          }
+        }
+      }
     },
     "Profile" : {
       "localizations" : {
@@ -2164,37 +3313,114 @@
       }
     },
     "Profile content sections" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seções de conteúdo do perfil"
+          }
+        }
+      }
     },
     "Profile customization screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de personalização de perfil"
+          }
+        }
+      }
     },
     "Profile header section" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção de cabeçalho do perfil"
+          }
+        }
+      }
     },
     "Profile navigation bar" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barra de navegação do perfil"
+          }
+        }
+      }
     },
     "Profile of %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil de %@"
+          }
+        }
+      }
     },
     "Profile pictures of you and your friend" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos de perfil suas e do seu amigo"
+          }
+        }
+      }
     },
     "Profile save error" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro ao salvar perfil"
+          }
+        }
+      }
     },
     "Profile screen" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de perfil"
+          }
+        }
+      }
     },
     "React with %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagir com %@"
+          }
+        }
+      }
     },
     "Reaction bar" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barra de reações"
+          }
+        }
+      }
     },
     "Received %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recebido %@  "
+          }
+        }
+      }
     },
     "Resend code" : {
       "localizations" : {
@@ -2216,8 +3442,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Respondendo a:"
+            "state" : "translated",
+            "value" : "Respondendo a: "
           }
         }
       }
@@ -2303,7 +3529,14 @@
       }
     },
     "Ribbons respects your privacy. This Privacy Policy explains how we collect, use, and share information when you use our mobile app. It also details the control options you have over your data. Our commitment is to provide transparency and security, ensuring your information is used only for necessary purposes and within the ecosystem you authorize." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Ribbons respeita sua privacidade. Esta Política de Privacidade explica como coletamos, usamos e compartilhamos informações quando você utiliza nosso aplicativo móvel. Também detalha as opções de controle que você possui sobre seus dados. Nosso compromisso é fornecer transparência e segurança, garantindo que suas informações sejam usadas apenas para fins necessários e dentro do ecossistema que você autorizar.\n"
+          }
+        }
+      }
     },
     "Sam" : {
       "localizations" : {
@@ -2326,10 +3559,24 @@
       }
     },
     "Save button disabled until changes are made" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botão de salvar desativado até que alterações sejam feitas"
+          }
+        }
+      }
     },
     "Save profile changes" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar alterações do perfil"
+          }
+        }
+      }
     },
     "Saving..." : {
       "localizations" : {
@@ -2342,10 +3589,24 @@
       }
     },
     "Search attribution information" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informações de atribuição da busca"
+          }
+        }
+      }
     },
     "Search bar" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barra de busca"
+          }
+        }
+      }
     },
     "Search chats..." : {
       "localizations" : {
@@ -2368,10 +3629,24 @@
       }
     },
     "Search error: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro na busca: %@"
+          }
+        }
+      }
     },
     "Search field" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campo de busca"
+          }
+        }
+      }
     },
     "Search music, shows, books, games..." : {
       "localizations" : {
@@ -2384,13 +3659,34 @@
       }
     },
     "Search results for %@s" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados da busca por %@s"
+          }
+        }
+      }
     },
     "Searching for %@s" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando por %@s"
+          }
+        }
+      }
     },
     "Section selector" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seletor de seção"
+          }
+        }
+      }
     },
     "Select a photo that shows who you are." : {
       "localizations" : {
@@ -2403,7 +3699,14 @@
       }
     },
     "Selected profile picture" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto de perfil selecionada"
+          }
+        }
+      }
     },
     "Send a message" : {
       "localizations" : {
@@ -2416,10 +3719,24 @@
       }
     },
     "Send SMS to %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar SMS para %@"
+          }
+        }
+      }
     },
     "Sends this emoji as a reaction" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia este emoji como reação"
+          }
+        }
+      }
     },
     "Settings" : {
       "localizations" : {
@@ -2432,27 +3749,44 @@
       }
     },
     "Settings navigation" : {
-
-    },
-    "Settings screen" : {
-
-    },
-    "Share invite link with friends" : {
-
-    },
-    "Share Link with Friends" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compartilhe com amigos"
+            "value" : "Navegação de configurações"
+          }
+        }
+      }
+    },
+    "Settings screen" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de configurações"
+          }
+        }
+      }
+    },
+    "Share invite link with friends" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar link de convite com amigos"
           }
         }
       }
     },
     "Shared interest: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interesse compartilhado: %@"
+          }
+        }
+      }
     },
     "Skip" : {
       "localizations" : {
@@ -2465,7 +3799,14 @@
       }
     },
     "Something went wrong while blocking this user." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo deu errado ao bloquear este usuário."
+          }
+        }
+      }
     },
     "spotify" : {
       "localizations" : {
@@ -2518,10 +3859,24 @@
       }
     },
     "Swipe down to refresh notifications" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deslize para baixo para atualizar as notificações"
+          }
+        }
+      }
     },
     "Swipe left or right to navigate between tabs" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deslize para a esquerda ou direita para navegar entre as abas"
+          }
+        }
+      }
     },
     "Sync with Steam and automatically share your games." : {
       "localizations" : {
@@ -2544,7 +3899,14 @@
       }
     },
     "Take photo with camera" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tirar foto com a câmera"
+          }
+        }
+      }
     },
     "Tap and hold your fingerprint to confirm" : {
       "localizations" : {
@@ -2552,6 +3914,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toque e segure seu dedo para confirmar."
+          }
+        }
+      }
+    },
+    "Tap here to add new interests." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque aqui para adicionar novos interesses."
           }
         }
       }
@@ -2587,7 +3959,14 @@
       }
     },
     "Terms of Use document" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documento dos Termos de Uso"
+          }
+        }
+      }
     },
     "The verification code you entered is incorrect. Please try again." : {
       "localizations" : {
@@ -2610,7 +3989,14 @@
       }
     },
     "There was an error while deleting your data/account. Try again!" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocorreu um erro ao excluir seus dados/conta. Tente novamente!"
+          }
+        }
+      }
     },
     "This will permanently delete your account and all related data. Are you absolutely sure?" : {
       "localizations" : {
@@ -2633,37 +4019,94 @@
       }
     },
     "This will remove them from your friends and delete all chats." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso irá removê-los dos seus amigos e excluir todas as conversas."
+          }
+        }
+      }
     },
     "Time: %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo: %@"
+          }
+        }
+      }
     },
     "Title: %@" : {
-
-    },
-    "Todos os interesses" : {
-
-    },
-    "Toque para inserir um interesse manualmente" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título: %@"
+          }
+        }
+      }
     },
     "Touch to go." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para ir."
+          }
+        }
+      }
     },
     "Touch to see profile" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para ver o perfil"
+          }
+        }
+      }
     },
     "Touch to see your notifications" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para ver suas notificações"
+          }
+        }
+      }
     },
     "Touch to see your profile" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para ver seu perfil"
+          }
+        }
+      }
     },
     "Try selecting a different filter to see other notification types" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tente selecionar um filtro diferente para ver outros tipos de notificação"
+          }
+        }
+      }
     },
     "Try selecting another filter." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tente selecionar outro filtro."
+          }
+        }
+      }
     },
     "Type the code we sent" : {
       "localizations" : {
@@ -2676,7 +4119,14 @@
       }
     },
     "Type to search for music, shows, books, or games" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite para buscar músicas, séries, livros ou jogos"
+          }
+        }
+      }
     },
     "Unable to save your name. Please try again." : {
       "localizations" : {
@@ -2719,7 +4169,14 @@
       }
     },
     "User not available" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuário não disponível"
+          }
+        }
+      }
     },
     "Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música." : {
       "localizations" : {
@@ -2731,24 +4188,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You need to have an active Apple Music account to search for artists and connect your music.\n"
-          }
-        }
-      }
-    },
-    "Voltar" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
             "state" : "translated",
-            "value" : "Back"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Voltar"
+            "value" : "You need to have an active Apple Music account to search for artists and connect your music. \n"
           }
         }
       }
@@ -2774,7 +4215,14 @@
       }
     },
     "Welcome to Ribbons!" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bem-vindo ao Ribbons!"
+          }
+        }
+      }
     },
     "What's your name?" : {
       "localizations" : {
@@ -2817,21 +4265,24 @@
       }
     },
     "You and a friend have a common interest" : {
-
-    },
-    "You can send an URL invite to your friends in ther apps." : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você pode enviar um convite por URL para seus amigos em outros aplicativos.\n"
+            "value" : "Você e um amigo têm um interesse em comum"
           }
         }
       }
     },
     "You don't have any notifications yet." : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você ainda não tem nenhuma notificação."
+          }
+        }
+      }
     },
     "You need to authorize Apple Music." : {
       "localizations" : {
@@ -2854,7 +4305,14 @@
       }
     },
     "You will see notifications here when you receive friend requests or matches" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você verá notificações aqui quando receber pedidos de amizade ou matches"
+          }
+        }
+      }
     },
     "You're all caught up!" : {
       "localizations" : {
@@ -2867,7 +4325,14 @@
       }
     },
     "Your friend %@ wants to share some of their favorites with you. Dive into their world and have fun together!" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu amigo %@ quer compartilhar alguns dos favoritos dele com você. Mergulhe no mundo dele e divirta-se juntos!"
+          }
+        }
+      }
     },
     "Your friend wants to share some of their favorites with you. Dive into %@'s world and have fun together!" : {
       "localizations" : {
@@ -2880,10 +4345,24 @@
       }
     },
     "Your profile" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu perfil"
+          }
+        }
+      }
     },
     "YouTube permissions web view" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visualização da web de permissões do YouTube"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

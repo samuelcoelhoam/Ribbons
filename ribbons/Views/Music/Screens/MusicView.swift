@@ -15,69 +15,76 @@ struct MusicView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                VStack(spacing: 12) {
-                    // Header com progresso e Skip
-                    HStack {
-                        Spacer()
-                        ProgressView(value: 1, total: 4)
-                            .frame(width: 100)
-                            .tint(.primaryText)
-                        
-                        Spacer()
-                        
-                        Button {
-                            musicViewModel.updatePermissionStatus(.skipped)
-                        } label: {
-                            Text("Skip")
-                                .font(.archivo(16, weight: .medium))
-                                .foregroundStyle(.terciaryText)
-                        }
-                        .padding(.leading, -25)
-                    }
-                    .frame(maxWidth: .infinity)
+                ScrollView {
                     
-                    // Título
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Connect your\nmusic")
-                            .font(.rowdies(38, weight: .bold))
-                            .foregroundColor(.primaryText)
-                            .multilineTextAlignment(.leading)
-                        
-                        Text("Connect your music service with just one tap, automatic updates to your shelf, no hassle.")
-                            .font(.archivo(16, weight: .medium))
-                            .foregroundColor(.terciaryText)
-                            .padding(.trailing, 20)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .multilineTextAlignment(.leading)
-                    .padding(.top, 20)
-                    
-                    TrackView()
-                        .padding(.top, 75)
-                        .padding(.bottom, 20)
-                    
-                    VStack {
+                    VStack(spacing: 12) {
+                        // Header com progresso e Skip
                         HStack {
+                            Spacer()
+                            ProgressView(value: 1, total: 4)
+                                .frame(width: 100)
+                                .tint(.primaryText)
+                            
+                            Spacer()
+                            
                             Button {
-                                Task {
-                                    await musicViewModel.requestAppleMusicAuthorization()
-                                }
+                                musicViewModel.updatePermissionStatus(.skipped)
                             } label: {
-                                ConnectButton(platform: "appleMusic", size: 32)
+                                Text("Skip")
+                                    .font(.archivo(16, weight: .medium))
+                                    .foregroundStyle(.terciaryText)
                             }
+                            .padding(.leading, -25)
                         }
+                        .frame(maxWidth: .infinity)
                         
-                        Button {
-                            musicViewModel.updatePermissionStatus(.denied)
-                        } label: {
-                            Text("I don't use")
-                                .font(.archivo(16, weight: .semiBold))
-                                .foregroundStyle(.secondaryText)
+                        // Título
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Connect your\nmusic")
+                                .font(.rowdies(38, weight: .bold))
+                                .foregroundColor(.primaryText)
+                                .multilineTextAlignment(.leading)
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
+                            
+                            Text("Connect your music service with just one tap, automatic updates to your shelf, no hassle.")
+                                .font(.archivo(16, weight: .medium))
+                                .foregroundColor(.terciaryText)
+                                .padding(.trailing, 20)
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
-                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .multilineTextAlignment(.leading)
+                        .padding(.top, 20)
+                        
+                        TrackView()
+                            .padding(.top, 75)
+                            .padding(.bottom, 20)
+                        
+                        VStack {
+                            HStack {
+                                Button {
+                                    Task {
+                                        await musicViewModel.requestAppleMusicAuthorization()
+                                    }
+                                } label: {
+                                    ConnectButton(platform: "appleMusic", size: 32)
+                                }
+                            }
+                            
+                            Button {
+                                musicViewModel.updatePermissionStatus(.denied)
+                            } label: {
+                                Text("I don't use")
+                                    .font(.archivo(16, weight: .semiBold))
+                                    .foregroundStyle(.secondaryText)
+                            }
+                            .padding()
+                        }
                     }
+                    .padding(.horizontal, 36)
                 }
-                .padding(.horizontal, 36)
             }
             .background {
                 Image(.backgrounSecondary)

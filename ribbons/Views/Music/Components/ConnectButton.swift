@@ -28,6 +28,7 @@ struct ConnectButton: View {
                                 .foregroundStyle(Color.black)
                         }
                     }
+                    .padding(.vertical, 8)
                 
                 Text("Connect")
                     .font(.archivo(16, weight: .bold))

@@ -26,55 +26,60 @@ struct ConnectYourPlatformsView: View {
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
-                
-                VStack(spacing: 28) {
+                ScrollView {
                     
-                    // Título
+                    VStack(spacing: 28) {
+                        
+                        // Título
                         Spacer().frame(height: 80)
                         
-                    Text("Connect your \nplatforms")
+                        Text("Connect your \nplatforms")
                             .font(.rowdies(40, weight: .bold))
                             .foregroundColor(.primaryText)
                             .padding(30)
                             .font(.rowdies(40, weight: .bold))
                             .foregroundColor(.primaryText)
                             .multilineTextAlignment(.center)
-                            .lineLimit(2)
+                            .lineLimit(nil)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, 30)
-                    
-                    VStack(spacing: 25) {
-                        HStack(spacing: 80) {
-                            ForEach(topRow, id: \.self) { name in
-                                PlatformIconView(imageName: name)
-                            }
-                        }
-                        .padding(.leading, -80)
                         
-                        HStack(spacing: 80) {
-                            ForEach(bottomRow, id: \.self) { name in
-                                PlatformIconView(imageName: name)
+                        VStack(spacing: 25) {
+                            HStack(spacing: 80) {
+                                ForEach(topRow, id: \.self) { name in
+                                    PlatformIconView(imageName: name)
+                                }
                             }
+                            .padding(.leading, -80)
+                            
+                            HStack(spacing: 80) {
+                                ForEach(bottomRow, id: \.self) { name in
+                                    PlatformIconView(imageName: name)
+                                }
+                            }
+                            .padding(.leading, 80)
                         }
-                        .padding(.leading, 80)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 30)
+                        
+                        VStack(alignment: .center, spacing: 8) {
+                            Text("Stay updated on what your friends are listening to, watching, reading, and playing!")
+                                .font(.archivo(16, weight: .regular))
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .foregroundColor(.gray)
+                        }
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 40)
+                        .padding(.top, 80)
+                        
+                        //                    Spacer()
+                        
+                        SliderButton(height: 30, maxWidth: 320, text: "Connect"){
+                            showTermsOfUse = true
+                        }
+                        .padding(.bottom, 70)
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.top, 30)
-                    
-                    VStack(alignment: .center, spacing: 8) {
-                        Text("Stay updated on what your friends are listening to, watching, reading, and playing!")
-                            .font(.archivo(16, weight: .regular))
-                            .foregroundColor(.gray)
-                    }
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 40)
-                    .padding(.top, 80)
-                    
-//                    Spacer()
-                    
-                    SliderButton(height: 30, maxWidth: 320, text: "Connect"){
-                        showTermsOfUse = true
-                    }
-                    .padding(.bottom, 70)
                 }
             }
             .navigationBarBackButtonHidden(true)

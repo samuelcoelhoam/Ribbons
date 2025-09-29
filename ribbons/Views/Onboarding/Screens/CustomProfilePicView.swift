@@ -25,11 +25,17 @@ struct CustomProfilePicView: View {
                 VStack(spacing: 8) {
                     Text("Pick a profile picture")
                         .font(.rowdies(34, weight: .bold))
+                        .lineLimit(nil)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.center)
                         .foregroundColor(.primaryText)
                         .accessibilityLabel("Escolha uma foto de perfil")
                         .accessibilityAddTraits(.isHeader)
+                    
                     Text("Select a photo that shows who you are.")
                         .font(.archivo(14, weight: .medium))
+                        .lineLimit(nil)
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundColor(.terciaryText)
                         .accessibilityLabel("Selecione uma foto que mostre quem você é.")
                     

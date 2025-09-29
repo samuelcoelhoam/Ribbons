@@ -51,6 +51,8 @@ struct AuthView: View {
                         .padding(.bottom, CGFloat(styleViewModel.paddingBottomText))
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityLabel("Vamos começar sua nova jornada com seus amigos!")
+                        .lineLimit(nil)
+
                 }
                 Spacer()
                 if styleViewModel.showSign {
@@ -67,7 +69,10 @@ struct AuthView: View {
                         }                    }
                     .clipShape(.rect(cornerRadius: 48))
                     .signInWithAppleButtonStyle(.white)
-                    .frame(width: 250, height: 50)
+                    .frame(maxWidth: 250) // Mantém um limite de largura, mas não o fixa
+                    .frame(height: 50) // Manter a altura mínima para o design, mas esteja ciente que pode cortar o texto em extremos.
+                    // OU O MAIS SEGURO:
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 24)
                     .accessibilityHint("Inicia o processo de login seguro com sua conta Apple.")
 

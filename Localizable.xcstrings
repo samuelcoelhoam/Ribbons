@@ -362,6 +362,16 @@
         }
       }
     },
+    "%@, Código %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, Código %2$@"
+          }
+        }
+      }
+    },
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -679,6 +689,18 @@
           }
         }
       }
+    },
+    "Abre a câmera para tirar uma nova foto de perfil." : {
+
+    },
+    "Abre sua galeria de fotos para selecionar uma imagem." : {
+
+    },
+    "Abre um menu para tirar uma foto ou escolher na galeria." : {
+
+    },
+    "Abrir Ajustes" : {
+
     },
     "Accept" : {
       "localizations" : {
@@ -1089,6 +1111,9 @@
         }
       }
     },
+    "Buscar País" : {
+
+    },
     "By using our app, you agree to these Terms of Use. __PLEASE READ THEM CAREFULLY.__ " : {
       "localizations" : {
         "pt-BR" : {
@@ -1144,6 +1169,9 @@
           }
         }
       }
+    },
+    "Campo de Texto: Nome" : {
+
     },
     "Cancel" : {
       "localizations" : {
@@ -1795,6 +1823,9 @@
         }
       }
     },
+    "Digite o nome do país para filtrar a lista." : {
+
+    },
     "Disconnect" : {
       "localizations" : {
         "pt-BR" : {
@@ -2258,6 +2289,12 @@
         }
       }
     },
+    "Escolha uma foto de perfil" : {
+
+    },
+    "Escolher da Galeria" : {
+
+    },
     "Explore" : {
       "localizations" : {
         "pt-BR" : {
@@ -2530,6 +2567,12 @@
           }
         }
       }
+    },
+    "Inicia o processo de login seguro com sua conta Apple." : {
+
+    },
+    "Insira seu nome ou apelido para continuar." : {
+
     },
     "Instructions: Tap and hold your fingerprint to confirm the friendship agreement" : {
       "localizations" : {
@@ -3409,6 +3452,15 @@
         }
       }
     },
+    "Próximo" : {
+
+    },
+    "Qual é o seu nome?" : {
+
+    },
+    "Qual é o seu número de telefone?" : {
+
+    },
     "React with %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -3438,6 +3490,9 @@
           }
         }
       }
+    },
+    "Registro Concluído!" : {
+
     },
     "Resend code" : {
       "localizations" : {
@@ -3554,6 +3609,9 @@
           }
         }
       }
+    },
+    "Salvando" : {
+
     },
     "Sam" : {
       "localizations" : {
@@ -3705,6 +3763,12 @@
         }
       }
     },
+    "Selecione sua foto de perfil" : {
+
+    },
+    "Selecione uma foto que mostre quem você é." : {
+
+    },
     "Select a photo that shows who you are." : {
       "localizations" : {
         "pt-BR" : {
@@ -3805,6 +3869,9 @@
         }
       }
     },
+    "Sinta-se à vontade para usar seu apelido" : {
+
+    },
     "Skip" : {
       "localizations" : {
         "pt-BR" : {
@@ -3864,6 +3931,9 @@
           }
         }
       }
+    },
+    "Sua foto de perfil" : {
+
     },
     "Support" : {
       "localizations" : {
@@ -4059,6 +4129,9 @@
         }
       }
     },
+    "Tirar Foto" : {
+
+    },
     "Title: %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -4068,6 +4141,12 @@
           }
         }
       }
+    },
+    "Toca para mudar a foto de perfil." : {
+
+    },
+    "Toque para selecionar este país e fechar a tela." : {
+
     },
     "Touch to go." : {
       "localizations" : {
@@ -4199,6 +4278,9 @@
         }
       }
     },
+    "Vamos começar sua nova jornada com seus amigos!" : {
+
+    },
     "Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música." : {
       "localizations" : {
         "en" : {
@@ -4316,6 +4398,7 @@
       }
     },
     "You will receive a verification code" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

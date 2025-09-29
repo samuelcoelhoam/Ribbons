@@ -15,69 +15,74 @@ struct YoutubePermissionView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                VStack(spacing: 12) {
-                    HStack {
-                        Spacer()
-                        
-                        ProgressView(value: 2, total: 4)
-                            .frame(width: 100)
-                            .tint(.primaryText)
-                        
-                        Spacer()
-                        
-                        Button {
-                            videoViewModel.updatePermissionStatus(.skipped)
-                        } label: {
-                            Text("Skip")
-                                .font(.archivo(16, weight: .medium))
-                                .foregroundStyle(.terciaryText)
-                        }
-                        .padding(.leading, -25)
-                    }
-                    .frame(maxWidth: .infinity)
-                    
-                    // Título
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Connect what \nyou watch")
-                            .font(.rowdies(38, weight: .bold))
-                            .foregroundColor(.primaryText)
-                            .multilineTextAlignment(.leading)
-                        
-                        
-                        Text("Connect your service and let your friends stay in the loop about what you're watching.")
-                            .font(.archivo(16, weight: .medium))
-                            .foregroundColor(.terciaryText)
-                            .padding(.trailing, 20)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .multilineTextAlignment(.leading)
-                    .padding(.top, 20)
-                    
-                    YoutubeTrackView()
-                        .padding(.top, 75)
-                    
-                    VStack {
+                ScrollView {
+                    VStack(spacing: 12) {
                         HStack {
+                            Spacer()
+                            
+                            ProgressView(value: 2, total: 4)
+                                .frame(width: 100)
+                                .tint(.primaryText)
+                            
+                            Spacer()
+                            
                             Button {
-                                videoViewModel.signIn()
+                                videoViewModel.updatePermissionStatus(.skipped)
                             } label: {
-                                ConnectButton(platform: "youtube", size: 30)
+                                Text("Skip")
+                                    .font(.archivo(16, weight: .medium))
+                                    .foregroundStyle(.terciaryText)
                             }
+                            .padding(.leading, -25)
                         }
+                        .frame(maxWidth: .infinity)
                         
-                        
-                        Button {
-                            videoViewModel.updatePermissionStatus(.denied)
-                        } label: {
-                            Text("I don't use")
-                                .font(.archivo(16, weight: .semiBold))
-                                .foregroundStyle(.secondaryText)
+                        // Título
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Connect what \nyou watch")
+                                .font(.rowdies(38, weight: .bold))
+                                .foregroundColor(.primaryText)
+                                .multilineTextAlignment(.leading)
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
+                            
+                            Text("Connect your service and let your friends stay in the loop about what you're watching.")
+                                .font(.archivo(16, weight: .medium))
+                                .foregroundColor(.terciaryText)
+                                .padding(.trailing, 20)
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
-                        .padding()
-
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .multilineTextAlignment(.leading)
+                        .padding(.top, 20)
+                        
+                        YoutubeTrackView()
+                            .padding(.top, 75)
+                        
+                        VStack {
+                            HStack {
+                                Button {
+                                    videoViewModel.signIn()
+                                } label: {
+                                    ConnectButton(platform: "youtube", size: 30)
+                                }
+                            }
+                            
+                            
+                            Button {
+                                videoViewModel.updatePermissionStatus(.denied)
+                            } label: {
+                                Text("I don't use")
+                                    .font(.archivo(16, weight: .semiBold))
+                                    .foregroundStyle(.secondaryText)
+                            }
+                            .padding()
+                            
+                        }
                     }
+                    .padding(.horizontal, 36)
                 }
-                .padding(.horizontal, 36)
             }
             .background {
                 Image(.backgrounSecondary)

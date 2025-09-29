@@ -23,11 +23,17 @@ struct CustomNameView: View {
                 VStack(spacing: 8) {
                     Text("What's your name?")
                         .font(.rowdies(34, weight: .bold))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(nil)
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundColor(.primaryText)
                         .accessibilityLabel("Qual é o seu nome?")
                         .accessibilityAddTraits(.isHeader)
+
                     Text("Feel free to use your nickname")
                         .font(.archivo(14, weight: .medium))
+                        .lineLimit(nil)
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundColor(.terciaryText)
                         .accessibilityLabel("Sinta-se à vontade para usar seu apelido")
                     

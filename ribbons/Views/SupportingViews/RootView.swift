@@ -28,8 +28,7 @@ struct RootView: View {
     var body: some View {
         Group {
             if authViewModel.isLoading {
-                ProgressView()
-                    .progressViewStyle(CircularProgressViewStyle())
+                Progress()
             } else {
                 if !authViewModel.hasProfile {
                     ProfileSetupView()

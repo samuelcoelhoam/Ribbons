@@ -18,12 +18,12 @@ struct UsualView: View {
     var body: some View {
         Group {
             if userRepository.isLoadingUser && !hasTriedLoading {
-                ProgressView("Loading...")
+                Progress()
                     .onAppear {
                         loadUser()
                     }
             } else if userRepository.currentUser == nil {
-                ProgressView("Loading user...")
+                Progress()
                     .onAppear {
                         if !hasTriedLoading {
                             loadUser()

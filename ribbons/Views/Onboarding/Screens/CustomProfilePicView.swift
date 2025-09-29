@@ -26,9 +26,13 @@ struct CustomProfilePicView: View {
                     Text("Pick a profile picture")
                         .font(.rowdies(34, weight: .bold))
                         .foregroundColor(.primaryText)
+                        .accessibilityLabel("Escolha uma foto de perfil")
+                        .accessibilityAddTraits(.isHeader)
                     Text("Select a photo that shows who you are.")
                         .font(.archivo(14, weight: .medium))
                         .foregroundColor(.terciaryText)
+                        .accessibilityLabel("Selecione uma foto que mostre quem você é.")
+                    
                 }
                 .multilineTextAlignment(.center)
                 .padding(.top, 20)
@@ -53,10 +57,14 @@ struct CustomProfilePicView: View {
                                         .resizable()
                                         .scaledToFit()
                                         .frame(width: 50, height: 50)
+                                        .accessibilityHidden(true)
+                                    
                                 }
                             }
                     }
                 }
+                .accessibilityLabel(selectedImageData == nil ? "Selecione sua foto de perfil" : "Sua foto de perfil")
+                .accessibilityHint(selectedImageData == nil ? "Abre um menu para tirar uma foto ou escolher na galeria." : "Toca para mudar a foto de perfil.")
                 .confirmationDialog("Choose Photo", isPresented: $showActionSheet, titleVisibility: .visible) {
                     Button("Take Photo") {
                         authViewModel.requestCameraPermission { granted in
@@ -67,7 +75,13 @@ struct CustomProfilePicView: View {
                             }
                         }
                     }
+                    .accessibilityLabel("Tirar Foto")
+                    .accessibilityHint("Abre a câmera para tirar uma nova foto de perfil.")
+                    
                     Button("Choose from Gallery") { showGallery = true }
+                        .accessibilityLabel("Escolher da Galeria")
+                        .accessibilityHint("Abre sua galeria de fotos para selecionar uma imagem.")
+                    
                     Button("Cancel", role: .cancel) {}
                 }
                 .padding(.bottom, 40)
@@ -99,17 +113,23 @@ struct CustomProfilePicView: View {
                 }
                 .disabled(selectedImageData == nil || isLoading)
                 .padding(.bottom, 30)
+                .accessibilityLabel(isLoading ? "Salvando" : "Próximo")
+                .accessibilityHint(getButtonHint(hasImage: selectedImageData != nil, isLoading: isLoading))
+                
             }
             .background {
                 Image(.backgroundStandard)
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
+                    .accessibilityHidden(true)
             }
             .navigationBarBackButtonHidden(true)
             .navigationDestination(isPresented: $navigateNext) {
                 Text("Onboarding Complete!")
                     .font(.largeTitle)
+                    .accessibilityLabel("Registro Concluído!")
+                
             }
             .alert("Error", isPresented: $showErrorAlert) {
                 Button("OK", role: .cancel) {}
@@ -122,11 +142,13 @@ struct CustomProfilePicView: View {
                         UIApplication.shared.open(settingsURL)
                     }
                 }
+                .accessibilityLabel("Abrir Ajustes")
+                
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("Camera access is required to take a photo. Please enable it in Settings.")
             }
-
+            
             // Abre a câmera
             .sheet(isPresented: $showCamera) {
                 CameraPicker { image in
@@ -142,6 +164,15 @@ struct CustomProfilePicView: View {
                     }
                 }
             }
+        }
+    }
+    func getButtonHint(hasImage: Bool, isLoading: Bool) -> String {
+        if isLoading {
+            return "Sua foto está sendo enviada. Aguarde..."
+        } else if !hasImage {
+            return "Desabilitado. Por favor, selecione uma foto para continuar."
+        } else {
+            return "Salva a foto de perfil e avança para a conclusão do registro."
         }
     }
 }

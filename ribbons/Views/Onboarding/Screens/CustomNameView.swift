@@ -24,9 +24,13 @@ struct CustomNameView: View {
                     Text("What's your name?")
                         .font(.rowdies(34, weight: .bold))
                         .foregroundColor(.primaryText)
+                        .accessibilityLabel("Qual é o seu nome?")
+                        .accessibilityAddTraits(.isHeader)
                     Text("Feel free to use your nickname")
                         .font(.archivo(14, weight: .medium))
                         .foregroundColor(.terciaryText)
+                        .accessibilityLabel("Sinta-se à vontade para usar seu apelido")
+                    
                 }
                 .multilineTextAlignment(.center)
                 .padding(.top, 74)
@@ -35,17 +39,21 @@ struct CustomNameView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Nickname")
                         .font(.archivo(16, weight: .medium))
-
+                        .accessibilityHidden(true)
                         .foregroundColor(.secondaryText)
+                        .accessibilityHidden(true)
+                    
                     
                     TextField("Sam", text: $name)
                         .font(.archivo(16, weight: .medium))
                         .foregroundStyle(.terciaryText)
                         .padding(12)
                         .background(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .foregroundStyle(.white)
-                            )
+                            RoundedRectangle(cornerRadius: 8)
+                                .foregroundStyle(.white)
+                        )
+                        .accessibilityLabel("Campo de Texto: Nome")
+                        .accessibilityHint("Insira seu nome ou apelido para continuar.")
                 }
                 .padding(.horizontal, 32)
                 
@@ -54,6 +62,7 @@ struct CustomNameView: View {
                 // Botão "Next"
                 Button(action: {
                     isLoading = true
+                    UIAccessibility.post(notification: .announcement, argument: "Salvando. Por favor, aguarde.")
                     authViewModel.saveNameAndProceed(name) { success in
                         isLoading = false
                         if success {
@@ -74,6 +83,8 @@ struct CustomNameView: View {
                 }
                 .disabled(name.isEmpty || isLoading)
                 .padding(.bottom)
+                .accessibilityLabel(isLoading ? "Salvando" : "Próximo")
+                .accessibilityHint(getButtonHint(name: name, isLoading: isLoading))
             }
             
             .background {
@@ -81,6 +92,8 @@ struct CustomNameView: View {
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
+                    .accessibilityHidden(true)
+                
             }
             .navigationBarBackButtonHidden(true)
             .navigationDestination(isPresented: $navigateToPhoto) {
@@ -93,6 +106,15 @@ struct CustomNameView: View {
             }
             
             
+        }
+    }
+    func getButtonHint(name: String, isLoading: Bool) -> String {
+        if isLoading {
+            return "Seu nome está sendo enviado. Aguarde..."
+        } else if name.isEmpty {
+            return "Desabilitado. Por favor, insira um nome para continuar."
+        } else {
+            return "Salva seu nome e avança para a próxima etapa."
         }
     }
 }

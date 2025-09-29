@@ -26,9 +26,13 @@ struct PhoneNumberView: View {
                     Text("What's your number?")
                         .font(.rowdies(34, weight: .bold))
                         .foregroundColor(.primaryText)
-                    Text("You will receive a verification code")
-                        .font(.archivo(14, weight: .medium))
-                        .foregroundColor(.terciaryText)
+                        .accessibilityLabel("Qual é o seu número de telefone?")
+                                                .accessibilityAddTraits(.isHeader)
+//                    Text("You will receive a verification code")
+//                        .font(.archivo(14, weight: .medium))
+//                        .foregroundColor(.terciaryText)
+//                        .accessibilityLabel("Você receberá um código de verificação.")
+
                 }
                 .multilineTextAlignment(.center)
                 .padding(.top, 74)
@@ -38,7 +42,8 @@ struct PhoneNumberView: View {
                     Text("Phone number")
                         .font(.archivo(16, weight: .medium))
                         .foregroundColor(.secondaryText)
-                    
+                        .accessibilityHidden(true)
+
                     HStack(spacing: 8) {
                         NavigationLink(destination: CountrySelectorView()
                             .environmentObject(countryViewModel)

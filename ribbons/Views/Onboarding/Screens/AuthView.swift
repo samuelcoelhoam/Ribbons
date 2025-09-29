@@ -22,11 +22,14 @@ struct AuthView: View {
                         .resizable()
                         .scaledToFill()
                         .ignoresSafeArea()
+                        .accessibilityHidden(true)
                     
                     ForEach(FloatingItem.authItems, id: \.id) { item in
                         let size = styleViewModel.imageSize(for: geo, item: item)
                         
                         FloatingImage(styleViewModel: styleViewModel, item: item, geo: geo, size: size)
+                            .accessibilityHidden(true)
+                        
                     }
                     
                     
@@ -46,6 +49,8 @@ struct AuthView: View {
                         .font(.rowdies(24))
                         .foregroundColor(.primaryText)
                         .padding(.bottom, CGFloat(styleViewModel.paddingBottomText))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityLabel("Vamos começar sua nova jornada com seus amigos!")
                 }
                 Spacer()
                 if styleViewModel.showSign {
@@ -64,6 +69,8 @@ struct AuthView: View {
                     .signInWithAppleButtonStyle(.white)
                     .frame(width: 250, height: 50)
                     .padding(.bottom, 24)
+                    .accessibilityHint("Inicia o processo de login seguro com sua conta Apple.")
+
                 }
             }
             .padding(.horizontal)

@@ -30,24 +30,34 @@ struct CountrySelectorView: View {
                     .background(Color(.systemGray6))
                     .cornerRadius(10)
                     .padding(.horizontal)
+                    .accessibilityLabel("Buscar País")
+                    .accessibilityHint("Digite o nome do país para filtrar a lista.")
+                
                 
                 List(filteredCountries, id: \.dial_code) { country in
                     HStack {
                         Text(country.flag)
+                            .accessibilityHidden(true)
+                        
                         Text(country.localizedName)
                             .font(.body)
                             .foregroundStyle(.secondaryText)
                         Spacer()
                         Text(country.dial_code)
                             .foregroundStyle(.secondaryText)
+                            .accessibilityHidden(true)
                     }
                     
                     .contentShape(Rectangle())
                     .onTapGesture {
                         viewModel.selectedCountry = country
-                        dismiss() 
+                        dismiss()
                     }
                     .listRowBackground(Color.clear)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("\(country.localizedName), Código \(country.dial_code)")
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityHint("Toque para selecionar este país e fechar a tela.")
                 }
                 .scrollContentBackground(.hidden)
             }
@@ -56,9 +66,10 @@ struct CountrySelectorView: View {
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
+                    .accessibilityHidden(true)
             }
         }
         .navigationBarBackButtonHidden(true)
-
+        
     }
 }

@@ -76,6 +76,7 @@ struct HardcoverLinkSheet: View {
                                 .foregroundColor(.primaryText)
                         }
                     }
+                    .padding(.top, 44)
                     .padding(.horizontal, 36)
                 }
 

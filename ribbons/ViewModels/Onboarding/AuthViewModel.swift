@@ -20,12 +20,12 @@ final class AuthViewModel: ObservableObject {
     @Published var didFinishPermissions = false
     @Published var currentUserRecordID: CKRecord.ID? = nil
     @Published var verificationID: String?
-    @StateObject var musicViewModel = MusicViewModel()
-    @StateObject var gameViewModel = GameViewModel()
-    @Published  var showSteamSheet = false
-    @StateObject var bookViewModel = HardcoverAPIViewModel()
-    @Published  var showHardcoverSheet = false
-    @StateObject var videoViewModel = YoutubeViewModel()
+    @Published var musicViewModel = MusicViewModel()
+    @Published var gameViewModel = GameViewModel()
+    @Published var showSteamSheet = false
+    @Published var bookViewModel = HardcoverAPIViewModel()
+    @Published var showHardcoverSheet = false
+    @Published var videoViewModel = YoutubeViewModel()
     
     private let database = CKContainer.default().publicCloudDatabase
     

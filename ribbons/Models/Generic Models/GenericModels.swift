@@ -206,6 +206,7 @@ struct InterestItem: MediaItem {
     let date: Date
     let playCount : Int?
     var comment: String?
+    var link: String?
     
     init(
           owner: User? = nil,
@@ -216,7 +217,8 @@ struct InterestItem: MediaItem {
           imageURL: String? = nil,
           service: Service? = nil,
           category: MediaCategory,
-          date: Date
+          date: Date,
+          link: String? = nil
       ) {
           self.owner = owner
           self.recordID = recordID
@@ -229,6 +231,7 @@ struct InterestItem: MediaItem {
           self.date = date
           self.playCount = 1
           self.comment = nil
+          self.link = link
       }
     
 
@@ -244,6 +247,7 @@ struct InterestItem: MediaItem {
         self.recordID = interest.recordID
         self.playCount = interest.playCount
         self.comment = nil
+        self.link = interest.link
     }
     
     init?(record: CKRecord, user: User?) {
@@ -254,6 +258,7 @@ struct InterestItem: MediaItem {
               let displayName = record["displayName"] as? String,
               let comment = record["comment"] as? String?,
               let playCount = record["playCount"] as? Int,
+              let link = record["link"] as? String?,
               let date = record["date"] as? Date else {
             return nil
         }
@@ -269,6 +274,7 @@ struct InterestItem: MediaItem {
         self.recordID = record.recordID
         self.playCount = playCount
         self.comment = comment
+        self.link = link
     }
 
 }
@@ -287,6 +293,7 @@ protocol MediaItem: DisplayableItem {
     var date: Date { get }
     var playCount : Int? { get }
     var comment: String? { get set }
+    var link: String? { get }
     
     func toInterest(owner: CKRecord.ID) -> Interest
 }
@@ -302,7 +309,8 @@ extension MediaItem {
             imageURL: self.imageURL,
             service: self.service ?? .spotify,
             category: self.category,
-            date: self.date
+            date: self.date,
+            link: self.link
         )
     }
 
@@ -315,7 +323,6 @@ extension Book: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.book}
     var playCount : Int? { 1 }
-    
 }
 
 extension GameData: MediaItem {
@@ -400,7 +407,7 @@ extension BookDoc {
             title: self.title ,
             authors: self.author_name,
             imageURL: self.coverURL?.absoluteString,
-            service: .openLibrary
+            service: .openLibrary, link: self.link
         )
     }
 }

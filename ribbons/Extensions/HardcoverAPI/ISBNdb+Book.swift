@@ -23,6 +23,12 @@ extension Book {
         self.title = hardcoverBook.title
         self.authors = hardcoverBook.contributions.compactMap { $0.author?.name }
         self.imageURL = hardcoverBook.image?.url
+        if let bookId = hardcoverBook.i {
+            self.link = "https://hardcover.app/book/\(bookId)"
+        } else {
+            self.link = nil
+        }
+        
         self.service = .hardcover
     }
 }

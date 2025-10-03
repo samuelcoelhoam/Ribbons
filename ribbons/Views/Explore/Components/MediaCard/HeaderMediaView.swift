@@ -47,8 +47,10 @@ struct HeaderMediaView: View {
                     .scaledToFit()
                     .frame(width: 25, height: 25)
                     .onTapGesture {
-                        if let url = URL(string: service.link) {
-                            UIApplication.shared.open(url)
+                        if let link = item.link {
+                            if let url = URL(string: link) {
+                                UIApplication.shared.open(url)
+                            }
                         }
                     }
                     .accessibilityLabel("\(service.displayName) icon")

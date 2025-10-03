@@ -117,18 +117,24 @@ class YoutubeService {
                    let items = json["items"] as? [[String: Any]] {
                     
                     let videos: [Video] = items.compactMap { item in
-                        guard let snippet = item["snippet"] as? [String: Any] else { return nil }
+                        guard let snippet = item["snippet"] as? [String: Any],
+                              let videoId = item["id"] as? String else { return nil }
                         
                         let title = snippet["title"] as? String
                         let description = snippet["description"] as? String
                         let channelTitle = snippet["channelTitle"] as? String
+                        let channelId = snippet["channelId"] as? String
                         let thumbnails = snippet["thumbnails"] as? [String: Any]
                         let defaultThumb = (thumbnails?["medium"] ?? thumbnails?["high"]) as? [String: Any]
                         let thumbnailURL = defaultThumb?["url"] as? String
                         
-                        let channel = Channel(name: channelTitle, icon: nil)
+                        let channel = Channel(id: channelId ?? UUID().uuidString,
+                                              name: channelTitle,
+                                              icon: nil,
+                                              service: .youtube)
                         
-                        return Video(title: title,
+                        return Video(id: videoId,
+                                     title: title,
                                      channel: channel,
                                      thumbnail: thumbnailURL,
                                      description: description,
@@ -151,6 +157,7 @@ class YoutubeService {
             }
         }.resume()
     }
+
     
     
     public func fetchAllSubscriptions(pageToken: String? = nil, completion: @escaping ([Channel]) -> Void) {
@@ -192,11 +199,18 @@ class YoutubeService {
                    let items = json["items"] as? [[String: Any]] {
                     
                     let channels: [Channel] = items.compactMap { item in
-                        guard let snippet = item["snippet"] as? [String: Any] else { return nil }
+                        guard let snippet = item["snippet"] as? [String: Any],
+                              let resource = item["resourceId"] as? [String: Any],
+                              let channelId = resource["channelId"] as? String else { return nil }
+                        
                         let name = snippet["title"] as? String
                         let thumbnails = (snippet["thumbnails"] as? [String: Any])?["high"] as? [String: Any]
                         let icon = thumbnails?["url"] as? String
-                        return Channel(name: name, icon: icon, service: .youtube)
+                        
+                        return Channel(id: channelId,
+                                       name: name,
+                                       icon: icon,
+                                       service: .youtube)
                     }
                     
                     DispatchQueue.main.async {

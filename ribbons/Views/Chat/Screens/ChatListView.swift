@@ -9,7 +9,7 @@ import SwiftUI
 import CloudKit
 
 struct ChatListView: View {
-    let chatService = ChatService.shared
+    @StateObject var chatService = ChatService.shared
     @EnvironmentObject var userRepository: UserRepository
     @State private var showingActions = false
     @State private var selectedChat: Chat? = nil
@@ -52,144 +52,138 @@ struct ChatListView: View {
     
     var body: some View {
         NavigationStack {
-            VStack {
-                HStack {
-                    if uiState.isSearching {
-                        // Search field expandido
-                        HStack {
-                            Image(systemName: "magnifyingglass")
-                                .foregroundColor(.secondaryText)
-                            
-                            TextField("Search chats...", text: $searchText)
-                                .foregroundColor(.primaryText)
-                                .submitLabel(.search)
-                                .focused($isSearchFieldFocused)
-                                .onAppear {
-                                    if uiState.isSearching {
-                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                                            isSearchFieldFocused = true
+            ZStack {
+                
+                VStack {
+                    HStack {
+                        if uiState.isSearching {
+                            // Search field expandido
+                            HStack {
+                                Image(systemName: "magnifyingglass")
+                                    .foregroundColor(.secondaryText)
+                                
+                                TextField("Search chats...", text: $searchText)
+                                    .foregroundColor(.primaryText)
+                                    .submitLabel(.search)
+                                    .focused($isSearchFieldFocused)
+                                    .onAppear {
+                                        if uiState.isSearching {
+                                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                                                isSearchFieldFocused = true
+                                            }
                                         }
                                     }
+                                
+                                if !searchText.isEmpty {
+                                    Button(action: {
+                                        searchText = ""
+                                    }) {
+                                        Image(systemName: "xmark.circle.fill")
+                                            .foregroundColor(.secondaryText)
+                                    }
                                 }
+                            }
+                            .padding(10)
+                            .background(.thickMaterial)
+                            .cornerRadius(12)
+                            .transition(.scale.combined(with: .opacity))
                             
-                            if !searchText.isEmpty {
-                                Button(action: {
-                                    searchText = ""
-                                }) {
-                                    Image(systemName: "xmark.circle.fill")
-                                        .foregroundColor(.secondaryText)
+                            
+                        } else {
+                            // Botão de search normal
+                            Button {
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                                    uiState.isSearching = true
                                 }
+                            } label: {
+                                CircleIcon(image: Image(systemName: "magnifyingglass"))
+                                    .font(.system(size: 24, weight: .semibold))
+                                    .foregroundStyle(.secondaryText)
+                                    .background(Circle().fill(.thickMaterial))
                             }
-                        }
-                        .padding(10)
-                        .background(.thickMaterial)
-                        .cornerRadius(12)
-                        .transition(.scale.combined(with: .opacity))
-                        
-                        
-                    } else {
-                        // Botão de search normal
-                        Button {
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                                uiState.isSearching = true
-                            }
-                        } label: {
-                            CircleIcon(image: Image(systemName: "magnifyingglass"))
-                                .font(.system(size: 24, weight: .semibold))
-                                .foregroundStyle(.secondaryText)
-                                .background(Circle().fill(.thickMaterial))
-                        }
-
-                        Spacer()
-
-                        Text("Chat")
-                            .font(.archivo(17, weight: .semiBold))
-                            .foregroundStyle(.terciaryText)
-
-                        Spacer()
-                        
-                        NavigationLink {
-                            AddFriendsView()
-                        } label: {
-                            CircleIcon(image: Image("add_friend"))
-                                .padding(12)
+                            
+                            Spacer()
+                            
+                            Text("Chat")
+                                .font(.archivo(17, weight: .semiBold))
+                                .foregroundStyle(.terciaryText)
+                            
+                            Spacer()
+                            
+                            NavigationLink {
+                                AddFriendsView()
+                            } label: {
+                                CircleIcon(image: Image("add_friend"))
+                                    .font(.system(size: 24, weight: .semibold))
+                                    .foregroundStyle(.secondaryText)
+                                    .background(Circle().fill(.thickMaterial))                            }
                         }
                     }
-                }
-                .padding(.top, 18)
-                .padding(.horizontal, 24)
-                .padding(.bottom, 34)
-                
-                if !uiState.isSearching {
+                    .padding(.top, 18)
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 18)
                     
-                    HStack  {
-                        ForEach(ChatFilter.allCases, id: \.self) { filter in
-                            Button(action: {
-                                withAnimation(.easeInOut(duration: 0.2)) {
-                                    selectedFilter = filter
-                                }
-                            }) {
-                                HStack(spacing: 6) {
+                    if !uiState.isSearching {
+                        
+                        HStack  {
+                            ForEach(ChatFilter.allCases, id: \.self) { filter in
+                                Button(action: {
+                                    withAnimation(.easeInOut(duration: 0.2)) {
+                                        selectedFilter = filter
+                                    }
+                                }) {
                                     Text(filter.rawValue)
                                         .font(.archivo(16, weight: .medium))
-                                        .foregroundStyle(selectedFilter == filter ? .white : .secondaryText)
-                                    if filter == .unread {
-                                        let unreadCount = chatService.chats.reduce(0) { count, chat in
-                                            count + chatService.getUnreadMessageCount(for: chat)
-                                        }
-                                        
-                                        if unreadCount > 0 {
-                                            Text("\(unreadCount)")
-                                                .font(.archivo(16, weight: .medium))
-                                                .foregroundStyle(selectedFilter == filter ? .terciaryText : .grayLight)
-                                                .padding(.horizontal, 6)
-                                                .padding(.vertical, 2)
-                                                .clipShape(Capsule())
-                                        }
-                                    }
+                                        .foregroundStyle(selectedFilter == filter ? Color.white : Color.gray.opacity(0.9))
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 8)
+                                        .background(
+                                            Capsule()
+                                                .fill(selectedFilter == filter ? Color.primaryText : Color.white.opacity(0.3))
+                                        )
+                                        .overlay(
+                                            Capsule().stroke(selectedFilter == filter ? Color.clear : Color.white, lineWidth: 1)
+                                        )
                                 }
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 10)
-                                .background(selectedFilter == filter ? .primaryText : Color.white.opacity(0.3))
-                                .clipShape(Capsule())
                             }
+                            Spacer()
                         }
-                        Spacer()
+                        .padding(.horizontal, 24)
+                        .padding(.bottom, filteredChats.isEmpty ? 0 : 32)
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, filteredChats.isEmpty ? 0 : 48)
-                }
-                Group {
-                    if filteredChats.isEmpty {
-                        ContentUnavailableView(
-                            selectedFilter == .unread ? "No unread messages." : "No chats yet.",
-                            systemImage: selectedFilter == .unread ? "checkmark.circle" : "bubble.left.and.bubble.right",
-                            description: Text(selectedFilter == .unread ?
-                                              "You're all caught up!" :
-                                                "Start a conversation with your friends!"
-                                             )
-                        )
-                    } else {
-                        ScrollView {
-                            LazyVStack(spacing: 0) {
-                                ForEach(filteredChats, id: \.id) { chat in
-                                    NavigationLink {
-                                        ChatView(chat: chat)
-                                            .environmentObject(exploreViewModel)
-                                    } label: {
-                                        ChatRow(chat: chat)
-                                            .background(Color.clear)
-                                            .contentShape(Rectangle())
+                    Group {
+                        if filteredChats.isEmpty {
+                            ContentUnavailableView(
+                                selectedFilter == .unread ? "No unread messages." : "No chats yet.",
+                                systemImage: selectedFilter == .unread ? "checkmark.circle" : "bubble.left.and.bubble.right",
+                                description: Text(selectedFilter == .unread ?
+                                                  "You're all caught up!" :
+                                                    "Start a conversation with your friends!"
+                                                 )
+                            )
+                        } else {
+                            ScrollView {
+                                LazyVStack(spacing: 0) {
+                                    ForEach(filteredChats, id: \.id) { chat in
+                                        NavigationLink {
+                                            ChatView(chat: chat)
+                                                .environmentObject(exploreViewModel)
+                                        } label: {
+                                            ChatRow(chat: chat)
+                                                .environmentObject(chatService)
+                                                .background(Color.clear)
+                                                .contentShape(Rectangle())
+                                        }
+                                        .buttonStyle(PlainButtonStyle())
+                                        .padding(.horizontal, 20)
+                                        .padding(.bottom, 30)
                                     }
-                                    .buttonStyle(PlainButtonStyle())
-                                    .padding(.horizontal, 20)
-                                    .padding(.bottom, 30)
                                 }
                             }
                         }
                     }
+                    
                 }
-                
             }
             .onTapGesture {
                 UIApplication.shared.endEditing()
@@ -197,6 +191,7 @@ struct ChatListView: View {
             }
             .background(
                 Image(.backgroundStandard)
+                    .resizable()
                     .ignoresSafeArea()
                     .scaledToFill()
                     .onTapGesture {

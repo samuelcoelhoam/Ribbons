@@ -72,38 +72,76 @@ class ChatService: ObservableObject{
     }
     
     //MARK: - Listen to messages for one chat
+//    private func listenMessages(for chat: inout Chat) {
+//        let chatId = chat.id
+//        let listener = db.collection("chats")
+//            .document(chatId)
+//            .collection("messages")
+//            .order(by: "timestamp")
+//            .addSnapshotListener { querySnapshot, error in
+//                if let error = error {
+//                    print("Error fetching messages for chat \(chatId): \(error)")
+//                    return
+//                }
+//                
+//                guard let documents = querySnapshot?.documents else { return }
+//                
+//                let messages = documents.compactMap { doc -> Message? in
+//                    do {
+//                        var msg = try doc.data(as: Message.self)
+//                        msg.id = doc.documentID
+//                        return msg
+//                    } catch {
+//                        print("Error decoding Message: \(error)")
+//                        return nil
+//                    }
+//                }
+//                
+//                if let index = self.chats.firstIndex(where: { $0.id == chatId }) {
+//                    self.chats[index].messages = messages
+//                }
+//            }
+//        
+//        listeners.append(listener)
+//    }
     private func listenMessages(for chat: inout Chat) {
-        let chatId = chat.id
-        let listener = db.collection("chats")
-            .document(chatId)
-            .collection("messages")
-            .order(by: "timestamp")
-            .addSnapshotListener { querySnapshot, error in
-                if let error = error {
-                    print("Error fetching messages for chat \(chatId): \(error)")
-                    return
-                }
-                
-                guard let documents = querySnapshot?.documents else { return }
-                
-                let messages = documents.compactMap { doc -> Message? in
-                    do {
-                        var msg = try doc.data(as: Message.self)
-                        msg.id = doc.documentID
-                        return msg
-                    } catch {
-                        print("Error decoding Message: \(error)")
-                        return nil
+            let chatId = chat.id
+            let listener = db.collection("chats")
+                .document(chatId)
+                .collection("messages")
+                .order(by: "timestamp")
+                .addSnapshotListener { querySnapshot, error in
+                    if let error = error {
+                        print("Error fetching messages for chat \(chatId): \(error)")
+                        return
+                    }
+                    
+                    guard let documents = querySnapshot?.documents else { return }
+                    
+                    let messages = documents.compactMap { doc -> Message? in
+                        do {
+                            var msg = try doc.data(as: Message.self)
+                            msg.id = doc.documentID
+                            return msg
+                        } catch {
+                            print("Error decoding Message: \(error)")
+                            return nil
+                        }
+                    }
+                    
+                    // Atualize na main thread para garantir que as views sejam atualizadas
+                    DispatchQueue.main.async {
+                        if let index = self.chats.firstIndex(where: { $0.id == chatId }) {
+                            self.chats[index].messages = messages
+                            // Forçar uma atualização do objeto publicador
+                            self.objectWillChange.send()
+                        }
                     }
                 }
-                
-                if let index = self.chats.firstIndex(where: { $0.id == chatId }) {
-                    self.chats[index].messages = messages
-                }
-            }
-        
-        listeners.append(listener)
-    }
+            
+            listeners.append(listener)
+        }
+    
     func sendTextMessage(text: String, to chat: Chat) {
         guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
         
@@ -259,80 +297,6 @@ class ChatService: ObservableObject{
     }
     
 }
-
-
-//extension ChatService {
-//    func sendReplyMessage(text: String, to chat: Chat, repliedToMessage: Message) {
-//        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
-//        
-//        let newMessage = Message(
-//            id: UUID().uuidString,
-//            senderId: currentUserId,
-//            type: .text,
-//            text: text,
-//            mediaURL: nil,
-//            received: false,
-//            readBy: [],
-//            timestamp: Date(),
-//            duration: nil,
-//            repliedToMessageId: repliedToMessage.id, // NOVO
-//            repliedToMessageText: repliedToMessage.text // NOVO
-//        )
-//        
-//        do {
-//            try db.collection("chats")
-//                .document(chat.id)
-//                .collection("messages")
-//                .document(newMessage.id)
-//                .setData(from: newMessage)
-//        } catch {
-//            print("Error sending reply message: \(error)")
-//        }
-//    }
-//    
-//    func sendMediaReplyMessage(media: MediaType, to chat: Chat, repliedToMessage: Message, duration: TimeInterval? = nil) {
-//        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
-//        
-//        saveMedia(media: media, to: chat) { result in
-//            switch result {
-//            case .success(let recordID):
-//                let messageType: MessageType
-//                switch media {
-//                case .photo: messageType = .photo
-//                case .video: messageType = .video
-//                case .audio: messageType = .audio
-//                }
-//                
-//                let newMessage = Message(
-//                    id: UUID().uuidString,
-//                    senderId: currentUserId,
-//                    type: messageType,
-//                    text: "",
-//                    mediaURL: recordID.recordName,
-//                    received: false,
-//                    readBy: [],
-//                    timestamp: Date(),
-//                    duration: duration,
-//                    repliedToMessageId: repliedToMessage.id, // NOVO
-//                    repliedToMessageText: repliedToMessage.text // NOVO
-//                )
-//                
-//                do {
-//                    try self.db.collection("chats")
-//                        .document(chat.id)
-//                        .collection("messages")
-//                        .document(newMessage.id)
-//                        .setData(from: newMessage)
-//                } catch {
-//                    print("Erro ao enviar mensagem de mídia como resposta: \(error)")
-//                }
-//                
-//            case .failure(let error):
-//                print("Falha ao salvar mídia no CloudKit: \(error)")
-//            }
-//        }
-//    }
-//}
 
 // Adicione esta extensão para animações suaves
 extension AnyTransition {

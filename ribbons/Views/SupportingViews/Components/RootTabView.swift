@@ -26,7 +26,6 @@ struct RootTabView: View {
         NavigationStack {
                 
                 ZStack(alignment: .bottom) {
-                    // Conteúdo
                     Group {
                         switch selectedTab {
                         case .explore:
@@ -44,7 +43,6 @@ struct RootTabView: View {
                         }
                     }
                     
-                    // Custom TabBar
                     if !uiState.isSearching {
                         
                         ZStack {

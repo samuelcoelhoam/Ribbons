@@ -30,6 +30,7 @@ struct ChatView: View {
         }
         .background(
             Image(.backgroundStandard)
+                .resizable()
                 .ignoresSafeArea()
                 .scaledToFill()
         )

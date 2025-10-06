@@ -10,8 +10,8 @@ import SwiftUI
 struct ChatRow: View {
     let chat: Chat
     @EnvironmentObject var userRepository: UserRepository
-    let chatService = ChatService.shared
-
+    @EnvironmentObject var chatService: ChatService
+    
     private var lastMessage: Message? {
         chatService.getLastMessage(for: chat)
     }
@@ -26,6 +26,7 @@ struct ChatRow: View {
                 if let image = friend.profilePic {
                     Image(uiImage: image)
                         .resizable()
+                        .aspectRatio(contentMode: .fill)
                         .frame(width: 60, height: 60)
                         .clipShape(Circle())
                 } else {

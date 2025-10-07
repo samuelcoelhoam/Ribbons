@@ -402,12 +402,16 @@ extension BookItem {
 
 extension BookDoc {
     func toBook() -> Book {
-        Book(
+        
+        return Book(
             id: self.id,
-            title: self.title ,
+            title: self.title,
             authors: self.author_name,
             imageURL: self.coverURL?.absoluteString,
-            service: .openLibrary, link: self.link
+            service: .openLibrary,
+            comment: nil,
+            link: self.link
         )
     }
 }
+

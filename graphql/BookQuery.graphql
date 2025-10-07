@@ -1,8 +1,9 @@
 query BookQuery {
   me {
-    user_books(where: {status_id: {_in: [1, 3]}}) {
+    user_books(where: {status_id: {_in: [1, 2, 3]}}) {
       book {
         title
+	id
         image {
           url
         }

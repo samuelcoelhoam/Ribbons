@@ -7,7 +7,7 @@ public class BookQuery: GraphQLQuery {
   public static let operationName: String = "BookQuery"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query BookQuery { me { __typename user_books(where: { status_id: { _in: [1, 3] } }) { __typename book { __typename title image { __typename url } contributions { __typename author { __typename name } } } } } }"#
+      #"query BookQuery { me { __typename user_books(where: { status_id: { _in: [1, 2, 3] } }) { __typename book { __typename title id image { __typename url } contributions { __typename author { __typename name } } } } } }"#
     ))
 
   public init() {}
@@ -34,7 +34,7 @@ public class BookQuery: GraphQLQuery {
       public static var __parentType: any ApolloAPI.ParentType { HardcoverAPI.Objects.Users }
       public static var __selections: [ApolloAPI.Selection] { [
         .field("__typename", String.self),
-        .field("user_books", [User_book].self, arguments: ["where": ["status_id": ["_in": [1, 3]]]]),
+        .field("user_books", [User_book].self, arguments: ["where": ["status_id": ["_in": [1, 2, 3]]]]),
       ] }
 
       /// An array relationship
@@ -67,11 +67,13 @@ public class BookQuery: GraphQLQuery {
           public static var __selections: [ApolloAPI.Selection] { [
             .field("__typename", String.self),
             .field("title", String?.self),
+            .field("id", Int.self),
             .field("image", Image?.self),
             .field("contributions", [Contribution].self),
           ] }
 
           public var title: String? { __data["title"] }
+          public var id: Int { __data["id"] }
           /// An object relationship
           public var image: Image? { __data["image"] }
           /// An array relationship

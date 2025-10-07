@@ -95,13 +95,13 @@ struct BookFromAPI: Decodable, Identifiable {
 
 
 struct Book: Identifiable {
-    var id = UUID().uuidString
+    var id: String
     var title: String?
     var authors: [String]?
     var imageURL: String?
     var service: Service?
     var comment: String?
-    var link: String?
+    var link: String? 
 }
 
 protocol BookProtocol {

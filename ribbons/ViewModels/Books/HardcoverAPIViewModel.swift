@@ -18,7 +18,7 @@ class HardcoverAPIViewModel: ObservableObject {
     private let userDefaultsKey = PermissionAccess.bookPermission
     
     init(userRepo: UserRepository = .shared) {
-        self.userId = userRepo.currentUser?.recordID.recordName ?? ""
+        self.userId = userRepo.returnUserID() ?? " "
         self.isBookAuthorized = UserDefaults.standard.permissionStatus(forKey: userDefaultsKey)
     }
     
@@ -54,6 +54,11 @@ class HardcoverAPIViewModel: ObservableObject {
         if let data = apiKey.data(using: .utf8) {
             KeychainHelper.shared.save(data, service: "hardcover", account: "userKey")
         }
+        guard !userId.isEmpty else {
+            print("Erro: userId está vazio")
+            return
+        }
+        
         let recordID = CKRecord.ID(recordName: userId)
         
         CloudKitService.shared.update(recordID: recordID, modify: { record in

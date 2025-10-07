@@ -159,73 +159,82 @@ class YoutubeService {
     }
 
     
-    
     public func fetchAllSubscriptions(pageToken: String? = nil, completion: @escaping ([Channel]) -> Void) {
-        
+
         guard let tokenData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),
               let token = String(data: tokenData, encoding: .utf8) else {
-            print("Nenhum token de acesso disponível no Keychain")
             completion([])
             return
         }
-        
-        var urlString = "https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&&mine=true&maxResults=10"
+
+        var urlString = "https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&mine=true&maxResults=10"
         if let pageToken = pageToken {
             urlString += "&pageToken=\(pageToken)"
         }
-        
+
         guard let url = URL(string: urlString) else {
             completion([])
             return
         }
-        
+
         var request = URLRequest(url: url)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        
-        URLSession.shared.dataTask(with: request) { data, _, error in
+
+        URLSession.shared.dataTask(with: request) { data, response, error in
             if let error = error {
-                print("Erro:", error.localizedDescription)
                 completion([])
                 return
             }
-            
+
             guard let data = data else {
                 completion([])
                 return
             }
-            
+
             do {
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-                   let items = json["items"] as? [[String: Any]] {
-                    
-                    let channels: [Channel] = items.compactMap { item in
-                        guard let snippet = item["snippet"] as? [String: Any],
-                              let resource = item["resourceId"] as? [String: Any],
-                              let channelId = resource["channelId"] as? String else { return nil }
-                        
-                        let name = snippet["title"] as? String
-                        let thumbnails = (snippet["thumbnails"] as? [String: Any])?["high"] as? [String: Any]
-                        let icon = thumbnails?["url"] as? String
-                        
-                        return Channel(id: channelId,
-                                       name: name,
-                                       icon: icon,
-                                       service: .youtube)
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    if let items = json["items"] as? [[String: Any]] {
+
+                        let channels: [Channel] = items.compactMap { item in
+                            guard let snippet = item["snippet"] as? [String: Any],
+                                  let resource = snippet["resourceId"] as? [String: Any],
+                                  let channelId = resource["channelId"] as? String else {
+                                return nil
+                            }
+
+                            let name = snippet["title"] as? String
+                            let thumbnails = (snippet["thumbnails"] as? [String: Any])?["high"] as? [String: Any]
+                            let icon = thumbnails?["url"] as? String
+
+                            return Channel(
+                                id: channelId,
+                                name: name,
+                                icon: icon,
+                                service: .youtube
+                            )
+                        }
+
+                        DispatchQueue.main.async {
+                            completion(channels)
+                        }
+                    } else {
+                        DispatchQueue.main.async {
+                            completion([])
+                        }
                     }
-                    
-                    DispatchQueue.main.async {
-                        completion(channels)
-                    }
-                    
                 } else {
-                    completion([])
+                    DispatchQueue.main.async {
+                        completion([])
+                    }
                 }
             } catch {
-                print("Erro ao parsear JSON:", error)
-                completion([])
+                DispatchQueue.main.async {
+                    completion([])
+                }
             }
         }.resume()
     }
+
     
     public func fetchYouTubeChannelInfo() {
         guard let tokenData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),

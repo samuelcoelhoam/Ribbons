@@ -17,6 +17,9 @@ struct AuthView: View {
     var body: some View {
         ZStack {
             GeometryReader { geo in
+                let baseWidth = geo.size.width
+                let baseHeight = geo.size.height
+                
                 ZStack {
                     Image(.backgroundStandard)
                         .resizable()

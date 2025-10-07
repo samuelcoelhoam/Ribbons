@@ -519,3 +519,7 @@ extension ChatService {
             .first
     }
 }
+
+extension ChatService: ChatRepository {
+    var chatsPublisher: Published<[Chat]>.Publisher { $chats }
+}

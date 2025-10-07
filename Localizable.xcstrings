@@ -2555,6 +2555,7 @@
       }
     },
     "ii" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

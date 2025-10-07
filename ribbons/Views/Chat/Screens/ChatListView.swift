@@ -9,74 +9,71 @@ import SwiftUI
 import CloudKit
 
 struct ChatListView: View {
-    @StateObject var chatService = ChatService.shared
-    @EnvironmentObject var userRepository: UserRepository
-    @State private var showingActions = false
-    @State private var selectedChat: Chat? = nil
+    //    @EnvironmentObject var chatService: ChatService
+    //    //    @EnvironmentObject var userRepository: UserRepository
+    //    @State private var showingActions = false
+    //    @State private var selectedChat: Chat? = nil
+    //    //    @EnvironmentObject var exploreViewModel: ExploreViewModel
+    //    @State private var selectedFilter: ChatFilter = .all
+    //    @State private var isSearching = false
+    //    @State private var searchText = ""
+    
+    
+    
+    @StateObject private var vm = ChatListViewModel()
     @EnvironmentObject var exploreViewModel: ExploreViewModel
-    @State private var selectedFilter: ChatFilter = .all
-    @EnvironmentObject var uiState: UIState
-    @State private var searchText = ""
-    @FocusState private var isSearchFieldFocused: Bool
+    @EnvironmentObject var userRepository: UserRepository
     
-    enum ChatFilter: String, CaseIterable {
-        case all = "All"
-        case unread = "Unread"
-    }
-    
-    var filteredChats: [Chat] {
-        var chats: [Chat]
-        
-        switch selectedFilter {
-        case .all:
-            chats = chatService.chats
-        case .unread:
-            chats = chatService.chats.filter { chat in
-                chatService.getUnreadMessageCount(for: chat) > 0
-            }
-        }
-        
-        // Aplicar filtro de pesquisa se estiver ativo
-        if uiState.isSearching && !searchText.isEmpty {
-            chats = chats.filter { chat in
-                // Buscar pelo nome do amigo no chat
-                if let friend = getFriendInChat(chat) {
-                    return friend.name?.lowercased().contains(searchText.lowercased()) ?? false
-                }
-                return false
-            }
-        }
-        
-        return sortChatsByLastMessage(chats)
-    }
+    //    
+    //    enum ChatFilter: String, CaseIterable {
+    //        case all = "All"
+    //        case unread = "Unread"
+    //    }
+    //    
+    //    var filteredChats: [Chat] {
+    //        var chats: [Chat]
+    //        
+    //        switch selectedFilter {
+    //        case .all:
+    //            chats = chatService.chats
+    //        case .unread:
+    //            chats = chatService.chats.filter { chat in
+    //                chatService.getUnreadMessageCount(for: chat) > 0
+    //            }
+    //        }
+    //        
+    //        // Aplicar filtro de pesquisa se estiver ativo
+    //        if isSearching && !searchText.isEmpty {
+    //            chats = chats.filter { chat in
+    //                // Buscar pelo nome do amigo no chat
+    //                if let friend = getFriendInChat(chat) {
+    //                    return friend.name?.lowercased().contains(searchText.lowercased()) ?? false
+    //                }
+    //                return false
+    //            }
+    //        }
+    //        
+    //        return sortChatsByLastMessage(chats)
+    //    }
     
     var body: some View {
         NavigationStack {
             ZStack {
-                
                 VStack {
                     HStack {
-                        if uiState.isSearching {
+                        if vm.isSearching {
                             // Search field expandido
                             HStack {
                                 Image(systemName: "magnifyingglass")
                                     .foregroundColor(.secondaryText)
                                 
-                                TextField("Search chats...", text: $searchText)
+                                TextField("Search chats...", text: $vm.searchText)
                                     .foregroundColor(.primaryText)
                                     .submitLabel(.search)
-                                    .focused($isSearchFieldFocused)
-                                    .onAppear {
-                                        if uiState.isSearching {
-                                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                                                isSearchFieldFocused = true
-                                            }
-                                        }
-                                    }
                                 
-                                if !searchText.isEmpty {
+                                if !vm.searchText.isEmpty {
                                     Button(action: {
-                                        searchText = ""
+                                        vm.searchText = ""
                                     }) {
                                         Image(systemName: "xmark.circle.fill")
                                             .foregroundColor(.secondaryText)
@@ -91,15 +88,17 @@ struct ChatListView: View {
                             
                         } else {
                             // Botão de search normal
-                            Button {
+                            Button(action: {
                                 withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                                    uiState.isSearching = true
+                                    vm.isSearching = true
                                 }
-                            } label: {
-                                CircleIcon(image: Image(systemName: "magnifyingglass"))
-                                    .font(.system(size: 24, weight: .semibold))
-                                    .foregroundStyle(.secondaryText)
+                            }) {
+                                Image(systemName: "magnifyingglass")
+                                    .font(.system(size: 19, weight: .semibold))
+                                    .foregroundColor(.secondaryText)
+                                    .padding(12)
                                     .background(Circle().fill(.thickMaterial))
+                                    .shadow(radius: 2)
                             }
                             
                             Spacer()
@@ -107,87 +106,86 @@ struct ChatListView: View {
                             Text("Chat")
                                 .font(.archivo(17, weight: .semiBold))
                                 .foregroundStyle(.terciaryText)
+                                .padding(.trailing, 70)
                             
                             Spacer()
-                            
-                            NavigationLink {
-                                AddFriendsView()
-                            } label: {
-                                CircleIcon(image: Image("add_friend"))
-                                    .font(.system(size: 24, weight: .semibold))
-                                    .foregroundStyle(.secondaryText)
-                                    .background(Circle().fill(.thickMaterial))                            }
                         }
                     }
                     .padding(.top, 18)
                     .padding(.horizontal, 24)
-                    .padding(.bottom, 18)
+                    .padding(.bottom, 34)
                     
-                    if !uiState.isSearching {
+                    if !vm.isSearching {
                         
                         HStack  {
-                            ForEach(ChatFilter.allCases, id: \.self) { filter in
+                            ForEach(ChatListViewModel.ChatFilter.allCases, id: \.self) { filter in
                                 Button(action: {
                                     withAnimation(.easeInOut(duration: 0.2)) {
-                                        selectedFilter = filter
+                                        vm.selectedFilter = filter
                                     }
                                 }) {
-                                    Text(filter.rawValue)
-                                        .font(.archivo(16, weight: .medium))
-                                        .foregroundStyle(selectedFilter == filter ? Color.white : Color.gray.opacity(0.9))
-                                        .padding(.horizontal, 16)
-                                        .padding(.vertical, 8)
-                                        .background(
-                                            Capsule()
-                                                .fill(selectedFilter == filter ? Color.primaryText : Color.white.opacity(0.3))
-                                        )
-                                        .overlay(
-                                            Capsule().stroke(selectedFilter == filter ? Color.clear : Color.white, lineWidth: 1)
-                                        )
+                                    HStack(spacing: 6) {
+                                        Text(filter.rawValue)
+                                            .font(.archivo(16, weight: .medium))
+                                            .foregroundStyle(vm.selectedFilter == filter ? .secondaryText : .terciaryText)
+                                        if filter == .unread {
+                                            let count = vm.unreadCountForFilter()
+                                            if count > 0 {
+                                                Text("\(count)")
+                                                    .font(.archivo(16, weight: .medium))
+                                                    .foregroundStyle(vm.selectedFilter == filter ? .terciaryText : .grayLight)                                            .padding(.horizontal, 6)
+                                                    .padding(.vertical, 2)
+                                                    .clipShape(Capsule())
+                                            }
+                                                .buttonStyle(PlainButtonStyle())
+                                                .padding(.horizontal, 20)
+                                                .padding(.bottom, 30)
+                                        }
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 10)
+                                    .background(vm.selectedFilter == filter ? .primaryText.opacity(0.43) : Color.white)
+                                    .clipShape(Capsule())
                                 }
                             }
                             Spacer()
                         }
                         .padding(.horizontal, 24)
-                        .padding(.bottom, filteredChats.isEmpty ? 0 : 32)
-                    }
-                    Group {
-                        if filteredChats.isEmpty {
+                        .padding(.bottom, vm.filteredChats.isEmpty ? 0 : 48)
+                        if vm.filteredChats.isEmpty {
                             ContentUnavailableView(
-                                selectedFilter == .unread ? "No unread messages." : "No chats yet.",
-                                systemImage: selectedFilter == .unread ? "checkmark.circle" : "bubble.left.and.bubble.right",
-                                description: Text(selectedFilter == .unread ?
+                                vm.selectedFilter == .unread ? "No unread messages." : "No chats yet.",
+                                systemImage: vm.selectedFilter == .unread ? "checkmark.circle" : "bubble.left.and.bubble.right",
+                                description: Text(vm.selectedFilter == .unread ?
                                                   "You're all caught up!" :
                                                     "Start a conversation with your friends!"
                                                  )
                             )
                         } else {
-                            ScrollView {
-                                LazyVStack(spacing: 0) {
-                                    ForEach(filteredChats, id: \.id) { chat in
-                                        NavigationLink {
-                                            ChatView(chat: chat)
-                                                .environmentObject(exploreViewModel)
-                                        } label: {
-                                            ChatRow(chat: chat)
-                                                .environmentObject(chatService)
-                                                .background(Color.clear)
-                                                .contentShape(Rectangle())
-                                        }
-                                        .buttonStyle(PlainButtonStyle())
-                                        .padding(.horizontal, 20)
-                                        .padding(.bottom, 30)
-                                    }
+                            List(vm.filteredChats, id: \.id) { chat in
+                                NavigationLink {
+                                    ChatView(chat: chat)
+                                        .environmentObject(exploreViewModel)
+                                } label: {
+                                    ChatRow(chat: chat)
+                                        .background(Color.clear)
                                 }
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 30, trailing: 20))
+                                .buttonStyle(PlainButtonStyle())
+                                .labelsHidden()
                             }
+                            .scrollContentBackground(.hidden)
+                            .background(Color.clear)
+                            .listStyle(PlainListStyle())
                         }
+                        
+                        
+                        
                     }
                     
                 }
-            }
-            .onTapGesture {
-                UIApplication.shared.endEditing()
-                uiState.isSearching = false
             }
             .background(
                 Image(.backgroundStandard)
@@ -195,40 +193,41 @@ struct ChatListView: View {
                     .ignoresSafeArea()
                     .scaledToFill()
                     .onTapGesture {
-                        if uiState.isSearching {
+                        if vm.isSearching {
                             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                                uiState.isSearching = false
-                                searchText = ""
+                                vm.isSearching = false
+                                vm.searchText = ""
                                 // Esconder teclado
                                 UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                             }
                         }
                     }
             )
-        }
-        .onAppear() {
-            userRepository.refreshFriends()
-            
-            Task {
-                await chatService.loadChats()
+            .onAppear() {
+                userRepository.refreshFriends()
+                
+                Task {
+                    await vm.load()
+                }
+                
+                
             }
             
         }
+        private func getFriendInChat(_ chat: Chat) -> User? {
+            guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }
+            if let friendID = chat.userIds.first(where: { $0 != currentID }) {
+                return userRepository.friends.first( where: { $0.recordID.recordName == friendID })
+            }
+            return nil
+        }
         
-    }
-    private func getFriendInChat(_ chat: Chat) -> User? {
-        guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }
-        if let friendID = chat.userIds.first(where: { $0 != currentID }) {
-            return userRepository.friends.first( where: { $0.recordID.recordName == friendID })
-        }
-        return nil
-    }
-    
-    private func sortChatsByLastMessage(_ chats: [Chat]) -> [Chat] {
-        return chats.sorted { chat1, chat2 in
-            let lastMessage1 = chatService.getLastMessage(for: chat1)?.timestamp ?? Date.distantPast
-            let lastMessage2 = chatService.getLastMessage(for: chat2)?.timestamp ?? Date.distantPast
-            return lastMessage1 > lastMessage2
+        private func sortChatsByLastMessage(_ chats: [Chat]) -> [Chat] {
+            return chats.sorted { chat1, chat2 in
+                let lastMessage1 = chatService.getLastMessage(for: chat1)?.timestamp ?? Date.distantPast
+                let lastMessage2 = chatService.getLastMessage(for: chat2)?.timestamp ?? Date.distantPast
+                return lastMessage1 > lastMessage2
+            }
+            
         }
     }
-}

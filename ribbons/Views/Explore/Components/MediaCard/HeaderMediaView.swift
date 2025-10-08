@@ -45,7 +45,7 @@ struct HeaderMediaView: View {
                 Image("\(service)")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 25, height: 25)
+                    .frame(width: 20, height: 20)
                     .onTapGesture {
                         if let link = item.link {
                             if let url = URL(string: link) {

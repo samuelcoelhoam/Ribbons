@@ -14,7 +14,7 @@ struct MainContentMediaView: View {
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
     
     var body: some View {
-        HStack(alignment: .center, spacing: 8) {
+        HStack(alignment: .center, spacing: 5) {
             GeometryReader { geometry in
                 if item.service == .steam {
                     CoverView(size: geometry.size.width, item: item)

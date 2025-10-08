@@ -35,8 +35,8 @@ struct MediaCard: View {
         ZStack(alignment: .topLeading) {
             VStack(spacing: 0) {
                 HeaderMediaView(item: item)
-                    .padding(.horizontal, 15)
-                    .padding(.top, 10)
+                    .padding(.horizontal, 5)
+                    .padding(.top, 5)
                 
                 MainContentMediaView(item: item, detailText: detailText)
                     .padding(.horizontal)
@@ -52,7 +52,7 @@ struct MediaCard: View {
             )
             
             NoteView(item: item)
-            .padding(.top, 30)
+            .padding(.top, 35)
             .padding(.leading, 15)
         }
 

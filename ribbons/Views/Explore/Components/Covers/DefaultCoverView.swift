@@ -19,7 +19,6 @@ struct DefaultCoverView: View {
         self.size = size
         self.imageURL = imageURL
         self.service = service
-        // Se for Steam, altura = metade da largura, senão quadrado
         self.height = (service == .game) ? size / 2 : size
     }
     
@@ -47,7 +46,7 @@ struct DefaultCoverView: View {
                     EmptyView()
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .clipShape(RoundedRectangle(cornerRadius: 40))
         } else {
             Color.gray.opacity(0.3)
                 .frame(width: size, height: size)

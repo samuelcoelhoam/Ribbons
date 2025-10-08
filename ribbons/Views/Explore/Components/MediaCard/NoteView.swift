@@ -11,9 +11,11 @@ struct NoteView: View {
     @State var item: MediaItem
     @EnvironmentObject var userRepository: UserRepository
     
+    @State private var float = false
     @State private var editingComment = false
     @State private var newComment: String = ""
     @State private var offset = CGSize.zero
+    @FocusState private var isTextFieldFocused: Bool
     
     var isOwner: Bool {
         guard let currentUser = userRepository.currentUserModel else { return false }
@@ -39,6 +41,12 @@ struct NoteView: View {
                         .stroke(.white, lineWidth: 1)
                 )
                 .frame(maxWidth: UIScreen.main.bounds.width * 0.7, alignment: .leading)
+                .focused($isTextFieldFocused)
+                .onAppear {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                        isTextFieldFocused = true
+                    }
+                }
             } else {
                 if let comment = item.comment, !comment.isEmpty {
                     Text(comment)
@@ -49,7 +57,7 @@ struct NoteView: View {
                         .padding(.horizontal, 10)
                         .background(
                             Capsule()
-                                .fill(.primaryText.opacity(0.5))
+                                .fill(.primaryText.opacity(0.4))
                         )
                         .overlay(
                             Capsule()
@@ -60,7 +68,6 @@ struct NoteView: View {
                             newComment = comment
                             editingComment = true
                         }
-
                 } else {
                     Text("Add notes...")
                         .font(.archivo(14, weight: .regular))
@@ -78,13 +85,25 @@ struct NoteView: View {
                         )
                         .frame(maxWidth: UIScreen.main.bounds.width * 0.7, alignment: .leading)
                         .onTapGesture {
+                            newComment = ""
                             editingComment = true
                         }
                 }
             }
         }
-        .offset(offset)
-        .animation(.spring(response: 0.4, dampingFraction: 0.6), value: offset)
+        .offset(
+            x: float ? 1.5 : -1.5,
+            y: float ? -1.5 : 1.5
+        )
+        .animation(
+            Animation
+                .easeInOut(duration: 1.8)
+                .repeatForever(autoreverses: true),
+            value: float
+        )
+        .onAppear {
+            float = true
+        }
     }
     
     private func saveComment(_ text: String) {

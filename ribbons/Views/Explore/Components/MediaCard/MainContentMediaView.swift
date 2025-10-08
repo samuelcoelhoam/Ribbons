@@ -23,7 +23,7 @@ struct MainContentMediaView: View {
                         .position(x: geometry.frame(in: .local).midX,
                                   y: geometry.frame(in: .local).midY)
                 } else {
-                    CoverView(size: 200, item: item)
+                    CoverView(size: 230, item: item)
                         .position(x: geometry.frame(in: .local).midX,
                                   y: geometry.frame(in: .local).midY)
                         .scaleEffect(geometry.size.height / 210)
@@ -43,9 +43,9 @@ struct MainContentMediaView: View {
                 
                 if !detailText.isEmpty {
                     Text(detailText)
-                        .font(.archivo(16, weight: .medium))
+                        .font(.archivo(12, weight: .medium))
                         .foregroundColor(.secondary)
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 1)
                         .accessibilityLabel("Details: \(detailText)")
                 }
                 

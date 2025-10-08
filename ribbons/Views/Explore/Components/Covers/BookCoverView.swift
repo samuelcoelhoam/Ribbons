@@ -17,8 +17,8 @@ struct BookCoverView: View {
             Image(.bookMockPages)
                 .resizable()
                 .scaledToFit()
-                .frame(width: size*0.8, height: size)
-                .offset(x: 5)
+                .frame(width: size*0.9, height: size)
+                .offset(x: 18)
 
             if let urlString = imageURL,
                let url = URL(string: urlString) {
@@ -26,7 +26,7 @@ struct BookCoverView: View {
                     switch phase {
                     case .empty:
                         Color.gray.opacity(0.3)
-                            .frame(width: size * 0.6, height: size)
+                            .frame(width: size * 0.8, height: size)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                     case .success(let image):
                         image

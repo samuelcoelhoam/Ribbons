@@ -805,6 +805,9 @@
     "Add a comment..." : {
 
     },
+    "Add a note..." : {
+
+    },
     "Add comment..." : {
 
     },
@@ -855,6 +858,9 @@
       }
     },
     "Add message" : {
+
+    },
+    "Add notes..." : {
 
     },
     "Add to catalogue" : {
@@ -969,6 +975,7 @@
       }
     },
     "Are you sure you want to delete %@?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1730,6 +1737,7 @@
       }
     },
     "Delete interest?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

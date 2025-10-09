@@ -12,12 +12,23 @@ struct ChatRow: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var chatService: ChatService
     
+    // Observe as mudanças no chatService para forçar atualizações
+    @State private var refreshID = UUID()
+    
     private var lastMessage: Message? {
         chatService.getLastMessage(for: chat)
     }
     
     private var unreadCount: Int {
         chatService.getUnreadMessageCount(for: chat)
+    }
+    
+    // Computed property que força a atualização quando o chat muda
+    private var friendInChat: User? {
+        let friend = getFriendInChat()
+        // Usar o refreshID para forçar atualização da view
+        _ = refreshID
+        return friend
     }
     
     var body: some View {
@@ -73,12 +84,18 @@ struct ChatRow: View {
                 Text("Unknown User")
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.clear)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .listRowBackground(Color.clear)
+        .onReceive(chatService.objectWillChange) { _ in
+            // Força atualização quando o ChatService mudar
+            refreshID = UUID()
+        }
     }
     
     /// Retorna o amigo do chat (excluindo o currentUser)
-    private var friendInChat: User? {
+    private func getFriendInChat() -> User? {
         guard let currentID = userRepository.currentUser?.recordID.recordName else { return nil }
         if let friendID = chat.userIds.first(where: { $0 != currentID }) {
             return userRepository.friends.first(where: { $0.recordID.recordName == friendID })
@@ -86,3 +103,4 @@ struct ChatRow: View {
         return nil
     }
 }
+

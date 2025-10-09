@@ -8,12 +8,19 @@
 
 import Foundation
 import SwiftUI
+
 @MainActor
 final class ChatListViewModel: ObservableObject {
-    @Published private(set) var chats: [Chat] = []
+//    @Published private(set) var chats: [Chat] = []
     @Published var selectedFilter: ChatFilter = .all
     @Published var isSearching: Bool = false
     @Published var searchText: String = ""
+    
+    @ObservedObject var chatService = ChatService.shared
+
+        var chats: [Chat] {
+            chatService.chats
+        }
     
     enum ChatFilter: String, CaseIterable {
         case all = "All"
@@ -26,10 +33,8 @@ final class ChatListViewModel: ObservableObject {
     init(repository: ChatRepository? = nil) {
         if let repository {
             self.repository = repository
-            self.chats = []
         } else {
             self.repository = ChatService.shared
-            self.chats = []
         }
         Task {
             await load()
@@ -40,9 +45,9 @@ final class ChatListViewModel: ObservableObject {
         await repository.loadChats()
         // repository has @Published in ChatService; we read directly from shared service
         // But to avoid coupling we get value from ChatService.shared:
-        if let svc = repository as? ChatService {
-            self.chats = svc.chats
-        }
+//        if let svc = repository as? ChatService {
+//            self.chats = svc.chats
+//        }
     }
     
     var filteredChats: [Chat] {

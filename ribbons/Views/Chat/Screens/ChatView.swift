@@ -9,20 +9,13 @@ import SwiftUI
 
 struct ChatView: View {
     @EnvironmentObject var chatService: ChatService
-    //    @EnvironmentObject var userRepository: UserRepository
     @StateObject private var replyViewModel = ReplyViewModel()
-    //    @Environment(\.dismiss) private var dismiss
     @State private var hasScrolledToBottom = false
     @ObservedObject var chat: Chat
     var match: Match?
-    //    @EnvironmentObject var exploreViewModel: ExploreViewModel
-    
-    //    private var currentUser: String {
-    //        userRepository.currentUser?.recordID.recordName ?? ""
-    //    }
     @EnvironmentObject var chatManager: ChatManager
     
-    
+    @StateObject private var keyboard = KeyboardResponder()
     @StateObject var viewModel: ChatViewModel
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
@@ -75,7 +68,7 @@ extension ChatView {
                     .padding(.top, 10)
                     .background(Color.clear)
                     .cornerRadius(30, corners: [.topLeft, .topRight])
-                   
+                    
                     .onChange(of: chat.messages.last?.id) { oldValue, id in
                         if let id = id {
                             withAnimation {
@@ -92,20 +85,32 @@ extension ChatView {
                     }
                     friendHeader
                 }
+                .onChange(of: keyboard.keyboardHeight) {_, newHeight in
+                    if newHeight > 0, let lastMessage = chat.messages.last {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                            withAnimation {
+                                proxy.scrollTo(lastMessage.id, anchor: .bottom)
+                            }
+                        }
+                    }
+                }
             }
+            
         }
+        
+        .animation(.easeOut(duration: 0.25), value: keyboard.keyboardHeight)
         .onTapGesture {
             hideKeyboard()
         }
         .simultaneousGesture(
             DragGesture(minimumDistance: 0)
-                    .onEnded { value in
-                        // Verifica se é um deslize para baixo com duração suficiente
-                        if value.translation.height > 50 { // deslize para baixo de pelo menos 50 pontos
-                            hideKeyboard()
-                        }
+                .onEnded { value in
+                    // Verifica se é um deslize para baixo com duração suficiente
+                    if value.translation.height > 50 { // deslize para baixo de pelo menos 50 pontos
+                        hideKeyboard()
                     }
-                                )
+                }
+        )
         .background(
             Image(.backgroundStandard)
                 .ignoresSafeArea()
@@ -117,17 +122,19 @@ extension ChatView {
         VStack {
             Spacer(minLength: 0)
             ForEach(chat.messages, id: \.id) { message in
+                let msgVM = MessageRowViewModel()
                 MessageRow(
                     message: message,
-                    currentUser: currentUser
+                    currentUser: currentUser,
+                    viewModel: msgVM
                 )
                 .id(message.id)
                 .environmentObject(exploreViewModel)
-                .environmentObject(replyViewModel)
+                .environmentObject(replyVM)
                 .onAppear {
-                    if message.senderId != currentUser &&
-                        !message.isReadBy(userId: currentUser) {
-                        chatService.markMessageAsRead(message, in: chat)
+                    msgVM.loadMediaIfNeeded(for: message)
+                    if message.senderId != currentUser && !message.isReadBy(userId: currentUser) {
+                        viewModel.markAsRead(message)
                     }
                 }
             }
@@ -191,7 +198,7 @@ extension ChatView {
                 .transition(.slideAndFade)
             }
             
-            MessageField(chat: chat, replyViewModel: replyViewModel)
+            MessageField(viewModel: viewModel, replyViewModel: replyViewModel)
                 .environmentObject(chatService)
                 .padding(.trailing)
         }
@@ -236,55 +243,6 @@ extension ChatView {
         )
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
-    }
-    
-    private var messagesList: some View {
-        ScrollViewReader { proxy in
-            ZStack(alignment: .top) {
-                ScrollView {
-                    VStack {
-                        Spacer(minLength: 0)
-                        ForEach(viewModel.messages, id: \.id) { message in
-                            let msgVM = MessageRowViewModel()
-                            MessageRow(
-                                message: message,
-                                currentUser: currentUser,
-                                viewModel: msgVM
-                            )
-                            .id(message.id)
-                            .environmentObject(exploreViewModel)
-                            .environmentObject(replyVM)
-                            .onAppear {
-                                msgVM.loadMediaIfNeeded(for: message)
-                                if message.senderId != currentUser && !message.isReadBy(userId: currentUser) {
-                                    viewModel.markAsRead(message)
-                                }
-                            }
-                        }
-                    }
-                    .frame(minHeight: UIScreen.main.bounds.height)
-                }
-                .padding(.top, 10)
-                .background(Color.clear)
-                .cornerRadius(30, corners: [.topLeft, .topRight])
-                .onTapGesture { hideKeyboard() }
-                .onChange(of: chat.messages.last?.id) { _, id in
-                    if let id = id {
-                        withAnimation { proxy.scrollTo(id, anchor: .bottom) }
-                    }
-                }
-                .onAppear {
-                    if !hasScrolledToBottom, let lastMessage = chat.messages.last {
-                        proxy.scrollTo(lastMessage.id, anchor: .bottom)
-                        hasScrolledToBottom = true
-                    }
-                }
-
-                if let friend = friend {
-                    chatHeader(friend: friend)
-                }
-            }
-        }
     }
 }
 

@@ -14,8 +14,8 @@ struct AlbumCoverView: View {
 
     var body: some View {
         ZStack {
-            ArtistCoverView(size: size*0.8, imageURL: imageURL)
-                .offset(x: 20)
+            ArtistCoverView(size: size*0.6, imageURL: imageURL)
+                .offset(x: 25)
 
             if let urlString = imageURL,
                let url = URL(string: urlString) {
@@ -23,24 +23,24 @@ struct AlbumCoverView: View {
                     switch phase {
                     case .empty:
                         ProgressView()
-                            .frame(width: size*0.8, height: size*0.8)
+                            .frame(width: size*0.6, height: size*0.6)
                     case .success(let image):
                         image
                             .resizable()
                             .scaledToFill()
-                            .frame(width: size*0.8, height:  size*0.8)
+                            .frame(width: size*0.6, height:  size*0.6)
                             .clipped()
                     case .failure:
                         Image(systemName: "photo")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: size*0.8, height: size*0.8)
+                            .frame(width: size*0.6, height: size*0.6)
                             .foregroundColor(.gray)
                     @unknown default:
                         EmptyView()
                     }
                 }
-                .offset(x: -30)
+                .offset(x: -(size*0.6/4))
             }
         }
         .padding()

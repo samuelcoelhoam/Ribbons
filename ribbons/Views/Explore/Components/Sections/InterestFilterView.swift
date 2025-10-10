@@ -34,6 +34,7 @@ struct InterestFilterView: View {
                                frameSize: 28,
                                background: Color.white)
                         .foregroundStyle(.accent)
+                        .fontWeight(.bold)
                 }
                 .padding(.top, 12)
                 .padding(.trailing, 20)

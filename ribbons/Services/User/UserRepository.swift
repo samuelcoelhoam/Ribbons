@@ -517,7 +517,7 @@ class UserRepository: ObservableObject {
             return
         }
         
-        let currentUserRef = CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        let _ = CKRecord.Reference(recordID: currentUser.recordID, action: .none)
         let group = DispatchGroup()
         var success = true
         

@@ -21,18 +21,6 @@ struct ExploreHeaderView: View {
     @EnvironmentObject var userRepository: UserRepository
 
     var body: some View {
-        var interest = InterestItem(
-            owner: user,
-            recordID: CKRecord.ID(),
-            id: "",
-            displayName: "My Chemical Romance",
-            details: ["Emo"],
-            imageURL: "https://www.emp-online.com/dw/image/v2/BBQV_PRD/on/demandware.static/-/Sites-master-emp/default/dw46b9c038/images/4/2/9/9/429990.jpg?sfrm=png",
-            service: .appleMusic,
-            category: .album,
-            date: Date.now
-        )
-        
         HStack {
             Spacer()
 

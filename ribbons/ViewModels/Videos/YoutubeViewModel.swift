@@ -41,14 +41,19 @@ class YoutubeViewModel: ObservableObject {
             youtubeService.refreshToken(for: user)
             isSignedIn = true
         } else {
+            // Capture a local reference on the main actor
+            let service = youtubeService
             GIDSignIn.sharedInstance.restorePreviousSignIn { [weak self] user, error in
-                guard let self = self else { return }
-                if let user = user {
-                    youtubeService.refreshToken(for: user)
-                    self.isSignedIn = true
-                } else {
-                    print("Nenhum usuário restaurado:", error?.localizedDescription ?? "desconhecido")
-                    self.isSignedIn = false
+                // Hop back to the main actor before using @MainActor state/properties
+                Task { @MainActor in
+                    guard let self = self else { return }
+                    if let user = user {
+                        service.refreshToken(for: user)
+                        self.isSignedIn = true
+                    } else {
+                        print("Nenhum usuário restaurado:", error?.localizedDescription ?? "desconhecido")
+                        self.isSignedIn = false
+                    }
                 }
             }
         }
@@ -66,21 +71,23 @@ class YoutubeViewModel: ObservableObject {
                     hint: nil,
                     additionalScopes: ["https://www.googleapis.com/auth/youtube.readonly"]
                 ) { [weak self] result, error in
-            guard let self = self else { return }
-            
-            if let error = error {
-                print("Erro ao fazer login:", error.localizedDescription)
-                return
+            Task { @MainActor in
+                guard let self = self else { return }
+                
+                if let error = error {
+                    print("Erro ao fazer login:", error.localizedDescription)
+                    return
+                }
+                
+                guard let user = result?.user else {
+                    print("Usuário não retornado")
+                    return
+                }
+                
+                self.youtubeService.refreshToken(for: user)
+                self.isSignedIn = true
+                self.updatePermissionStatus(.allowed)
             }
-            
-            guard let user = result?.user else {
-                print("Usuário não retornado")
-                return
-            }
-            
-            youtubeService.refreshToken(for: user)
-            self.isSignedIn = true
-            updatePermissionStatus(.allowed)
         }
     }
     
@@ -96,11 +103,13 @@ class YoutubeViewModel: ObservableObject {
     
     func revokeAccess() {
         GIDSignIn.sharedInstance.disconnect { error in
-            if let error = error {
-                print("Erro ao revogar acesso: \(error.localizedDescription)")
-            } else {
-                print("Acesso revogado. Da próxima vez vai pedir permissão de novo.")
-                self.isSignedIn = false
+            Task { @MainActor in
+                if let error = error {
+                    print("Erro ao revogar acesso: \(error.localizedDescription)")
+                } else {
+                    print("Acesso revogado. Da próxima vez vai pedir permissão de novo.")
+                    self.isSignedIn = false
+                }
             }
         }
     }

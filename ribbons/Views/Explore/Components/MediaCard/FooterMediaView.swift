@@ -24,7 +24,7 @@ struct FooterMediaView: View {
                     HStack(spacing: 15) {
                         ForEach(["🤩", "👀"], id: \.self) { emoji in
                             Button { print(emoji) } label: {
-                                Text(emoji).font(.system(size: 18))
+                                Text(emoji).font(.system(size: 16))
                             }
                             .buttonStyle(.plain)
                         }
@@ -39,24 +39,24 @@ struct FooterMediaView: View {
                     .padding(.horizontal, 10)
                     .background(
                         Capsule()
-                            .foregroundStyle(.accent.opacity(0.2))
-                            .shadow(radius: 2)
+                            .foregroundStyle(.lightPinkButton.opacity(0.5))
                     )
                     
-                    Spacer()
+                Spacer()
+                    .frame(maxWidth: 10)
                     
                     Button {
                         print("abrir chat")
                     } label: {
                         Image(systemName: "message")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.white.opacity(0.6))
+                            .font(.system(size: 16))
                     }
                     .padding(.vertical, 10)
                     .padding(.horizontal, 15)
                     .background(
                         Capsule()
-                            .foregroundStyle(.accent.opacity(0.5))
-                            .shadow(radius: 2)
+                            .foregroundStyle(.pinkButton.opacity(0.25))
                     )
                 }
             }

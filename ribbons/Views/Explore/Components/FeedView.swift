@@ -24,7 +24,7 @@ struct FeedView: View {
                         exploreVM.allMedia.removeAll { $0.id == deleted.id }
                     }
                 }
-                    .padding(.horizontal)
+                    .padding(.horizontal, 20)
                     .onTapGesture {
                         selectedItem = item
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {

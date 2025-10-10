@@ -10,15 +10,19 @@ import SwiftUI
 struct BookCoverView: View {
     var size: CGFloat
     var imageURL: String?
+    @State private var dominantColor: Color = .gray.opacity(0.4)
 
     var body: some View {
         ZStack {
-
+            RoundedRectangle(cornerRadius: 10)
+                .fill(dominantColor)
+                .frame(width: size * 0.62, height: size * 0.97)
+            
             Image(.bookMockPages)
                 .resizable()
                 .scaledToFit()
-                .frame(width: size*0.9, height: size)
-                .offset(x: 18)
+                .frame(width: size * 0.8, height: size)
+                .offset(x: -8)
 
             if let urlString = imageURL,
                let url = URL(string: urlString) {
@@ -32,8 +36,14 @@ struct BookCoverView: View {
                         image
                             .resizable()
                             .scaledToFill()
-                            .frame(width: size * 0.7, height: size)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .frame(width: size * 0.62, height: size)
+                            .task {
+                                let uiImage = image.asUIImage()
+                                if let color = uiImage.dominantColor() {
+                                    dominantColor = Color(color)
+                                }
+                            }
                     case .failure:
                         Image(systemName: "book.closed.fill")
                             .resizable()
@@ -44,12 +54,17 @@ struct BookCoverView: View {
                         EmptyView()
                     }
                 }
+                .offset(x:-18)
                 .mask {
                     RoundedRectangle(cornerRadius: 10)
                         .frame(width: size * 0.8, height: size)
                 }
             }
         }
+    }
+    
+    private var backColor: Color {
+        Color.gray.opacity(0.4)
     }
 }
 

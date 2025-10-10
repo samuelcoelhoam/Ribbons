@@ -6,7 +6,7 @@
 
 import Foundation
 import CloudKit
-import SwiftUICore
+import SwiftUI
 
 //MARK: UI
 

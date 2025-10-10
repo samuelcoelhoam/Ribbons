@@ -22,14 +22,15 @@ struct MatchesSectionView: View {
 
             if !exploreViewModel.matches.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 10) {
-                        ForEach(exploreViewModel.matches, id: \.id) { match in
+                    LazyHStack(spacing: 0) {
+                        ForEach(Array(exploreViewModel.matches.enumerated()), id: \.element.id) { index, match in
                             MatchCard(match: match, userRepository: userRepository)
-                                .frame(width: UIScreen.main.bounds.width - 40)
+                                .frame(width: UIScreen.main.bounds.width * 0.90, height: 200)
+                                .padding(5)
                         }
                     }
-                    .padding(.horizontal, 10)
                     .scrollTargetLayout()
+                    .padding(.horizontal, 15)
                 }
                 .scrollTargetBehavior(.viewAligned)
                 .scrollBounceBehavior(.basedOnSize)

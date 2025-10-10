@@ -34,15 +34,8 @@ struct MatchCard: View {
             }
             .frame(maxWidth: .infinity, maxHeight: 190)
             .padding(20)
-            .background(
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(.white.opacity(0.3))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(.white, lineWidth: 2)
-            )
-            .padding(.horizontal, 8)
+            .modifier(Glass())
+//            .padding(.horizontal, 8)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Match card with \(friend?.name ?? "a friend")")
             .accessibilityHint("Contains shared interest, reaction options, and chat button")
@@ -134,11 +127,11 @@ private extension MatchCard {
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 12) // <- mesmo padding vertical do chatButton
+        .padding(.vertical, 12)
         .frame(height: 44)
         .background(
             Capsule()
-                .foregroundStyle(.accent.opacity(0.2))
+                .foregroundStyle(.lightPinkButton.opacity(0.5))
         )
     }
     
@@ -147,15 +140,15 @@ private extension MatchCard {
             openOrCreateChat()
         } label: {
             Image(systemName: "message")
-                .font(.system(size: 16))
+                .font(.system(size: 22))
                 .foregroundStyle(.white)
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .padding(.vertical, 8)
         .background(
             Capsule()
-                .foregroundStyle(.accent.opacity(0.6))
+                .foregroundStyle(.pinkButton.opacity(0.25))
         )
     }
     
@@ -179,6 +172,7 @@ private extension MatchCard {
                 Text(user?.recordID.recordName == currentUserId ? "You" : (user?.name ?? fallbackName))
                     .font(.archivo(16, weight: .medium))
                     .lineLimit(1)
+                    .foregroundStyle(.secondaryText)
             }
         }
         .accessibilityLabel(user?.recordID.recordName == currentUserId
@@ -225,6 +219,29 @@ private extension MatchCard {
         case "😭": return "Crying face"
         case "👀": return "Eyes"
         default: return "Emoji"
+        }
+    }
+}
+
+
+struct Glass: ViewModifier {
+    func body(content: Content) -> some View {
+        Group {
+            if #available(iOS 26.0, *) {
+            content
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+                .glassEffect(.regular.tint(.white))
+            } else {
+                content
+                    .background(
+                        RoundedRectangle(cornerRadius: 20)
+                            .fill(.white.opacity(0.3))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20)
+                            .stroke(.white, lineWidth: 2)
+                    )
+            }
         }
     }
 }

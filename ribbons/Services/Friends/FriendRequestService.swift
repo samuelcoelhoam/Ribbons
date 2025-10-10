@@ -211,14 +211,7 @@ class FriendRequestService: ObservableObject{
                     switch friendResult {
                     case .success(let updatedFriend):
                         self.log.info("info: removeFriend() -> Removido \(userID.recordName) da lista de \(updatedFriend.recordID.recordName)")
-                        self.matchRepository.deleteMatch(withFriend: userID) { result in
-                            switch result {
-                            case .success(let success):
-                                print("testeeee")
-                            case .failure(let failure):
-                                print("errorrrr")
-                            }
-                        }
+                        self.matchRepository.deleteMatch(withFriend: userID) {_ in}
                         
                     case .failure(let error):
                         self.log.error("error: removeFriend() -> Falha ao atualizar amigo: \(error.localizedDescription)")

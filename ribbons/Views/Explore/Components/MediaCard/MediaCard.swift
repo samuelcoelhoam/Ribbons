@@ -33,27 +33,23 @@ struct MediaCard: View {
     
     var body: some View {
         ZStack(alignment: .topLeading) {
-            VStack(spacing: 0) {
-                HeaderMediaView(item: item)
-                    .padding(.horizontal, 5)
-                    .padding(.top, 5)
-                
-                MainContentMediaView(item: item, detailText: detailText)
-                    .padding(.horizontal)
-                    .padding(.vertical, 12)
-            }
-            .background(
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(.white.opacity(0.3))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(.white, lineWidth: 1)
-            )
-            
-            NoteView(item: item)
-            .padding(.top, 35)
-            .padding(.leading, 15)
+                VStack() {
+                    HeaderMediaView(item: item)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 13)
+                        
+                        
+                    
+                    MainContentMediaView(item: item, detailText: detailText)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 12)
+                        .padding(.bottom, 22)
+                }
+                .modifier(Glass())
+//
+//            NoteView(item: item)
+//            .padding(.top, 35)
+//            .padding(.leading, 15)
         }
 
     }

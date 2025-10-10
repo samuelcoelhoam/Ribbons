@@ -15,12 +15,16 @@ struct CoverView: View {
             switch item.category {
             case .book:
                 BookCoverView(size: size, imageURL: item.imageURL)
+                    .padding(.horizontal)
             case .album:
                 AlbumCoverView(size: size, imageURL: item.imageURL)
+                    .padding(.horizontal)
             case .artist:
                 ArtistCoverView(size: size, imageURL: item.imageURL)
+                    .padding(.horizontal)
             case .track, .video, .channel, .game:
                 DefaultCoverView(size: size, imageURL: item.imageURL, service: item.category)
+                    .padding(.horizontal)
             }
             
         }

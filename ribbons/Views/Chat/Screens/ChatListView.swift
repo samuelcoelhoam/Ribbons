@@ -63,7 +63,6 @@ struct ChatListView: View {
                                     .foregroundColor(.secondaryText)
                                     .padding(12)
                                     .background(Circle().fill(.thickMaterial))
-                                    .shadow(radius: 2)
                             }
                             
                             Spacer()

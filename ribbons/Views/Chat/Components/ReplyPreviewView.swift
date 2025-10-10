@@ -57,6 +57,8 @@ struct ReplyPreviewView: View {
         case .audio: return "mic"
         case .match:
             return "match"
+        case .interest:
+            return "interest"
         }
     }
     
@@ -72,6 +74,8 @@ struct ReplyPreviewView: View {
             return "Áudio"
         case .match:
             return "Match"
+        case .interest:
+            return "Interest"
         }
     }
 }

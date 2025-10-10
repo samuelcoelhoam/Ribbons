@@ -11,6 +11,7 @@ import Foundation
 class ReplyViewModel: ObservableObject {
     @Published var replyingToMessage: Message?
     @Published var replyingToMatch: Match?
+    @Published var replyingToInterest: MediaItem?
 
     @Published var isReplying: Bool = false
     
@@ -22,6 +23,12 @@ class ReplyViewModel: ObservableObject {
     func startReplyingMatch(to match: Match) {
         replyingToMessage = nil
         replyingToMatch = match
+        isReplying = true
+    }
+    
+    func startReplyingInterest(to item: MediaItem) {
+        replyingToMessage = nil
+        replyingToInterest = item
         isReplying = true
     }
     
@@ -52,6 +59,8 @@ class ReplyViewModel: ObservableObject {
             return "🎵 Áudio"
         case .match:
             return "🎵 Match"
+        case .interest:
+            return "🎵 Interest"
         }
     }
 }

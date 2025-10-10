@@ -13,20 +13,21 @@ struct ChatView: View {
     @State private var hasScrolledToBottom = false
     @ObservedObject var chat: Chat
     var match: Match?
+    var item: MediaItem?
     @EnvironmentObject var chatManager: ChatManager
     
     @StateObject private var keyboard = KeyboardResponder()
     @StateObject var viewModel: ChatViewModel
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
-    @StateObject private var replyVM = ReplyViewModel()
     @Environment(\.dismiss) var dismiss
     
     private var currentUser: String { userRepository.currentUser?.recordID.recordName ?? "" }
     
-    init(chat: Chat, match: Match? = nil) {
+    init(chat: Chat, match: Match? = nil, item: MediaItem? = nil) {
         self.chat = chat
         self.match = match
+        self.item = item
         _viewModel = StateObject(wrappedValue: ChatViewModel(chat: chat))
     }
     
@@ -47,6 +48,9 @@ struct ChatView: View {
             viewModel.markAllAsRead()
             if let match = match {
                 replyViewModel.startReplyingMatch(to: match)
+            }
+            if let item = item {
+                replyViewModel.startReplyingInterest(to: item)
             }
         }
         .onChange(of: chat.messages) {
@@ -130,7 +134,7 @@ extension ChatView {
                 )
                 .id(message.id)
                 .environmentObject(exploreViewModel)
-                .environmentObject(replyVM)
+                .environmentObject(replyViewModel)
                 .onAppear {
                     msgVM.loadMediaIfNeeded(for: message)
                     if message.senderId != currentUser && !message.isReadBy(userId: currentUser) {
@@ -177,31 +181,66 @@ extension ChatView {
     }
     
     private var messageInputArea: some View {
-        VStack(spacing: 0) {
-            if let match = match,
-               replyViewModel.isReplying,
-               replyViewModel.replyingToMatch != nil {
+        ZStack {
+            VStack(spacing: 0) {
+                if let match = match,
+                   replyViewModel.isReplying,
+                   replyViewModel.replyingToMatch != nil {
+                    HStack {
+                        Spacer()
+                        MatchReplyPreviewView(
+                            match: match,
+                            onCancel: { replyViewModel.cancelReply() }
+                        )
+                        .transition(.slideAndFade)
+                    }
+                    .padding(.top, 8)
+                    .padding(.horizontal, 20)
+                    
+                    
+                } else if let item = item,
+                          replyViewModel.isReplying,
+                          replyViewModel.replyingToInterest != nil {
+                    HStack {
+                        Spacer()
+                        InterestReplyPreviewView(
+                            item: item,
+                            onCancel: { replyViewModel.cancelReply() }
+                        )
+                        .transition(.slideAndFade)
+                    }
+                    .padding(.top, 8)
+                    .padding(.horizontal, 20)
+                } else if replyViewModel.isReplying,
+                          let repliedMessage = replyViewModel.replyingToMessage {
+                    
+                    ReplyPreviewView(
+                        message: repliedMessage,
+                        onCancel: { replyViewModel.cancelReply() }
+                    )
+                    .transition(.slideAndFade)
+                }
                 
-                MatchReplyPreviewView(
-                    match: match,
-                    onCancel: { replyViewModel.cancelReply() }
-                )
-                .transition(.slideAndFade)
-                
-            } else if replyViewModel.isReplying,
-                      let repliedMessage = replyViewModel.replyingToMessage {
-                
-                ReplyPreviewView(
-                    message: repliedMessage,
-                    onCancel: { replyViewModel.cancelReply() }
-                )
-                .transition(.slideAndFade)
+                MessageField(chat: chat, viewModel: viewModel, replyViewModel: replyViewModel)
+                    .environmentObject(chatService)
             }
-            
-            MessageField(viewModel: viewModel, replyViewModel: replyViewModel)
-                .environmentObject(chatService)
-                .padding(.trailing)
         }
+        .background(
+            ZStack{
+                if replyViewModel.isReplying {
+                    Rectangle()
+                        .fill(.ultraThinMaterial)
+                        .cornerRadius(20, corners: [.topLeft, .topRight])
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 20)
+                                .stroke(Color.white, lineWidth: 1)
+                                .padding(.horizontal, 1)
+                        )
+                        .ignoresSafeArea(.all, edges: .bottom)
+                }
+            }
+        )
+        .frame(maxWidth: .infinity)
     }
     
     private var friend: User? {

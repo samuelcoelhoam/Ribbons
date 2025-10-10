@@ -9,12 +9,12 @@ import SwiftUI
 import UIKit
 
 struct MessageField: View {
-    //    @EnvironmentObject var chatService: ChatService
+    @StateObject var chatService = ChatService.shared
     //    @ObservedObject var chatViewModel = ChatViewModel()
-    //    var chat: Chat
+        var chat: Chat
     //    @ObservedObject var replyViewModel: ReplyViewModel
     //    @State private var message = ""
-    //    @StateObject private var audioRecorder = AudioRecorder()
+    @StateObject private var audioRecorder = AudioRecorder()
     
     @ObservedObject var viewModel: ChatViewModel
     @ObservedObject var replyViewModel: ReplyViewModel
@@ -22,39 +22,30 @@ struct MessageField: View {
     
     
     var body: some View {
-        HStack {
-            //            NavigationLink(destination: CamControlView(chat: chat)
-            //                .environmentObject(chatService)
-            //                .navigationBarBackButtonHidden(true)) {
-            //                    Image(systemName: "camera.fill")
-            //                        .font(.system(size: 22))
-            //                }
+        ZStack {
             
-            CustomTextField(placeholder: Text("Enter your message here"), text: $message)
-                .frame(height: 40)
-                .padding(.horizontal, 20)
-            
-            Button {
-                send()
-            } label: {
-                Image(systemName: "paperplane.fill")
+            CustomTextField(placeholder: Text("Message..."), text: $message)
+                .frame(height: 50)
+            HStack {
+                Spacer()
+                Button {
+                    send()
+                } label: {
+                    ZStack {
+                        Image(systemName: "paperplane.fill")
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 12)
+                    }
+                    .background(
+                        Color.primaryText
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                }
             }
-            //            .simultaneousGesture(
-            //                LongPressGesture(minimumDuration: 0.2)
-            //                    .onEnded { _ in
-            //                        audioRecorder.startRecording()
-            //                    }
-            //            )
-            //            .simultaneousGesture(
-            //                DragGesture(minimumDistance: 0)
-            //                    .onEnded { _ in
-            //                        if let url = audioRecorder.stopRecording() {
-            //                            sendAudioMessage(url: url)
-            //                        }
-            //                    }
-            //            )
         }
-        .padding()
+        .padding(.horizontal, 20)
+        .padding(.vertical)
         
     }
     private func send() {
@@ -72,43 +63,6 @@ struct MessageField: View {
         message = ""
     }
     
-//    private func sendTextMessage() {
-//        if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
-//            // NOVO: Enviar mensagem como resposta
-//            chatService.sendReplyMessage(
-//                text: message,
-//                to: chat,
-//                repliedToMessage: repliedMessage
-//            )
-//            replyViewModel.sendReply()
-//        } else if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMatch {
-//            chatService.sendReplyMatch(
-//                text: message,
-//                to: chat,
-//                repliedToMatch: repliedMessage
-//            )
-//            replyViewModel.sendReply()
-//            
-//        } else {
-//            // Mensagem normal
-//            chatService.sendTextMessage(text: message, to: chat)
-//        }
-//        message = ""
-//    }
-//    private func sendAudioMessage(url: URL) {
-//        if replyViewModel.isReplying, let repliedMessage = replyViewModel.replyingToMessage {
-//            // NOVO: Enviar áudio como resposta
-//            chatService.sendMediaReplyMessage(
-//                media: .audio(url),
-//                to: chat,
-//                repliedToMessage: repliedMessage
-//            )
-//            replyViewModel.sendReply()
-//        } else {
-//            // Áudio normal
-//            chatService.sendMediaMessage(media: .audio(url), to: chat)
-//        }
-//    }
 }
 
 struct CustomTextField: View {

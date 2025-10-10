@@ -12,7 +12,8 @@ struct MainContentMediaView: View {
     var detailText: String
     
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
-    
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
+
     var body: some View {
         HStack(alignment: .center, spacing: 8) {
             GeometryReader { geometry in

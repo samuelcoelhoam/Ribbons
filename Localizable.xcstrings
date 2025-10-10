@@ -2250,6 +2250,7 @@
       }
     },
     "Enter your message here" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2918,6 +2919,9 @@
         }
       }
     },
+    "Message..." : {
+
+    },
     "More emojis" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3219,7 +3223,11 @@
         }
       }
     },
+    "Paste Access Key" : {
+
+    },
     "Paste Hardcover Access Key" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

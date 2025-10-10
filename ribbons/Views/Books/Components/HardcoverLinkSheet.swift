@@ -33,27 +33,38 @@ struct HardcoverLinkSheet: View {
                             (Text("1. Go to your ") +
                              Text("Profile").fontWeight(.bold) +
                              Text(" on Hardcover."))
+                            .font(.archivo(16, weight: .regular))
+
+                            
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
                             .foregroundColor(.secondaryText)
                             (Text("2. Open the ") +
                              Text("Settings").fontWeight(.bold) +
                              Text(" menu."))
+                            .font(.archivo(16, weight: .regular))
+
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
                             .foregroundColor(.secondaryText)
                             (Text("3. Select the ") +
                              Text("Hardcover API").fontWeight(.bold) +
                              Text(" option."))
+                            .font(.archivo(16, weight: .regular))
+
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
                             .foregroundColor(.secondaryText)
                             (Text("4. Copy your ") +
                              Text("Access Key.").fontWeight(.bold))
+                            .font(.archivo(16, weight: .regular))
+
                             .foregroundColor(.secondaryText)
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
                             Text("5. Paste your steam profile URL below.")
+                                .font(.archivo(16, weight: .regular))
+
                                 .foregroundColor(.secondaryText)
                                 .lineLimit(nil)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -67,14 +78,15 @@ struct HardcoverLinkSheet: View {
                                 bookViewModel.savedMessage = "No text found in clipboard"
                             }
                         }) {
-                            Text("Paste Hardcover Access Key")
-                                .font(.archivo(16, weight: .regular))
+                            Text("Paste Access Key")
+                                .font(.archivo(16, weight: .bold))
                                 .frame(maxWidth: .infinity)
                                 .padding()
                                 .background(Color.white)
                                 .cornerRadius(20)
                                 .foregroundColor(.primaryText)
                         }
+                        .padding(.top, 4)
                     }
                     .padding(.top, 44)
                     .padding(.horizontal, 36)

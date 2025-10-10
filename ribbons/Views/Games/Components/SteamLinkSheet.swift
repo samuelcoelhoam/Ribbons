@@ -52,7 +52,7 @@ struct SteamLinkSheet: View {
                             }
                         }) {
                             Text("Paste Steam profile URL")
-                                .font(.archivo(16, weight: .regular))
+                                .font(.archivo(16, weight: .bold))
                                 .frame(maxWidth: .infinity)
                                 .padding()
                                 .background(Color.white)

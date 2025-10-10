@@ -22,6 +22,7 @@ struct Message: Identifiable, Codable, Equatable {
     var timestamp: Date
     var duration: Double?
     var matchUsers: [String]?
+    var owner: String?
     var repliedToMessageId: String?
     var repliedToMessageText: String?
     var repliedToMessageType: MessageType?
@@ -55,6 +56,7 @@ struct Message: Identifiable, Codable, Equatable {
         lhs.repliedToMessageType == rhs.repliedToMessageType &&
         lhs.matchId == rhs.matchId &&
         lhs.repliedToMessageFont == rhs.repliedToMessageFont &&
-        lhs.matchUsers == rhs.matchUsers
+        lhs.matchUsers == rhs.matchUsers &&
+        lhs.owner == rhs.owner
     }
 }

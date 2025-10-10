@@ -217,6 +217,9 @@ class ChatService: ObservableObject{
 
             switch saveResult {
             case .success(let record):
+                if let data = try? Data(contentsOf: tempURL) {
+                    _ = MediaCacheManager.shared.save(data: data, recordName: record.recordID.recordName, ext: media.fileExtension)
+                }
                 completion(.success(record.recordID))
             case .failure(let error as CKError):
                 self.handleCloudKitError(error) {
@@ -355,6 +358,35 @@ extension ChatService {
             duration: nil,
             matchUsers: [repliedToMatch.users[0].recordID.recordName,repliedToMatch.users[1].recordID.recordName],
             repliedToMessageId: repliedToMatch.interests.first?.id,
+            repliedToMessageFont: .match
+        )
+
+        do {
+            try db.collection("chats")
+                .document(chat.id)
+                .collection("messages")
+                .document(newMessage.id)
+                .setData(from: newMessage)
+        } catch {
+            print("Error sending reply message: \(error)")
+        }
+    }
+    
+    func sendReplyInterest(text: String, to chat: Chat, repliedToInterest: MediaItem) {
+        guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
+        print("entrou aqui")
+        let newMessage = Message(
+            id: UUID().uuidString,
+            senderId: currentUserId,
+            type: .text,
+            text: text,
+            mediaURL: nil,
+            received: false,
+            readBy: [],
+            timestamp: Date(),
+            duration: nil,
+            owner: repliedToInterest.owner?.recordID.recordName,
+            repliedToMessageId: repliedToInterest.id,
             repliedToMessageFont: .match
         )
 

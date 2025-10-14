@@ -716,5 +716,20 @@ class UserRepository: ObservableObject {
             }
         })
     }
+    
+    func updateRating(for interest: InterestItem, rating: Int, completion: @escaping (Bool) -> Void) {
+        CloudKitService.shared.update(recordID: interest.recordID, modify: { record in
+            record["rate"] = rating as CKRecordValue
+        }, completion: { result in
+            switch result {
+            case .success:
+                self.log.info("updateRating() -> Rating atualizado em \(interest.displayName ?? "sem nome")")
+                completion(true)
+            case .failure(let error):
+                self.log.error("updateRating() -> Falha ao atualizar rating: \(error.localizedDescription)")
+                completion(false)
+            }
+        })
+    }
 }
 

@@ -34,8 +34,8 @@ struct FeedSection: View {
                 VStack {
                     Spacer()
                     MediaCardExpanded(item: item)
-                        .padding(.vertical, 40)
-                        .presentationDetents([.medium, .large])
+                        .padding(.vertical, 10)
+                        .presentationDetents([.large])
                         .presentationBackground(.thinMaterial)
                         .presentationDragIndicator(.visible)
                     Spacer()

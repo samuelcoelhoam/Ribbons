@@ -16,6 +16,7 @@ struct NoteView: View {
     @State private var newComment: String = ""
     @State private var offset = CGSize.zero
     @FocusState private var isTextFieldFocused: Bool
+    @State private var animationPhase: CGFloat = 0
     
     var isOwner: Bool {
         guard let currentUser = userRepository.currentUserModel else { return false }
@@ -40,7 +41,6 @@ struct NoteView: View {
                     Capsule()
                         .stroke(.white, lineWidth: 1)
                 )
-                .frame(maxWidth: UIScreen.main.bounds.width * 0.7, alignment: .leading)
                 .focused($isTextFieldFocused)
                 .onAppear {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
@@ -63,7 +63,6 @@ struct NoteView: View {
                             Capsule()
                                 .stroke(.white, lineWidth: 1)
                         )
-                        .frame(maxWidth: UIScreen.main.bounds.width * 0.7, alignment: .leading)
                         .onTapGesture {
                             newComment = comment
                             editingComment = true
@@ -83,26 +82,12 @@ struct NoteView: View {
                             Capsule()
                                 .stroke(.white, lineWidth: 1)
                         )
-                        .frame(maxWidth: UIScreen.main.bounds.width * 0.7, alignment: .leading)
                         .onTapGesture {
                             newComment = ""
                             editingComment = true
                         }
                 }
             }
-        }
-        .offset(
-            x: float ? 1.5 : -1.5,
-            y: float ? -1.5 : 1.5
-        )
-        .animation(
-            Animation
-                .easeInOut(duration: 1.8)
-                .repeatForever(autoreverses: true),
-            value: float
-        )
-        .onAppear {
-            float = true
         }
     }
     

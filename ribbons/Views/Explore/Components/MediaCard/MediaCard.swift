@@ -46,10 +46,10 @@ struct MediaCard: View {
                         .padding(.bottom, 22)
                 }
                 .modifier(Glass())
-//
-//            NoteView(item: item)
-//            .padding(.top, 35)
-//            .padding(.leading, 15)
+
+            NoteView(item: item)
+            .padding(.top, 35)
+            .padding(.leading, 15)
         }
 
     }

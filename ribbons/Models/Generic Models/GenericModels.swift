@@ -207,6 +207,7 @@ struct InterestItem: MediaItem {
     let playCount : Int?
     var comment: String?
     var link: String?
+    var rate: Int?
     
     init(
           owner: User? = nil,
@@ -218,7 +219,9 @@ struct InterestItem: MediaItem {
           service: Service? = nil,
           category: MediaCategory,
           date: Date,
-          link: String? = nil
+          comment: String? = nil,
+          link: String? = nil,
+          rate: Int? = nil
       ) {
           self.owner = owner
           self.recordID = recordID
@@ -232,6 +235,7 @@ struct InterestItem: MediaItem {
           self.playCount = 1
           self.comment = nil
           self.link = link
+          self.rate = rate
       }
     
 
@@ -248,6 +252,7 @@ struct InterestItem: MediaItem {
         self.playCount = interest.playCount
         self.comment = nil
         self.link = interest.link
+        self.rate = interest.rate
     }
     
     init?(record: CKRecord, user: User?) {
@@ -258,10 +263,12 @@ struct InterestItem: MediaItem {
               let displayName = record["displayName"] as? String,
               let comment = record["comment"] as? String?,
               let playCount = record["playCount"] as? Int,
-              let link = record["link"] as? String?,
               let date = record["date"] as? Date else {
             return nil
         }
+        
+        let link = record["link"] as? String
+        let rate = record["rate"] as? Int
         
         self.owner = user
         self.id = id
@@ -275,6 +282,7 @@ struct InterestItem: MediaItem {
         self.playCount = playCount
         self.comment = comment
         self.link = link
+        self.rate = rate
     }
 
 }
@@ -294,6 +302,7 @@ protocol MediaItem: DisplayableItem {
     var playCount : Int? { get }
     var comment: String? { get set }
     var link: String? { get }
+    var rate: Int? { get set }
     
     func toInterest(owner: CKRecord.ID) -> Interest
 }
@@ -310,7 +319,8 @@ extension MediaItem {
             service: self.service ?? .spotify,
             category: self.category,
             date: self.date,
-            link: self.link
+            link: self.link,
+            rate: self.rate ?? 0
         )
     }
 
@@ -323,6 +333,10 @@ extension Book: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.book}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension GameData: MediaItem {
@@ -333,6 +347,10 @@ extension GameData: MediaItem {
     var date: Date { Date() }
     var category: MediaCategory { .game }
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension ArtistData: MediaItem {
@@ -343,6 +361,10 @@ extension ArtistData: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.artist}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 
@@ -354,6 +376,10 @@ extension AlbumData: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.album}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension TrackData: MediaItem {
@@ -364,6 +390,10 @@ extension TrackData: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.track}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 
@@ -375,6 +405,10 @@ extension Video: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.video}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension Channel: MediaItem {
@@ -385,6 +419,10 @@ extension Channel: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.channel}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 //input manual

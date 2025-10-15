@@ -10,7 +10,7 @@ import SwiftUI
 struct CoverView: View {
     var size: CGFloat
     var item: DisplayableItem
-    var expanded: Bool = false
+    @State var expanded: Bool = false
     
     var body: some View {
         ZStack {

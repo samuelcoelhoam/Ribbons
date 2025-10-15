@@ -1,0 +1,46 @@
+//
+//  OpenMediaCard.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 15/10/25.
+//
+
+import SwiftUI
+
+struct OpenMediaCard: View {
+    @State var item: MediaItem
+    @EnvironmentObject var userRepository: UserRepository
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
+    
+
+    var isOwner: Bool {
+        guard let currentUser = userRepository.currentUserModel else { return false }
+        return item.owner?.recordID == currentUser.recordID
+    }
+    
+    var hasRate: Bool {
+        item.rate != nil
+    }
+    
+    var body: some View {
+        Group {
+            if isOwner || hasRate {
+                MediaCardExpanded(item: item)
+            } else {
+                MediaCardMedium(item: item)
+                    .padding(.top, 15)
+            }
+        }
+        .presentationDetents(detents)
+        .presentationBackground(.thinMaterial)
+        .presentationDragIndicator(.visible)
+    }
+    
+    private var detents: Set<PresentationDetent> {
+        if isOwner {
+            return [.large]
+        } else {
+            return hasRate ? [.large] : [.medium]
+        }
+    }
+}

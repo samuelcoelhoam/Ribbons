@@ -11,8 +11,8 @@ struct FeedSection: View {
     var openExpanded = false
     @Binding var selectedCategory: MediaCategory?
     var services: [Service]
-
     @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var userRepository: UserRepository
     
     @State var showExpanded = false
     @State var selectedItem: MediaItem? = nil
@@ -31,15 +31,9 @@ struct FeedSection: View {
         }
         .sheet(isPresented: $showExpanded) {
             if let item = selectedItem {
-                VStack {
-                    Spacer()
-                    MediaCardExpanded(item: item)
-                        .padding(.vertical, 10)
-                        .presentationDetents([.large])
-                        .presentationBackground(.thinMaterial)
-                        .presentationDragIndicator(.visible)
-                    Spacer()
-                }
+                OpenMediaCard(item: item)
+                    .environmentObject(userRepository)
+                    .environmentObject(exploreViewModel)
             }
         }
     }

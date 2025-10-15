@@ -44,6 +44,7 @@ struct AddRateView: View {
                             Text("⭐")
                                 .opacity(0.3)
                                 .font(.system(size: 32))
+                                .padding(2)
                         }
                         .sensoryFeedback(.success, trigger: rate)
                     }

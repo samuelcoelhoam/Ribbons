@@ -19,7 +19,20 @@ struct DefaultCoverView: View {
             case .game:
                 return size / 2
             case .video:
-                return size * 9 / 16
+                return (size) * 9 / 16
+            default:
+                return size
+            }
+        } else {
+            return (service == .game) ? size / 2 : size
+        }
+    }
+    
+    private var realSize: CGFloat {
+        if expanded {
+            switch service {
+            case .video:
+                return size
             default:
                 return size
             }
@@ -29,7 +42,7 @@ struct DefaultCoverView: View {
     }
     
     private var cornerRadius: CGFloat {
-        expanded ? 20 : 40
+        expanded ? 40 : 20
     }
     
     var body: some View {
@@ -39,17 +52,17 @@ struct DefaultCoverView: View {
                 switch phase {
                 case .empty:
                     Color.gray.opacity(0.3)
-                        .frame(width: size, height: size)
+                        .frame(width: realSize, height: height)
                 case .success(let image):
                     image
                         .resizable()
                         .scaledToFill()
-                        .frame(width: size, height: height)
+                        .frame(width: realSize, height: height)
                 case .failure:
                     Image(systemName: "photo")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: size, height: size)
+                        .frame(width: realSize, height: height)
                         .foregroundColor(.gray)
                 @unknown default:
                     EmptyView()

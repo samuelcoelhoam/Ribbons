@@ -13,6 +13,11 @@ struct MediaCardExpanded: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     
+    var isOwner: Bool {
+        guard let currentUser = userRepository.currentUserModel else { return false }
+        return item.owner?.recordID == currentUser.recordID
+    }
+    
     var body: some View {
         ZStack {
             VStack(alignment: .center) {
@@ -26,7 +31,7 @@ struct MediaCardExpanded: View {
                  NoteView(item: item)
                 
                 //Cover okay?
-                CoverView(size: 180, item: item)
+                CoverView(size: 180, item: item, expanded: true)
                     .padding(35)
                 
                 //Text
@@ -37,7 +42,7 @@ struct MediaCardExpanded: View {
                         
                         Text(displayName)
                             .foregroundStyle(.secondaryText)
-                            .font(.archivo(24, weight: .semiBold))
+                            .font(.archivo(24, weight: .medium))
                             .foregroundColor(.primary)
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
@@ -46,40 +51,14 @@ struct MediaCardExpanded: View {
                         
                         
                         Text(subtitle.joined(separator: ", "))
-                            .font(.archivo(16, weight: .medium))
+                            .font(.archivo(16, weight: .regular))
                             .foregroundStyle(.secondaryText)
                             .lineLimit(nil)
                             .multilineTextAlignment(.center)
                     }
                     
                     //Playcount
-                    HStack {
-                        Image(systemName: "triangle.fill")
-                            .rotationEffect(.degrees(90))
-                            .font(.archivo(14, weight: .regular))
-                            .foregroundStyle(.primaryText)
-                            .accessibilityHidden(true)
-                        
-                        Text("\(item.playCount ?? 0) plays this week")
-                            .font(.archivo(14, weight: .regular))
-                            .foregroundStyle(.primaryText)
-                        
-                        if let service = item.service {
-                            Image("\(service.iconName)")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 18, height: 18)
-                                .onTapGesture {
-                                    if let link = item.link {
-                                        if let url = URL(string: link) {
-                                            UIApplication.shared.open(url)
-                                        }
-                                    }
-                                }
-                                .accessibilityLabel("\(service.displayName) icon")
-                                .accessibilityHint("Touch to go.")
-                        }
-                    }
+                    PlayCountView(item: item)
                     .padding(.bottom, -15)
                     
                     //Rate -> feito
@@ -91,24 +70,41 @@ struct MediaCardExpanded: View {
                 
                 //Share Button
                 
-                NavigationLink {
-                    //abrir p/ compartilhamento
-                } label: {
-                    HStack(alignment: .lastTextBaseline) {
-                        Image(systemName: "square.and.arrow.up")
-                            .font(.archivo(16, weight: .bold))
-                            .baselineOffset(0)
-                        
-                        Text("Share")
-                            .font(.archivo(16, weight: .bold))
+                if isOwner {
+                    
+                    NavigationLink {
+                        //abrir p/ compartilhamento
+                    } label: {
+                        HStack(alignment: .lastTextBaseline) {
+                            Image(systemName: "square.and.arrow.up")
+                                .font(.archivo(16, weight: .bold))
+                                .baselineOffset(0)
+                            
+                            Text("Share")
+                                .font(.archivo(16, weight: .bold))
+                        }
+                        .foregroundStyle(.white)
+                        .padding()
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            Capsule()
+                                .fill(Color.accent.opacity(0.8))
+                        )
                     }
-                    .foregroundStyle(.white)
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                    .background(
-                        Capsule()
-                            .fill(Color.accent.opacity(0.8))
+                } else {
+                    
+                    SliderButton(
+                        maxWidth: .infinity,
+                        background: .pinkButton.opacity(0.4),
+                        borderColor: .white.opacity(0.5),
+                        textColor: .white,
+                        iconColor: .pinkButton.opacity(0.4),
+                        arrowColor: .white,
+                        text: "Reply",
+                        onEnded: { print("Ação concluída!") }
                     )
+                    
+                    
                 }
 
             }

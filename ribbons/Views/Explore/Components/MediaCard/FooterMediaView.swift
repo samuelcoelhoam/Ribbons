@@ -61,14 +61,4 @@ struct FooterMediaView: View {
                 }
             }
         }
-    
-    
-    private func saveComment(_ text: String) {
-        userRepository.updateComment(for: item as! InterestItem, newComment: text) { success in
-            if success {
-                item.comment = text
-                editingComment = false
-            }
-        }
-    }
 }

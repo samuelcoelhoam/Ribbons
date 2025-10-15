@@ -11,6 +11,7 @@ import CloudKit
 struct MediaCardExpanded: View {
     @State var item: MediaItem
     @EnvironmentObject var userRepository: UserRepository
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
     
     var body: some View {
         ZStack {
@@ -39,6 +40,7 @@ struct MediaCardExpanded: View {
                             .font(.archivo(24, weight: .semiBold))
                             .foregroundColor(.primary)
                             .lineLimit(nil)
+                            .fixedSize(horizontal: false, vertical: true)
                             .multilineTextAlignment(.center)
                             .padding(.bottom, -7)
                         
@@ -82,7 +84,7 @@ struct MediaCardExpanded: View {
                     
                     //Rate -> feito
                     
-                    RateView(item: item)
+                    RateView(item: $item)
                     .padding(.vertical, 50)
                 }
                 .padding(.top, -15)
@@ -111,14 +113,14 @@ struct MediaCardExpanded: View {
 
             }
             .padding(.horizontal, 30)
-        }
-    }
-    
-    private func saveComment(_ text: String) {
-        userRepository.updateComment(for: item as! InterestItem, newComment: text) { success in
-            if success {
-                item.comment = text
-            }
+            
+            ForEach(exploreViewModel.rains) { rain in
+                    Text(rain.emoji)
+                        .font(.largeTitle)
+                        .position(rain.origin)
+                        .offset(rain.offset)
+                        .opacity(rain.opacity)
+                }
         }
     }
 }

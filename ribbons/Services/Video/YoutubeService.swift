@@ -285,7 +285,6 @@ class YoutubeService {
             KeychainHelper.shared.save(data, service: "youtube", account: "userToken")
             if let userIdData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),
                let userId = String(data: userIdData, encoding: .utf8) {
-                print(userId)
             }
         }
         

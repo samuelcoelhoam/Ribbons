@@ -10,6 +10,8 @@ import SwiftUI
 struct CoverView: View {
     var size: CGFloat
     var item: DisplayableItem
+    var expanded: Bool = false
+    
     var body: some View {
         ZStack {
             switch item.category {
@@ -23,7 +25,7 @@ struct CoverView: View {
                 ArtistCoverView(size: size, imageURL: item.imageURL)
                     .padding(.horizontal)
             case .track, .video, .channel, .game:
-                DefaultCoverView(size: size, imageURL: item.imageURL, service: item.category)
+                DefaultCoverView(size: size, imageURL: item.imageURL, service: item.category, expanded: expanded)
                     .padding(.horizontal)
             }
             

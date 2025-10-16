@@ -85,6 +85,7 @@ struct ExploreView: View {
                     .presentationDragIndicator(.visible)
             }
             .navigationBarBackButtonHidden(true)
+            
         }
     }
 }

@@ -1,0 +1,99 @@
+//
+//  MatchShareStyle2.swift
+//  ribbons
+//
+//  Created by Jessica Rodrigues on 16/10/25.
+//
+
+import SwiftUI
+
+struct MatchShareStyle2: View {
+    @EnvironmentObject var userRepository: UserRepository
+    var match: Match
+    
+    @Binding var showStars : Bool
+    @Binding var showPlays: Bool
+    
+    var friend: User? {
+        if let user = userRepository.currentUserModel {
+            return match.users.friend(of: user)
+        }
+        
+        return nil
+    }
+    
+    var me: User? {
+        if let user = userRepository.currentUserModel {
+           return match.users.user(of: user)
+        }
+        
+        return nil
+    }
+    
+    var myInterest: (any MediaItem)? {
+        guard let me = me else { return nil }
+        return match.interests.first { $0.owner?.recordID == me.recordID }
+    }
+    
+    var friendInterest: (any MediaItem)? {
+        guard let friend = friend else { return nil }
+        return match.interests.first { $0.owner?.recordID == friend.recordID }
+    }
+    
+    var body: some View {
+        ZStack {
+            VStack(spacing: 15) {
+                Text("It's a Match!")
+                    .font(.rowdies(28, weight: .bold))
+                    .foregroundStyle(.primaryText)
+                
+                ZStack {
+                    Circle()
+                        .frame(maxWidth: 200, maxHeight: 200)
+                        .blur(radius: 60)
+                        .foregroundStyle(.accent.opacity(0.4))
+                    
+                    VStack(spacing: 20) {
+                        if let interest = myInterest{
+                            CoverView(size: 120, item: interest)
+                                .transition(.scale.combined(with: .opacity))
+                                .shadow(color: .black.opacity(0.2), radius: 20)
+                        }
+                        
+                        
+                        if let name = myInterest?.displayName {
+                            Text(name)
+                                .font(.archivo(16, weight: .semiBold))
+                                .foregroundStyle(.accent)
+                        }
+                    }
+                    .padding(0)
+                }
+                
+                VStack(spacing: 10) {
+                    
+                    UserMatchInfo(me: me, friend: friend, myInterest: myInterest, friendInterest: friendInterest, showStars: $showStars, showPlays: $showPlays)
+                        .scaleEffect(0.8)
+                    
+                    
+                }
+                
+                HStack(spacing: 1) {
+                    Image(.ribbonsApp)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 50, maxHeight: 50)
+                    
+                    Text("Ribbons")
+                        .font(.archivo(16, weight: .bold))
+                        .foregroundStyle(.primaryText)
+                    
+                    Spacer()
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 20)
+            .padding(.top, 50)
+        }
+    }
+}

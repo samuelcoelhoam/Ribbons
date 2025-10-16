@@ -19,7 +19,7 @@ struct DefaultCoverView: View {
             case .game:
                 return size / 2
             case .video:
-                return (size) * 9 / 16
+                return size * 9 / 16
             default:
                 return size
             }
@@ -42,7 +42,7 @@ struct DefaultCoverView: View {
     }
     
     private var cornerRadius: CGFloat {
-        expanded ? 40 : 20
+        expanded ? 20 : 40
     }
     
     var body: some View {

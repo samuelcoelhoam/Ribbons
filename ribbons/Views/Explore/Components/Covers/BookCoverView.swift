@@ -10,6 +10,7 @@ import SwiftUI
 struct BookCoverView: View {
     var size: CGFloat
     var imageURL: String?
+    var onLoaded: (() -> Void)? = nil
     @State private var dominantColor: Color = .gray.opacity(0.4)
 
     var body: some View {
@@ -43,6 +44,7 @@ struct BookCoverView: View {
                                 if let color = uiImage.dominantColor() {
                                     dominantColor = Color(color)
                                 }
+                                onLoaded?()
                             }
                     case .failure:
                         Image(systemName: "book.closed.fill")
@@ -107,3 +109,4 @@ struct BookCoverImageView: View {
         }
     }
 }
+

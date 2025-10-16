@@ -27,9 +27,7 @@ struct FeedView: View {
                     .padding(.horizontal, 20)
                     .onTapGesture {
                         selectedItem = item
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                            showExpanded = true
-                        }
+                        showExpanded = true
                     }
             }
         }

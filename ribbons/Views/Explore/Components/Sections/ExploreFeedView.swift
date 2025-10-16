@@ -29,11 +29,16 @@ struct FeedSection: View {
                 EmptyFeedView(services: services)
             }
         }
-        .sheet(isPresented: $showExpanded) {
+        .sheet(isPresented: .init(
+            get: { selectedItem != nil },
+            set: { if !$0 { selectedItem = nil } }
+        )) {
             if let item = selectedItem {
                 OpenMediaCard(item: item)
                     .environmentObject(userRepository)
                     .environmentObject(exploreViewModel)
+            } else {
+                EmptyView()
             }
         }
     }

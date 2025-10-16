@@ -175,17 +175,22 @@ struct ProfileView: View {
                         .accessibilityLabel("Blocking user, please wait")
                 }
             }
-            .sheet(isPresented: $showExpanded) {
+            .sheet(isPresented: .init(
+                get: { selectedItem != nil },
+                set: { if !$0 { selectedItem = nil } }
+            )) {
                 if let item = selectedItem {
                     VStack {
                         Spacer()
                         MediaCardExpanded(item: item)
                             .padding(.vertical, 40)
-                            .presentationDetents([.medium, .large])
+                            .presentationDetents([.large])
                             .presentationBackground(.thinMaterial)
                             .presentationDragIndicator(.visible)
                         Spacer()
                     }
+                } else {
+                    EmptyView()
                 }
             }
             .onAppear {
@@ -237,3 +242,4 @@ struct ProfileView: View {
         }
     }
 }
+

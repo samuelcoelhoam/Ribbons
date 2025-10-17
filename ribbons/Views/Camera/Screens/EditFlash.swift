@@ -89,7 +89,6 @@ struct EditFlashView: View {
                                 )
                                 
                                 media.image = merged
-                                onSaved()
                                 isDrawing.toggle()
                                 canvasView.drawing = PKDrawing()
                                 
@@ -148,13 +147,6 @@ struct EditFlashView: View {
                                 if success {
                                     onSaved()
                                     canvasView.drawing = PKDrawing()
-                                    if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                                                       let window = windowScene.windows.first {
-                                                        // Encontra a NavigationController raiz e volta para a ExploreView
-                                                        if let navigationController = window.rootViewController as? UINavigationController {
-                                                            navigationController.popToRootViewController(animated: true)
-                                                        }
-                                                    }
                                 }
                             }
                         }

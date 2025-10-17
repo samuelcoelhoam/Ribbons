@@ -197,7 +197,6 @@ private extension PostFlash {
     }
     
     func onSaved() {
-        drawingImage = canvasView.drawing.image(from: canvasView.bounds, scale: UIScreen.main.scale)
-        previewDrawing = canvasView.drawing
+        dismiss()
     }
 }

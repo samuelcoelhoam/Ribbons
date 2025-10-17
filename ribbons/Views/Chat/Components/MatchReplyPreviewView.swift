@@ -91,25 +91,22 @@ struct MatchReplyPreviewView: View {
                             .padding()
                             .background(
                                 RoundedRectangle(cornerRadius: 16)
-                                    .fill(Color.white.opacity(0.6))
+                                    .fill(.ultraThinMaterial)
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 16)
-                                            .stroke(Color.gray.opacity(0.2), lineWidth: 1)
+                                            .stroke(Color.white, lineWidth: 1)
+                                            .padding(.horizontal, 1)
                                     )
                             )
+                            
                         }
                         
-                    }
-                    Button(action: onCancel) {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.gray)
-                            .font(.system(size: 20))
                     }
                 }
                 VStack {
                     Capsule()
                         .fill(Color.accentColor)
-                        .frame(width: 4, height: 156)
+                        .frame(width: 4, height: 152)
                 }
             }
             

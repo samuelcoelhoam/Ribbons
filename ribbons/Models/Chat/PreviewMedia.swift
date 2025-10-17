@@ -7,12 +7,17 @@
 
 import AVFoundation
 import UIKit
+import SwiftUI
 
-struct PreviewMedia: Identifiable, Equatable {
+class PreviewMedia: ObservableObject, Identifiable, Equatable {
     let id = UUID()
-    let image: UIImage?
+    @Published var image: UIImage?
     let videoURL: URL?
     var player: AVPlayer?
+    
+    var isVideo: Bool {
+            return videoURL != nil
+        }
     
     init(image: UIImage) {
         self.image = image

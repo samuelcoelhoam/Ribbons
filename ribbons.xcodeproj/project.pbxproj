@@ -39,17 +39,29 @@
 		33F9EACA2E440C5B00015E61 /* Exceptions for "ribbons" folder in "ribbons" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"Extensions/Image/UIImage+.swift",
 				Info.plist,
 			);
 			target = D37DFBFB2E3CE97E00F97C36 /* ribbons */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		D385FDFD2EA149D000AFDE01 /* Exceptions for "ribbons" folder in "Copy Bundle Resources" phase from "ribbons" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = D37DFBFA2E3CE97E00F97C36 /* Resources */;
+			membershipExceptions = (
+				"Extensions/Image/UIImage+.swift",
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D37DFBFE2E3CE97E00F97C36 /* ribbons */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				33F9EACA2E440C5B00015E61 /* Exceptions for "ribbons" folder in "ribbons" target */,
+				D385FDFD2EA149D000AFDE01 /* Exceptions for "ribbons" folder in "Copy Bundle Resources" phase from "ribbons" target */,
 			);
 			path = ribbons;
 			sourceTree = "<group>";

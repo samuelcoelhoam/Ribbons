@@ -35,32 +35,43 @@ struct MessageRow: View {
             // reply preview omitted for brevity...
             if let preview = repliedMessagePreview {
                 if preview.type == .match {
-                    
-                }
-                HStack {
                     if isCurrentUser { Spacer() }
-                    
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Respondendo a:")
-                            .font(.caption2)
-                            .foregroundColor(.gray)
-                        
-                        HStack(spacing: 4) {
-                            Image(systemName: iconForMessageType(preview.type ?? .match))
-                                .font(.system(size: 10))
-                                .foregroundColor(.gray)
-                            
-                            Text(preview.text)
-                                .font(.system(size: 12))
-                                .foregroundColor(.gray)
-                                .lineLimit(1)
-                        }
+                    if let match = exploreViewModel.matches.first(where: {
+                        $0.id == UUID(uuidString: message.matchId ?? "")
+                    }) {
+                        MatchReplyPreviewView(
+                            match: match,
+                            onCancel: { replyViewModel.cancelReply() }
+                        )
                     }
-                    .padding(8)
-                    .background(Color.gray.opacity(0.1))
-                    .cornerRadius(6)
                     
                     if !isCurrentUser { Spacer() }
+                } else {
+                    HStack {
+                        if isCurrentUser { Spacer() }
+                        
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Respondendo a:")
+                                .font(.caption2)
+                                .foregroundColor(.gray)
+                            
+                            HStack(spacing: 4) {
+                                Image(systemName: iconForMessageType(preview.type ?? .match))
+                                    .font(.system(size: 10))
+                                    .foregroundColor(.gray)
+                                
+                                Text(preview.text)
+                                    .font(.system(size: 12))
+                                    .foregroundColor(.gray)
+                                    .lineLimit(1)
+                            }
+                        }
+                        .padding(8)
+                        .background(Color.gray.opacity(0.1))
+                        .cornerRadius(6)
+                        
+                        if !isCurrentUser { Spacer() }
+                    }
                 }
             }
             HStack {

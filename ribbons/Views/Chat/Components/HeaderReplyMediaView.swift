@@ -56,5 +56,7 @@ struct HeaderReplyMediaView: View {
                     .accessibilityHint("Touch to go.")
             }
         }
+        .padding(.horizontal, 9)
+        .padding(.top, 9)
     }
 }

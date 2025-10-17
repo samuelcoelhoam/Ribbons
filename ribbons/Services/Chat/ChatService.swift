@@ -358,7 +358,8 @@ extension ChatService {
             duration: nil,
             matchUsers: [repliedToMatch.users[0].recordID.recordName,repliedToMatch.users[1].recordID.recordName],
             repliedToMessageId: repliedToMatch.interests.first?.id,
-            repliedToMessageFont: .match
+            repliedToMessageFont: .match,
+            matchId: repliedToMatch.id.uuidString
         )
 
         do {

@@ -166,9 +166,8 @@ extension ChatView {
             .background(
                 Rectangle()
                     .fill(.ultraThinMaterial)
-                    .cornerRadius(20, corners: [.bottomLeft, .bottomRight])
                     .overlay(
-                        RoundedRectangle(cornerRadius: 20)
+                        Rectangle()
                             .stroke(Color.white, lineWidth: 1)
                             .padding(.horizontal, 1)
                     )

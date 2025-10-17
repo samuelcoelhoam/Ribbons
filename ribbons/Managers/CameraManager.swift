@@ -19,6 +19,11 @@ class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate, 
     @Published var capturedImage: UIImage?
     @Published var recordedVideoURL: URL?
     @Published var isFlashOn: Bool = false
+    private var frontLightView: UIView?
+    
+    var isFrontCameraActive: Bool {
+        videoInput?.device.position == .front
+    }
     
     override init() {
         super.init()
@@ -108,13 +113,26 @@ class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate, 
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         guard let data = photo.fileDataRepresentation(),
               let image = UIImage(data: data) else { return }
+        
+        let flippedImage = UIImage(
+                cgImage: image.cgImage!,
+                scale: image.scale,
+                orientation: .leftMirrored // <- aqui está a inversão horizontal
+            )
+        
         DispatchQueue.main.async {
-            self.capturedImage = image
+            self.capturedImage = self.isFrontCameraActive ? flippedImage : image
         }
     }
     
     // Vídeo
-    func startRecording() {
+    func startRecording(in view: UIView? = nil) {
+        if !isFrontCameraActive && isFlashOn {
+            toggleTorch(on: true)
+        } else if isFrontCameraActive && isFlashOn, let view = view {
+            showFrontLight(in: view)
+        }
+        
         let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mov")
         movieOutput.startRecording(to: tempURL, recordingDelegate: self)
     }
@@ -122,9 +140,48 @@ class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate, 
     func stopRecording() {
         if movieOutput.isRecording {
             movieOutput.stopRecording()
+            toggleTorch(on: false)
+            hideFrontLight()
         }
     }
     
+    
+    func showFrontLight(in view: UIView) {
+        // Já existe uma luz ativa?
+        if frontLightView != nil { return }
+        
+        let light = UIView(frame: view.bounds)
+        light.backgroundColor = UIColor.white
+        light.alpha = 0.0
+        view.addSubview(light)
+        frontLightView = light
+        
+        UIView.animate(withDuration: 0.3) {
+            light.alpha = 0.8 // intensidade da luz “de tela”
+        }
+    }
+    
+    func hideFrontLight() {
+        guard let light = frontLightView else { return }
+        UIView.animate(withDuration: 0.3, animations: {
+            light.alpha = 0.0
+        }) { _ in
+            light.removeFromSuperview()
+            self.frontLightView = nil
+        }
+    }
+    
+    func toggleTorch(on: Bool) {
+        guard let device = videoInput?.device,
+              device.hasTorch else { return }
+        do {
+            try device.lockForConfiguration()
+            device.torchMode = on ? .on : .off
+            device.unlockForConfiguration()
+        } catch {
+            print("Erro ao controlar torch: \(error)")
+        }
+    }
     // Delegate do vídeo
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {
         DispatchQueue.main.async {
@@ -147,18 +204,6 @@ class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate, 
             print("AVISO: Vídeo gravado sem áudio!")
         } else {
             print("Vídeo gravado com \(audioTracks.count) trilha(s) de áudio")
-        }
-    }
-    
-    func toggleTorch(on: Bool) {
-        guard let device = videoInput?.device,
-              device.hasTorch else { return }
-        do {
-            try device.lockForConfiguration()
-            device.torchMode = on ? .on : .off
-            device.unlockForConfiguration()
-        } catch {
-            print("Erro ao controlar torch: \(error)")
         }
     }
 }

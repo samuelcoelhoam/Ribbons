@@ -9,7 +9,7 @@ import SwiftUI
 
 struct MatchCard: View {
     var match: Match
-    let chatService = ChatService.shared
+    @StateObject var chatService = ChatService.shared
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @State private var navigateToChat = false
@@ -18,7 +18,8 @@ struct MatchCard: View {
     @State var currentUserId: String
     @State var otherUser: User
     @State private var tappedEmoji: String?
-    
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
+
     init(match: Match, userRepository: UserRepository) {
         self.match = match
         let currentUserId = userRepository.currentUser?.recordID.recordName ?? ""
@@ -47,9 +48,8 @@ struct MatchCard: View {
             .accessibilityLabel("Match card with \(friend?.name ?? "a friend")")
             .accessibilityHint("Contains shared interest, reaction options, and chat button")
             .navigationDestination(isPresented: $navigateToChat) {
-                if let chat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
+                if let chat = chatListViewModel.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
                     ChatView(chat: chat, match: match)
-                        .environmentObject(chatService)
                         .environmentObject(exploreViewModel)
                 }
             }

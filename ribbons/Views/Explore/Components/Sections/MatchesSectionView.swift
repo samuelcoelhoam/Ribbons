@@ -10,6 +10,7 @@ import SwiftUI
 struct MatchesSectionView: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var userRepository: UserRepository
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {

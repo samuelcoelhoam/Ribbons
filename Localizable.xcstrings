@@ -942,6 +942,9 @@
         }
       }
     },
+    "Aplicar Recorte" : {
+
+    },
     "Apple Music não disponível" : {
       "localizations" : {
         "pt-BR" : {
@@ -987,6 +990,9 @@
           }
         }
       }
+    },
+    "Arraste as alças para recortar o vídeo" : {
+
     },
     "Áudio" : {
       "localizations" : {
@@ -1264,6 +1270,9 @@
           }
         }
       }
+    },
+    "Cancelar" : {
+
     },
     "Chat" : {
       "localizations" : {
@@ -2193,6 +2202,9 @@
         }
       }
     },
+    "Duração do recorte:" : {
+
+    },
     "Edit profile" : {
       "localizations" : {
         "pt-BR" : {
@@ -2270,6 +2282,9 @@
         }
       }
     },
+    "Erro" : {
+
+    },
     "Error" : {
       "localizations" : {
         "en" : {
@@ -2339,6 +2354,9 @@
         }
       }
     },
+    "FIM" : {
+
+    },
     "Fingerprint confirmation button" : {
       "localizations" : {
         "pt-BR" : {
@@ -2348,6 +2366,9 @@
           }
         }
       }
+    },
+    "Flashes Section" : {
+
     },
     "For questions or complaints related to these Terms, please contact us: \nE-mail: support@ribbons.team" : {
       "localizations" : {
@@ -2506,6 +2527,12 @@
         }
       }
     },
+    "Here you can find the actual duration of your video" : {
+
+    },
+    "Here you can find your flashes" : {
+
+    },
     "Here you can see your matches" : {
       "localizations" : {
         "pt-BR" : {
@@ -2580,6 +2607,9 @@
     "Inicia o processo de login seguro com sua conta Apple." : {
 
     },
+    "INÍCIO" : {
+
+    },
     "Insira seu nome ou apelido para continuar." : {
 
     },
@@ -2598,7 +2628,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interesses"
+            "value" : "Interesse"
           }
         }
       }
@@ -3507,6 +3537,9 @@
         }
       }
     },
+    "Recortar Vídeo" : {
+
+    },
     "Registro Concluído!" : {
 
     },
@@ -3627,6 +3660,12 @@
       }
     },
     "Salvando" : {
+
+    },
+    "Salvando Flash..." : {
+
+    },
+    "Salvar" : {
 
     },
     "Sam" : {
@@ -4145,6 +4184,9 @@
         }
       }
     },
+    "Timer Count" : {
+
+    },
     "Tirar Foto" : {
 
     },
@@ -4443,6 +4485,9 @@
           }
         }
       }
+    },
+    "Your Flash" : {
+
     },
     "Your friend %@ wants to share some of their favorites with you. Dive into their world and have fun together!" : {
       "localizations" : {

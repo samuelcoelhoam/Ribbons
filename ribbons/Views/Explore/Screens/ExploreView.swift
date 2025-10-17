@@ -14,6 +14,7 @@ struct ExploreView: View {
     @EnvironmentObject var interestService: InterestService
     let chatService = ChatService.shared
     @EnvironmentObject var backgroundService: BackgroundSyncService
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
 
     @State private var selectedCategory: MediaCategory? = nil
     @State private var shouldOpenInviteFriends = false
@@ -40,6 +41,7 @@ struct ExploreView: View {
                     } else {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 16) {
+                                FlashSectionView()
                                 MatchesSectionView()
                                 InterestFilterView(shouldOpenManualInput: $shouldOpenManualInput, selectedCategory: $selectedCategory, filters: filters)
                                 FeedSection(selectedCategory: $selectedCategory, services: services)

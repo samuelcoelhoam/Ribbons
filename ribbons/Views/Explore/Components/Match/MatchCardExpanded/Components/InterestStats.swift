@@ -23,7 +23,10 @@ struct InterestStats: View {
                                 .transition(.opacity.combined(with: .scale))
                         }
                     }
+<<<<<<< HEAD
                     .padding()
+=======
+>>>>>>> develop
                 } else {
                     Image(systemName: "star.slash")
                         .font(.system(size: 12))

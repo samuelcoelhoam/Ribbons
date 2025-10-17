@@ -13,16 +13,23 @@ struct InterestStats: View {
     @Binding var showPlays: Bool
     
     var body: some View {
-        VStack {
+        VStack(spacing: 3) {
             if showStars {
-                HStack(spacing: 2) {
-                    ForEach(0..<max(interest?.rate ?? 0, 0), id: \.self) { _ in
-                        Text("⭐️")
-                            .font(.system(size: 12))
-                            .transition(.opacity.combined(with: .scale))
+                if interest?.rate != nil {
+                    HStack(spacing: 2) {
+                        ForEach(0..<max(interest?.rate ?? 0, 0), id: \.self) { _ in
+                            Text("⭐️")
+                                .font(.system(size: 12))
+                                .transition(.opacity.combined(with: .scale))
+                        }
                     }
+                } else {
+                    Image(systemName: "star.slash")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondaryText)
+                        .transition(.opacity.combined(with: .scale))
+                        .padding()
                 }
-                
             }
             
             if showPlays {

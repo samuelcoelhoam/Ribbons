@@ -32,7 +32,7 @@ struct CapsuleTab: View {
                         Text(section)
                             .font(.archivo(15, weight: .semiBold))
                             .foregroundColor(selectedSection == section ? .accent : .grayLight)
-                            .padding(.horizontal, 14)
+                            .padding(.horizontal, 10)
                             .padding(.vertical, 8)
                             .lineLimit(1)
                     }

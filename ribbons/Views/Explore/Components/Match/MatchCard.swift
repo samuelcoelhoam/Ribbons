@@ -34,7 +34,14 @@ struct MatchCard: View {
             }
             .frame(maxWidth: .infinity, maxHeight: 190)
             .padding(20)
-            .modifier(Glass())
+            .background(
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(.white.opacity(0.3))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(.white, lineWidth: 2)
+            )
 //            .padding(.horizontal, 8)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Match card with \(friend?.name ?? "a friend")")
@@ -219,29 +226,6 @@ private extension MatchCard {
         case "😭": return "Crying face"
         case "👀": return "Eyes"
         default: return "Emoji"
-        }
-    }
-}
-
-
-struct Glass: ViewModifier {
-    func body(content: Content) -> some View {
-        Group {
-            if #available(iOS 26.0, *) {
-            content
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .glassEffect(.regular.tint(.white))
-            } else {
-                content
-                    .background(
-                        RoundedRectangle(cornerRadius: 20)
-                            .fill(.white.opacity(0.3))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(.white, lineWidth: 2)
-                    )
-            }
         }
     }
 }

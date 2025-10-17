@@ -45,12 +45,19 @@ struct MediaCard: View {
                         .padding(.top, 12)
                         .padding(.bottom, 22)
                 }
-                .modifier(Glass())
-
+            
+                
 //            NoteView(item: item)
 //            .padding(.top, 35)
 //            .padding(.leading, 15)
         }
-
+        .background(
+            RoundedRectangle(cornerRadius: 20)
+                .fill(.white.opacity(0.3))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(.white, lineWidth: 2)
+        )
     }
 }

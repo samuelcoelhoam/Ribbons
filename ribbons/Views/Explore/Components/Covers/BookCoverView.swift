@@ -5,6 +5,7 @@
 //  Created by Jessica Rodrigues on 07/09/25.
 //
 
+import CachedAsyncImage
 import SwiftUI
 
 struct BookCoverView: View {
@@ -27,7 +28,7 @@ struct BookCoverView: View {
 
             if let urlString = imageURL,
                let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
+                CachedAsyncImage(url: url) { phase in
                     switch phase {
                     case .empty:
                         Color.gray.opacity(0.3)

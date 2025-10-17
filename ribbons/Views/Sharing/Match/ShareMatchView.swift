@@ -1,26 +1,18 @@
-//
-//  ShareMatchView.swift
-//  ribbons
-//
-//  Created by Jessica Rodrigues on 16/10/25.
-//
-
 import SwiftUI
+
 struct ShareMatchView: View {
     @EnvironmentObject var userRepository: UserRepository
     var match: Match
+    
+    @StateObject private var viewModel = ShareMatchViewModel()
+    
     @State private var style: Int = 1
     @State private var selectedSection: String = "Style 1"
-    
     private let sections = ["Style 1", "Style 2"]
     
     @State var showStars = true
     @State var showPlays = true
     @State var showRibbons = true
-    
-    @State private var shareableImage: UIImage?
-    @State private var shareURL: URL?
-    @State private var showShareSheet = false
     
     @Environment(\.dismiss) private var dismiss
     
@@ -80,7 +72,6 @@ struct ShareMatchView: View {
                                     Button { showPlays.toggle() } label: {
                                         CircleIcon(image: Image(systemName: "play.fill"), size: 14)
                                             .foregroundStyle(.secondaryText.opacity(0.8))
-
                                     }
                                     Button { showStars.toggle() } label: {
                                         CircleIcon(image: Image(systemName: "star.fill"))
@@ -98,7 +89,14 @@ struct ShareMatchView: View {
                         
                         // MARK: - Share Button
                         Button {
-                            renderImage()
+                            let currentStyle = selectedSection == "Style 1" ? 1 : 2
+                            viewModel.renderImage(
+                                style: currentStyle,
+                                match: match,
+                                showStars: $showStars,
+                                showPlays: $showPlays,
+                                userRepository: userRepository
+                            )
                         } label: {
                             HStack(alignment: .lastTextBaseline) {
                                 Image(systemName: "square.and.arrow.up")
@@ -125,67 +123,11 @@ struct ShareMatchView: View {
                     .ignoresSafeArea()
             )
             // MARK: - ShareSheet Automático
-            .sheet(isPresented: $showShareSheet) {
-                if let image = shareableImage {
+            .sheet(isPresented: $viewModel.showShareSheet) {
+                if let image = viewModel.shareableImage {
                     ShareSheet(items: [image])
                 }
             }
-
-        }
-    }
-    
-    // MARK: - Helpers
-    
-    func makeBody(style: Int) -> some View {
-        Group {
-            if style == 1 {
-                MatchShareStyle1(match: match, showStars: $showStars)
-                    .environmentObject(userRepository)
-            } else {
-                MatchShareStyle2(match: match, showStars: $showStars, showPlays: $showPlays)
-                    .environmentObject(userRepository)
-            }
-        }
-        .frame(width: 1080 / 3)
-    }
-    
-    func makeShareableView(style: Int) -> some View {
-        VStack {
-            makeBody(style: style)
-                .padding()
-        }
-        .background(
-            Image(.backgroundMatch)
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-        )
-        .cornerRadius(20)
-    }
-    
-    func renderImage() {
-        let currentStyle = selectedSection == "Style 1" ? 1 : 2
-        let view = makeShareableView(style: currentStyle)
-        let renderer = ImageRenderer(content: view)
-        renderer.scale = UIScreen.main.scale
-        if let image = renderer.uiImage {
-            shareableImage = image
-            shareURL = saveImageToTemporaryURL(image: image)
-            showShareSheet = true
-        }
-    }
-
-    
-    private func saveImageToTemporaryURL(image: UIImage) -> URL? {
-        let filename = "ribbons-share-\(UUID().uuidString).png"
-        let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(filename)
-        guard let data = image.pngData() else { return nil }
-        do {
-            try data.write(to: url, options: .atomic)
-            return url
-        } catch {
-            print("Failed to write image to temp URL: \(error)")
-            return nil
         }
     }
 }

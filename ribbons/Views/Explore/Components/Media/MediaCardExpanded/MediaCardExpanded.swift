@@ -18,6 +18,19 @@ struct MediaCardExpanded: View {
         return item.owner?.recordID == currentUser.recordID
     }
     
+    @Binding var navigateToShare: Bool
+    @Binding var selectedInterest: MediaItem?
+    @Binding var interestToShare: MediaItem?
+    
+    init(item: MediaItem, userRepository: UserRepository, exploreViewModel: ExploreViewModel,navigateToShare: Binding<Bool>, selectedItem:  Binding<MediaItem?>, interestToShare: Binding<MediaItem?>) {
+        self.item = item
+        //self._showExpanded = showExpanded
+        //self._navigateToChat = navigateToChat
+        self._navigateToShare = navigateToShare
+        self._selectedInterest = selectedItem
+        self._interestToShare = interestToShare
+    }
+    
     var body: some View {
         ZStack {
             VStack(alignment: .center) {
@@ -72,8 +85,13 @@ struct MediaCardExpanded: View {
                 
                 if isOwner {
                     
-                    NavigationLink {
-                        //abrir p/ compartilhamento
+                    Button {
+                        interestToShare = item
+                        selectedInterest = nil
+
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                            navigateToShare = true
+                        }
                     } label: {
                         HStack(alignment: .lastTextBaseline) {
                             Image(systemName: "square.and.arrow.up")
@@ -118,5 +136,6 @@ struct MediaCardExpanded: View {
                         .opacity(rain.opacity)
                 }
         }
+        .ignoresSafeArea(.keyboard, edges: .bottom)
     }
 }

@@ -12,7 +12,10 @@ struct OpenMediaCard: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     
-
+    @Binding var selectedItem: (any MediaItem)?
+    @Binding var interestToShare: (any MediaItem)?
+    @Binding var navigateToShare: Bool
+    
     var isOwner: Bool {
         guard let currentUser = userRepository.currentUserModel else { return false }
         return item.owner?.recordID == currentUser.recordID
@@ -25,7 +28,7 @@ struct OpenMediaCard: View {
     var body: some View {
         Group {
             if isOwner || hasRate {
-                MediaCardExpanded(item: item)
+                MediaCardExpanded(item: item, userRepository: userRepository, exploreViewModel: exploreViewModel, navigateToShare: $navigateToShare, selectedItem: $selectedItem, interestToShare: $interestToShare)
             } else {
                 MediaCardMedium(item: item)
                     .padding(.top, 15)

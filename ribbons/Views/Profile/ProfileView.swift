@@ -175,24 +175,24 @@ struct ProfileView: View {
                         .accessibilityLabel("Blocking user, please wait")
                 }
             }
-            .sheet(isPresented: .init(
-                get: { selectedItem != nil },
-                set: { if !$0 { selectedItem = nil } }
-            )) {
-                if let item = selectedItem {
-                    VStack {
-                        Spacer()
-                        MediaCardExpanded(item: item)
-                            .padding(.vertical, 40)
-                            .presentationDetents([.large])
-                            .presentationBackground(.thinMaterial)
-                            .presentationDragIndicator(.visible)
-                        Spacer()
-                    }
-                } else {
-                    EmptyView()
-                }
-            }
+//            .sheet(isPresented: .init(
+//                get: { selectedItem != nil },
+//                set: { if !$0 { selectedItem = nil } }
+//            )) {
+//                if let item = selectedItem {
+//                    VStack {
+//                        Spacer()
+//                        MediaCardExpanded(item: item)
+//                            .padding(.vertical, 40)
+//                            .presentationDetents([.large])
+//                            .presentationBackground(.thinMaterial)
+//                            .presentationDragIndicator(.visible)
+//                        Spacer()
+//                    }
+//                } else {
+//                    EmptyView()
+//                }
+//            }
             .onAppear {
                 selectedSection = sections.first ?? ""
                 profileViewModel.configure(

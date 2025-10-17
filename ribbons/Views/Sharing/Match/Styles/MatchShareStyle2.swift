@@ -87,7 +87,7 @@ struct MatchShareStyle2: View {
                 
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 20)
-                .padding(.top, 50)
+                .padding(.top, 20)
                 
                 HStack(spacing: 1) {
                     Image(.ribbonsApp)

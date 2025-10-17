@@ -16,17 +16,22 @@ struct FeedSection: View {
     
     @State var showExpanded = false
     @State var selectedItem: MediaItem? = nil
+    
+    @State var navigateToShare = false
+    @State var shareInterest: MediaItem? = nil
 
     var body: some View {
-        ZStack {
-            if !exploreViewModel.allMedia.isEmpty {
-                if let category = selectedCategory {
-                    FilterView(category: category, showExpanded: $showExpanded, selectedItem: $selectedItem)
+        NavigationStack {
+            ZStack {
+                if !exploreViewModel.allMedia.isEmpty {
+                    if let category = selectedCategory {
+                        FilterView(category: category, showExpanded: $showExpanded, selectedItem: $selectedItem)
+                    } else {
+                        FeedView(showExpanded: $showExpanded, selectedItem: $selectedItem)
+                    }
                 } else {
-                    FeedView(showExpanded: $showExpanded, selectedItem: $selectedItem)
+                    EmptyFeedView(services: services)
                 }
-            } else {
-                EmptyFeedView(services: services)
             }
         }
         .sheet(isPresented: .init(
@@ -34,11 +39,17 @@ struct FeedSection: View {
             set: { if !$0 { selectedItem = nil } }
         )) {
             if let item = selectedItem {
-                OpenMediaCard(item: item)
+                OpenMediaCard(item: item, selectedItem: $selectedItem, interestToShare: $shareInterest, navigateToShare: $navigateToShare)
                     .environmentObject(userRepository)
                     .environmentObject(exploreViewModel)
             } else {
                 EmptyView()
+            }
+        }
+        .navigationDestination(isPresented: $navigateToShare) {
+            if let shareInterest = shareInterest {
+                ShareInterestView(interest: shareInterest)
+                    .environmentObject(userRepository)
             }
         }
     }

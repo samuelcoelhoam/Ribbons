@@ -33,9 +33,10 @@ struct ProfileView: View {
         }
     }
     
-    var sections: [String] {
-        isCurrentUser ? ["My Interests", "My Matches"] : ["Interests", "Matches"]
-    }
+    var sections: [String] = [
+        NSLocalizedString("interests_section", comment: "Title for the interests section"),
+        NSLocalizedString("matches_section", comment: "Title for the matches section")
+    ]
     
     var body: some View {
         if let user = user {

@@ -30,7 +30,8 @@ enum Service: String, Codable, Identifiable {
         case .youtube: return "YouTube"
         case .steam: return "Steam"
         case .twitch: return "Twitch"
-        case .spotify, .googleBooks, .openLibrary, .unknown: return "??"
+        case .openLibrary: return "OpenLibrary"
+        case .spotify, .googleBooks, .unknown: return "??"
         }
     }
     
@@ -123,74 +124,37 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
     case video
     case channel
     case game
-    
+
     var label: String {
-        switch self {
-        case .book: "Books"
-        case .album: "Album"
-        case .artist: "Artist"
-        case .track: "Tracks"
-        case .video: "Videos"
-        case .channel: "Channels"
-        case .game: "Games"
-        }
+        NSLocalizedString("\(rawValue)_label", comment: "")
     }
-    
+
     var action: String {
-        switch self {
-        case .book: "read"
-        case .album: "listened"
-        case .artist: "listened"
-        case .track: "listened"
-        case .video: "watched"
-        case .channel: "watched"
-        case .game: "played"
-        }
+        NSLocalizedString("\(rawValue)_action", comment: "")
     }
-    
+
     var attribuition: String {
-        switch self {
-        case .artist, .album, .track: return "results powered by Apple Music"
-        case .book: return "results powered by OpenLibrary"
-        case .game: return "results powered by IGDB"
-        case .channel, .video: return "results powered by Youtube"
-        }
+        NSLocalizedString("\(rawValue)_attribuition", comment: "")
     }
-    
+
     var emptyTitle: String {
-        switch self {
-        case .book: "No books found"
-        case .album: "No albums found"
-        case .artist: "No artists found"
-        case .track: "No tracks found"
-        case .video: "No videos found"
-        case .channel: "No channels found"
-        case .game: "No games found"
-        }
+        NSLocalizedString("\(rawValue)_emptyTitle", comment: "")
     }
-    
+
     var emptyIcon: String {
         switch self {
-        case .book: "book"
-        case .album: "music.note.list"
-        case .artist: "person.crop.square"
-        case .track: "music.note"
-        case .video: "play.rectangle"
-        case .channel: "tv"
-        case .game: "gamecontroller"
+        case .book: return "book"
+        case .album: return "music.note.list"
+        case .artist: return "person.crop.square"
+        case .track: return "music.note"
+        case .video: return "play.rectangle"
+        case .channel: return "tv"
+        case .game: return "gamecontroller"
         }
     }
-    
+
     var emptyDescription: String {
-        switch self {
-        case .book: "Discover new books to read."
-        case .album: "Find albums to listen to."
-        case .artist: "Explore artists you may like."
-        case .track: "Search for tracks to enjoy."
-        case .video: "Watch videos and explore new content."
-        case .channel: "Follow channels you’re interested in."
-        case .game: "Find new games to play."
-        }
+        NSLocalizedString("\(rawValue)_emptyDescription", comment: "")
     }
 }
 

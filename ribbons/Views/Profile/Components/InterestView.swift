@@ -113,20 +113,23 @@ struct InterestView: View {
                         
                     } else {
                         if let selectedCategory = selectedCategory {
-                            ContentUnavailableView {
-                                Label {
-                                    Text(selectedCategory.emptyTitle)
-                                        .font(.archivo(15, weight: .medium))
-                                        .foregroundColor(.secondaryText)
-                                } icon: {
-                                    Image(systemName: selectedCategory.emptyIcon)
-                                        .foregroundColor(.secondaryText)
+                            VStack{
+                                ContentUnavailableView {
+                                    Label {
+                                        Text(selectedCategory.emptyTitle)
+                                            .font(.archivo(15, weight: .medium))
+                                            .foregroundColor(.secondaryText)
+                                    } icon: {
+                                        Image(systemName: selectedCategory.emptyIcon)
+                                            .foregroundColor(.secondaryText)
+                                    }
+                                } description: {
+                                    Text(selectedCategory.emptyDescription)
+                                        .foregroundColor(.secondaryText.opacity(0.8))
                                 }
-                            } description: {
-                                Text(selectedCategory.emptyDescription)
-                                    .foregroundColor(.secondaryText.opacity(0.8))
+                                .padding()
+                                Spacer()
                             }
-                            .padding()
                         }
                     }
                 }

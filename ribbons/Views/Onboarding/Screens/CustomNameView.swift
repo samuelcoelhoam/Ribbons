@@ -58,8 +58,8 @@ struct CustomNameView: View {
                             RoundedRectangle(cornerRadius: 8)
                                 .foregroundStyle(.white)
                         )
-                        .accessibilityLabel("Campo de Texto: Nome")
-                        .accessibilityHint("Insira seu nome ou apelido para continuar.")
+                        .accessibilityLabel("Name Textfielf")
+                        .accessibilityHint("Add name or nickname.")
                 }
                 .padding(.horizontal, 32)
                 

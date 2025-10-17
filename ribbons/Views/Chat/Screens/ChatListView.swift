@@ -22,6 +22,15 @@ struct ChatListView: View {
     enum ChatFilter: String, CaseIterable {
         case all = "All"
         case unread = "Unread"
+
+        var label: String {
+            switch self {
+            case .all:
+                return NSLocalizedString("chatfilter_all", comment: "All chats")
+            case .unread:
+                return NSLocalizedString("chatfilter_unread", comment: "Unread chats")
+            }
+        }
     }
     
     var filteredChats: [Chat] {
@@ -132,7 +141,7 @@ struct ChatListView: View {
                                         selectedFilter = filter
                                     }
                                 }) {
-                                    Text(filter.rawValue)
+                                    Text(filter.label)
                                         .font(.archivo(16, weight: .medium))
                                         .foregroundStyle(selectedFilter == filter ? Color.white : Color.gray.opacity(0.9))
                                         .padding(.horizontal, 16)

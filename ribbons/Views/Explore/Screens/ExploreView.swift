@@ -46,6 +46,7 @@ struct ExploreView: View {
                             }
                             
                         }
+                        .scrollIndicators(.never)
                         .ignoresSafeArea(.keyboard, edges: .bottom)
                         .refreshable {
                             Task {

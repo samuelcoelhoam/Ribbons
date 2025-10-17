@@ -81,12 +81,24 @@ struct MatchView: View {
             //
             } else if filteredMatches.isEmpty {
                 VStack(alignment: .center) {
-                    Text("\(user.name ?? "You") don’t have any matches yet")
-                        .font(.archivo(14, weight: .regular))
-                        .foregroundStyle(.terciaryText)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal)
-                        .padding(.vertical)
+                    Spacer()
+                    if let selectedCategory = selectedCategory {
+                        ContentUnavailableView {
+                            Label {
+                                Text(selectedCategory.emptyTitle)
+                                    .font(.archivo(15, weight: .medium))
+                                    .foregroundColor(.secondaryText)
+                            } icon: {
+                                Image(systemName: selectedCategory.emptyIcon)
+                                    .foregroundColor(.secondaryText)
+                            }
+                        } description: {
+                            Text(selectedCategory.emptyDescription)
+                                .foregroundColor(.secondaryText.opacity(0.8))
+                        }
+                        .padding()
+                    }
+                    Spacer()
                 }
                 
             //

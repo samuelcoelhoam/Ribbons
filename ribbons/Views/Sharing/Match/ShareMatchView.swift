@@ -7,16 +7,10 @@ struct ShareMatchView: View {
     @StateObject private var viewModel = ShareMatchViewModel()
     
     @State private var style: Int = 1
-<<<<<<< HEAD
     @State private var selectedSection: String = NSLocalizedString("style1_section", comment: "Title for Style 2 section")
     private let sections = [
         NSLocalizedString("style1_section", comment: "Title for Style 1 section"),
         NSLocalizedString("style2_section", comment: "Title for Style 2 section")]
-    
-=======
-    @State private var selectedSection: String = "Style 1"
-    private let sections = ["Style 1", "Style 2"]
->>>>>>> develop
     
     @State var showStars = true
     @State var showPlays = true

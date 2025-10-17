@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MediaCardMedium: View {
-    var item: MediaItem
+    @State var item: MediaItem
     @EnvironmentObject var userRepository: UserRepository
     
     var body: some View {
@@ -20,7 +20,7 @@ struct MediaCardMedium: View {
                         UserCapsule(item: item)
                     }
                 
-                    NoteView(item: item)
+                    NoteView(item: $item)
                         
                     CoverView(size: 140, item: item)
                 

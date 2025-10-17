@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct NoteView: View {
-    @State var item: MediaItem
+    @Binding var item: MediaItem
     @EnvironmentObject var userRepository: UserRepository
     
     @State private var float = false

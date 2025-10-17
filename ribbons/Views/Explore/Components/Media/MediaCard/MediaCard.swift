@@ -11,7 +11,7 @@ import HardcoverAPI
 import CloudKit
 
 struct MediaCard: View {
-    var item: MediaItem
+    @State var item: MediaItem
     var onDelete: ((InterestItem) -> Void)? = nil
     var onSelect: ((MediaItem) -> Void)? = nil
     
@@ -47,9 +47,9 @@ struct MediaCard: View {
                 }
             
                 
-//            NoteView(item: item)
-//            .padding(.top, 35)
-//            .padding(.leading, 15)
+            NoteView(item: $item)
+            .padding(.top, 35)
+            .padding(.leading, 15)
         }
         .background(
             RoundedRectangle(cornerRadius: 20)

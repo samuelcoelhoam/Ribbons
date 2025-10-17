@@ -41,7 +41,7 @@ struct MediaCardExpanded: View {
                  }
                  .padding(5)
     
-                 NoteView(item: item)
+                 NoteView(item: $item)
                 
                 //Cover okay?
                 CoverView(size: 180, item: item, expanded: true)

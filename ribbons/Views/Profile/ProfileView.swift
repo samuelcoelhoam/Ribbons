@@ -22,9 +22,6 @@ struct ProfileView: View {
     @State private var isBlocking = false
     @State private var showError = false
     
-    @State var showExpanded = false
-    @State var selectedItem: MediaItem? = nil
-    
     var isCurrentUser: Bool {
         if let id = user?.userId {
             return id == userRepository.currentUserModel?.userId
@@ -126,7 +123,7 @@ struct ProfileView: View {
                             Group {
                                 switch selectedSection {
                                 case sections.first:
-                                    InterestView(user: user, showExpanded: $showExpanded, selectedItem: $selectedItem)
+                                    InterestView(user: user)
                                         .accessibilityLabel("\(isCurrentUser ? "My Interests" : "Interests") section")
                                 case sections.last:
                                     MatchView(user: user)
@@ -176,24 +173,6 @@ struct ProfileView: View {
                         .accessibilityLabel("Blocking user, please wait")
                 }
             }
-//            .sheet(isPresented: .init(
-//                get: { selectedItem != nil },
-//                set: { if !$0 { selectedItem = nil } }
-//            )) {
-//                if let item = selectedItem {
-//                    VStack {
-//                        Spacer()
-//                        MediaCardExpanded(item: item)
-//                            .padding(.vertical, 40)
-//                            .presentationDetents([.large])
-//                            .presentationBackground(.thinMaterial)
-//                            .presentationDragIndicator(.visible)
-//                        Spacer()
-//                    }
-//                } else {
-//                    EmptyView()
-//                }
-//            }
             .onAppear {
                 selectedSection = sections.first ?? ""
                 profileViewModel.configure(

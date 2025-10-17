@@ -31,7 +31,8 @@ struct HeaderMediaView: View {
 
                 if let owner = item.owner {
                     let isCurrentUser = owner.recordID.recordName == userRepository.currentUser?.recordID.recordName
-                    let displayName = isCurrentUser ? "You" : owner.name ?? "Unknown"
+                    let displayName = isCurrentUser ? NSLocalizedString("you_text", comment: "Current user display name") : owner.name ?? NSLocalizedString("unknown_text", comment: "Unknown user")
+
                     
                     Text("**\(displayName)** \(item.category.action)")
                         .font(.archivo(14, weight: .medium))

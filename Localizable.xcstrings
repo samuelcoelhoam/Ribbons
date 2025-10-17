@@ -5323,6 +5323,23 @@
         }
       }
     },
+    "video_label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Videos"
+          }
+        }
+      }
+    },
     "We may update this Privacy Policy at any time. The latest version will always be published in the app. Continued use after changes implies acceptance." : {
       "localizations" : {
         "pt-BR" : {

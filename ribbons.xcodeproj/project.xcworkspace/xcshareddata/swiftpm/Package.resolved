@@ -1,5 +1,5 @@
 {
-  "originHash" : "1f544887513aba5ee8880d14892861050c30c84ede9202f4381ed7498702ccbf",
+  "originHash" : "6ce7adb218ba57daf06c6175f7df363027b2109571da189b6832abc1d7626734",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -161,6 +161,15 @@
       "state" : {
         "revision" : "e3f69fd321d0c9fcdc16fb576a0cdd956675face",
         "version" : "1.31.0"
+      }
+    },
+    {
+      "identity" : "swiftui-cached-async-image",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lorenzofiamingo/swiftui-cached-async-image.git",
+      "state" : {
+        "revision" : "467a3d17479887943ab917a379e62bbaff60ac8a",
+        "version" : "2.1.1"
       }
     }
   ],

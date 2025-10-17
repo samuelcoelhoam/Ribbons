@@ -17,7 +17,7 @@ struct UserMatchInfo: View {
     @Binding var showPlays: Bool
     
     var body: some View {
-        VStack(spacing: 15) {
+        VStack(spacing: 5) {
             if let nameFR = friend?.name {
                 MatchDescription(friendName: nameFR)
             }

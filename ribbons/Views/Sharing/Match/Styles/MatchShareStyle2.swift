@@ -42,58 +42,67 @@ struct MatchShareStyle2: View {
     
     var body: some View {
         ZStack {
-            VStack(spacing: 15) {
-                Text("It's a Match!")
-                    .font(.rowdies(28, weight: .bold))
-                    .foregroundStyle(.primaryText)
-                
-                ZStack {
-                    Circle()
-                        .frame(maxWidth: 200, maxHeight: 200)
-                        .blur(radius: 60)
-                        .foregroundStyle(.accent.opacity(0.4))
+            VStack {
+                VStack(spacing: 15) {
+                    Text("It's a Match!")
+                        .font(.rowdies(28, weight: .bold))
+                        .foregroundStyle(.primaryText)
                     
-                    VStack(spacing: 20) {
-                        if let interest = myInterest{
-                            CoverView(size: 120, item: interest)
-                                .transition(.scale.combined(with: .opacity))
-                                .shadow(color: .black.opacity(0.2), radius: 20)
-                        }
+                    ZStack {
+                        Circle()
+                            .frame(maxWidth: 200, maxHeight: 200)
+                            .blur(radius: 60)
+                            .foregroundStyle(.accent.opacity(0.4))
                         
-                        
-                        if let name = myInterest?.displayName {
-                            Text(name)
-                                .font(.archivo(16, weight: .semiBold))
-                                .foregroundStyle(.accent)
+                        VStack(spacing: 20) {
+                            if let interest = myInterest{
+                                GeometryReader { geometry in
+                                    CoverView(size: 180, item: interest)
+                                        .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+                                        .scaleEffect(geometry.size.height / 200)
+                                }
+                                .frame(maxHeight: 150)
+                            }
+                            
+                            
+                            
+                            if let name = myInterest?.displayName {
+                                Text(name)
+                                    .font(.archivo(16, weight: .semiBold))
+                                    .foregroundStyle(.accent)
+                            }
                         }
                     }
-                    .padding(0)
+                    
+                    Spacer()
+                    
+                    VStack(spacing: 10) {
+                        
+                        UserMatchInfo(me: me, friend: friend, myInterest: myInterest, friendInterest: friendInterest, showStars: $showStars, showPlays: $showPlays)
+                            .scaleEffect(0.8)
+                    }
+                    
+                    Spacer()
                 }
                 
-                VStack(spacing: 10) {
-                    
-                    UserMatchInfo(me: me, friend: friend, myInterest: myInterest, friendInterest: friendInterest, showStars: $showStars, showPlays: $showPlays)
-                        .scaleEffect(0.8)
-                    
-                    
-                }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 20)
+                .padding(.top, 50)
                 
                 HStack(spacing: 1) {
                     Image(.ribbonsApp)
                         .resizable()
                         .scaledToFit()
-                        .frame(maxWidth: 50, maxHeight: 50)
+                        .frame(maxWidth: 30, maxHeight: 30)
                     
                     Text("Ribbons")
-                        .font(.archivo(16, weight: .bold))
+                        .font(.archivo(14, weight: .bold))
                         .foregroundStyle(.primaryText)
                     
                     Spacer()
                 }
+                .padding(.leading, 10)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 20)
-            .padding(.top, 50)
         }
     }
 }

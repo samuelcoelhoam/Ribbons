@@ -2,7 +2,7 @@
 //  MatchesSectionView.swift
 //  ribbons
 //
-//  Created by Jessica Rodrigues on 22/09/25.
+//  Corrigido: o chat agora responde corretamente sem reabrir o sheet.
 //
 
 import SwiftUI
@@ -12,13 +12,13 @@ struct MatchesSectionView: View {
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject private var chatListViewModel: ChatListViewModel
     
-    @State var showExpanded = false
-    @State var selectedMatch: Match? = nil
-    @State var navigateToChat = false
-    @State var navigateToShare = false
-    @State var chatMatch: Match? = nil
-    @State var shareMatch: Match? = nil
-
+    @State private var selectedMatch: Match? = nil
+    @State private var navigateToChat = false
+    @State private var navigateToShare = false
+    @State private var shareMatch: Match? = nil
+    @State private var chatToOpen: Chat? = nil
+    @State private var chatMatch: Match? = nil
+    
     var body: some View {
         ZStack {
             VStack(alignment: .leading, spacing: 16) {
@@ -26,23 +26,19 @@ struct MatchesSectionView: View {
                     .font(.archivo(24, weight: .bold))
                     .foregroundStyle(.titleText)
                     .padding(.horizontal)
-                    .accessibilityLabel("Matches Section")
-                    .accessibilityHint("Here you can see your matches")
                 
                 if !exploreViewModel.matches.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 0) {
-                            ForEach(Array(exploreViewModel.matches.enumerated()), id: \.element.id) { index, match in
+                            ForEach(exploreViewModel.matches) { match in
                                 MatchCard(match: match, userRepository: userRepository)
                                     .frame(width: UIScreen.main.bounds.width * 0.90, height: 200)
                                     .padding(5)
                                     .onTapGesture {
                                         selectedMatch = match
-                                        showExpanded = true
                                     }
                             }
                         }
-                        .scrollTargetLayout()
                         .padding(.horizontal, 15)
                     }
                     .scrollTargetBehavior(.viewAligned)
@@ -52,32 +48,26 @@ struct MatchesSectionView: View {
                 }
             }
         }
+        // MARK: - Expanded Sheet
         .sheet(item: $selectedMatch) { match in
-            VStack{
-                MatchCardExpanded(
-                    match: match,
-                    userRepository: userRepository,
-                    showExpanded: $showExpanded,
-                    navigateToChat: $navigateToChat,
-                    navigateToShare: $navigateToShare,
-                    selectedMatch: $selectedMatch,
-                    matchToShare: $shareMatch
-                )
-            }
+            MatchCardExpanded(
+                match: match,
+                onReply: {
+                    handleReply(for: match)
+                },
+                onShare: {
+                    handleShare(for: match)
+                }
+            )
             .environmentObject(userRepository)
             .environmentObject(exploreViewModel)
             .presentationBackground(.thinMaterial)
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)
         }
+        // MARK: - Navigation Destinations
         .navigationDestination(isPresented: $navigateToChat) {
-            if let match = selectedMatch,
-               let otherUser = match.users.first(where: {
-                   $0.recordID.recordName != userRepository.currentUser?.recordID.recordName
-               }),
-               let chat = ChatService.shared.chats.first(where: {
-                   $0.userIds.contains(otherUser.userId)
-               }) {
+            if let chat = chatToOpen, let match = chatMatch {
                 ChatView(chat: chat, match: match)
                     .environmentObject(ChatService.shared)
                     .environmentObject(exploreViewModel)
@@ -93,9 +83,46 @@ struct MatchesSectionView: View {
                 EmptyView()
             }
         }
-
+    }
+    
+    // MARK: - Helper Methods
+    
+    private func handleReply(for match: Match) {
+        // Fecha o sheet
+        withAnimation(.easeInOut(duration: 0.2)) {
+            selectedMatch = nil
+        }
+        
+        // Espera o sheet fechar antes de navegar
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            guard let currentUser = userRepository.currentUser,
+                  let otherUser = match.users.first(where: {
+                      $0.recordID.recordName != currentUser.recordID.recordName
+                  })
+            else { return }
+            
+            if let chat = ChatService.shared.chats.first(where: {
+                $0.userIds.contains(otherUser.userId)
+            }) {
+                chatToOpen = chat
+                chatMatch = match
+                navigateToChat = true
+            }
+        }
+    }
+    
+    private func handleShare(for match: Match) {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            selectedMatch = nil
+        }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            shareMatch = match
+            navigateToShare = true
+        }
     }
 }
+
 struct EmptyMatchesView: View {
     var body: some View {
         VStack(alignment: .center) {

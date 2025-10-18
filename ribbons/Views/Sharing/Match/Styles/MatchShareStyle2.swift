@@ -55,7 +55,7 @@ struct MatchShareStyle2: View {
                             .foregroundStyle(.accent.opacity(0.4))
                         
                         VStack(spacing: 20) {
-                            if let interest = myInterest{
+                            if let interest = match.interests.first {
                                 GeometryReader { geometry in
                                     CoverView(size: 180, item: interest)
                                         .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
@@ -66,7 +66,7 @@ struct MatchShareStyle2: View {
                             
                             
                             
-                            if let name = myInterest?.displayName {
+                            if let name = match.interests.first?.displayName {
                                 Text(name)
                                     .font(.archivo(16, weight: .semiBold))
                                     .foregroundStyle(.accent)
@@ -87,7 +87,7 @@ struct MatchShareStyle2: View {
                 
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 20)
-                .padding(.top, 20)
+                .padding(.top, 50)
                 
                 HStack(spacing: 1) {
                     Image(.ribbonsApp)

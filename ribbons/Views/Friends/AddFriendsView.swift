@@ -72,7 +72,7 @@ struct AddFriendsView: View {
                                         }
                                     }
                                 
-                                if !casualViewModel.hasFinishedOnBoarding {
+                                if !casualViewModel.hasAddedFriends {
                                     NavigationLink {
                                         RootTabView()
                                             .onAppear {

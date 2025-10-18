@@ -22,7 +22,7 @@ struct OpenMediaCard: View {
     }
     
     var hasRate: Bool {
-        item.rate != nil
+        return (item.rate != nil) && (item.rate ?? 0 > 0)
     }
     
     var body: some View {

@@ -22,7 +22,7 @@ struct RateView: View {
         ZStack {
             
             if isOwner {
-                if item.rate == nil || editingRating {
+                if ((item.rate == nil) || (item.rate == 0)) || editingRating {
                     AddRateView(item: $item, editingRating: $editingRating)
                         .transition(.asymmetric(
                             insertion: .opacity.combined(with: .scale(scale: 0.98)),
@@ -36,7 +36,7 @@ struct RateView: View {
                         ))
                 }
             } else {
-                if item.rate != nil {
+                if ((item.rate != nil) && (item.rate ?? 0 > 0))  {
                     ShowRateView(item: $item, editingRating: $editingRating)
                 }
             }

@@ -21,7 +21,6 @@ class ExploreViewModel: ObservableObject {
     @Published var allMedia: [any MediaItem] = []
     @Published var media: [any MediaItem] = []
     @Published var matches: [Match] = []
-    @Published var dataMatches: [Match] = []
 
     @Published var isLoading = false
     @Published var explosions: [EmojiExplosion] = []
@@ -108,60 +107,19 @@ class ExploreViewModel: ObservableObject {
         if let user = userRepository.currentUserModel {
             userRepository.fetchInterest(of: user) { myInterests in
                 var tempMedia: [any MediaItem] = myInterests
-                
                 self.userRepository.fetchAllFriendsInterests { friendsInterests in
                     tempMedia.append(contentsOf: friendsInterests)
-                    Task {
-                        await self.findDatabaseMatches()
-                    }
                     DispatchQueue.main.async {
                         self.allMedia = tempMedia.sorted(by: { $0.date > $1.date })
-//                        self.matchService.findMatches(completion: { result in
-//                            self.matches = result
-//                        })
-
-                        self.isLoading = false
-                    }
-                    
-                }
-            }
-            
-        }
-        
-        
-        
-    }
-    
-    func reload() {
-        
-        guard !isLoading else { return }
-        guard userRepository.currentUser != nil else {
-            userRepository.ensureUser { result in
-                if result != nil {
-                    self.loadFeed()
-                }
-            }
-            logger.debug("loadFeed() -> currentUser ainda não carregado")
-            return
-        }
-        
-        isLoading = true
-        allMedia.removeAll()
-        
-        if let user = userRepository.currentUserModel {
-            userRepository.fetchInterest(of: user) { myInterests in
-                var tempMedia: [any MediaItem] = myInterests
-                
-                self.userRepository.fetchAllFriendsInterests { friendsInterests in
-                    tempMedia.append(contentsOf: friendsInterests)
-                    Task {
-                        await self.findDatabaseMatches()
-                    }
-                    DispatchQueue.main.async {
-                        self.allMedia = tempMedia.sorted(by: { $0.date > $1.date })
-                        self.matchService.findMatches { result in
-                            self.matches += result
+                        
+                        Task {
+                            self.matchService.findMatches(completion: {_ in})
                         }
+                        
+                        Task {
+                            await self.findDatabaseMatches()
+                        }
+                        
                         self.isLoading = false
                     }
                     
@@ -169,6 +127,7 @@ class ExploreViewModel: ObservableObject {
             }
             
         }
+        
         
         
     }
@@ -180,6 +139,7 @@ class ExploreViewModel: ObservableObject {
                         switch result {
                         case .success(let records):
                             self.matches = records
+                            self.matches = self.matches.sorted(by: { $0.createdAt < $1.createdAt })
                         case .failure(let error):
                             print("Error fetching matches: \(error)")
                             self.matches = []

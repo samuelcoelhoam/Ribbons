@@ -40,9 +40,6 @@ struct InterestView: View {
                 // MARK: - Loading / Empty states
                 if isLoading {
                     VStack {
-                        Text("Loading interests...")
-                            .font(.archivo(14, weight: .regular))
-                            .foregroundStyle(.secondaryText)
                         ProgressView()
                             .padding(.top, 4)
                     }

@@ -51,7 +51,7 @@ struct NoteView: View {
                 }
             } else {
                 let hasComment = !(item.comment?.isEmpty ?? true)
-                let commentText = hasComment ? item.comment! : "Add notes..."
+                let commentText = hasComment ? item.comment! : NSLocalizedString("note_add", comment: "Add notes")
                 
                 Text(commentText)
                     .font(.archivo(14, weight: .regular))

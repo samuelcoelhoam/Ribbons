@@ -25,6 +25,10 @@ final class ChatListViewModel: ObservableObject {
     enum ChatFilter: String, CaseIterable {
         case all = "All"
         case unread = "Unread"
+        
+        var label: String {
+            NSLocalizedString("\(rawValue)_label", comment: "")
+        }
     }
     
     private let repository: ChatRepository

@@ -203,7 +203,7 @@ struct NotificationsView: View {
             selectedType = type
         } label: {
             Text(type.title)
-                .font(.archivo(16, weight: .medium))
+                .font(.archivo(14, weight: .medium))
                 .foregroundStyle(selectedType == type ? Color.white : Color.gray.opacity(0.9))
                 .padding(.horizontal, 30)
                 .padding(.vertical, 8)

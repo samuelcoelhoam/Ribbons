@@ -159,11 +159,9 @@ class ExploreViewModel: ObservableObject {
                     }
                     DispatchQueue.main.async {
                         self.allMedia = tempMedia.sorted(by: { $0.date > $1.date })
-                        self.matchService.findMatches(completion: { result in
+                        self.matchService.findMatches { result in
                             self.matches += result
-                            
-                        })
-
+                        }
                         self.isLoading = false
                     }
                     

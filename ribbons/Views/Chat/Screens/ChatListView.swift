@@ -97,7 +97,7 @@ struct ChatListView: View {
                                         vm.selectedFilter = filter
                                     }
                                 }) {
-                                    Text(filter.rawValue)
+                                    Text(filter.label)
                                         .font(.archivo(16, weight: .medium))
                                         .foregroundStyle(vm.selectedFilter == filter ? Color.white : Color.gray.opacity(0.9))
                                         .padding(.horizontal, 16)

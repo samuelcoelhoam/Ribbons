@@ -357,7 +357,7 @@ extension ChatService {
             timestamp: Date(),
             duration: nil,
             matchUsers: [repliedToMatch.users[0].recordID.recordName,repliedToMatch.users[1].recordID.recordName],
-            repliedToMessageId: repliedToMatch.interests.first?.id,
+            repliedToMessageId: repliedToMatch.interests.first?.recordID.recordName,
             repliedToMessageFont: .match,
             matchId: repliedToMatch.id.uuidString
         )
@@ -368,6 +368,7 @@ extension ChatService {
                 .collection("messages")
                 .document(newMessage.id)
                 .setData(from: newMessage)
+            print("respondendo ao match de \(repliedToMatch.interests.first?.displayName)")
         } catch {
             print("Error sending reply message: \(error)")
         }

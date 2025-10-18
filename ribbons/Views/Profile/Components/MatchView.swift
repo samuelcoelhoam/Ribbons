@@ -72,9 +72,6 @@ struct MatchView: View {
                         Spacer()
                         VStack(spacing: 8) {
                             ProgressView()
-                            Text("Loading matches...")
-                                .font(.archivo(14, weight: .regular))
-                                .foregroundStyle(.secondaryText)
                         }
                         Spacer()
                     }

@@ -11,17 +11,9 @@ struct NoteView: View {
     @Binding var item: MediaItem
     @EnvironmentObject var userRepository: UserRepository
     
-    @State private var float = false
     @State private var editingComment = false
     @State private var newComment: String = ""
-    @State private var offset = CGSize.zero
     @FocusState private var isTextFieldFocused: Bool
-    @State private var animationPhase: CGFloat = 0
-    
-    var isOwner: Bool {
-        guard let currentUser = userRepository.currentUserModel else { return false }
-        return item.owner?.recordID == currentUser.recordID
-    }
     
     var body: some View {
         ZStack {
@@ -30,63 +22,50 @@ struct NoteView: View {
                     saveComment(newComment)
                 })
                 .font(.archivo(14, weight: .regular))
-                .foregroundStyle(.terciaryText)
+                .foregroundStyle(.secondaryText)
                 .padding(.vertical, 8)
                 .padding(.horizontal, 10)
                 .background(
                     Capsule()
-                        .fill(Color.primaryText.opacity(0.2))
-                )
-                .overlay(
-                    Capsule()
-                        .stroke(.white, lineWidth: 1)
+                        .fill(.ultraThinMaterial)
+                        .overlay(
+                            Capsule().fill(Color.primaryText.opacity(0.3))
+                        )
                 )
                 .focused($isTextFieldFocused)
+                .transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity),
+                                        removal: .move(edge: .top).combined(with: .opacity)))
+                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: editingComment)
                 .onAppear {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
                         isTextFieldFocused = true
                     }
                 }
             } else {
-                if let comment = item.comment, !comment.isEmpty {
-                    Text(comment)
-                        .font(.archivo(14, weight: .regular))
-                        .foregroundStyle(.secondaryText)
-                        .lineLimit(1)
-                        .padding(.vertical, 8)
-                        .padding(.horizontal, 10)
-                        .background(
-                            Capsule()
-                                .fill(.primaryText.opacity(0.4))
-                        )
-                        .overlay(
-                            Capsule()
-                                .stroke(.white, lineWidth: 1)
-                        )
-                        .onTapGesture {
-                            newComment = comment
+                let hasComment = !(item.comment?.isEmpty ?? true)
+                let commentText = hasComment ? item.comment! : "Add notes..."
+                
+                Text(commentText)
+                    .font(.archivo(14, weight: .regular))
+                    .foregroundStyle(.secondaryText)
+                    .lineLimit(1)
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 10)
+                    .background(
+                        Capsule()
+                            .fill(.ultraThinMaterial)
+                            .overlay(
+                                Capsule().fill(hasComment ? Color.primaryText.opacity(0.3) : Color.secondaryText.opacity(0.3))
+                            )
+                    )
+                    .onTapGesture {
+                        withAnimation {
+                            newComment = item.comment ?? ""
                             editingComment = true
                         }
-                } else {
-                    Text("Add notes...")
-                        .font(.archivo(14, weight: .regular))
-                        .foregroundStyle(.secondaryText)
-                        .lineLimit(1)
-                        .padding(.vertical, 8)
-                        .padding(.horizontal, 10)
-                        .background(
-                            Capsule()
-                                .fill(.grayLight.opacity(0.4))
-                        )
-                        .overlay(
-                            Capsule()
-                                .stroke(.white, lineWidth: 1)
-                        )
-                        .onTapGesture {
-                            newComment = ""
-                            editingComment = true
-                        }
-                }
+                    }
+                    .transition(.opacity.combined(with: .scale))
+                    .animation(.spring(response: 0.4, dampingFraction: 0.7), value: editingComment)
             }
         }
     }
@@ -94,8 +73,10 @@ struct NoteView: View {
     private func saveComment(_ text: String) {
         userRepository.updateComment(for: item as! InterestItem, newComment: text) { success in
             if success {
-                item.comment = text
-                editingComment = false
+                withAnimation {
+                    item.comment = text
+                    editingComment = false
+                }
             }
         }
     }

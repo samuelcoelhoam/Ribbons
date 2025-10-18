@@ -7,7 +7,7 @@ struct ShareMatchView: View {
     @StateObject private var viewModel = ShareMatchViewModel()
     
     @State private var style: Int = 1
-    @State private var selectedSection: String = NSLocalizedString("style1_section", comment: "Title for Style 2 section")
+    @State private var selectedSection: String = NSLocalizedString("style1_section", comment: "Title for Style 1 section")
     private let sections = [
         NSLocalizedString("style1_section", comment: "Title for Style 1 section"),
         NSLocalizedString("style2_section", comment: "Title for Style 2 section")]
@@ -91,7 +91,7 @@ struct ShareMatchView: View {
                         
                         // MARK: - Share Button
                         Button {
-                            let currentStyle = selectedSection == "Style 1" ? 1 : 2
+                            let currentStyle = selectedSection ==  NSLocalizedString("style1_section", comment: "Title for Style 1 section") ? 1 : 2
                             viewModel.renderImage(
                                 style: currentStyle,
                                 match: match,

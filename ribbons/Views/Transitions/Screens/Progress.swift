@@ -17,7 +17,7 @@ struct Progress: View {
             
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: .primaryText))
-                .scaleEffect(2.5)
+                .scaleEffect(1.5)
         }
     }
 }

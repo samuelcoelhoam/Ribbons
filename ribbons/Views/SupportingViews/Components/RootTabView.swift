@@ -18,6 +18,8 @@ struct RootTabView: View {
     @EnvironmentObject var interestService: InterestService
     let chatService = ChatService.shared
     @StateObject private var chatViewModel = ChatListViewModel()
+//    @StateObject private var chatListViewModel = ChatListViewModel()
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
     @EnvironmentObject var backgroundService: BackgroundSyncService
     @State private var didLoadFeed = false
     @State private var selectedTab: Tab = .explore
@@ -37,12 +39,14 @@ struct RootTabView: View {
                                 .environmentObject(interestService)
                                 .environmentObject(backgroundService)
                                 .environmentObject(chatViewModel)
+                                .environmentObject(chatListViewModel)
                             
                         case "Chat":
                             ChatListView()
                                 .environmentObject(exploreViewModel)
                                 .environmentObject(chatViewModel)
                                 .environmentObject(uiState)
+                                .environmentObject(chatListViewModel)
                                 .navigationBarBackButtonHidden()
                         default:
                             ZStack {
@@ -51,7 +55,7 @@ struct RootTabView: View {
                         }
                     }
                     
-                    if !chatViewModel.isSearching {
+                    if !chatListViewModel.isSearching {
                         RootTab(selectedSection: $selectedSection, sections: ["Explore", "Chat"])
                         .onAppear {
                             Task {

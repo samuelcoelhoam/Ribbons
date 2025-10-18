@@ -19,6 +19,7 @@ struct RootView: View {
     @StateObject private var matchService = MatchService.shared
     @StateObject private var interestService = InterestService.shared
     @StateObject private var backgroundService = BackgroundSyncService.shared
+    @StateObject private var chatListViewModel = ChatListViewModel()
     @StateObject private var chatManager = ChatManager()
 
     init() {
@@ -55,6 +56,7 @@ struct RootView: View {
         .environmentObject(backgroundService)
         .environmentObject(chatManager)
         .environmentObject(matchService)
+        .environmentObject(chatListViewModel)
         .environmentObject(chatService)
     }
 }

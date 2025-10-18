@@ -2781,6 +2781,9 @@
         }
       }
     },
+    "Edit Profile → Privacy Settings" : {
+
+    },
     "Edit profile picture" : {
       "localizations" : {
         "pt-BR" : {
@@ -3201,6 +3204,9 @@
           }
         }
       }
+    },
+    "How to adjust your Steam Privacy Settings" : {
+
     },
     "I am aware" : {
       "localizations" : {
@@ -5467,6 +5473,9 @@
           }
         }
       }
+    },
+    "You can change these settings in Steam’s " : {
+
     },
     "You don't have any notifications yet." : {
       "localizations" : {

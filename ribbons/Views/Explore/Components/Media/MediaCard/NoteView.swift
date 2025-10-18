@@ -15,9 +15,17 @@ struct NoteView: View {
     @State private var newComment: String = ""
     @FocusState private var isTextFieldFocused: Bool
     
+    var isOwner: Bool {
+        guard let currentUser = userRepository.currentUserModel else { return false }
+        return item.owner?.recordID == currentUser.recordID
+    }
+    
     var body: some View {
         ZStack {
-            if editingComment {
+            
+            if isOwner {
+                
+                if editingComment {
                 TextField("Add a note...", text: $newComment, onCommit: {
                     saveComment(newComment)
                 })
@@ -66,6 +74,28 @@ struct NoteView: View {
                     }
                     .transition(.opacity.combined(with: .scale))
                     .animation(.spring(response: 0.4, dampingFraction: 0.7), value: editingComment)
+                }
+            } else  {
+                
+                let hasComment = !(item.comment?.isEmpty ?? true)
+                
+                if hasComment {
+                    
+                    Text(item.comment ?? "")
+                        .font(.archivo(14, weight: .regular))
+                        .foregroundStyle(.secondaryText)
+                        .lineLimit(1)
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 10)
+                        .background(
+                            Capsule()
+                                .fill(.ultraThinMaterial)
+                                .overlay(
+                                    Capsule().fill( Color.secondaryText.opacity(0.3))
+                                )
+                        )
+                }
+                
             }
         }
     }

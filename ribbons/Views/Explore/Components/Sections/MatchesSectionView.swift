@@ -19,7 +19,7 @@ struct MatchesSectionView: View {
     @State private var chatToOpen: Chat? = nil
     @State private var chatMatch: Match? = nil
     
-    var body: some View {
+    var body: gisome View {
         ZStack {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Matches")

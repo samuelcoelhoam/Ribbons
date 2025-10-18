@@ -37,11 +37,12 @@ struct MatchesSectionView: View {
                                     .onTapGesture {
                                         selectedMatch = match
                                     }
+                                    .scrollTargetLayout()
                             }
                         }
                         .padding(.horizontal, 15)
                     }
-                    .scrollTargetBehavior(.viewAligned)
+                    .scrollTargetBehavior(.paging)
                     .scrollBounceBehavior(.basedOnSize)
                 } else {
                     EmptyMatchesView()
@@ -88,12 +89,10 @@ struct MatchesSectionView: View {
     // MARK: - Helper Methods
     
     private func handleReply(for match: Match) {
-        // Fecha o sheet
         withAnimation(.easeInOut(duration: 0.2)) {
             selectedMatch = nil
         }
         
-        // Espera o sheet fechar antes de navegar
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             guard let currentUser = userRepository.currentUser,
                   let otherUser = match.users.first(where: {

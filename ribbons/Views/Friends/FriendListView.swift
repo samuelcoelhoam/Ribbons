@@ -25,6 +25,7 @@ struct FriendListView: View {
                         systemImage: "person.crop.circle.badge.questionmark",
                         description: Text("Add friends so you can see them here!")
                     )
+                    .foregroundColor(.secondaryText)
                 } else {
                     List(friendList, id: \.recordID) { friend in
                         FriendLongCard(friend: friend)

@@ -126,6 +126,7 @@ struct ChatListView: View {
                                                 "Start a conversation with your friends!"
                                              )
                         )
+                        .foregroundColor(.secondaryText)
                     } else {
                         ScrollView {
                             LazyVStack(spacing: 0) {

@@ -61,5 +61,35 @@ struct MediaCard: View {
             RoundedRectangle(cornerRadius: 20)
                 .stroke(.white, lineWidth: 2)
         )
+        .contextMenu {
+            if let interest = item as? InterestItem,
+               interest.owner == userRepository.currentUserModel {
+                Button(role: .destructive) {
+                    interestToDelete = interest
+                    shouldShowDelete = true
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
+        }
+        .transition(.asymmetric(
+            insertion: .opacity.combined(with: .scale),
+            removal: .opacity.combined(with: .slide)
+        ))
+        .alert("Delete interest?",
+               isPresented: $shouldShowDelete,
+               presenting: interestToDelete) { interest in
+            Button("Cancel", role: .cancel) {}
+            Button("Delete", role: .destructive) {
+                userRepository.deleteInterest(interest) { success in
+                    if success {
+                        print("Deleted \(interest.displayName ?? "")")
+                        onDelete?(interest)
+                    }
+                }
+            }
+        } message: { interest in
+            Text("Are you sure you want to delete \(interest.displayName ?? "this item")?")
+        }
     }
 }

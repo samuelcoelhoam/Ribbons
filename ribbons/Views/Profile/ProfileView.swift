@@ -10,6 +10,7 @@ import SwiftUI
 struct ProfileView: View {
     let user: User?
     @EnvironmentObject var userRepository: UserRepository
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var friendRequestService: FriendRequestService
     @Environment(\.dismiss) var dismiss
     
@@ -172,6 +173,14 @@ struct ProfileView: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Blocking user, please wait")
                 }
+                
+                ForEach(exploreViewModel.explosions) { explosion in
+                        Text(explosion.emoji)
+                            .font(.largeTitle)
+                            .position(explosion.origin)
+                            .offset(explosion.offset)
+                            .opacity(explosion.opacity)
+                    }
             }
             .onAppear {
                 selectedSection = sections.first ?? ""

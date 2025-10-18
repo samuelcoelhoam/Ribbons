@@ -15,7 +15,7 @@ struct InterestStats: View {
     var body: some View {
         VStack(spacing: 3) {
             if showStars {
-                if interest?.rate != nil {
+                if (interest?.rate != nil) && (interest?.rate ?? 0 > 0) {
                     HStack(spacing: 2) {
                         ForEach(0..<max(interest?.rate ?? 0, 0), id: \.self) { _ in
                             Text("⭐️")

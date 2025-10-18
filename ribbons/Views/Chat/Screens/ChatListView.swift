@@ -179,6 +179,7 @@ struct ChatListView: View {
             )
             .onAppear {
                 userRepository.refreshFriends()
+                print(exploreViewModel.dataMatches)
                 if vm.chats.isEmpty {
                     Task { await vm.load() }
                 }

@@ -36,7 +36,7 @@ struct MessageRow: View {
             if let preview = repliedMessagePreview {
                 if preview.type == .match {
                     if isCurrentUser { Spacer() }
-                    if let match = exploreViewModel.matches.first(where: {
+                    if let match = exploreViewModel.dataMatches.first(where: {
                         $0.id == UUID(uuidString: message.matchId ?? "")
                     }) {
                         MatchReplyPreviewView(

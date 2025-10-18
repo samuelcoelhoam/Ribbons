@@ -21,6 +21,8 @@ class ExploreViewModel: ObservableObject {
     @Published var allMedia: [any MediaItem] = []
     @Published var media: [any MediaItem] = []
     @Published var matches: [Match] = []
+    @Published var dataMatches: [Match] = []
+
     @Published var isLoading = false
     @Published var explosions: [EmojiExplosion] = []
     @Published var flashesFeed: [Flash] = []
@@ -109,20 +111,46 @@ class ExploreViewModel: ObservableObject {
                 
                 self.userRepository.fetchAllFriendsInterests { friendsInterests in
                     tempMedia.append(contentsOf: friendsInterests)
-                    
+                    Task {
+                        await self.findDatabaseMatches()
+                    }
                     DispatchQueue.main.async {
                         self.allMedia = tempMedia.sorted(by: { $0.date > $1.date })
                         self.matchService.findMatches(completion: { result in
                             self.matches = result
                         })
+                        
                         self.isLoading = false
                     }
+                    
                 }
             }
+            
         }
+        
+        
+        
     }
     
-    
+    func findDatabaseMatches() async {
+        
+        if let user = userRepository.currentUserModel {
+            
+            await withCheckedContinuation { continuation in
+                    matchService.fetchMatchesAsModel { result in
+                        switch result {
+                        case .success(let records):
+                            self.dataMatches = records
+                        case .failure(let error):
+                            print("Error fetching matches: \(error)")
+                            self.dataMatches = []
+                        }
+                        continuation.resume()
+                    }
+                }
+            
+        }
+    }
     
     
     

@@ -27,10 +27,10 @@ struct MatchesSectionView: View {
                     .foregroundStyle(.titleText)
                     .padding(.horizontal)
                 
-                if !exploreViewModel.matches.isEmpty {
+                if !exploreViewModel.dataMatches.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 0) {
-                            ForEach(exploreViewModel.matches) { match in
+                            ForEach(exploreViewModel.dataMatches) { match in
                                 MatchCard(match: match, userRepository: userRepository)
                                     .frame(width: UIScreen.main.bounds.width * 0.90, height: 200)
                                     .padding(5)

@@ -9,7 +9,11 @@ import Foundation
 import CloudKit
 import os
 
-struct Match: Identifiable {
+struct Match: Identifiable, Equatable {
+    static func == (lhs: Match, rhs: Match) -> Bool {
+        lhs.id == rhs.id
+    }
+    
     var id: UUID
     let users: [User]
     let interests: [InterestItem]
@@ -27,10 +31,8 @@ struct Match: Identifiable {
     func toCKRecord() -> CKRecord {
         let record = CKRecord(recordType: "Match")
 
-
         let userRefs = users.map { CKRecord.Reference(recordID: $0.recordID, action: .none) }
         record["users"] = userRefs as CKRecordValue
-
 
         let interestRefs = interests.compactMap { interest -> CKRecord.Reference? in
             let rid = interest.recordID
@@ -47,9 +49,6 @@ struct Match: Identifiable {
         return record
     }
 }
-
-
-
 
 struct MediaEmbedding {
     let record: InterestItem

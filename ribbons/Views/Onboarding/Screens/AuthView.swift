@@ -53,7 +53,7 @@ struct AuthView: View {
                         .foregroundColor(.primaryText)
                         .padding(.bottom, CGFloat(styleViewModel.paddingBottomText))
                         .accessibilityAddTraits(.isHeader)
-                        .accessibilityLabel("Vamos começar sua nova jornada com seus amigos!")
+                        .accessibilityLabel("Let's start a new journey with friends!")
                         .lineLimit(nil)
 
                 }

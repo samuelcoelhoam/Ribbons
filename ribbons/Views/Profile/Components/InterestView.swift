@@ -5,20 +5,23 @@
 //  Created by Jessica Rodrigues on 15/09/25.
 //
 
-
 import SwiftUI
 import CloudKit
 
 struct InterestView: View {
     let user: User
     @EnvironmentObject var userRepository: UserRepository
+    
     @State private var interests: [InterestItem] = []
     @State private var isLoading = true
     @State private var shouldShowDelete = false
     @State private var selectedCategory: MediaCategory? = nil
     
-    @Binding var showExpanded: Bool
-    @Binding var selectedItem: MediaItem?
+    // Mantém o padrão do FeedSection
+    @State private var showExpanded = false
+    @State private var selectedItem: MediaItem? = nil
+    @State private var navigateToShare = false
+    @State private var shareInterest: MediaItem? = nil
     
     var filters: [MediaCategory] = [.album, .artist, .channel, .game, .book, .video]
     
@@ -31,7 +34,10 @@ struct InterestView: View {
     }
     
     var body: some View {
-        VStack(alignment: .center, spacing: 16) {
+        NavigationStack {
+            VStack(alignment: .center, spacing: 16) {
+                
+                // MARK: - Loading / Empty states
                 if isLoading {
                     VStack {
                         Text("Loading interests...")
@@ -41,6 +47,7 @@ struct InterestView: View {
                             .padding(.top, 4)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    
                 } else if interests.isEmpty {
                     VStack(alignment: .center) {
                         ContentUnavailableView {
@@ -57,7 +64,9 @@ struct InterestView: View {
                                 .foregroundColor(.secondaryText.opacity(0.8))
                         }
                     }
+                    
                 } else {
+                    // MARK: - Filters
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {
                             Button {
@@ -89,30 +98,28 @@ struct InterestView: View {
                         .padding(.horizontal)
                     }
                     
+                    // MARK: - Interests List
                     if !filteredInterests.isEmpty {
                         ScrollView {
                             LazyVStack(spacing: 12) {
                                 ForEach(filteredInterests, id: \.id) { item in
-                                    MediaCard(item: item)
-                                    { deleted in
+                                    MediaCard(item: item) { deleted in
                                         withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
                                             interests.removeAll { $0.id == deleted.id }
                                         }
                                     }
-                                        .padding(.horizontal)
-                                        .onTapGesture {
-                                            selectedItem = item
-                                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                                showExpanded = true
-                                            }
-                                        }
+                                    .padding(.horizontal)
+                                    .onTapGesture {
+                                        selectedItem = item
+                                        showExpanded = true
+                                    }
                                 }
                             }
                             .animation(.snappy, value: selectedCategory)
                         }
                         
-                    } else {
-                        if let selectedCategory = selectedCategory {
+                    } else if let selectedCategory = selectedCategory {
+                        VStack {
                             ContentUnavailableView {
                                 Label {
                                     Text(selectedCategory.emptyTitle)
@@ -127,6 +134,7 @@ struct InterestView: View {
                                     .foregroundColor(.secondaryText.opacity(0.8))
                             }
                             .padding()
+                            Spacer()
                         }
                     }
                 }
@@ -135,8 +143,34 @@ struct InterestView: View {
                 loadInterests()
             }
         }
+        // MARK: - Sheet (abrir card expandido)
+        .sheet(isPresented: .init(
+            get: { selectedItem != nil },
+            set: { if !$0 { selectedItem = nil } }
+        )) {
+            if let item = selectedItem {
+                OpenMediaCard(
+                    item: item,
+                    selectedItem: $selectedItem,
+                    interestToShare: $shareInterest,
+                    navigateToShare: $navigateToShare
+                )
+                .environmentObject(userRepository)
+            } else {
+                EmptyView()
+            }
+        }
+        
+        // MARK: - Navegação para compartilhamento
+        .navigationDestination(isPresented: $navigateToShare) {
+            if let shareInterest = shareInterest {
+                ShareInterestView(interest: shareInterest)
+                    .environmentObject(userRepository)
+            }
+        }
+    }
     
-    
+    // MARK: - Função auxiliar
     private func loadInterests() {
         isLoading = true
         userRepository.fetchInterest(of: user) { items in

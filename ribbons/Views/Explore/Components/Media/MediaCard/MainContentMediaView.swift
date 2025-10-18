@@ -15,38 +15,41 @@ struct MainContentMediaView: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
 
     var body: some View {
-        HStack(alignment: .center, spacing: 8) {
-            GeometryReader { geometry in
-                if item.service == .steam {
-                    CoverView(size: geometry.size.width, item: item)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .clipped()
-                        .position(x: geometry.frame(in: .local).midX,
-                                  y: geometry.frame(in: .local).midY)
-                } else {
-                    CoverView(size: 200, item: item)
-                        .position(x: geometry.frame(in: .local).midX,
-                                  y: geometry.frame(in: .local).midY)
-                        .scaleEffect(geometry.size.height / 210)
+        HStack(alignment: .center, spacing: 5) {
+            HStack {
+                GeometryReader { geometry in
+                    if item.service == .steam {
+                        CoverView(size: geometry.size.width, item: item)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .clipped()
+                            .position(x: geometry.frame(in: .local).midX,
+                                      y: geometry.frame(in: .local).midY)
+                    } else {
+                        CoverView(size: 248, item: item)
+                            .position(x: geometry.frame(in: .local).midX,
+                                      y: geometry.frame(in: .local).midY)
+                            .scaleEffect(geometry.size.height / 248)
+                    }
                 }
+                .frame(width: 124, height: 124)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Album cover for \(item.displayName ?? "Unknown Title")")
             }
-            .frame(width: 100, height: 100)
-            .padding()
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Album cover for \(item.displayName ?? "Unknown Title")")
+            
+            .padding(.trailing, 5)
             
             VStack(alignment: .leading, spacing: 8) {
                 Text(item.displayName ?? "Unknown Title")
                     .font(.archivo(18, weight: .medium))
                     .foregroundStyle(.secondaryText)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 1)
                     .accessibilityLabel("Title: \(item.displayName ?? "Unknown Title")")
                 
                 if !detailText.isEmpty {
                     Text(detailText)
-                        .font(.archivo(16, weight: .medium))
+                        .font(.archivo(12, weight: .medium))
                         .foregroundColor(.secondary)
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 1)
                         .accessibilityLabel("Details: \(detailText)")
                 }
                 
@@ -65,11 +68,13 @@ struct MainContentMediaView: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("\(item.playCount ?? 0) plays this week")
         
-                    FooterMediaView(item: item)
+                
+                FooterMediaView(item: item)
                 
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .frame(maxWidth: .infinity, maxHeight: 190)
         .accessibilityElement(children: .contain)
         .accessibilityHint("Double tap to view more details")
         .accessibilityLabel(createAccessibilityLabel())

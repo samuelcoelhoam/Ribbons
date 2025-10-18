@@ -73,11 +73,11 @@ enum NotificationType: CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .all:
-            return "All"
+            return NSLocalizedString("notification_all", comment: "All notifications")
         case .friendshipRequest:
-            return "Requests"
+            return NSLocalizedString("notification_friendshipRequest", comment: "Friendship requests")
         case .match:
-            return "Matches"
+            return NSLocalizedString("notification_match", comment: "Matches")
         }
     }
 }

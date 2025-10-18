@@ -8,26 +8,34 @@
 import SwiftUI
 
 struct SliderButton: View {
-    var height: CGFloat = 70
     var maxWidth: CGFloat? = nil
+
+    // MARK: - Custom Colors
+    var background: Color? = nil
+    var borderColor: Color = .white
+    var textColor: Color = .primaryText
+    var iconColor: Color = .primaryText
+    var arrowColor: Color = .white
     
-    @State var offset: CGFloat = .zero
-    @State var widthOfSlide: CGFloat = .zero
-    @State var userDragging: Bool = false
+    // MARK: - State
+    @State private var offset: CGFloat = .zero
+    @State private var widthOfSlide: CGFloat = .zero
+    @State private var userDragging: Bool = false
+    
     var text: String
-    
     var onEnded: (() -> Void)? = nil
 
-    var drag: some Gesture {
+    // MARK: - Gesture
+    private var drag: some Gesture {
         DragGesture()
             .onChanged { value in
-                withAnimation {
+                withAnimation(.easeOut) {
                     offset = max(0, value.translation.width)
                     userDragging = true
                 }
             }
             .onEnded { value in
-                withAnimation {
+                withAnimation(.spring()) {
                     userDragging = false
                     if value.translation.width >= (widthOfSlide * 0.7) {
                         offset = widthOfSlide - 10
@@ -37,83 +45,70 @@ struct SliderButton: View {
                     }
                 }
             }
-
     }
 
+    // MARK: - Body
     var body: some View {
-        GeometryReader { geometry in
-            VStack {
-                Spacer()
-                ZStack(alignment: .center) {
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(.thinMaterial)
-                        .frame(height: 60)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(Color.white, lineWidth: 1)
-                        )
-                        .clipShape(Capsule())
+        VStack {
+            ZStack(alignment: .center) {
+                // Fundo
+                RoundedRectangle(cornerRadius: 25)
+                    .fill(background ?? .white.opacity(0.4))
+                    .frame(height: 55)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 25)
+                            .stroke(borderColor, lineWidth: 1)
+                    )
 
-                    Text(text)
-                        .font(.archivo(16, weight: .semiBold))
+                // Texto
+                Text(text)
+                    .font(.archivo(16, weight: .semiBold))
+                    .foregroundStyle(textColor)
+                    .opacity(userDragging ? 0 : 1)
+
+                // Arrows
+                HStack {
+                    Spacer()
+                    PulsingArrows(color: arrowColor)
+                        .padding(.trailing, 20)
                         .opacity(userDragging ? 0 : 1)
-                        .foregroundStyle(.primaryText)
-                        .fontWeight(.bold)
-                        .font(.title3)
-
-                    HStack {
-                        Spacer()
-                        PulsingArrows()
-                            .padding(.trailing, 20)
-                            .opacity(userDragging ? 0 : 1)
-                    }
-
-                    HStack {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 20)
-                                .fill(.white)
-                                .frame(width: 50, height: 50)
-
-                            Image(systemName: "chevron.right")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 25, height: 25)
-                                .foregroundStyle(.primaryText)
-                        }
-                        .offset(x: offset)
-                        .gesture(drag)
-
-                        Spacer()
-                    }
-                }
-                .frame(maxWidth: maxWidth ?? .infinity)
-                .frame(height: height)
-                .scaleEffect(userDragging ? 0.99 : 1.0)
-                .onTapGesture {
-                    withAnimation {
-                        userDragging = true
-                        offset = 20
-                    }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                        withAnimation {
-                            userDragging = false
-                            offset = .zero
-                        }
-                    }
                 }
 
-                .onAppear {
-                    widthOfSlide = geometry.size.width - 50 - 10
+                // Botão deslizante
+                HStack {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 20)
+                            .fill(.white)
+                            .frame(width: 58, height: 58)
+                        Image(systemName: "chevron.right")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 25, height: 20)
+                            .foregroundStyle(iconColor)
+                    }
+                    .offset(x: offset)
+                    .gesture(drag)
+                    Spacer()
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .center)
+            .frame(maxWidth: maxWidth ?? .infinity, maxHeight: 55)
+            .background(
+                GeometryReader { geometry in
+                    Color.clear
+                        .onAppear {
+                            widthOfSlide = geometry.size.width - 50
+                        }
+                }
+            )
         }
-        .padding()
     }
+
 }
 
+// MARK: - PulsingArrows
 struct PulsingArrows: View {
     @State private var animate = false
+    var color: Color = .white
     
     var body: some View {
         HStack(spacing: 4) {
@@ -121,7 +116,7 @@ struct PulsingArrows: View {
                 Image(systemName: "chevron.right")
                     .resizable()
                     .frame(width: 10, height: 16)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(color)
                     .opacity(animate ? 0 : 1)
                     .animation(
                         Animation

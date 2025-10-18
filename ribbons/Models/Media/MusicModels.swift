@@ -15,18 +15,8 @@ struct ArtistData {
     let totalPlays: Int
     var service: Service?
     var comment: String?
+    var link: String?
     
-
-    init(data: SpotifyArtist) {
-        self.id = data.id ?? UUID().uuidString
-        self.name = data.name ?? "Unknown"
-        self.imageUrl = data.images?.first?.url
-        self.genre = data.genres?.first
-        self.totalPlays = 1
-        self.service = .spotify
-    }
-    
-
     init(
         id: String,
         name: String = "Unknown",
@@ -41,6 +31,7 @@ struct ArtistData {
         self.genre = genre
         self.totalPlays = totalPlays
         self.service = service
+        self.link = "https://music.apple.com/artist/\(id)"
     }
 }
 
@@ -52,18 +43,8 @@ struct AlbumData {
     let totalPlays: Int?
     var service: Service?
     var comment: String?
+    var link: String?   // 👈 link para Apple Music
     
-
-    init(data: SpotifyAlbum) {
-        self.id = data.id ?? UUID().uuidString
-        self.name = data.name ?? "Unknown"
-        self.artist = data.artists?.first?.name
-        self.imageUrl = data.images?.first?.url
-        self.totalPlays = 1
-        self.service = .spotify
-    }
-    
-
     init(
         id: String = UUID().uuidString,
         name: String = "Unknown",
@@ -78,6 +59,7 @@ struct AlbumData {
         self.imageUrl = imageUrl
         self.totalPlays = totalPlays
         self.service = service
+        self.link = "https://music.apple.com/album/\(id)"
     }
 }
 
@@ -90,8 +72,8 @@ struct TrackData {
     let totalPlays: Int?
     var service: Service?
     var comment: String?
+    var link: String?
     
-
     init(
         id: String,
         name: String,
@@ -108,6 +90,7 @@ struct TrackData {
         self.imageUrl = imageUrl
         self.totalPlays = totalPlays
         self.service = service
+        self.link = "https://music.apple.com/track/\(id)"
     }
 }
 

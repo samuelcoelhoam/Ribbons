@@ -24,6 +24,7 @@ class ExploreViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var explosions: [EmojiExplosion] = []
     @Published var flashesFeed: [Flash] = []
+    @Published var rains: [EmojiExplosion] = []
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")
     @Published var userId: String
@@ -166,5 +167,54 @@ class ExploreViewModel: ObservableObject {
             }
         }
     }
+    
+    func rain(emoji: String) {
+        let screen = UIScreen.main.bounds
+
+        for _ in 0...60 {
+            let randomX = CGFloat.random(in: 0...screen.width)
+            let startY = -50.0
+            let delay = Double.random(in: 0...1.5)
+            let endY = screen.height + 100
+            let duration = Double.random(in: 1.8...3.2)
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                var explosion = EmojiExplosion(
+                    emoji: emoji,
+                    origin: CGPoint(x: randomX, y: startY)
+                )
+                explosion.opacity = 0
+                self.rains.append(explosion)
+
+                withAnimation(.easeIn(duration: 0.25)) {
+                    if let idx = self.rains.firstIndex(where: { $0.id == explosion.id }) {
+                        self.rains[idx].opacity = 1.0
+                    }
+                }
+
+                withAnimation(.easeIn(duration: duration)) {
+                    if let idx = self.rains.firstIndex(where: { $0.id == explosion.id }) {
+                        self.rains[idx].offset = CGSize(width: 0, height: endY)
+                    }
+                }
+
+                DispatchQueue.main.asyncAfter(deadline: .now() + duration - 0.3) {
+                    withAnimation(.easeOut(duration: 0.3)) {
+                        if let idx = self.rains.firstIndex(where: { $0.id == explosion.id }) {
+                            self.rains[idx].opacity = 0
+                        }
+                    }
+                }
+
+                DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
+                    self.rains.removeAll { $0.id == explosion.id }
+                }
+            }
+        }
+    }
+
+
+
+
     
 }

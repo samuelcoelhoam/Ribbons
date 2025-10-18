@@ -73,9 +73,9 @@ struct ConnectYourPlatformsView: View {
                         .padding(.horizontal, 40)
                         .padding(.top, 80)
                         
-                        //                    Spacer()
+                        Spacer()
                         
-                        SliderButton(height: 30, maxWidth: 320, text: "Connect"){
+                        SliderButton(maxWidth: 320, text: "Connect"){
                             showTermsOfUse = true
                         }
                         .padding(.bottom, 70)

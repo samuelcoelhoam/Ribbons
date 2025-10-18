@@ -31,7 +31,8 @@ struct HeaderMediaView: View {
 
                 if let owner = item.owner {
                     let isCurrentUser = owner.recordID.recordName == userRepository.currentUser?.recordID.recordName
-                    let displayName = isCurrentUser ? "You" : owner.name ?? "Unknown"
+                    let displayName = isCurrentUser ? NSLocalizedString("you_text", comment: "Current user display name") : owner.name ?? NSLocalizedString("unknown_text", comment: "Unknown user")
+
                     
                     Text("**\(displayName)** \(item.category.action)")
                         .font(.archivo(14, weight: .medium))
@@ -45,10 +46,12 @@ struct HeaderMediaView: View {
                 Image("\(service)")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 25, height: 25)
+                    .frame(width: 20, height: 20)
                     .onTapGesture {
-                        if let url = URL(string: service.link) {
-                            UIApplication.shared.open(url)
+                        if let link = item.link {
+                            if let url = URL(string: link) {
+                                UIApplication.shared.open(url)
+                            }
                         }
                     }
                     .accessibilityLabel("\(service.displayName) icon")

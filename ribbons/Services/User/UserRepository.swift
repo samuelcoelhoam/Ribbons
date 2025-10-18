@@ -517,7 +517,7 @@ class UserRepository: ObservableObject {
             return
         }
         
-        let currentUserRef = CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        let _ = CKRecord.Reference(recordID: currentUser.recordID, action: .none)
         let group = DispatchGroup()
         var success = true
         
@@ -712,6 +712,21 @@ class UserRepository: ObservableObject {
                 completion(true)
             case .failure(let error):
                 self.log.error("updateComment() -> Falha ao atualizar comentário: \(error.localizedDescription)")
+                completion(false)
+            }
+        })
+    }
+    
+    func updateRating(for interest: InterestItem, rating: Int, completion: @escaping (Bool) -> Void) {
+        CloudKitService.shared.update(recordID: interest.recordID, modify: { record in
+            record["rate"] = rating as CKRecordValue
+        }, completion: { result in
+            switch result {
+            case .success:
+                self.log.info("updateRating() -> Rating atualizado em \(interest.displayName ?? "sem nome")")
+                completion(true)
+            case .failure(let error):
+                self.log.error("updateRating() -> Falha ao atualizar rating: \(error.localizedDescription)")
                 completion(false)
             }
         })

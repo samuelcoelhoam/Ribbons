@@ -92,10 +92,10 @@ struct MusicView: View {
                     .scaledToFill()
                     .ignoresSafeArea()
             }
-            .alert("Apple Music não disponível", isPresented: $musicViewModel.showNoAppleMusicAccountAlert) {
+            .alert("Apple Music not abled", isPresented: $musicViewModel.showNoAppleMusicAccountAlert) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Você precisa ter uma conta Apple Music ativa para pesquisar artistas e conectar sua música.")
+                Text("You need to have an account to connevt Apple Music.")
             }
         }
     }

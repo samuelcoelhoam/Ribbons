@@ -47,6 +47,7 @@ struct ExploreView: View {
                             }
                             
                         }
+                        .scrollIndicators(.never)
                         .ignoresSafeArea(.keyboard, edges: .bottom)
                         .padding(.bottom)
                         .refreshable {
@@ -90,6 +91,7 @@ struct ExploreView: View {
                     .presentationDragIndicator(.visible)
             }
             .navigationBarBackButtonHidden(true)
+            
         }
     }
 }

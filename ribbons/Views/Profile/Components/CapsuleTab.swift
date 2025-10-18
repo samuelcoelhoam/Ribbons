@@ -14,29 +14,17 @@ struct CapsuleTab: View {
     
     var body: some View {
         HStack(spacing: 10) {
-            ForEach(sections, id: \.self) { section in
+            ForEach(sections, id: \.self) { (section: String) in
                 Button {
-                    withAnimation(.spring()) {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.8, blendDuration: 0.2)) {
                         selectedSection = section
                     }
                 } label: {
-                    ZStack {
-                        if selectedSection == section {
-                            Capsule()
-                                .fill(Color.gray.opacity(0.1))
-                                .matchedGeometryEffect(id: "sectionCapsule", in: namespace)
-                                .padding(.horizontal, -4)
-                                .padding(.vertical, -2)
-                        }
-
-                        Text(section)
-                            .font(.archivo(15, weight: .semiBold))
-                            .foregroundColor(selectedSection == section ? .accent : .grayLight)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 8)
-                            .lineLimit(1)
-                    }
-
+                    CapsuleTabLabel(
+                        title: section,
+                        isSelected: selectedSection == section,
+                        namespace: namespace
+                    )
                 }
                 .accessibilityLabel("\(section) tab")
                 .accessibilityHint(selectedSection == section ? "Currently selected. Double tap to switch to another tab" : "Double tap to select \(section)")
@@ -49,7 +37,7 @@ struct CapsuleTab: View {
         .padding(.horizontal, 10)
         .background(
             Capsule()
-                .fill(.offWhite.opacity(0.4))
+                .fill(Color.offWhite.opacity(0.4))
         )
         .overlay(
             Capsule()
@@ -61,17 +49,27 @@ struct CapsuleTab: View {
     }
 }
 
-#Preview {
-    struct PreviewWrapper: View {
-        @State private var selectedSection = "My Interests"
-        let sections = ["My Matches", "My Interests"]
-        
-        var body: some View {
-            CapsuleTab(
-                selectedSection: $selectedSection,
-                sections: sections
-            )
+private struct CapsuleTabLabel: View {
+    let title: String
+    let isSelected: Bool
+    let namespace: Namespace.ID
+    
+    var body: some View {
+        ZStack {
+            if isSelected {
+                Capsule()
+                    .fill(Color.gray.opacity(0.1))
+                    .matchedGeometryEffect(id: "sectionCapsule", in: namespace)
+                    .padding(.horizontal, -4)
+                    .padding(.vertical, -2)
+            }
+            
+            Text(title)
+                .font(.archivo(15, weight: .semiBold))
+                .foregroundColor(isSelected ? .accent : .grayLight)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .lineLimit(1)
         }
     }
-    return PreviewWrapper()
 }

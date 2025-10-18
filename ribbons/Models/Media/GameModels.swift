@@ -7,10 +7,13 @@
 
 import SwiftUI
 
+// MARK: - Twitch / IGDB
+
 struct TwitchGame: Decodable {
     let id: String
     let name: String
     let box_art_url: String?
+    let slug: String?
 }
 
 extension TwitchGame {
@@ -29,10 +32,15 @@ extension TwitchGame {
             imageUrl: self.imageUrl(),
             detail: "",
             totalPlaytime: 1,
-            service: .twitch
+            service: .twitch,
+            link: self.link
         )
     }
     
+    var link: String? {
+        guard let slug = slug else { return nil }
+        return "https://www.igdb.com/games/\(slug)"
+    }
 }
 
 struct TwitchSearchCategoriesResponse: Decodable {
@@ -46,6 +54,8 @@ struct TwitchTokenResponse: Decodable {
 }
 
 
+// MARK: - Steam
+
 struct SteamResponse: Decodable {
     struct Response: Decodable {
         let steamid: String?
@@ -53,7 +63,6 @@ struct SteamResponse: Decodable {
     }
     let response: Response
 }
-
 
 struct OwnedGamesResponse: Codable {
     struct Response: Codable {
@@ -72,7 +81,6 @@ struct RecentlyPlayedGames: Codable {
     let games: [SteamGame]?
 }
 
-
 struct SteamGame: Codable, Identifiable {
     let appid: Int
     let name: String
@@ -82,21 +90,25 @@ struct SteamGame: Codable, Identifiable {
     
     var id: Int { appid }
     
-    var iconURL: URL? {
+    var iconURL: String? {
         guard let hash = img_icon_url else { return nil }
-        return URL(string: "https://media.steampowered.com/steamcommunity/public/images/apps/\(appid)/\(hash).jpg")
+        return "https://media.steampowered.com/steamcommunity/public/images/apps/\(appid)/\(hash).jpg"
     }
     
-    var logoURL: URL {
-        URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/logo.png")!
+    var logoURL: String {
+        "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/logo.png"
     }
     
-    var capsuleURL: URL {
-        URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/capsule_616x353.jpg")!
+    var capsuleURL: String {
+        "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/capsule_616x353.jpg"
     }
     
-    var heroURL: URL {
-        URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/library_600x900.jpg")!
+    var heroURL: String {
+        "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/library_600x900.jpg"
+    }
+    
+    var link: String {
+        "https://store.steampowered.com/app/\(appid)"
     }
 }
 
@@ -105,14 +117,17 @@ extension SteamGame {
         GameData(
             id: String(appid),
             name: name,
-            imageUrl: logoURL.absoluteString,
+            imageUrl: logoURL,
             detail: "",
             totalPlaytime: playtime_forever,
-            service: .steam
+            service: .steam,
+            link: self.link
         )
     }
 }
 
+
+// MARK: - GameData unificado
 
 struct GameData {
     let id: String
@@ -122,7 +137,11 @@ struct GameData {
     let totalPlaytime: Int
     var service: Service?
     var comment: String?
+    var link: String?
 }
+
+// MARK: - Steam Errors
+
 enum SteamError: Error {
     case invalidURL
     case profileNotFound

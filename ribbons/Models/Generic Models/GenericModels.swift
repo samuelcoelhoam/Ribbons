@@ -6,7 +6,7 @@
 
 import Foundation
 import CloudKit
-import SwiftUICore
+import SwiftUI
 
 //MARK: UI
 
@@ -30,7 +30,8 @@ enum Service: String, Codable, Identifiable {
         case .youtube: return "YouTube"
         case .steam: return "Steam"
         case .twitch: return "Twitch"
-        case .spotify, .googleBooks, .openLibrary, .unknown: return "??"
+        case .openLibrary: return "OpenLibrary"
+        case .spotify, .googleBooks, .unknown: return "??"
         }
     }
     
@@ -123,74 +124,37 @@ enum MediaCategory: String, Codable, CaseIterable, Identifiable {
     case video
     case channel
     case game
-    
+
     var label: String {
-        switch self {
-        case .book: "Books"
-        case .album: "Album"
-        case .artist: "Artist"
-        case .track: "Tracks"
-        case .video: "Videos"
-        case .channel: "Channels"
-        case .game: "Games"
-        }
+        NSLocalizedString("\(rawValue)_label", comment: "")
     }
-    
+
     var action: String {
-        switch self {
-        case .book: "read"
-        case .album: "listened"
-        case .artist: "listened"
-        case .track: "listened"
-        case .video: "watched"
-        case .channel: "watched"
-        case .game: "played"
-        }
+        NSLocalizedString("\(rawValue)_action", comment: "")
     }
-    
+
     var attribuition: String {
-        switch self {
-        case .artist, .album, .track: return "results powered by Apple Music"
-        case .book: return "results powered by OpenLibrary"
-        case .game: return "results powered by IGDB"
-        case .channel, .video: return "results powered by Youtube"
-        }
+        NSLocalizedString("\(rawValue)_attribuition", comment: "")
     }
-    
+
     var emptyTitle: String {
-        switch self {
-        case .book: "No books found"
-        case .album: "No albums found"
-        case .artist: "No artists found"
-        case .track: "No tracks found"
-        case .video: "No videos found"
-        case .channel: "No channels found"
-        case .game: "No games found"
-        }
+        NSLocalizedString("\(rawValue)_emptyTitle", comment: "")
     }
-    
+
     var emptyIcon: String {
         switch self {
-        case .book: "book"
-        case .album: "music.note.list"
-        case .artist: "person.crop.square"
-        case .track: "music.note"
-        case .video: "play.rectangle"
-        case .channel: "tv"
-        case .game: "gamecontroller"
+        case .book: return "book"
+        case .album: return "music.note.list"
+        case .artist: return "person.crop.square"
+        case .track: return "music.note"
+        case .video: return "play.rectangle"
+        case .channel: return "tv"
+        case .game: return "gamecontroller"
         }
     }
-    
+
     var emptyDescription: String {
-        switch self {
-        case .book: "Discover new books to read."
-        case .album: "Find albums to listen to."
-        case .artist: "Explore artists you may like."
-        case .track: "Search for tracks to enjoy."
-        case .video: "Watch videos and explore new content."
-        case .channel: "Follow channels you’re interested in."
-        case .game: "Find new games to play."
-        }
+        NSLocalizedString("\(rawValue)_emptyDescription", comment: "")
     }
 }
 
@@ -206,6 +170,8 @@ struct InterestItem: MediaItem {
     let date: Date
     let playCount : Int?
     var comment: String?
+    var link: String?
+    var rate: Int?
     
     init(
           owner: User? = nil,
@@ -216,7 +182,10 @@ struct InterestItem: MediaItem {
           imageURL: String? = nil,
           service: Service? = nil,
           category: MediaCategory,
-          date: Date
+          date: Date,
+          comment: String? = nil,
+          link: String? = nil,
+          rate: Int? = nil
       ) {
           self.owner = owner
           self.recordID = recordID
@@ -229,6 +198,8 @@ struct InterestItem: MediaItem {
           self.date = date
           self.playCount = 1
           self.comment = nil
+          self.link = link
+          self.rate = rate
       }
     
 
@@ -244,6 +215,8 @@ struct InterestItem: MediaItem {
         self.recordID = interest.recordID
         self.playCount = interest.playCount
         self.comment = nil
+        self.link = interest.link
+        self.rate = interest.rate
     }
     
     init?(record: CKRecord, user: User?) {
@@ -258,6 +231,9 @@ struct InterestItem: MediaItem {
             return nil
         }
         
+        let link = record["link"] as? String
+        let rate = record["rate"] as? Int
+        
         self.owner = user
         self.id = id
         self.category = category
@@ -269,6 +245,8 @@ struct InterestItem: MediaItem {
         self.recordID = record.recordID
         self.playCount = playCount
         self.comment = comment
+        self.link = link
+        self.rate = rate
     }
 
 }
@@ -287,6 +265,8 @@ protocol MediaItem: DisplayableItem {
     var date: Date { get }
     var playCount : Int? { get }
     var comment: String? { get set }
+    var link: String? { get }
+    var rate: Int? { get set }
     
     func toInterest(owner: CKRecord.ID) -> Interest
 }
@@ -302,7 +282,9 @@ extension MediaItem {
             imageURL: self.imageURL,
             service: self.service ?? .spotify,
             category: self.category,
-            date: self.date
+            date: self.date,
+            link: self.link,
+            rate: self.rate ?? 0
         )
     }
 
@@ -315,7 +297,10 @@ extension Book: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.book}
     var playCount : Int? { 1 }
-    
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension GameData: MediaItem {
@@ -326,6 +311,10 @@ extension GameData: MediaItem {
     var date: Date { Date() }
     var category: MediaCategory { .game }
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension ArtistData: MediaItem {
@@ -336,6 +325,10 @@ extension ArtistData: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.artist}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 
@@ -347,6 +340,10 @@ extension AlbumData: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.album}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension TrackData: MediaItem {
@@ -357,6 +354,10 @@ extension TrackData: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.track}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 
@@ -368,6 +369,10 @@ extension Video: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.video}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 extension Channel: MediaItem {
@@ -378,6 +383,10 @@ extension Channel: MediaItem {
     var date: Date {Date.init()}
     var category: MediaCategory {.channel}
     var playCount : Int? { 1 }
+    var rate: Int? {
+        get { nil }
+        set {}
+    }
 }
 
 //input manual
@@ -395,12 +404,16 @@ extension BookItem {
 
 extension BookDoc {
     func toBook() -> Book {
-        Book(
+        
+        return Book(
             id: self.id,
-            title: self.title ,
+            title: self.title,
             authors: self.author_name,
             imageURL: self.coverURL?.absoluteString,
-            service: .openLibrary
+            service: .openLibrary,
+            comment: nil,
+            link: self.link
         )
     }
 }
+

@@ -11,24 +11,29 @@ extension Date {
     func timeAgoDisplay() -> String {
         let now = Date()
         let secondsAgo = Int(now.timeIntervalSince(self))
-
+        
         let minute = 60
         let hour = 60 * minute
         let day = 24 * hour
         let week = 7 * day
-
+        
         if secondsAgo < minute {
-            return "\(secondsAgo)s"
+            let format = NSLocalizedString("%ds", comment: "seconds ago")
+            return String(format: format, secondsAgo)
         } else if secondsAgo < hour {
-            return "\(secondsAgo / minute)m"
+            let format = NSLocalizedString("%dm", comment: "minutes ago")
+            return String(format: format, secondsAgo / minute)
         } else if secondsAgo < day {
-            return "\(secondsAgo / hour)h"
+            let format = NSLocalizedString("%dh", comment: "hours ago")
+            return String(format: format, secondsAgo / hour)
         } else if secondsAgo < week {
-            return "\(secondsAgo / day)d"
+            let format = NSLocalizedString("%dd", comment: "days ago")
+            return String(format: format, secondsAgo / day)
         } else {
             let formatter = DateFormatter()
-            formatter.dateFormat = "d 'de' MMMM"
-            formatter.locale = Locale(identifier: "en")
+            formatter.dateStyle = .medium
+            formatter.timeStyle = .none
+            formatter.locale = Locale.current
             return formatter.string(from: self)
         }
     }

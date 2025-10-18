@@ -197,7 +197,7 @@ class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate, 
     
     // NOVO MÉTODO: Verificar se o vídeo tem áudio
     private func checkAudioPresence(in videoURL: URL) {
-        let asset = AVAsset(url: videoURL)
+        let asset = AVURLAsset(url: videoURL)
         let audioTracks = asset.tracks(withMediaType: .audio)
         
         if audioTracks.isEmpty {

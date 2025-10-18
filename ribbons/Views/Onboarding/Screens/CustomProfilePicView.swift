@@ -29,7 +29,7 @@ struct CustomProfilePicView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.primaryText)
-                        .accessibilityLabel("Escolha uma foto de perfil")
+                        .accessibilityLabel("Pick a profile picture")
                         .accessibilityAddTraits(.isHeader)
                     
                     Text("Select a photo that shows who you are.")
@@ -37,7 +37,7 @@ struct CustomProfilePicView: View {
                         .lineLimit(nil)
                         .fixedSize(horizontal: false, vertical: true)
                         .foregroundColor(.terciaryText)
-                        .accessibilityLabel("Selecione uma foto que mostre quem você é.")
+                        .accessibilityLabel("Select a photo that shows who you are.")
                     
                 }
                 .multilineTextAlignment(.center)
@@ -69,8 +69,8 @@ struct CustomProfilePicView: View {
                             }
                     }
                 }
-                .accessibilityLabel(selectedImageData == nil ? "Selecione sua foto de perfil" : "Sua foto de perfil")
-                .accessibilityHint(selectedImageData == nil ? "Abre um menu para tirar uma foto ou escolher na galeria." : "Toca para mudar a foto de perfil.")
+                .accessibilityLabel(selectedImageData == nil ? "Select your profile picture" : "Your profile picture")
+                .accessibilityHint(selectedImageData == nil ? "Opens a menu to take a photo or choose from the gallery." : "Tap to change your profile picture.")
                 .confirmationDialog("Choose Photo", isPresented: $showActionSheet, titleVisibility: .visible) {
                     Button("Take Photo") {
                         authViewModel.requestCameraPermission { granted in
@@ -81,8 +81,8 @@ struct CustomProfilePicView: View {
                             }
                         }
                     }
-                    .accessibilityLabel("Tirar Foto")
-                    .accessibilityHint("Abre a câmera para tirar uma nova foto de perfil.")
+                    .accessibilityLabel("Take picture")
+                    .accessibilityHint("Open the camera for a new profile pic")
                     
                     Button("Choose from Gallery") { showGallery = true }
                         .accessibilityLabel("Escolher da Galeria")
@@ -148,7 +148,7 @@ struct CustomProfilePicView: View {
                         UIApplication.shared.open(settingsURL)
                     }
                 }
-                .accessibilityLabel("Abrir Ajustes")
+                .accessibilityLabel("Open Configuration")
                 
                 Button("Cancel", role: .cancel) {}
             } message: {

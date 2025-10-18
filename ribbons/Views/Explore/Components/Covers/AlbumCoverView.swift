@@ -5,6 +5,7 @@
 //  Created by Jessica Rodrigues on 07/09/25.
 //
 
+import CachedAsyncImage
 import SwiftUI
 
 struct AlbumCoverView: View {
@@ -15,11 +16,11 @@ struct AlbumCoverView: View {
     var body: some View {
         ZStack {
             ArtistCoverView(size: size*0.8, imageURL: imageURL)
-                .offset(x: 20)
+                .offset(x: 25)
 
             if let urlString = imageURL,
                let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
+                CachedAsyncImage(url: url) { phase in
                     switch phase {
                     case .empty:
                         ProgressView()
@@ -40,7 +41,7 @@ struct AlbumCoverView: View {
                         EmptyView()
                     }
                 }
-                .offset(x: -30)
+                .offset(x: -(size*0.8/6))
             }
         }
         .padding()

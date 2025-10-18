@@ -11,35 +11,45 @@ struct FeedSection: View {
     var openExpanded = false
     @Binding var selectedCategory: MediaCategory?
     var services: [Service]
-
     @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var userRepository: UserRepository
     
     @State var showExpanded = false
     @State var selectedItem: MediaItem? = nil
+    
+    @State var navigateToShare = false
+    @State var shareInterest: MediaItem? = nil
 
     var body: some View {
-        ZStack {
-            if !exploreViewModel.allMedia.isEmpty {
-                if let category = selectedCategory {
-                    FilterView(category: category, showExpanded: $showExpanded, selectedItem: $selectedItem)
+        NavigationStack {
+            ZStack {
+                if !exploreViewModel.allMedia.isEmpty {
+                    if let category = selectedCategory {
+                        FilterView(category: category, showExpanded: $showExpanded, selectedItem: $selectedItem)
+                    } else {
+                        FeedView(showExpanded: $showExpanded, selectedItem: $selectedItem)
+                    }
                 } else {
-                    FeedView(showExpanded: $showExpanded, selectedItem: $selectedItem)
+                    EmptyFeedView(services: services)
                 }
-            } else {
-                EmptyFeedView(services: services)
             }
         }
-        .sheet(isPresented: $showExpanded) {
+        .sheet(isPresented: .init(
+            get: { selectedItem != nil },
+            set: { if !$0 { selectedItem = nil } }
+        )) {
             if let item = selectedItem {
-                VStack {
-                    Spacer()
-                    MediaCardExpanded(item: item)
-                        .padding(.vertical, 40)
-                        .presentationDetents([.medium, .large])
-                        .presentationBackground(.thinMaterial)
-                        .presentationDragIndicator(.visible)
-                    Spacer()
-                }
+                OpenMediaCard(item: item, selectedItem: $selectedItem, interestToShare: $shareInterest, navigateToShare: $navigateToShare)
+                    .environmentObject(userRepository)
+                    .environmentObject(exploreViewModel)
+            } else {
+                EmptyView()
+            }
+        }
+        .navigationDestination(isPresented: $navigateToShare) {
+            if let shareInterest = shareInterest {
+                ShareInterestView(interest: shareInterest)
+                    .environmentObject(userRepository)
             }
         }
     }

@@ -8,19 +8,25 @@
 import Foundation
 
 struct Video: Codable, Identifiable {
-    var id = UUID().uuidString
+    let id: String
     let title: String?
     let channel: Channel?
     let thumbnail: String?
     let description: String?
     var service: Service?
     var comment: String?
+    var link: String? {
+        "https://www.youtube.com/watch?v=\(id)"
+    }
 }
 
 struct Channel: Codable, Identifiable {
-    var id = UUID().uuidString
+    let id: String
     let name: String?
     let icon: String?
     var service: Service?
     var comment: String?
+    var link: String? {
+        "https://www.youtube.com/channel/\(id)"
+    }
 }

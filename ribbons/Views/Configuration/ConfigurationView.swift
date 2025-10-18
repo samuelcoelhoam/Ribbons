@@ -81,13 +81,13 @@ struct ConfigurationView: View {
                                         Spacer()
                                         
                                         if service.isConnected {
-                                            ServiceButton(title: "Disconnect", isActive: true) {
+                                            ServiceButton(title:  NSLocalizedString("disconnect_button", comment: "Disconnect service"), isActive: true) {
                                                 configurationViewModel.handleDisconnect(service: service)
                                             }
                                             .accessibilityLabel("Disconnect \(service.displayName)")
                                             .accessibilityHint("Double tap to disconnect from \(service.displayName)")
                                         } else {
-                                            ServiceButton(title: "Connect", isActive: false) {
+                                            ServiceButton(title: NSLocalizedString("connect_button", comment: "Connect service"), isActive: false) {
                                                 Task {
                                                     await authViewModel.conectaPlataformas(service: service)
                                                 }

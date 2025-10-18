@@ -26,6 +26,11 @@ struct BookDoc: Decodable, Identifiable {
         guard let coverID = cover_i else { return nil }
         return URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-L.jpg")
     }
+    
+    var link: String? {
+        return "https://openlibrary.org\(key)"
+    }
+
 }
 
 struct GoogleBookResponse: Decodable {
@@ -90,12 +95,13 @@ struct BookFromAPI: Decodable, Identifiable {
 
 
 struct Book: Identifiable {
-    var id = UUID().uuidString
+    var id: String
     var title: String?
     var authors: [String]?
     var imageURL: String?
     var service: Service?
     var comment: String?
+    var link: String? 
 }
 
 protocol BookProtocol {

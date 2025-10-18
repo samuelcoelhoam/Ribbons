@@ -60,7 +60,7 @@ private struct ShareLinkCard: View {
             
             VStack(alignment: .leading, spacing: 4) {
                 Text("Invite friends")
-                    .font(.archivo(20, weight: .bold))
+                    .font(.archivo(16, weight: .bold))
                     .foregroundStyle(.accent)
                     .lineLimit(2)
                 
@@ -74,7 +74,7 @@ private struct ShareLinkCard: View {
                     }
                 } else {
                     Text("Tap to share with your friends.")
-                        .font(.archivo(14, weight:.regular))
+                        .font(.archivo(12, weight:.regular))
                         .foregroundStyle(.terciaryText)
                 }
             }

@@ -11,6 +11,7 @@ import BackgroundTasks
 import FirebaseAuth
 import Firebase
 import UserNotifications
+import CloudKit
 
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     let pushVM = PushNotificatioinViewModel()
@@ -24,8 +25,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
          let center = UNUserNotificationCenter.current()
          center.delegate = self
         
+        
         pushVM.requestNotificationPermission()
-         
+        application.registerForRemoteNotifications()
+
          return true
      }
     
@@ -54,6 +57,16 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             completionHandler(.noData)
             return
         }
+        
+        // 🔹 Verifica se é uma notificação do CloudKit
+        let ckNotification = CKNotification(fromRemoteNotificationDictionary: notification)
+        if ckNotification?.subscriptionID == "flash-changes" {
+            // Posta uma notificação interna para o ViewModel reagir
+            NotificationCenter.default.post(name: .flashFeedDidChange, object: nil)
+            completionHandler(.newData)
+            return
+        }
+
         
         // Tratar outras notificações do app aqui
         completionHandler(.newData)

@@ -59,6 +59,7 @@ struct RootTabView: View {
                                 
                                 if !didLoadFeed {
                                     exploreViewModel.loadFeed()
+                                    exploreViewModel.loadFlashesFeed()
                                     didLoadFeed = true
                                 }
                             }

@@ -16,10 +16,11 @@ final class EditFlashViewModel: ObservableObject {
     @Published var isSaving = false
     @Published var errorMessage: String?
     @Published var success = false
-    
+    @Published var uploadProgress: Double = 0.0
+
     private let log = Logger(subsystem: "ribbons", category: "EditFlashViewModel")
     
-    func saveFlash(image: UIImage, completion: @escaping (Bool) -> Void) {
+    func saveFlash(image: UIImage, feedViewModel: FlashFeedViewModel, completion: @escaping (Bool) -> Void) {
         isSaving = true
         errorMessage = nil
         
@@ -34,26 +35,31 @@ final class EditFlashViewModel: ObservableObject {
             self.savePhoto(image: image, retryCount: 0) { result in
                 switch result {
                 case .success(let photoRef):
-                    //  Criar o registro Flash
-//                    let flashRecord = CKRecord(recordType: "Flash")
-//                    flashRecord["user"] = CKRecord.Reference(recordID: user.recordID, action: .none)
-//                    flashRecord["photo"] = photoRef
-//                    flashRecord["date"] = Date()
-//                    
-//                    CloudKitService.shared.save(record: flashRecord) { result in
-//                        DispatchQueue.main.async {
-//                            self.isSaving = false
-//                            switch result {
-//                            case .success:
-//                                self.success = true
-//                                completion(true)
-//                            case .failure(let error):
-//                                self.errorMessage = "Erro ao salvar Flash: \(error.localizedDescription)"
-//                                self.log.error("saveFlash() -> erro: \(error.localizedDescription)")
-//                                completion(false)
-//                            }
-//                        }
-//                    }
+//                      Criar o registro Flash
+                    
+                    let flashRecord = CKRecord(recordType: "Flash")
+                    flashRecord["user"] = CKRecord.Reference(recordID: user.recordID, action: .none)
+                    flashRecord["photo"] = photoRef
+                    flashRecord["date"] = Date()
+                    
+                    CloudKitService.shared.save(record: flashRecord) { result in
+                        DispatchQueue.main.async {
+                            self.isSaving = false
+                            switch result {
+                            case .success(let savedRecord):
+                                self.success = true
+                                let newFlash = Flash(record: savedRecord)
+                                feedViewModel.insertFlash(newFlash)
+
+                                completion(true)
+                            case .failure(let error):
+                                self.errorMessage = "Erro ao salvar Flash: \(error.localizedDescription)"
+                                self.log.error("saveFlash() -> erro: \(error.localizedDescription)")
+                                completion(false)
+                            }
+                        }
+                    }
+                    
                     self.isSaving = false
                     completion(true)
 
@@ -68,6 +74,7 @@ final class EditFlashViewModel: ObservableObject {
         }
     }
     
+    
     // MARK: - Salvar imagem (com retry)
     private func savePhoto(image: UIImage, retryCount: Int, completion: @escaping (Result<CKRecord.Reference, Error>) -> Void) {
         guard retryCount < 3 else {
@@ -77,37 +84,52 @@ final class EditFlashViewModel: ObservableObject {
             return
         }
         
+        uploadProgress = 0.1 // Início
+
         guard let imageData = image.jpegData(compressionQuality: 0.8) else {
             completion(.failure(NSError(domain: "SavePhoto", code: -2, userInfo: [
                 NSLocalizedDescriptionKey: "Erro ao converter imagem"
             ])))
             return
         }
-        
+
         let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("flash_\(UUID().uuidString).jpg")
         
         do {
             try imageData.write(to: tempURL)
+            uploadProgress = 0.3 // Arquivo pronto localmente
         } catch {
             completion(.failure(error))
             return
         }
-        
+
         let asset = CKAsset(fileURL: tempURL)
         let record = CKRecord(recordType: "Photo")
         record["file"] = asset
-        
+
+        // Simular progresso durante o upload
+        DispatchQueue.global().async {
+            for i in 1...5 {
+                Thread.sleep(forTimeInterval: 0.2)
+                Task { @MainActor in
+                    self.uploadProgress = 0.3 + Double(i) * 0.1
+                }
+            }
+        }
+
         CloudKitService.shared.save(record: record) { result in
-            // limpar arquivo temporário após o upload
             try? FileManager.default.removeItem(at: tempURL)
-            
+
             switch result {
             case .success(let savedRecord):
+                Task { @MainActor in
+                    self.uploadProgress = 0.9 // Quase finalizando
+                }
+
                 let reference = CKRecord.Reference(recordID: savedRecord.recordID, action: .none)
                 completion(.success(reference))
-                
+
             case .failure(let error as CKError):
-                // se for erro de rede ou temporário, tenta novamente
                 if error.code == .networkUnavailable || error.code == .serviceUnavailable {
                     DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
                         self.savePhoto(image: image, retryCount: retryCount + 1, completion: completion)
@@ -115,9 +137,11 @@ final class EditFlashViewModel: ObservableObject {
                 } else {
                     completion(.failure(error))
                 }
+
             case .failure(let error):
                 completion(.failure(error))
             }
         }
     }
+
 }

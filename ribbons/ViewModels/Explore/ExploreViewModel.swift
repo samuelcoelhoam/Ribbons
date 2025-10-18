@@ -23,6 +23,7 @@ class ExploreViewModel: ObservableObject {
     @Published var matches: [Match] = []
     @Published var isLoading = false
     @Published var explosions: [EmojiExplosion] = []
+    @Published var flashesFeed: [Flash] = []
     
     private let logger = Logger(subsystem: "com.ribbons.app", category: "ExploreViewModel")
     @Published var userId: String
@@ -32,6 +33,58 @@ class ExploreViewModel: ObservableObject {
         self.userId = userId
     }
     
+    //MARK: Load Flashes
+    
+    func loadFlashesFeed() {
+        // Certifica-se de que o usuário já foi carregado
+        guard let currentUser = userRepository.currentUser else {
+            logger.debug("loadFlashesFeed() -> currentUser ainda não carregado")
+            userRepository.ensureUser { user in
+                if user != nil {
+                    self.loadFlashesFeed()
+                }
+            }
+            return
+        }
+        
+        isLoading = true
+        
+        // Monta lista de referências: usuário + amigos
+        var allRefs: [CKRecord.Reference] = [
+            CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+        ]
+        
+        let friendRefs = userRepository.friends.map {
+            CKRecord.Reference(recordID: $0.recordID, action: .none)
+        }
+        
+        allRefs.append(contentsOf: friendRefs)
+        
+        // Predicate para buscar Flashes do usuário e dos amigos
+        let predicate = NSPredicate(format: "user IN %@", allRefs)
+        let sort = NSSortDescriptor(key: "date", ascending: false)
+        
+        logger.debug("loadFlashesFeed() -> Buscando flashes de \(allRefs.count) pessoas (usuário + amigos)")
+        
+        CloudKitService.shared.fetch(
+            recordType: "Flash",
+            predicate: predicate
+        ) { result in
+            DispatchQueue.main.async {
+                self.isLoading = false
+                switch result {
+                case .success(let records):
+                    let flashes = records.map { Flash(record: $0) }
+                    self.logger.debug("loadFlashesFeed() -> Flashes carregados: \(flashes.count)")
+                    self.flashesFeed = flashes
+                    
+                case .failure(let error):
+                    self.logger.error("loadFlashesFeed() -> Erro ao carregar flashes: \(error.localizedDescription)")
+                    self.flashesFeed = []
+                }
+            }
+        }
+    }
     //MARK: Load Feed
     
     func loadFeed() {

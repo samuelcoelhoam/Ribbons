@@ -2367,9 +2367,6 @@
         }
       }
     },
-    "Flashes Section" : {
-
-    },
     "For questions or complaints related to these Terms, please contact us: \nE-mail: support@ribbons.team" : {
       "localizations" : {
         "pt-BR" : {
@@ -2528,9 +2525,6 @@
       }
     },
     "Here you can find the actual duration of your video" : {
-
-    },
-    "Here you can find your flashes" : {
 
     },
     "Here you can see your matches" : {
@@ -3347,6 +3341,9 @@
         }
       }
     },
+    "Posting..." : {
+
+    },
     "Privacy policy" : {
       "localizations" : {
         "pt-BR" : {
@@ -3660,9 +3657,6 @@
       }
     },
     "Salvando" : {
-
-    },
-    "Salvando Flash..." : {
 
     },
     "Salvar" : {

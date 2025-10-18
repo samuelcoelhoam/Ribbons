@@ -19,7 +19,10 @@ struct PostFlash: View {
     @State private var timer: Timer?
     @State private var showGallery = false
     @State private var capturedMedia: PreviewMedia?
-    
+    @State private var selectedPhotoItem: PhotosPickerItem? = nil
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject var flashFeedViewModel: FlashFeedViewModel
+
     // PencilKit
     @State private var canvasView = PKCanvasView()
     @State private var previewDrawing: PKDrawing? = nil
@@ -63,6 +66,7 @@ struct PostFlash: View {
                         onUndoTapped: onUndoTapped,
                         onSaved: onSaved
                     )
+                    .environmentObject(flashFeedViewModel)
                     .transition(.move(edge: .trailing))
                 }
             }
@@ -156,7 +160,19 @@ private extension PostFlash {
             }
             .padding()
         }
-        .photosPicker(isPresented: $showGallery, selection: .constant(nil), matching: .images)
+        .photosPicker(isPresented: $showGallery, selection: $selectedPhotoItem, matching: .images)
+        .onChange(of: selectedPhotoItem) { _, newItem in
+            guard let item = newItem else { return }
+            Task {
+                if let data = try? await item.loadTransferable(type: Data.self),
+                   let image = UIImage(data: data) {
+                    let fixed = normalizeImage(image)
+                    let media = PreviewMedia(image: fixed)
+                    capturedMedia = media
+                    isEditing = true
+                }
+            }
+        }
     }
 }
 

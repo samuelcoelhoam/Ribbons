@@ -32,7 +32,6 @@ struct ExploreView: View {
                 VStack(alignment: .leading) {
                     ExploreHeaderView()
                         .accessibilityLabel("Explore Header")
-                    Spacer()
 
                     if exploreViewModel.isLoading {
                         ProgressView()
@@ -49,7 +48,7 @@ struct ExploreView: View {
                             
                         }
                         .ignoresSafeArea(.keyboard, edges: .bottom)
-                        .padding(.vertical)
+                        .padding(.bottom)
                         .refreshable {
                             Task {
                                 await chatService.loadChats()
@@ -59,7 +58,10 @@ struct ExploreView: View {
                             }
                             
                             Task { await backgroundService.syncWithAPIS() }
-                            await MainActor.run { exploreViewModel.loadFeed() }
+                            await MainActor.run {
+                                exploreViewModel.loadFeed()
+                                exploreViewModel.loadFlashesFeed()
+                            }
                         }
                     }
                 }

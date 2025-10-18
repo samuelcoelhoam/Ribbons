@@ -11,6 +11,8 @@ import PencilKit
 
 struct EditFlashView: View {
     @StateObject private var viewModel = EditFlashViewModel()
+    @EnvironmentObject var flashFeedViewModel: FlashFeedViewModel
+    @EnvironmentObject var userRepository: UserRepository
 
     @ObservedObject var media: PreviewMedia
     @Binding var canvasView: PKCanvasView
@@ -20,8 +22,11 @@ struct EditFlashView: View {
     var onUndoTapped: () -> Void
     var onSaved: () -> Void
     let background = AnyShapeStyle(Color.black.opacity(0.2))
-    
+    let background2 = AnyShapeStyle(Color.black.opacity(0.3))
+
     @State private var isDrawing = false
+    @State private var isPosting = false
+
     
     var body: some View {
         ZStack {
@@ -48,108 +53,146 @@ struct EditFlashView: View {
                         canvasView: $canvasView,
                         isDrawing: isDrawing
                     ) {
-                        //                        if let baseImage = media.image {
-                        //                            let merged = baseImage.mergeWith(drawing: canvasView.drawing, size: baseImage.size)
-                        //                            media.image = merged
-                        //                        }
                     }                        .background(Color.clear)
                         .frame(width: UIScreen.main.bounds.width,
                                height: UIScreen.main.bounds.height)
                         .ignoresSafeArea()
-                    //                    VStack {
-                    //                        Button("Limpar", action: onClearTapped)
-                    //                        Button("Recuperar", action: onUndoTapped)
-                    //                    }
                 }
             }
             
             VStack {
-                HStack {
-                    Button {
-                        if isDrawing {
-                            onClearTapped()
-                            isDrawing.toggle()
-                        } else {
-                            isEditing.toggle()
-                        }
-                    } label: {
-                        CamCircleIcon(image: Image(.backButton), size: 18, frameSize: 42)
-                    }
-                    .padding()
-                    
-                    Spacer()
-                    
-                    // Botão flash
-                    if isDrawing {
+                if !isPosting {
+                    HStack {
                         Button {
-                            if let image = media.image {
-                                let merged = image.mergeWith(
-                                    drawing: canvasView.drawing,
-                                    canvasSize: canvasView.bounds.size
-                                )
-                                
-                                media.image = merged
+                            if isDrawing {
+                                onClearTapped()
                                 isDrawing.toggle()
-                                canvasView.drawing = PKDrawing()
-                                
+                            } else {
+                                isEditing.toggle()
                             }
                         } label: {
-                            ZStack {
-                                Text("Salvar")
-                                    .font(.archivo(18, weight: .semiBold))
-                                    .foregroundStyle(.white)
-                                    .padding(.vertical, 10)
-                                
-                                    .padding(.horizontal, 14)
-                                    .accessibilityLabel("Timer Count")
-                                    .accessibilityHint("Here you can find the actual duration of your video")
-                            }
-                            .background {
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 24)
-                                        .foregroundStyle(Color.cyanCam.opacity(0.8))
-                                    RoundedRectangle(cornerRadius: 24)
-                                        .foregroundStyle(background)
-                                        .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(1), lineWidth: 1))
-                                }
-                            }
+                            CamCircleIcon(image: Image(.backButton), size: 18, frameSize: 42)
                         }
                         .padding()
                         
-                    } else {
-                        //                        HStack (spacing: 8) {
-                        //                            Button {
-                        //                                //                            isFlashOn.toggle()
-                        //                                //                            cameraManager.isFlashOn = isFlashOn
-                        //                            } label: {
-                        //                                CamCircleIcon(image: Image(.toCut), size: 24, frameSize: 42)
-                        //
-                        //                            }
-                        Button {
-                            //                            isFlashOn.toggle()
-                            //                            cameraManager.isFlashOn = isFlashOn
-                            isDrawing.toggle()
-                        } label: {
-                            CamCircleIcon(image: Image(.to), size: 24, frameSize: 42)
-                            
-                        }
-                        //                        }
-                        .padding()
-                    }
-                    
-                }
-                .padding(.top)
-                Spacer()
-                if !isDrawing {
-                    Button() {
-                        if let image = media.image {
-                            viewModel.saveFlash(image: image) { success in
-                                if success {
-                                    onSaved()
+                        Spacer()
+                        
+                        // Botão flash
+                        if isDrawing {
+                            Button {
+                                if let image = media.image {
+                                    let merged = image.mergeWith(
+                                        drawing: canvasView.drawing,
+                                        canvasSize: canvasView.bounds.size
+                                    )
+                                    
+                                    media.image = merged
+                                    isDrawing.toggle()
                                     canvasView.drawing = PKDrawing()
+                                    
+                                }
+                            } label: {
+                                ZStack {
+                                    Text("Salvar")
+                                        .font(.archivo(18, weight: .semiBold))
+                                        .foregroundStyle(.white)
+                                        .padding(.vertical, 10)
+                                    
+                                        .padding(.horizontal, 14)
+                                        .accessibilityLabel("Timer Count")
+                                        .accessibilityHint("Here you can find the actual duration of your video")
+                                }
+                                .background {
+                                    ZStack {
+                                        RoundedRectangle(cornerRadius: 24)
+                                            .foregroundStyle(Color.cyanCam.opacity(0.8))
+                                        RoundedRectangle(cornerRadius: 24)
+                                            .foregroundStyle(background)
+                                            .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(1), lineWidth: 1))
+                                    }
                                 }
                             }
+                            .padding()
+                            
+                        } else {
+                            Button {
+                                isDrawing.toggle()
+                            } label: {
+                                CamCircleIcon(image: Image(.to), size: 24, frameSize: 42)
+                                
+                            }
+                            //                        }
+                            .padding()
                         }
+                        
+                    }
+                    .padding(.top)
+                } else {
+                    VStack {
+                        
+                        
+                        ProgressView(value: viewModel.uploadProgress, total: 1.0)
+                            .progressViewStyle(.linear)
+                            .tint(.offWhite)
+                            .frame(height: 3)
+                            .transition(.opacity)
+                        HStack (alignment: .top) {
+                            HStack {
+                                
+                                if let pic = userRepository.currentUserModel?.profilePic {
+                                        Image(uiImage: pic)
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fill) // mantém proporção, preenche o espaço
+                                                .frame(width: 36, height: 36)
+                                                .cornerRadius(110)
+                                                .clipped()
+                                }
+                                VStack (alignment: .leading) {
+                                    Text("Your Flash")
+                                        .font(.archivo(14, weight: .bold))
+                                        .foregroundColor(.cyanDark)
+                                    Text("Posting...")
+                                        .font(.archivo(12, weight: .regular))
+                                        .foregroundColor(.grayLight)
+                                }
+                            }
+                            .padding()
+                            .background(RoundedRectangle(cornerRadius: 20)
+                                .fill(Color.black.opacity(0.3))
+                                .overlay(RoundedRectangle(cornerRadius: 20)
+                                    .fill(background2)
+                                    .stroke(.white.opacity(1), lineWidth: 1)
+                                )
+                                        )
+                            .cornerRadius(20, corners: .allCorners)
+                                     Spacer()
+                            
+                            
+                            Button {
+                                onSaved()
+                            } label: {
+                                CamCircleIcon(image: Image(.dismissPost), size: 15, frameSize: 32)
+                                
+                            }
+                        }
+                    }
+                    .padding(.top, 16)
+                    .padding(.horizontal)
+                }
+                
+                Spacer()
+                if !isDrawing && !isPosting {
+                    Button() {
+                            isPosting = true
+                            if let image = media.image {
+                                viewModel.saveFlash(image: image, feedViewModel: flashFeedViewModel) { success in
+                                    if success {
+                                        onSaved()
+                                        canvasView.drawing = PKDrawing()
+                                    }
+                                }
+                            }
+                        
                     } label: {
                         
                         ZStack {
@@ -176,14 +219,6 @@ struct EditFlashView: View {
             .padding(.vertical)
             .safeAreaInset(edge: .top) { Color.clear.frame(height: 0) }
             .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 0) }
-            
-            if viewModel.isSaving {
-                            ProgressView("Salvando Flash...")
-                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
-                                .padding()
-                                .background(.ultraThinMaterial)
-                                .cornerRadius(12)
-                        }
         }
         .navigationBarBackButtonHidden(true)
         .alert("Erro", isPresented: .constant(viewModel.errorMessage != nil)) {

@@ -233,3 +233,50 @@ final class CloudKitService {
 
 
 }
+
+extension CloudKitService {
+    func addViewer(toFlash flash: Flash, viewer: CKRecord.Reference, completion: @escaping (Result<Flash, Error>) -> Void) {
+        update(recordID: flash.id) { record in
+            var viewedBy = record["viewedBy"] as? [CKRecord.Reference] ?? []
+            
+            // Verifica se o viewer já está na lista
+            if !viewedBy.contains(where: { $0.recordID == viewer.recordID }) {
+                viewedBy.append(viewer)
+                record["viewedBy"] = viewedBy
+            }
+        } completion: { result in
+            switch result {
+            case .success(let savedRecord):
+                let updatedFlash = Flash(record: savedRecord)
+                completion(.success(updatedFlash))
+            case .failure(let error):
+                completion(.failure(error))
+            }
+        }
+    }
+}
+
+extension CloudKitService {
+    func subscribeToFlashes(for userRefs: [CKRecord.Reference]) {
+        let predicate = NSPredicate(format: "user IN %@", userRefs)
+        let subscription = CKQuerySubscription(
+            recordType: "Flash",
+            predicate: predicate,
+            subscriptionID: "flash-changes",
+            options: [.firesOnRecordCreation, .firesOnRecordUpdate, .firesOnRecordDeletion]
+        )
+        
+        let notificationInfo = CKSubscription.NotificationInfo()
+        notificationInfo.shouldSendContentAvailable = true  // silenciosa (background)
+        
+        subscription.notificationInfo = notificationInfo
+        
+        CKContainer.default().publicCloudDatabase.save(subscription) { _, error in
+            if let error = error {
+                print("⚠️ Erro ao criar subscription: \(error.localizedDescription)")
+            } else {
+                print("✅ Subscription de Flash criada com sucesso.")
+            }
+        }
+    }
+}

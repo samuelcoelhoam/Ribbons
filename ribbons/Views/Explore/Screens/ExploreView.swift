@@ -60,7 +60,7 @@ struct ExploreView: View {
                             
                             Task { await backgroundService.syncWithAPIS() }
                             await MainActor.run {
-                                exploreViewModel.loadFeed()
+                                exploreViewModel.reload()
                                 exploreViewModel.loadFlashesFeed()
                             }
                         }

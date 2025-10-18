@@ -116,10 +116,10 @@ class ExploreViewModel: ObservableObject {
                     }
                     DispatchQueue.main.async {
                         self.allMedia = tempMedia.sorted(by: { $0.date > $1.date })
-                        self.matchService.findMatches(completion: { result in
-                            self.matches = result
-                        })
-                        
+//                        self.matchService.findMatches(completion: { result in
+//                            self.matches = result
+//                        })
+
                         self.isLoading = false
                     }
                     
@@ -132,24 +132,63 @@ class ExploreViewModel: ObservableObject {
         
     }
     
-    func findDatabaseMatches() async {
+    func reload() {
+        
+        guard !isLoading else { return }
+        guard userRepository.currentUser != nil else {
+            userRepository.ensureUser { result in
+                if result != nil {
+                    self.loadFeed()
+                }
+            }
+            logger.debug("loadFeed() -> currentUser ainda não carregado")
+            return
+        }
+        
+        isLoading = true
+        allMedia.removeAll()
         
         if let user = userRepository.currentUserModel {
+            userRepository.fetchInterest(of: user) { myInterests in
+                var tempMedia: [any MediaItem] = myInterests
+                
+                self.userRepository.fetchAllFriendsInterests { friendsInterests in
+                    tempMedia.append(contentsOf: friendsInterests)
+                    Task {
+                        await self.findDatabaseMatches()
+                    }
+                    DispatchQueue.main.async {
+                        self.allMedia = tempMedia.sorted(by: { $0.date > $1.date })
+                        self.matchService.findMatches(completion: { result in
+                            self.matches += result
+                            
+                        })
+
+                        self.isLoading = false
+                    }
+                    
+                }
+            }
             
+        }
+        
+        
+    }
+    
+    func findDatabaseMatches() async {
+    
             await withCheckedContinuation { continuation in
                     matchService.fetchMatchesAsModel { result in
                         switch result {
                         case .success(let records):
-                            self.dataMatches = records
+                            self.matches = records
                         case .failure(let error):
                             print("Error fetching matches: \(error)")
-                            self.dataMatches = []
+                            self.matches = []
                         }
                         continuation.resume()
                     }
                 }
-            
-        }
     }
     
     

@@ -27,6 +27,13 @@ struct Match: Identifiable, Equatable {
         self.interests = interests
         self.createdAt = Date.now
     }
+    
+    init(id: String, users: [User], interests: [InterestItem]) {
+        self.id = UUID(uuidString: id) ?? UUID()
+        self.users = users
+        self.interests = interests
+        self.createdAt = Date.now
+    }
 
     func toCKRecord() -> CKRecord {
         let record = CKRecord(recordType: "Match")
@@ -42,7 +49,7 @@ struct Match: Identifiable, Equatable {
         }
         record["interests"] = interestRefs as CKRecordValue
         record["createdAt"] = Date.now
-        record["id"] = self.id as? CKRecordValue
+        record["id"] = id.uuidString as CKRecordValue
 
         logger.debug("toCKRecord() -> Total de interesses associados: \(interestRefs.count)")
 

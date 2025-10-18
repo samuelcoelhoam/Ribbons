@@ -27,22 +27,22 @@ struct MatchesSectionView: View {
                     .foregroundStyle(.titleText)
                     .padding(.horizontal)
                 
-                if !exploreViewModel.dataMatches.isEmpty {
+                if !exploreViewModel.matches.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 0) {
-                            ForEach(exploreViewModel.dataMatches) { match in
+                            ForEach(exploreViewModel.matches) { match in
                                 MatchCard(match: match, userRepository: userRepository)
                                     .frame(width: UIScreen.main.bounds.width * 0.90, height: 200)
                                     .padding(5)
                                     .onTapGesture {
                                         selectedMatch = match
                                     }
-                                    .scrollTargetLayout()
                             }
                         }
                         .padding(.horizontal, 15)
+                        .scrollTargetLayout()
                     }
-                    .scrollTargetBehavior(.paging)
+                    .scrollTargetBehavior(.viewAligned)
                     .scrollBounceBehavior(.basedOnSize)
                 } else {
                     EmptyMatchesView()

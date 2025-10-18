@@ -55,6 +55,7 @@ struct MessageField: View {
                 viewModel.sendReply(text: message, repliedTo: replied)
             } else if let match = replyViewModel.replyingToMatch {
                 viewModel.sendReplyMatch(text: message, match: match)
+                print(match.id)
             }
             replyViewModel.sendReply()
         } else {

@@ -489,7 +489,11 @@ class MatchService: ObservableObject {
                         
                         self.logger.debug("fetchMatchesAsModel() -> Match criado com \(users.count) users [\(users.map { $0.name ?? "nil" }.joined(separator: ", "))] e \(interests.count) interests [\(interests.map { $0.displayName ?? "vazio" }.joined(separator: ", "))]")
                         
-                        let match = Match(users: users, interests: interests)
+                        let match = Match(
+                            id: record.recordID.recordName,
+                            users: users,
+                            interests: interests
+                        )
                         matches.append(match)
                         outerGroup.leave()
                     }

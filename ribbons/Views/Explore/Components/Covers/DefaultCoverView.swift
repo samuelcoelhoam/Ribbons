@@ -38,7 +38,6 @@ struct DefaultCoverView: View {
             return .fill
         }
     }
-
     
     var body: some View {
         if let urlString = imageURL,

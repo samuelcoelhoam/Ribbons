@@ -193,6 +193,45 @@ struct ConfigurationView: View {
                         .accessibilityElement(children: .contain)
                         .accessibilityLabel("About and support options")
                         
+                        // MARK: About
+                        Text("Follow us")
+                            .font(.archivo(18, weight: .semiBold))
+                            .foregroundStyle(.titleText)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityLabel("About section")
+                        
+                        VStack(alignment: .leading, spacing: 12) {
+                            
+                            VStack(spacing: 0) {
+                                Button(action: {
+                                    openLink("https://www.instagram.com/weaveribbons?utm_source=ig_web_button_share_sheet&igsh=aTk3MjV5ZW4zdHVj")
+                                }) {
+                                    HStack {
+                                        Image(.instaLogo)
+                                            .frame(width: 22)
+                                            .accessibilityHidden(true)
+                                        
+                                        Text(" Follow us on Instagram")
+                                            .font(.archivo(16, weight: .regular))
+                                        
+                                        Spacer()
+                                    }
+                                    .foregroundStyle(.secondaryText)
+                                }
+                                .accessibilityLabel("Follow us on Instagram")
+                                .accessibilityHint("Double tap to go to our Instagram account")
+                            }
+                            .padding()
+                            .background(.thinMaterial)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16)
+                                    .stroke(Color.white, lineWidth: 1)
+                            )
+                            .cornerRadius(16)
+                            .accessibilityElement(children: .contain)
+                            .accessibilityLabel("Follow us on Instagram")
+                        }
+                        
                         
                         // MARK: Account
                         Text("Account")

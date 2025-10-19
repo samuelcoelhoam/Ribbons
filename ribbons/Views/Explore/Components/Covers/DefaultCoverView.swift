@@ -40,6 +40,13 @@ struct DefaultCoverView: View {
     }
 
     
+    private var scaleMode: ContentMode {
+        if service == .game {
+            return .fit
+        } else {
+            return .fill
+        }
+    }
     
     var body: some View {
         if let urlString = imageURL,

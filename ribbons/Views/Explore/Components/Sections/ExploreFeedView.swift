@@ -20,7 +20,7 @@ struct FeedSection: View {
     @State private var navigateToChat = false
     @State var showExpanded = false
     @State var selectedItem: MediaItem? = nil
-    
+    g
     @State var navigateToShare = false
     @State var shareInterest: MediaItem? = nil
 

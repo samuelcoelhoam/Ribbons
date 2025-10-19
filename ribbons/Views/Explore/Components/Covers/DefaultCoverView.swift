@@ -28,9 +28,13 @@ struct DefaultCoverView: View {
     }
     
     private var cornerRadius: CGFloat {
-        expanded ? 20 : 40
+        if service == .game {
+            return 20
+        } else {
+            return expanded ? 20 : 40
+        }
     }
-    
+
     private var scaleMode: ContentMode {
         if service == .game {
             return .fit

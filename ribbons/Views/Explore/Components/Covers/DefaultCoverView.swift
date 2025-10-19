@@ -34,7 +34,7 @@ struct DefaultCoverView: View {
             return expanded ? 20 : 40
         }
     }
-
+    
     private var scaleMode: ContentMode {
         if service == .game {
             return .fit

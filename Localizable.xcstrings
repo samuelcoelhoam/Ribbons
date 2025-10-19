@@ -206,7 +206,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "__Você tem o direito de:__  \n• Revogar o acesso do Ribbons às plataformas integradas a qualquer momento;  \n• Excluir todos os seus dados armazenados no app;  \n• Consultar quais dados estão armazenados sobre você;  \n• Solicitar suporte ou esclarecimentos sobre privacidade.  \n\n__Você é responsável por:__  \n• Manter suas credenciais de login seguras;  \n• Não violar direitos de terceiros ao compartilhar seus dados;  \n• Utilizar o app em conformidade com a legislação aplicável."
+            "value" : "You"
           }
         }
       }
@@ -455,16 +455,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@"
-          }
-        }
-      }
-    },
-    "%@. %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@. %2$@"
           }
         }
       }
@@ -5640,6 +5630,17 @@
         }
       }
     },
+    "You" : {
+      "comment" : "Indicates the current user",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você"
+          }
+        }
+      }
+    },
     "You and a friend have a common interest" : {
       "localizations" : {
         "pt-BR" : {
@@ -5651,7 +5652,14 @@
       }
     },
     "You can change these settings in Steam’s " : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode alterar essas configurações no Steam."
+          }
+        }
+      }
     },
     "You don't have any notifications yet." : {
       "localizations" : {

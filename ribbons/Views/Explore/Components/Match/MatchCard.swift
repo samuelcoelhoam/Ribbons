@@ -176,10 +176,13 @@ private extension MatchCard {
                         .frame(width: 65, height: 65)
                 }
                 
-                Text(user?.recordID.recordName == currentUserId ? "You" : (user?.name ?? fallbackName))
+                Text(user?.recordID.recordName == currentUserId
+                     ? NSLocalizedString("You", comment: "Indicates the current user")
+                     : (user?.name ?? fallbackName))
                     .font(.archivo(16, weight: .medium))
                     .lineLimit(1)
                     .foregroundStyle(.secondaryText)
+                
             }
         }
         .accessibilityLabel(user?.recordID.recordName == currentUserId

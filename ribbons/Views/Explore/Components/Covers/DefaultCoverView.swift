@@ -43,8 +43,13 @@ struct DefaultCoverView: View {
     }
     
     private var cornerRadius: CGFloat {
-        expanded ? 20 : 40
+        if service == .game {
+            return 20
+        } else {
+            return expanded ? 20 : 40
+        }
     }
+    
     
     var body: some View {
         if let urlString = imageURL,

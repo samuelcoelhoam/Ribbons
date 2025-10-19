@@ -13,6 +13,7 @@ struct MainContentMediaView: View {
     
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
     @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
 
     var body: some View {
         HStack(alignment: .center, spacing: 5) {

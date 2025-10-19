@@ -11,6 +11,7 @@ import MusicKit
 
 struct FeedView: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
 
     @Binding var showExpanded: Bool
     @Binding var selectedItem: MediaItem?

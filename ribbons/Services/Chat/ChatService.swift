@@ -345,7 +345,6 @@ extension ChatService {
     
     func sendReplyMatch(text: String, to chat: Chat, repliedToMatch: Match) {
         guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
-        print("entrou aqui")
         let newMessage = Message(
             id: UUID().uuidString,
             senderId: currentUserId,
@@ -376,7 +375,7 @@ extension ChatService {
     
     func sendReplyInterest(text: String, to chat: Chat, repliedToInterest: MediaItem) {
         guard let currentUserId = userRepository.currentUser?.recordID.recordName else { return }
-        print("entrou aqui")
+        print("entrou aqui no certo")
         let newMessage = Message(
             id: UUID().uuidString,
             senderId: currentUserId,

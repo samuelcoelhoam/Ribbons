@@ -41,8 +41,25 @@ struct MessageRow: View {
                     }) {
                         MatchReplyPreviewView(
                             match: match,
+                            isOwner: isCurrentUser,
                             onCancel: { replyViewModel.cancelReply() }
                         )
+                        .padding(.bottom, isCurrentUser ? 10 : 0 )
+                    }
+                    
+                    if !isCurrentUser { Spacer() }
+                } else if preview.type == .interest {
+                    if isCurrentUser { Spacer() }
+                    if let media = exploreViewModel.allMedia.first(where: {
+                        $0.id == message.repliedToMessageId
+                    }) {
+                        InterestReplyPreviewView(item: media,
+                                                 isOwner: isCurrentUser,
+                                                 onCancel: { replyViewModel.cancelReply()
+                        }
+                        )
+                        .padding(.bottom)
+                        
                     }
                     
                     if !isCurrentUser { Spacer() }
@@ -164,6 +181,20 @@ struct MessageRow: View {
                 return (text: preview, type: .match)
             } else {
                 return (text: message.repliedToMessageText ?? "Match", type: nil)
+            }
+        }
+        
+        if let repliedToId = message.repliedToMessageId,
+           let owner = message.owner {
+            
+            if let item = exploreViewModel.allMedia.first(where: {
+                $0.id == message.repliedToMessageId
+            }) {
+                let preview = item.displayName ?? "Match"
+                print(item.displayName)
+                return (text: preview, type: .interest)
+            } else {
+                return (text: message.repliedToMessageText ?? "Interest", type: nil)
             }
         }
         

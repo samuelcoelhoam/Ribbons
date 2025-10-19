@@ -54,6 +54,10 @@ final class ChatViewModel: ObservableObject {
         repository.sendReplyMatch(text: text, to: chat, repliedToMatch: match)
     }
     
+    func sendReplyInterest(text: String, media: MediaItem) {
+        repository.sendReplyInterest(text: text, to: chat, repliedToInterest: media)
+    }
+    
     func markAsRead(_ message: Message) {
         repository.markMessageAsRead(message, in: chat)
     }

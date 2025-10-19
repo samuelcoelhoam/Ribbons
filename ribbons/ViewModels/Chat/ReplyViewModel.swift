@@ -22,12 +22,14 @@ class ReplyViewModel: ObservableObject {
     }
     func startReplyingMatch(to match: Match) {
         replyingToMessage = nil
+        replyingToInterest = nil
         replyingToMatch = match
         isReplying = true
     }
     
     func startReplyingInterest(to item: MediaItem) {
         replyingToMessage = nil
+        replyingToMatch = nil
         replyingToInterest = item
         isReplying = true
     }

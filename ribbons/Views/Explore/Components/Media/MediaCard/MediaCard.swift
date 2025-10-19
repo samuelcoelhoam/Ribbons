@@ -15,7 +15,7 @@ struct MediaCard: View {
     var onDelete: ((InterestItem) -> Void)? = nil
     var onSelect: ((MediaItem) -> Void)? = nil
     @EnvironmentObject var exploreViewModel: ExploreViewModel
-
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
 
     @EnvironmentObject var userRepository: UserRepository
     @State private var shouldShowDelete = false

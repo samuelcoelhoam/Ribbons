@@ -16,6 +16,7 @@ protocol ChatRepository {
     func sendMediaMessage(media: MediaType, to chat: Chat, duration: TimeInterval?)
     func sendReplyMessage(text: String, to chat: Chat, repliedToMessage: Message)
     func sendReplyMatch(text: String, to chat: Chat, repliedToMatch: Match)
+    func sendReplyInterest(text: String, to chat: Chat, repliedToInterest: MediaItem)
     func markMessageAsRead(_ message: Message, in chat: Chat)
     func markAllMessagesAsRead(in chat: Chat)
     func getLastMessage(for chat: Chat) -> Message?

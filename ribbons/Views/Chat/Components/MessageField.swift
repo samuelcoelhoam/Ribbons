@@ -10,10 +10,7 @@ import UIKit
 
 struct MessageField: View {
     @StateObject var chatService = ChatService.shared
-    //    @ObservedObject var chatViewModel = ChatViewModel()
-        var chat: Chat
-    //    @ObservedObject var replyViewModel: ReplyViewModel
-    //    @State private var message = ""
+    var chat: Chat
     @StateObject private var audioRecorder = AudioRecorder()
     
     @ObservedObject var viewModel: ChatViewModel
@@ -56,6 +53,8 @@ struct MessageField: View {
             } else if let match = replyViewModel.replyingToMatch {
                 viewModel.sendReplyMatch(text: message, match: match)
                 print(match.id)
+            } else if let item = replyViewModel.replyingToInterest {
+                chatService.sendReplyInterest(text: message, to: chat, repliedToInterest: item)
             }
             replyViewModel.sendReply()
         } else {

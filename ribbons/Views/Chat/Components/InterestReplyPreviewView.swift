@@ -9,6 +9,7 @@ import SwiftUI
 
 struct InterestReplyPreviewView: View {
     let item: MediaItem
+    let isOwner: Bool
     let onCancel: () -> Void
     private var detailText: String {
         item.details?.compactMap { $0 }.joined(separator: ", ") ?? ""
@@ -19,9 +20,16 @@ struct InterestReplyPreviewView: View {
             
             // Título lateral + Card
             HStack( spacing: 8) {
+                if !isOwner {
+                    VStack {
+                        Capsule()
+                            .fill(Color.accentColor)
+                            .frame(width: 4, height: 164)
+                    }
+                }
                 ZStack (alignment: .topLeading){
                     
-                    VStack (alignment: .trailing) {
+                    VStack (alignment: isOwner ? .trailing : .leading) {
                         
                         HStack {
                             Text("Interest")
@@ -37,9 +45,7 @@ struct InterestReplyPreviewView: View {
                                 .padding(.top, 4)
                             SecondaryContentMediaView(item: item, detailText: detailText)
                                 .frame(width: UIScreen.main.bounds.width * 230/390)
-                                .padding(.horizontal, 9)
-                                .padding(.top, 4)
-                                .padding(.bottom, 10)
+                                .padding(.horizontal, 4)
                         }
                         .background(
                             RoundedRectangle(cornerRadius: 20)
@@ -51,10 +57,12 @@ struct InterestReplyPreviewView: View {
                         )
                     }
                 }
-                VStack {
-                    Capsule()
-                        .fill(Color.accentColor)
-                        .frame(width: 4, height: 180)
+                if isOwner {
+                    VStack {
+                        Capsule()
+                            .fill(Color.accentColor)
+                            .frame(width: 4, height: 164)
+                    }
                 }
             }
             

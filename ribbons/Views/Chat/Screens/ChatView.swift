@@ -189,6 +189,7 @@ extension ChatView {
                         Spacer()
                         MatchReplyPreviewView(
                             match: match,
+                            isOwner: true,
                             onCancel: { replyViewModel.cancelReply() }
                         )
                         .transition(.slideAndFade)
@@ -204,6 +205,7 @@ extension ChatView {
                         Spacer()
                         InterestReplyPreviewView(
                             item: item,
+                            isOwner: true,
                             onCancel: { replyViewModel.cancelReply() }
                         )
                         .transition(.slideAndFade)

@@ -13,7 +13,8 @@ struct FeedSection: View {
     var services: [Service]
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var userRepository: UserRepository
-    
+    @EnvironmentObject private var chatListViewModel: ChatListViewModel
+
     @State var showExpanded = false
     @State var selectedItem: MediaItem? = nil
     

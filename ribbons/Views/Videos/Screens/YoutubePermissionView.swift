@@ -65,7 +65,7 @@ struct YoutubePermissionView: View {
                                 Button {
                                     videoViewModel.signIn()
                                 } label: {
-                                    ConnectButton(platform: "youtube", size: 30)
+                                    ConnectButton(platform: "youtube", size: 32)
                                 }
                             }
                             

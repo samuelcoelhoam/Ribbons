@@ -21,6 +21,7 @@ struct ConnectButton: View {
                 Image(platform)
                     .resizable()
                     .frame(width: platform.lowercased() == "hardcover" ? size/2 + size/4 : size, height: platform.lowercased() == "youtube" ? size/2 + size/4 : size)
+                    .padding(.vertical, 8)
                     .background {
                         if platform.lowercased() == "spotify" {
                             RoundedRectangle(cornerRadius: 10)
@@ -28,7 +29,6 @@ struct ConnectButton: View {
                                 .foregroundStyle(Color.black)
                         }
                     }
-                    .padding(.vertical, 8)
                 
                 Text("Connect")
                     .font(.archivo(16, weight: .bold))

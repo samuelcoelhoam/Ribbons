@@ -100,6 +100,17 @@ struct MatchShareStyle2: View {
                         .foregroundStyle(.primaryText)
                     
                     Spacer()
+                    
+                    HStack {
+                        Spacer()
+                        if let service = match.interests.first?.service?.iconName{
+                            Image(service)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
+                                .padding()
+                        }
+                    }
                 }
                 .padding(.leading, 10)
             }

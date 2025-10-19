@@ -68,7 +68,7 @@ struct GameView: View {
                                 Button {
                                     showSteamSheet = true
                                 } label: {
-                                    ConnectButton(platform: "steam", size: 30)
+                                    ConnectButton(platform: "steam", size: 32)
                                 }
                                 .sheet(isPresented: $showSteamSheet) {
                                     SteamLinkSheet(gameViewModel: gameViewModel)

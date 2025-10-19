@@ -16,12 +16,14 @@ struct AddFriendsView: View {
     var body: some View {
         NavigationStack {
             ZStack {
+                // Fundo
                 Image(.backgroundStandard)
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
                     .accessibilityHidden(true)
                 
+                // Botão de voltar fixo no topo
                 VStack {
                     HStack {
                         BackButton()
@@ -30,102 +32,100 @@ struct AddFriendsView: View {
                     }
                     .padding(.top, 50)
                     .padding(.horizontal)
-                    .zIndex(1)
-                    
-                    VStack{
-                        ScrollView {
-                            VStack(alignment: .center, spacing: 24) {
-                                Spacer(minLength: 0)
-                                
-                                Text("Invite your Friends")
-                                    .font(.rowdies(34, weight: .bold))
-                                    .foregroundColor(.primaryText)
-                                    .multilineTextAlignment(.center)
-                                    .padding(.top)
-                                    .accessibilityAddTraits(.isHeader)
-                                    .accessibilityLabel("Invite your Friends")
-                                    .accessibilityHint("Main title for the add friends screen")
-                                
-                                ContactList(toast: $toast)
-                                    .environmentObject(addFriendsViewModel)
-                                    .frame(maxWidth: .infinity, minHeight: 200)
-                                    .padding(.horizontal)
-                                    .accessibilityElement(children: .contain)
-                                    .accessibilityLabel("Contacts list")
-                                    .accessibilityHint("Browse through your contacts to invite friends")
-                                
-                                Text("or")
-                                    .font(.archivo(20))
-                                    .foregroundStyle(.terciaryText)
-                                    .accessibilityLabel("Or use alternative method")
-                                
-                                ShareLinkButton(inviteURL: $inviteURL, user: userRepo.currentUserModel)
-                                    .accessibilityLabel("Share invite link with friends")
-                                    .accessibilityHint("Double tap to share an URL invite to your friends through other apps")
-                                    .padding(.vertical)
-                                    .task {
-                                        FriendRequestService.shared.createOpenFriendRequest { token in
-                                            if let token,
-                                               let url = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(token)") {
-                                                inviteURL = url
-                                            }
+                    Spacer()
+                }
+                .zIndex(1)
+                
+                // Conteúdo principal centralizado
+                VStack {
+                    ScrollView {
+                        VStack(alignment: .center, spacing: 24) {
+                            Text("Invite your Friends")
+                                .font(.rowdies(34, weight: .bold))
+                                .foregroundColor(.primaryText)
+                                .multilineTextAlignment(.center)
+                                .padding(.top)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityLabel("Invite your Friends")
+                                .accessibilityHint("Main title for the add friends screen")
+                            
+                            ContactList(toast: $toast)
+                                .environmentObject(addFriendsViewModel)
+                                .frame(maxWidth: .infinity, minHeight: 200)
+                                .padding(.horizontal)
+                                .accessibilityElement(children: .contain)
+                                .accessibilityLabel("Contacts list")
+                                .accessibilityHint("Browse through your contacts to invite friends")
+                            
+                            Text("or")
+                                .font(.archivo(20))
+                                .foregroundStyle(.terciaryText)
+                                .accessibilityLabel("Or use alternative method")
+                            
+                            ShareLinkButton(inviteURL: $inviteURL, user: userRepo.currentUserModel)
+                                .accessibilityLabel("Share invite link with friends")
+                                .accessibilityHint("Double tap to share an URL invite to your friends through other apps")
+                                .padding(.vertical)
+                                .task {
+                                    FriendRequestService.shared.createOpenFriendRequest { token in
+                                        if let token,
+                                           let url = URL(string: "https://ribbonsdeeplink.vercel.app/invite/\(token)") {
+                                            inviteURL = url
                                         }
                                     }
-                                
-                                if !casualViewModel.hasAddedFriends {
-                                    NavigationLink {
-                                        RootTabView()
-                                            .onAppear {
-                                                casualViewModel.completeAddFriends()
-                                            }
-                                    } label: {
-                                        Text(UserDefaults.standard.bool(forKey: "hasAddedFriends") ? "Invite" : "Next")
-                                            .font(.archivo(18, weight: .bold))
-                                            .frame(maxWidth: .infinity)
-                                            .padding()
-                                            .background(Color.white)
-                                            .foregroundColor(.primaryText)
-                                            .cornerRadius(20)
-                                    }
-                                    .padding(.horizontal)
-                                    .accessibilityLabel(UserDefaults.standard.bool(forKey: "hasAddedFriends") ? "Invite friends" : "Next step")
-                                    .accessibilityHint("Double tap to proceed to the next screen")
                                 }
-                                else {
-                                    Spacer()
+                            
+                            if !casualViewModel.hasAddedFriends {
+                                NavigationLink {
+                                    RootTabView()
+                                        .onAppear {
+                                            casualViewModel.completeAddFriends()
+                                        }
+                                } label: {
+                                    Text(UserDefaults.standard.bool(forKey: "hasAddedFriends") ? "Invite" : "Next")
+                                        .font(.archivo(18, weight: .bold))
+                                        .frame(maxWidth: .infinity)
+                                        .padding()
+                                        .background(Color.white)
+                                        .foregroundColor(.primaryText)
+                                        .cornerRadius(20)
                                 }
-                                
-                                Spacer(minLength: 0)
+                                .padding(.horizontal)
+                                .accessibilityLabel(UserDefaults.standard.bool(forKey: "hasAddedFriends") ? "Invite friends" : "Next step")
+                                .accessibilityHint("Double tap to proceed to the next screen")
                             }
-                            .frame(minHeight: UIScreen.main.bounds.height)
-                            .padding(.horizontal, 20)
-                            .padding(.bottom, 40)
+                            
+                            Spacer(minLength: 0)
                         }
-                        .accessibilityElement(children: .contain)
-                        .accessibilityLabel("Add friends screen")
-                        .onAppear {
-                            casualViewModel.finishOnboarding()
-                        }
-                        .sheet(item: $addFriendsViewModel.selectedContact) { contact in
-                            if let phone = contact.phoneNumbers.first?.value.stringValue, let link = inviteURL {
-                                SMSView(
-                                    recipients: [phone],
-                                    bodyText: "Join Ribbons with me!! Click the link below: \n\(link)",
-                                    onSend: {
-                                        toast = Toast(
-                                            style: .success,
-                                            message: "Message sent to \(contact.givenName)!",
-                                            width: 260
-                                        )
-                                    }
-                                )
-                                .accessibilityLabel("Send SMS to \(contact.givenName)")
-                            }
-                        }
-                        .toastView(toast: $toast)
-                        .navigationBarBackButtonHidden(true)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 40)
+                        .multilineTextAlignment(.center)
+                        .frame(minHeight: UIScreen.main.bounds.height * 0.8)
                     }
                 }
+                .padding(.top, 80) // para não sobrepor o botão de voltar
+                .onAppear {
+                    casualViewModel.finishOnboarding()
+                }
+                .sheet(item: $addFriendsViewModel.selectedContact) { contact in
+                    if let phone = contact.phoneNumbers.first?.value.stringValue, let link = inviteURL {
+                        SMSView(
+                            recipients: [phone],
+                            bodyText: "Join Ribbons with me!! Click the link below: \n\(link)",
+                            onSend: {
+                                toast = Toast(
+                                    style: .success,
+                                    message: "Message sent to \(contact.givenName)!",
+                                    width: 260
+                                )
+                            }
+                        )
+                        .accessibilityLabel("Send SMS to \(contact.givenName)")
+                    }
+                }
+                .toastView(toast: $toast)
+                .navigationBarBackButtonHidden(true)
             }
         }
     }

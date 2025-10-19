@@ -916,6 +916,7 @@
       }
     },
     "Add friends screen" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

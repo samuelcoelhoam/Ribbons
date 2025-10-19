@@ -107,6 +107,17 @@ struct InterestShareStyle: View {
                         .foregroundStyle(.primaryText)
                     
                     Spacer()
+                    
+                    HStack {
+                        Spacer()
+                        if let service = interest?.service?.iconName{
+                            Image(service)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
+                                .padding()
+                        }
+                    }
                 }
                 .padding(.leading, 20)
                 .padding(.bottom, 10)

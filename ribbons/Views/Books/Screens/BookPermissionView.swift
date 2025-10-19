@@ -62,7 +62,7 @@ struct BookPermissionView: View {
                                 Button {
                                     showHardcoverSheet = true
                                 } label: {
-                                    ConnectButton(platform: "hardcover", size: 30)
+                                    ConnectButton(platform: "hardcover", size: 32)
                                 }
                                 .sheet(isPresented: $showHardcoverSheet) {
                                     HardcoverLinkSheet(bookViewModel: bookViewModel)

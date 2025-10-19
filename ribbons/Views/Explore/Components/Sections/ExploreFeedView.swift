@@ -18,7 +18,6 @@ struct FeedSection: View {
     @State private var chatInterest: MediaItem? = nil
     let chatService = ChatService.shared
     @State private var navigateToChat = false
-
     @State var showExpanded = false
     @State var selectedItem: MediaItem? = nil
     

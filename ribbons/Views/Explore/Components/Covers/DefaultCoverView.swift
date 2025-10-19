@@ -30,15 +30,6 @@ struct DefaultCoverView: View {
     private var cornerRadius: CGFloat {
         expanded ? 20 : 40
     }
-
-    private var scaleMode: ContentMode {
-        if service == .game {
-            return .fit
-        } else {
-            return .fill
-        }
-    }
-
     
     private var scaleMode: ContentMode {
         if service == .game {
@@ -46,7 +37,7 @@ struct DefaultCoverView: View {
         } else {
             return .fill
         }
-    }
+    }g
     
     var body: some View {
         if let urlString = imageURL,

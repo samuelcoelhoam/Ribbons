@@ -11,7 +11,8 @@ import CloudKit
 struct InterestView: View {
     let user: User
     @EnvironmentObject var userRepository: UserRepository
-    
+    @EnvironmentObject var exploreViewModel: ExploreViewModel
+
     @State private var interests: [InterestItem] = []
     @State private var isLoading = true
     @State private var shouldShowDelete = false
@@ -22,6 +23,11 @@ struct InterestView: View {
     @State private var selectedItem: MediaItem? = nil
     @State private var navigateToShare = false
     @State private var shareInterest: MediaItem? = nil
+    
+    @State private var targetChat: Chat?
+    @State private var chatInterest: MediaItem? = nil
+    let chatService = ChatService.shared
+    @State private var navigateToChat = false
     
     var filters: [MediaCategory] = [.album, .artist, .channel, .game, .book, .video]
     
@@ -150,8 +156,10 @@ struct InterestView: View {
                     item: item,
                     selectedItem: $selectedItem,
                     interestToShare: $shareInterest,
-                    navigateToShare: $navigateToShare
-                )
+                    navigateToShare: $navigateToShare,
+                    onReply: {
+                        handleReply(for: selectedItem!)
+                    })
                 .environmentObject(userRepository)
             } else {
                 EmptyView()
@@ -165,6 +173,15 @@ struct InterestView: View {
                     .environmentObject(userRepository)
             }
         }
+        .navigationDestination(isPresented: $navigateToChat) {
+            if let chat = targetChat, let match = chatInterest {
+                ChatView(chat: chat, item: match)
+                    .environmentObject(ChatService.shared)
+                    .environmentObject(exploreViewModel)
+            } else {
+                EmptyView()
+            }
+        }
     }
     
     // MARK: - Função auxiliar
@@ -175,6 +192,20 @@ struct InterestView: View {
                 self.interests = items
                 self.isLoading = false
             }
+        }
+    }
+    
+    private func handleReply(for item: MediaItem) {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            selectedItem = nil
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            
+            targetChat = chatService.chats.first(where: { $0.userIds.contains(item.owner?.userId ?? " ") })
+                chatInterest = item
+                navigateToChat = true
+            
         }
     }
 }

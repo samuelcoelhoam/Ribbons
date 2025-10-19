@@ -10,7 +10,8 @@ import SwiftUI
 struct MediaCardMedium: View {
     @State var item: MediaItem
     @EnvironmentObject var userRepository: UserRepository
-    
+    var onReply: () -> Void
+
     var body: some View {
         
             VStack(spacing: 10) {
@@ -48,7 +49,7 @@ struct MediaCardMedium: View {
                             iconColor: .pinkButton.opacity(0.4),
                             arrowColor: .white,
                             text: "Reply",
-                            onEnded: { print("Ação concluída!") }
+                            onEnded: { onReply() }
                         )
                         .padding(.bottom, 10)
                     }

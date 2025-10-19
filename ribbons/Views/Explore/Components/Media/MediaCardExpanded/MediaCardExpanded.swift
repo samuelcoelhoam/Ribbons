@@ -17,18 +17,21 @@ struct MediaCardExpanded: View {
         guard let currentUser = userRepository.currentUserModel else { return false }
         return item.owner?.recordID == currentUser.recordID
     }
-    
+    var onReply: () -> Void
+
     @Binding var navigateToShare: Bool
     @Binding var selectedInterest: MediaItem?
     @Binding var interestToShare: MediaItem?
     
-    init(item: MediaItem, userRepository: UserRepository, exploreViewModel: ExploreViewModel,navigateToShare: Binding<Bool>, selectedItem:  Binding<MediaItem?>, interestToShare: Binding<MediaItem?>) {
+    init(item: MediaItem, userRepository: UserRepository, exploreViewModel: ExploreViewModel, onReply: @escaping () -> Void,navigateToShare: Binding<Bool>, selectedItem:  Binding<MediaItem?>, interestToShare: Binding<MediaItem?>) {
         self.item = item
         //self._showExpanded = showExpanded
         //self._navigateToChat = navigateToChat
+        self.onReply = onReply
         self._navigateToShare = navigateToShare
         self._selectedInterest = selectedItem
         self._interestToShare = interestToShare
+    
     }
     
     var body: some View {
@@ -119,7 +122,7 @@ struct MediaCardExpanded: View {
                         iconColor: .pinkButton.opacity(0.4),
                         arrowColor: .white,
                         text: "Reply",
-                        onEnded: { print("Ação concluída!") }
+                        onEnded: { onReply() }
                     )
                     
                     

@@ -17,39 +17,27 @@ struct DefaultCoverView: View {
     private var height: CGFloat {
         if expanded {
             switch service {
-            case .game:
-                return size / 2
             case .video:
                 return size * 9 / 16
             default:
                 return size
             }
         } else {
-            return (service == .game) ? size / 2 : size
-        }
-    }
-    
-    private var realSize: CGFloat {
-        if expanded {
-            switch service {
-            case .video:
-                return size
-            default:
-                return size
-            }
-        } else {
-            return (service == .game) ? size / 2 : size
+            return size
         }
     }
     
     private var cornerRadius: CGFloat {
-        if service == .game {
-            return 20
-        } else {
-            return expanded ? 20 : 40
-        }
+        expanded ? 20 : 40
     }
     
+    private var scaleMode: ContentMode {
+        if service == .game {
+            return .fit
+        } else {
+            return .fill
+        }
+    }
     
     var body: some View {
         if let urlString = imageURL,
@@ -58,23 +46,24 @@ struct DefaultCoverView: View {
                 switch phase {
                 case .empty:
                     Color.gray.opacity(0.3)
-                        .frame(width: realSize, height: height)
+                        .frame(width: size, height: height)
                 case .success(let image):
                     image
                         .resizable()
-                        .scaledToFill()
-                        .frame(width: realSize, height: height)
+                        .aspectRatio(contentMode: scaleMode)
+                        .frame(width: size, height: height)
+                        .clipped()
                 case .failure:
                     Image(systemName: "photo")
                         .resizable()
-                        .scaledToFit()
-                        .frame(width: realSize, height: height)
+                        .aspectRatio(contentMode: scaleMode)
+                        .frame(width: size, height: height)
                         .foregroundColor(.gray)
                 @unknown default:
                     EmptyView()
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius ))
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         } else {
             Color.gray.opacity(0.3)
                 .frame(width: size, height: size)
@@ -82,4 +71,3 @@ struct DefaultCoverView: View {
         }
     }
 }
-

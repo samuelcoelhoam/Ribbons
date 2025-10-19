@@ -21,7 +21,7 @@ struct MyFlashCardView: View {
     var onImageTapped: () -> Void
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 0) {
             ZStack(alignment: .bottomTrailing) {
                 Button(action: onImageTapped) {
                     Group {
@@ -113,7 +113,9 @@ struct MyFlashCardView: View {
                 .font(.archivo(13, weight: .regular))
                 .foregroundStyle(.offBlack)
                 .padding(.horizontal)
+                .padding(.top, 2)
         }
+        .padding(.top, -6)
         .onAppear(perform: loadLatestFlashImage)
         .onChange(of: flashFeedViewModel.flashesByUser.first(where: {
             $0.user.recordID == userRepository.currentUser?.recordID

@@ -14,6 +14,10 @@ struct FeedSection: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject private var chatListViewModel: ChatListViewModel
+    @State private var targetChat: Chat?
+    @State private var chatInterest: MediaItem? = nil
+    let chatService = ChatService.shared
+    @State private var navigateToChat = false
 
     @State var showExpanded = false
     @State var selectedItem: MediaItem? = nil
@@ -40,7 +44,9 @@ struct FeedSection: View {
             set: { if !$0 { selectedItem = nil } }
         )) {
             if let item = selectedItem {
-                OpenMediaCard(item: item, selectedItem: $selectedItem, interestToShare: $shareInterest, navigateToShare: $navigateToShare)
+                OpenMediaCard(item: item, selectedItem: $selectedItem, interestToShare: $shareInterest, navigateToShare: $navigateToShare, onReply: {
+                    handleReply(for: selectedItem!)
+                })
                     .environmentObject(userRepository)
                     .environmentObject(exploreViewModel)
             } else {
@@ -52,6 +58,29 @@ struct FeedSection: View {
                 ShareInterestView(interest: shareInterest)
                     .environmentObject(userRepository)
             }
+        }
+        .navigationDestination(isPresented: $navigateToChat) {
+            if let chat = targetChat, let match = chatInterest {
+                ChatView(chat: chat, item: match)
+                    .environmentObject(ChatService.shared)
+                    .environmentObject(exploreViewModel)
+            } else {
+                EmptyView()
+            }
+        }
+    }
+    
+    private func handleReply(for item: MediaItem) {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            selectedItem = nil
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            
+            targetChat = chatService.chats.first(where: { $0.userIds.contains(item.owner?.userId ?? " ") })
+                chatInterest = item
+                navigateToChat = true
+            
         }
     }
 }

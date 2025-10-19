@@ -53,7 +53,6 @@ struct MatchReplyPreviewView: View {
                                         .resizable()
                                         .frame(width: 48, height: 48)
                                 }
-                                
                                 Text(currentUser?.name ?? "Você")
                                     .font(.archivo(14, weight: .medium))
                                     .lineLimit(1)

@@ -46,20 +46,24 @@ struct InterestShareStyle: View {
                     
                     VStack(spacing: 30) {
                         if showStars {
-                            if (interest?.rate) != nil {
-                                HStack(spacing: 15) {
+                            if (interest?.rate != nil) && (interest?.rate ?? 0 > 0) {
+                                HStack(spacing: 2) {
                                     ForEach(0..<max(interest?.rate ?? 0, 0), id: \.self) { _ in
                                         Text("⭐️")
-                                            .font(.system(size: 25))
+                                            .font(.system(size: 12))
                                             .transition(.opacity.combined(with: .scale))
                                     }
                                 }
+                                .padding()
                             } else {
                                 Image(systemName: "star.slash")
+                                    .font(.system(size: 12))
                                     .foregroundStyle(.secondaryText)
-                                    .font(.system(size: 25))
+                                    .transition(.opacity.combined(with: .scale))
+                                    .padding()
+                                }
                             }
-                        }
+                        
                         
                         if showPlays {
                             if let interest = interest {

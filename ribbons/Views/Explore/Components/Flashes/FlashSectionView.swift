@@ -22,6 +22,7 @@ struct FlashSectionView: View {
                 MyFlashCardView(onImageTapped: handleMyFlashTapped)
                     .environmentObject(flashFeedViewModel)
                     .padding(.leading, 5)
+                    .padding(.trailing, -6)
                 
                 // Cards dos amigos
                 ForEach(friendFlashUsers, id: \.user.recordID) { userFlashes in

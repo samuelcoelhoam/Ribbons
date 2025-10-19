@@ -208,7 +208,10 @@ struct ConfigurationView: View {
                                 }) {
                                     HStack {
                                         Image(.instaLogo)
+<<<<<<< HEAD
                                             .renderingMode(.template)
+=======
+>>>>>>> 27db90c (feat:[RIB-254] Adicionando o follow us do instagram)
                                             .frame(width: 22)
                                             .accessibilityHidden(true)
                                         

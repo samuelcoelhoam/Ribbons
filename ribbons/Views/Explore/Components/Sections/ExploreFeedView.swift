@@ -14,6 +14,7 @@ struct FeedSection: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject private var chatListViewModel: ChatListViewModel
+
     @State private var targetChat: Chat?
     @State private var chatInterest: MediaItem? = nil
     let chatService = ChatService.shared

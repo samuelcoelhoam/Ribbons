@@ -47,7 +47,7 @@ struct MatchView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     FilterButton(
-                        label: "All",
+                        label: NSLocalizedString("all_label", comment: ""),
                         isSelected: selectedCategory == nil
                     ) {
                         selectedCategory = nil

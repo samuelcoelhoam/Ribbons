@@ -122,7 +122,10 @@ struct MessageRow: View {
         case .text:
             Text(message.text)
                 .padding(10)
-                .background(RoundedRectangle(cornerRadius: 15).fill(isCurrentUser ? Color.primaryText : Color.grayLight))
+                .background(Rectangle()
+                    .fill(isCurrentUser ? Color.primaryText : Color.grayLight)
+                    .cornerRadius(15, corners: isCurrentUser ? [.bottomLeft,.topLeft,.topRight] : [.bottomRight,.topLeft,.topRight])
+                )
                 .foregroundColor(isCurrentUser ? .ourWhite : .secondaryText)
         case .photo:
             if let image = viewModel.image {

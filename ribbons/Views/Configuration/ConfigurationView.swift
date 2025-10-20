@@ -208,6 +208,7 @@ struct ConfigurationView: View {
                                 }) {
                                     HStack {
                                         Image(.instaLogo)
+                                            .renderingMode(.template)
                                             .frame(width: 22)
                                             .accessibilityHidden(true)
                                         

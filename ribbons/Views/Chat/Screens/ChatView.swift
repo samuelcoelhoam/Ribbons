@@ -168,7 +168,7 @@ extension ChatView {
                     .fill(.ultraThinMaterial)
                     .overlay(
                         Rectangle()
-                            .stroke(Color.white, lineWidth: 1)
+                            .stroke(Color.ourWhite, lineWidth: 1)
                             .padding(.horizontal, 1)
                     )
                     .frame(height: 135)
@@ -234,7 +234,7 @@ extension ChatView {
                         .cornerRadius(20, corners: [.topLeft, .topRight])
                         .overlay(
                             RoundedRectangle(cornerRadius: 20)
-                                .stroke(Color.white, lineWidth: 1)
+                                .stroke(Color.ourWhite, lineWidth: 1)
                                 .padding(.horizontal, 1)
                         )
                         .ignoresSafeArea(.all, edges: .bottom)
@@ -260,7 +260,7 @@ extension ChatView {
                         .font(.system(size: 19, weight: .semibold))
                         .foregroundColor(.primaryText)
                         .padding(12)
-                        .background(Circle().fill(Color.white))
+                        .background(Circle().fill(Color.ourWhite))
                         .shadow(radius: 2)
                 }
                 Spacer()
@@ -275,7 +275,7 @@ extension ChatView {
                 .cornerRadius(20, corners: [.bottomLeft, .bottomRight])
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
-                        .stroke(Color.white, lineWidth: 1)
+                        .stroke(Color.ourWhite, lineWidth: 1)
                         .padding(.horizontal, 1)
                 )
                 .frame(height: 135)

@@ -128,10 +128,10 @@ private extension PostFlash {
                 // Botão principal
                 ZStack {
                     Circle()
-                        .stroke(Color.white, lineWidth: 8)
+                        .stroke(Color.ourWhite, lineWidth: 8)
                         .frame(width: 90, height: 90)
                     Circle()
-                        .fill(isRecording ? .red : .white)
+                        .fill(isRecording ? .red : .ourWhite)
                         .frame(width: 70, height: 70)
                 }
                 .onTapGesture {

@@ -41,7 +41,7 @@ struct CapsuleTab: View {
         )
         .overlay(
             Capsule()
-                .stroke(Color.white, lineWidth: 1)
+                .stroke(Color.ourWhite, lineWidth: 1)
         )
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Section selector")

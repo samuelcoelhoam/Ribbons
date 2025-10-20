@@ -25,16 +25,16 @@ struct ServiceButton: View {
         .background {
             if isActive {
                 Capsule()
-                    .fill(.white.opacity(0.3))
+                    .fill(.ourWhite.opacity(0.3))
                     .overlay(
-                        Capsule().stroke(Color.white, lineWidth: 1)
+                        Capsule().stroke(Color.ourWhite, lineWidth: 1)
                     )
             } else {
                 Color.primaryText
                     .clipShape(Capsule())
             }
         }
-        .foregroundColor(isActive ? .secondary : .white)
+        .foregroundColor(isActive ? .secondary : .ourWhite)
     }
 }
 

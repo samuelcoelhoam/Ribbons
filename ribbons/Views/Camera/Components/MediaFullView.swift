@@ -31,7 +31,7 @@ struct MediaFullView: View {
             } else {
                 Color.black.ignoresSafeArea()
                 ProgressView()
-                    .tint(.white)
+                    .tint(.ourWhite)
             }
         }
     }

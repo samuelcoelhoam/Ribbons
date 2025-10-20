@@ -150,7 +150,7 @@ struct CustomVideoPlayerView: View {
                     Image(systemName: "play.circle.fill")
                         .resizable()
                         .frame(width: 80, height: 80)
-                        .foregroundColor(.white)
+                        .foregroundColor(.ourWhite)
                         .opacity(0.8)
                 }
             }
@@ -169,7 +169,7 @@ struct VideoTimelineView: View {
             ZStack(alignment: .leading) {
                 // Background da timeline
                 Rectangle()
-                    .fill(Color.white.opacity(0.2))
+                    .fill(Color.ourWhite.opacity(0.2))
                     .frame(height: 50)
                     .cornerRadius(8)
                 
@@ -189,13 +189,13 @@ struct VideoTimelineView: View {
                 
                 // Progresso atual
                 Rectangle()
-                    .fill(Color.white.opacity(0.6))
+                    .fill(Color.ourWhite.opacity(0.6))
                     .frame(width: progressWidth, height: 50)
                     .cornerRadius(8)
                 
                 // Indicador de tempo atual
                 Circle()
-                    .fill(Color.white)
+                    .fill(Color.ourWhite)
                     .frame(width: 16, height: 16)
                     .shadow(radius: 2)
                     .offset(x: progressWidth - 8)
@@ -224,13 +224,13 @@ struct VideoTimelineView: View {
             // Tempo atual e total
             HStack {
                 Text(playerManager.formattedCurrentTime)
-                    .foregroundColor(.white)
+                    .foregroundColor(.ourWhite)
                     .font(.system(size: 12, weight: .medium))
                 
                 Spacer()
                 
                 Text(playerManager.formattedDuration)
-                    .foregroundColor(.white)
+                    .foregroundColor(.ourWhite)
                     .font(.system(size: 12, weight: .medium))
             }
         }
@@ -376,7 +376,7 @@ struct VideoTrimView: View {
                 } label: {
                     Text("Aplicar Recorte")
                         .font(.headline)
-                        .foregroundColor(.white)
+                        .foregroundColor(.ourWhite)
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(Color.blue)
@@ -415,7 +415,7 @@ struct VideoTrimView: View {
                 .overlay(
                     Image(systemName: isStart ? "line.horizontal.3" : "line.horizontal.3")
                         .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(.ourWhite)
                 )
                 .offset(y: isStart ? -35 : 35)
         }

@@ -86,7 +86,7 @@ struct AddFriendsView: View {
                                         .font(.archivo(18, weight: .bold))
                                         .frame(maxWidth: .infinity)
                                         .padding()
-                                        .background(Color.white)
+                                        .background(Color.ourWhite)
                                         .foregroundColor(.primaryText)
                                         .cornerRadius(20)
                                 }

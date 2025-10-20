@@ -34,7 +34,7 @@ struct DigitalButton: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(.white.opacity(0.6))
+                .fill(.ourWhite.opacity(0.6))
                 .frame(width: size + (size/1.5), height: size + (size/1.5))
                 .overlay(
                     Text(circleText)
@@ -45,7 +45,7 @@ struct DigitalButton: View {
             
 
             Circle()
-                .fill(.white)
+                .fill(.ourWhite)
                 .frame(width: size, height: size)
             
             Image(.digital)

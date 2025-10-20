@@ -13,7 +13,7 @@ struct TopRow: View {
     var body: some View {
         Text(text)
             .font(.archivo(13, weight: .semiBold))
-            .foregroundStyle(.white)
+            .foregroundStyle(.ourWhite)
             .frame(width: 120, height: 40)
             .background(
                 RoundedRectangle(cornerRadius: 10)
@@ -185,7 +185,7 @@ struct PrivacyPolicyView: View {
                     )
                     .overlay(
                         Capsule()
-                            .stroke(.white, lineWidth: 2)
+                            .stroke(.ourWhite, lineWidth: 2)
                     )
                     .padding(.horizontal, 40)
                     .accessibilityLabel("I am aware button")

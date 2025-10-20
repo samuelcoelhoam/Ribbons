@@ -106,7 +106,7 @@ struct ConfigurationView: View {
                         .background(.thinMaterial)
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(Color.white, lineWidth: 1)
+                                .stroke(Color.ourWhite, lineWidth: 1)
                         )
                         .cornerRadius(16)
                         .accessibilityElement(children: .contain)
@@ -187,7 +187,7 @@ struct ConfigurationView: View {
                         .background(.thinMaterial)
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(Color.white, lineWidth: 1)
+                                .stroke(Color.ourWhite, lineWidth: 1)
                         )
                         .cornerRadius(16)
                         .accessibilityElement(children: .contain)
@@ -225,7 +225,7 @@ struct ConfigurationView: View {
                             .background(.thinMaterial)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 16)
-                                    .stroke(Color.white, lineWidth: 1)
+                                    .stroke(Color.ourWhite, lineWidth: 1)
                             )
                             .cornerRadius(16)
                             .accessibilityElement(children: .contain)
@@ -284,7 +284,7 @@ struct ConfigurationView: View {
                         .background(.thinMaterial)
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(Color.white, lineWidth: 1)
+                                .stroke(Color.ourWhite, lineWidth: 1)
                         )
                         .cornerRadius(16)
                         .accessibilityElement(children: .contain)
@@ -304,10 +304,10 @@ struct ConfigurationView: View {
                         Color.black.opacity(0.4).ignoresSafeArea()
                         VStack(spacing: 12) {
                             ProgressView()
-                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                                .progressViewStyle(CircularProgressViewStyle(tint: .ourWhite))
                                 .accessibilityLabel("Processing")
                             Text("Deleting…")
-                                .foregroundColor(.white)
+                                .foregroundColor(.ourWhite)
                                 .font(.archivo(16, weight: .medium))
                         }
                         .padding(24)

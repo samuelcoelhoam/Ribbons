@@ -46,7 +46,7 @@ struct FriendRequestNotificationView: View {
                             } label: {
                                 Text("Accept")
                                     .font(.archivo(12, weight: .semiBold))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(.ourWhite)
                                     .padding(.horizontal, 16)
                                     .padding(.vertical, 8)
                                     .background(

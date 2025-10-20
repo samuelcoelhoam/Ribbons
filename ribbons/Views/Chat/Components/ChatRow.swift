@@ -71,7 +71,7 @@ struct ChatRow: View {
                 if unreadCount > 0 {
                     Text("\(unreadCount)")
                         .font(.caption)
-                        .foregroundColor(.white)
+                        .foregroundColor(.ourWhite)
                         .padding(8)
                         .background(Color.primaryText)
                         .clipShape(Circle())

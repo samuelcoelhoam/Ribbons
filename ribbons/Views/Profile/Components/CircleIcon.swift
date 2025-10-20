@@ -28,7 +28,7 @@ struct CircleIcon: View {
             self.background = AnyShapeStyle(background)
             self.lineOpacity = 0
         } else {
-            self.background = AnyShapeStyle(Color.white.opacity(0.3))
+            self.background = AnyShapeStyle(Color.ourWhite.opacity(0.3))
             self.lineOpacity = 1
         }
     }
@@ -40,6 +40,6 @@ struct CircleIcon: View {
             .frame(width: size, height: size)
             .frame(width: frameSize, height: frameSize)
             .background(Circle().fill(background))
-            .overlay(Circle().stroke(.white.opacity(lineOpacity), lineWidth: 1))
+            .overlay(Circle().stroke(.ourWhite.opacity(lineOpacity), lineWidth: 1))
     }
 }

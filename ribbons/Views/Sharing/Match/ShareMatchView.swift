@@ -54,11 +54,11 @@ struct ShareMatchView: View {
                         .animation(.easeInOut(duration: 0.4), value: selectedSection)
                         .background(
                             RoundedRectangle(cornerRadius: 20)
-                                .fill(.white.opacity(0.4))
+                                .fill(.ourWhite.opacity(0.4))
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 20)
-                                .stroke(.white, lineWidth: 1)
+                                .stroke(.ourWhite, lineWidth: 1)
                         )
                         .frame(maxWidth: .infinity, minHeight: 550, maxHeight: 550)
                         
@@ -106,7 +106,7 @@ struct ShareMatchView: View {
                                 Text("Share")
                                     .font(.archivo(16, weight: .bold))
                             }
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.ourWhite)
                             .padding()
                             .frame(maxWidth: .infinity)
                             .background(

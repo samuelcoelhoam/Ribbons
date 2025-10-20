@@ -30,7 +30,7 @@ struct MediaPreviewScreen: View {
                 Color.black.ignoresSafeArea()
                 ProgressView()
                     .scaleEffect(1.5)
-                    .tint(.white)
+                    .tint(.ourWhite)
             } else if let current = selectedMedia {
                 MediaFullView(media: current)
                     .ignoresSafeArea()
@@ -46,7 +46,7 @@ struct MediaPreviewScreen: View {
                             onDismiss?() // Sempre volta para MessageField
                         }) {
                             Image(systemName: "chevron.left")
-                                .foregroundColor(.white)
+                                .foregroundColor(.ourWhite)
                                 .font(.system(size: 22, weight: .bold))
                                 .padding()
                                 .background(Color.black.opacity(0.5))
@@ -60,7 +60,7 @@ struct MediaPreviewScreen: View {
                             onAddMoreMedia?()
                         }) {
                             Image(systemName: "plus")
-                                .foregroundColor(.white)
+                                .foregroundColor(.ourWhite)
                                 .font(.system(size: 22, weight: .bold))
                                 .padding()
                                 .background(Color.black.opacity(0.5))
@@ -101,14 +101,14 @@ struct MediaPreviewScreen: View {
                             )
                             .frame(height: 40)
                             .padding(.horizontal)
-                            .background(Color.white.opacity(0.9))
+                            .background(Color.ourWhite.opacity(0.9))
                             .cornerRadius(10)
                             
                             Button {
                                 sendMediaMessages()
                             } label: {
                                 Image(systemName: "paperplane.fill")
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.ourWhite)
                                     .padding()
                                     .background(Color.blue)
                                     .clipShape(Circle())

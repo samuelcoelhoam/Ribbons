@@ -67,12 +67,12 @@ struct MediaSearchCardView: View {
                     image: Image(systemName: wasTapped ? "" : "plus"),
                     background: wasTapped ? Color.primaryText : .thickMaterial
                 )
-                .foregroundStyle(wasTapped ? Color.white : .primaryText)
+                .foregroundStyle(wasTapped ? Color.ourWhite : .primaryText)
                 .overlay {
                     if wasTapped {
                         Image(systemName: "checkmark")
                             .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(.white)
+                            .foregroundColor(.ourWhite)
                             .rotationEffect(.degrees(animateCheck ? 360 : 0))
                             .scaleEffect(animateCheck ? 1.0 : 0.8)
                     }

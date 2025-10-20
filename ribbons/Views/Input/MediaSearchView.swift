@@ -31,7 +31,7 @@ struct MediaSearchView: View {
             .padding(12)
             .background(
                 RoundedRectangle(cornerRadius: 20)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.ourWhite)
                     .shadow(color: .secondaryText.opacity(0.4), radius: 2)
             )
             .frame(maxWidth: UIScreen.main.bounds.width * 0.9)

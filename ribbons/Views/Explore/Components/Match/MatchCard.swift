@@ -37,11 +37,11 @@ struct MatchCard: View {
             .padding(20)
             .background(
                 RoundedRectangle(cornerRadius: 20)
-                    .fill(.white.opacity(0.3))
+                    .fill(.ourWhite.opacity(0.3))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 20)
-                    .stroke(.white, lineWidth: 2)
+                    .stroke(.ourWhite, lineWidth: 2)
             )
 //            .padding(.horizontal, 8)
             .accessibilityElement(children: .contain)
@@ -146,9 +146,9 @@ private extension MatchCard {
         Button {
             openOrCreateChat()
         } label: {
-            Image(systemName: "message")
+            Image("chatMessage")
                 .font(.system(size: 22))
-                .foregroundStyle(.white)
+                .foregroundStyle(.newWhite)
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 20)

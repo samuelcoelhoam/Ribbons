@@ -20,8 +20,8 @@ struct GlassBackground: View {
             .fill(
                 LinearGradient(
                     gradient: Gradient(colors: [
-                        .white.opacity(refraction/100 * 0.3),
-                        .white.opacity((refraction/100 * 0.3) * (1 - frost/100))
+                        .ourWhite.opacity(refraction/100 * 0.3),
+                        .ourWhite.opacity((refraction/100 * 0.3) * (1 - frost/100))
                     ]),
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
@@ -34,7 +34,7 @@ struct GlassBackground: View {
                     .fill(
                         RadialGradient(
                             gradient: Gradient(colors: [
-                                .white.opacity(dispersion/100 * 0.2),
+                                .ourWhite.opacity(dispersion/100 * 0.2),
                                 .clear
                             ]),
                             center: .center,
@@ -46,7 +46,7 @@ struct GlassBackground: View {
             .background(
                 LinearGradient(
                     gradient: Gradient(colors: [
-                        .white.opacity(0.1),
+                        .ourWhite.opacity(0.1),
                         .clear
                     ]),
                     startPoint: .top,

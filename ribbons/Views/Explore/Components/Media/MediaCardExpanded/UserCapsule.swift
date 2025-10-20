@@ -39,11 +39,11 @@ struct UserCapsule: View {
         .padding(.vertical, 5)
         .background(
             Capsule()
-                .fill(.white.opacity(0.3))
+                .fill(.ourWhite.opacity(0.3))
         )
         .overlay(
             Capsule()
-                .stroke(.white, lineWidth: 1)
+                .stroke(.ourWhite, lineWidth: 1)
         )
     }
 }

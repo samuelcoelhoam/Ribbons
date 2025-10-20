@@ -12,6 +12,9 @@ struct MatchReplyPreviewView: View {
     let isOwner: Bool
     let onCancel: () -> Void
     
+    @State private var currentUser: User? = nil
+    @State private var otherUser: User? = nil
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             
@@ -39,7 +42,7 @@ struct MatchReplyPreviewView: View {
                         HStack(spacing: 12) {
                             
                             VStack () {
-                                if let profile = match.users.first?.profilePic {
+                                if let profile = currentUser?.profilePic {
                                     Image(uiImage: profile)
                                         .resizable()
                                         .scaledToFill()
@@ -51,7 +54,7 @@ struct MatchReplyPreviewView: View {
                                         .frame(width: 48, height: 48)
                                 }
                                 
-                                Text(match.users.first?.name ?? "Você")
+                                Text(currentUser?.name ?? "Você")
                                     .font(.archivo(14, weight: .medium))
                                     .lineLimit(1)
                             }
@@ -76,7 +79,7 @@ struct MatchReplyPreviewView: View {
                             }
                             
                             VStack {
-                                if let profile = match.users.last?.profilePic {
+                                if let profile = otherUser?.profilePic {
                                     Image(uiImage: profile)
                                         .resizable()
                                         .scaledToFill()
@@ -88,9 +91,10 @@ struct MatchReplyPreviewView: View {
                                         .frame(width: 48, height: 48)
                                 }
                                 
-                                Text(match.users.last?.name ?? "Amigo")
+                                Text(otherUser?.name ?? "Amigo")
                                     .font(.archivo(14, weight: .medium))
                                     .lineLimit(1)
+                                    .fixedSize()
                             }
                         }
                         .padding()
@@ -99,7 +103,7 @@ struct MatchReplyPreviewView: View {
                                 .fill(.ultraThinMaterial)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 16)
-                                        .stroke(Color.white, lineWidth: 1)
+                                        .stroke(Color.ourWhite, lineWidth: 1)
                                         .padding(.horizontal, 1)
                                 )
                         )
@@ -116,6 +120,26 @@ struct MatchReplyPreviewView: View {
                 }
             }
             
+        }
+        .onAppear(perform: setupUsers)
+    }
+    
+    // MARK: - Identificar quem é o usuário atual e o outro
+    private func setupUsers() {
+        guard let currentUserModel = UserRepository.shared.currentUserModel else {
+            self.currentUser = match.users.first
+            self.otherUser = match.users.last
+            return
+        }
+        
+        if let userMatch = match.users.first(where: { $0.recordID == currentUserModel.recordID }) {
+            // O usuário atual está entre os usuários do match
+            self.currentUser = userMatch
+            self.otherUser = match.users.first(where: { $0.recordID != currentUserModel.recordID })
+        } else {
+            // fallback – caso o currentUserModel ainda não tenha sido carregado
+            self.currentUser = match.users.first
+            self.otherUser = match.users.last
         }
     }
 }

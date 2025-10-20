@@ -28,7 +28,7 @@ struct CamCircleIcon: View {
     var body: some View {
         ZStack {
             Circle()
-                .foregroundStyle(isFlash ? Color.yellow.opacity(0.3) : Color.white.opacity(0.3))
+                .foregroundStyle(isFlash ? Color.yellow.opacity(0.3) : Color.ourWhite.opacity(0.3))
                 .frame(width: frameSize, height: frameSize)
             CircleIcon(image: image, size: size, frameSize: frameSize)
         }

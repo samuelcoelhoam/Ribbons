@@ -169,7 +169,7 @@ struct ProfileView: View {
                     
                     ProgressView("Blocking user...")
                         .padding()
-                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.ourWhite))
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Blocking user, please wait")
                 }

@@ -46,9 +46,9 @@ struct FlashViewer: View {
                     HStack(spacing: 4) {
                         ForEach(0..<viewModel.flashesByUser[viewModel.currentUserIndex].flashes.count, id: \.self) { index in
                             ProgressView(value: progressValue(for: index))
-                                .progressViewStyle(LinearProgressViewStyle(tint: .white))
+                                .progressViewStyle(LinearProgressViewStyle(tint: .ourWhite))
                                 .frame(height: 3)
-                                .background(Color.white.opacity(0.3))
+                                .background(Color.ourWhite.opacity(0.3))
                                 .cornerRadius(2)
                         }
                     }
@@ -79,7 +79,7 @@ struct FlashViewer: View {
                                     // Caso não tenha foto carregada
                                     Image(systemName: "person.crop.circle.fill")
                                         .resizable()
-                                        .foregroundColor(.white.opacity(0.6))
+                                        .foregroundColor(.ourWhite.opacity(0.6))
                                         .frame(width: 36, height: 36)
                                 }
                             }
@@ -100,7 +100,7 @@ struct FlashViewer: View {
                             .fill(Color.black.opacity(0.3))
                             .overlay(RoundedRectangle(cornerRadius: 20)
                                 .fill(background2)
-                                .stroke(.white.opacity(1), lineWidth: 1)
+                                .stroke(.ourWhite.opacity(1), lineWidth: 1)
                             )
                                     )
                         .cornerRadius(20, corners: .allCorners)

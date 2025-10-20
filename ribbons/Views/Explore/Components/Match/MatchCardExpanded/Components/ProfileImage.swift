@@ -20,11 +20,11 @@ struct ProfileImage: View {
             .padding(5)
             .background(
                 Circle()
-                    .fill(.white.opacity(0.4))
+                    .fill(.ourWhite.opacity(0.4))
             )
             .overlay(
                 Circle()
-                    .stroke(.white, lineWidth: 1)
+                    .stroke(.ourWhite, lineWidth: 1)
             )
     }
 }

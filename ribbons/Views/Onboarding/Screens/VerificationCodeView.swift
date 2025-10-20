@@ -31,7 +31,7 @@ struct VerificationCodeView: View {
                             .font(.system(size: 19, weight: .semibold))
                             .foregroundColor(.primaryText)
                             .padding(12)
-                            .background(Circle().fill(Color.white))
+                            .background(Circle().fill(Color.ourWhite))
                             .shadow(radius: 2)
                     }
                     Spacer()
@@ -80,7 +80,7 @@ struct VerificationCodeView: View {
                                 ForEach(0..<6, id: \.self) { index in
                                     ZStack {
                                         RoundedRectangle(cornerRadius: 8)
-                                            .fill(Color.white.opacity(code.count > index ? 1 : 0.6))
+                                            .fill(Color.ourWhite.opacity(code.count > index ? 1 : 0.6))
                                             .frame(width: 48, height: 48)
                                         
                                         Text(code.count > index ? String(code[code.index(code.startIndex, offsetBy: index)]) : "")

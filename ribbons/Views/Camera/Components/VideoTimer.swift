@@ -21,7 +21,7 @@ struct VideoTimer: View {
         ZStack {
             Text(formattedDuration)
                 .font(.archivo(18, weight: .semiBold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.ourWhite)
                 .padding(14)
                 .accessibilityLabel("Timer Count")
                 .accessibilityHint("Here you can find the actual duration of your video")
@@ -32,7 +32,7 @@ struct VideoTimer: View {
                     .foregroundStyle(Color.cyanCam.opacity(0.8))
                 RoundedRectangle(cornerRadius: 24)
                     .foregroundStyle(background)
-                    .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(1), lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: 24).stroke(.ourWhite.opacity(1), lineWidth: 1))
             }
         }
     }

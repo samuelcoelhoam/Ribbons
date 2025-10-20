@@ -32,7 +32,7 @@ struct InterestFilterView: View {
                     CircleIcon(image: Image(systemName: "plus"),
                                size: 16,
                                frameSize: 28,
-                               background: Color.white)
+                               background: Color.ourWhite)
                         .foregroundStyle(.accent)
                         .fontWeight(.bold)
                 }
@@ -48,11 +48,11 @@ struct InterestFilterView: View {
                     Button { selectedCategory = nil } label: {
                         Text("All")
                             .font(.archivo(16, weight: .medium))
-                            .foregroundStyle(selectedCategory == nil ? Color.white : Color.gray.opacity(0.9))
+                            .foregroundStyle(selectedCategory == nil ? Color.ourWhite : Color.gray.opacity(0.9))
                             .padding(.horizontal, 15)
                             .padding(.vertical, 8)
                             .background(
-                                Capsule().fill(selectedCategory == nil ? Color.primaryText :  Color.white.opacity(0.3))
+                                Capsule().fill(selectedCategory == nil ? Color.primaryText :  Color.ourWhite.opacity(0.3))
                             )
                             .overlay(
                                 Capsule().stroke(.offWhite, lineWidth: 1.5)

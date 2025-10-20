@@ -80,10 +80,10 @@ struct InterestShareStyle: View {
                                 }
                                 .padding(10)
                                 .background(
-                                    Capsule().fill(.white.opacity(0.4))
+                                    Capsule().fill(.ourWhite.opacity(0.4))
                                 )
                                 .overlay(
-                                    Capsule().stroke(.white, lineWidth: 1)
+                                    Capsule().stroke(.ourWhite, lineWidth: 1)
                                 )
                             }
                         }

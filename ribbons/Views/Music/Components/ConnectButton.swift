@@ -14,7 +14,7 @@ struct ConnectButton: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 20)
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(.ourWhite.opacity(0.7))
                 .frame(maxWidth: .infinity, maxHeight: 50)
             
             HStack (spacing: 15) {

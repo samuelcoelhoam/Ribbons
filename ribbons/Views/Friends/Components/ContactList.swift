@@ -24,7 +24,7 @@ struct ContactList: View {
         ZStack {
             
             RoundedRectangle(cornerRadius: 20)
-                .fill(.white.opacity(0.3))
+                .fill(.ourWhite.opacity(0.3))
             
             if addFriendsViewModel.registeredContacts.isEmpty &&
                addFriendsViewModel.unregisteredContacts.isEmpty {
@@ -78,7 +78,7 @@ struct ContactList: View {
             }
             
             RoundedRectangle(cornerRadius: 20)
-                .stroke(.white, lineWidth: 1)
+                .stroke(.ourWhite, lineWidth: 1)
 
         }
         .frame(height: UIScreen.main.bounds.height * 0.3)

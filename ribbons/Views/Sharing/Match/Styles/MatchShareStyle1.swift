@@ -74,11 +74,11 @@ struct MatchShareStyle1: View {
                                     .padding(10)
                                     .background(
                                         RoundedRectangle(cornerRadius: 25)
-                                            .fill(.white.opacity(0.6))
+                                            .fill(.ourWhite.opacity(0.6))
                                     )
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 25)
-                                            .stroke(.white, lineWidth: 1)
+                                            .stroke(.ourWhite, lineWidth: 1)
                                     )
                                     .rotationEffect(.degrees(-15))
                                     .offset(x: -60)
@@ -94,11 +94,11 @@ struct MatchShareStyle1: View {
                                     .padding(10)
                                     .background(
                                         RoundedRectangle(cornerRadius: 25)
-                                            .fill(.white.opacity(0.4))
+                                            .fill(.ourWhite.opacity(0.4))
                                     )
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 24)
-                                            .stroke(.white, lineWidth: 1)
+                                            .stroke(.ourWhite, lineWidth: 1)
                                     )
                                     .rotationEffect(.degrees(15))
                                     .offset(x: 60)

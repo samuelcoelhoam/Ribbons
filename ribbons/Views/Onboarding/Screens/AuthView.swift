@@ -13,7 +13,8 @@ struct AuthView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
     @StateObject var styleViewModel = AuthStyleViewModel()
     var log = Logger()
-    
+    @Environment(\.colorScheme) var colorScheme
+
     var body: some View {
         ZStack {
             GeometryReader { geo in
@@ -71,7 +72,7 @@ struct AuthView: View {
                             print("Erro no Sign in with Apple: \(error)")
                         }                    }
                     .clipShape(.rect(cornerRadius: 48))
-                    .signInWithAppleButtonStyle(.white)
+                    .signInWithAppleButtonStyle( colorScheme == .dark ? .black : .white)
                     .frame(maxWidth: 250) // Mantém um limite de largura, mas não o fixa
                     .frame(height: 50) // Manter a altura mínima para o design, mas esteja ciente que pode cortar o texto em extremos.
                     // OU O MAIS SEGURO:

@@ -99,7 +99,7 @@ struct AcceptFriendView: View {
                             } label: {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 20)
-                                        .fill(.white)
+                                        .fill(.ourWhite)
                                     Text("Yes")
                                         .font(.archivo(16, weight: .bold))
                                         .foregroundStyle(.primaryText)

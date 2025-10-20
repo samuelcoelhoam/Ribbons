@@ -95,7 +95,7 @@ struct EditFlashView: View {
                                 ZStack {
                                     Text("Salvar")
                                         .font(.archivo(18, weight: .semiBold))
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(.ourWhite)
                                         .padding(.vertical, 10)
                                     
                                         .padding(.horizontal, 14)
@@ -108,7 +108,7 @@ struct EditFlashView: View {
                                             .foregroundStyle(Color.cyanCam.opacity(0.8))
                                         RoundedRectangle(cornerRadius: 24)
                                             .foregroundStyle(background)
-                                            .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(1), lineWidth: 1))
+                                            .overlay(RoundedRectangle(cornerRadius: 24).stroke(.ourWhite.opacity(1), lineWidth: 1))
                                     }
                                 }
                             }
@@ -161,7 +161,7 @@ struct EditFlashView: View {
                                 .fill(Color.black.opacity(0.3))
                                 .overlay(RoundedRectangle(cornerRadius: 20)
                                     .fill(background2)
-                                    .stroke(.white.opacity(1), lineWidth: 1)
+                                    .stroke(.ourWhite.opacity(1), lineWidth: 1)
                                 )
                                         )
                             .cornerRadius(20, corners: .allCorners)
@@ -197,12 +197,12 @@ struct EditFlashView: View {
                         
                         ZStack {
                             Circle()
-                                .foregroundStyle(Color.white.opacity(0.8))
+                                .foregroundStyle(Color.ourWhite.opacity(0.8))
                                 .frame(width: 90, height: 90)
                             Circle()
                                 .fill(.thinMaterial)
                                 .frame(width: 90, height: 90)
-                                .overlay(Circle().stroke(.white.opacity(1), lineWidth: 1))
+                                .overlay(Circle().stroke(.ourWhite.opacity(1), lineWidth: 1))
                             
                             Image(.sendIcon)
                                 .resizable()

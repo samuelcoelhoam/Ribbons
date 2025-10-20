@@ -94,7 +94,7 @@ struct CustomizeProfileView: View {
                                 showActionSheet = true
                                 print("editar foto")
                             } label: {
-                                CircleIcon(image: Image(systemName: "pencil"), background: Color.white.opacity(0.8))
+                                CircleIcon(image: Image(systemName: "pencil"), background: Color.ourWhite.opacity(0.8))
                                     .foregroundStyle(.primaryText)
                             }
                             .padding(-10)
@@ -116,7 +116,7 @@ struct CustomizeProfileView: View {
                                 .padding(12)
                                 .background(
                                     RoundedRectangle(cornerRadius: 8)
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(.ourWhite)
                                 )
                                 .accessibilityLabel("Name field")
                                 .accessibilityHint("Enter your name")
@@ -170,8 +170,8 @@ struct CustomizeProfileView: View {
                                 .font(.archivo(18, weight: .bold))
                                 .frame(maxWidth: .infinity)
                                 .padding()
-                                .background(isModified ? Color.white : Color.gray.opacity(0.3))
-                                .foregroundColor(isModified ? Color.primaryText : Color.white)
+                                .background(isModified ? Color.ourWhite : Color.gray.opacity(0.3))
+                                .foregroundColor(isModified ? Color.primaryText : Color.ourWhite)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .disabled(!isModified)

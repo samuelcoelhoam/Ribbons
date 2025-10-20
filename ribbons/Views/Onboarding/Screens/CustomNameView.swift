@@ -56,7 +56,7 @@ struct CustomNameView: View {
                         .padding(12)
                         .background(
                             RoundedRectangle(cornerRadius: 8)
-                                .foregroundStyle(.white)
+                                .foregroundStyle(.ourWhite)
                         )
                         .accessibilityLabel("Name Textfielf")
                         .accessibilityHint("Add name or nickname.")
@@ -82,8 +82,8 @@ struct CustomNameView: View {
                         .font(.archivo(18, weight: .bold))
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(name.isEmpty || isLoading ? Color.gray.opacity(0.5) : Color.white)
-                        .foregroundColor(name.isEmpty || isLoading ? Color.white : .primaryText)
+                        .background(name.isEmpty || isLoading ? Color.gray.opacity(0.5) : Color.ourWhite)
+                        .foregroundColor(name.isEmpty || isLoading ? Color.ourWhite : .primaryText)
                         .cornerRadius(20)
                         .padding(.horizontal, 24)
                 }

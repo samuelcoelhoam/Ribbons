@@ -28,10 +28,10 @@ struct ActionButtons: View {
             SliderButton(
                 maxWidth: .infinity,
                 background: .pinkButton.opacity(0.4),
-                borderColor: .white.opacity(0.5),
-                textColor: .white,
+                borderColor: .newWhite.opacity(0.5),
+                textColor: .newWhite,
                 iconColor: .pinkButton.opacity(0.4),
-                arrowColor: .white,
+                arrowColor: .newWhite,
                 text: "Reply",
                 onEnded: {
                     onReply()

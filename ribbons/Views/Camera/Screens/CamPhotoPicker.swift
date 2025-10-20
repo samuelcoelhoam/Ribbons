@@ -56,8 +56,8 @@ struct CamPhotoPicker: View {
                     .padding()
                     Spacer()
                     Circle()
-                        .strokeBorder(Color.white, lineWidth: 4)
-                        .background(Circle().fill(isRecording ? Color.red : Color.white.opacity(0.2)))
+                        .strokeBorder(Color.ourWhite, lineWidth: 4)
+                        .background(Circle().fill(isRecording ? Color.red : Color.ourWhite.opacity(0.2)))
                         .frame(width: 70, height: 70)
                         .onTapGesture {
                             if !isRecording {

@@ -77,8 +77,8 @@ struct FooterMediaView: View {
                 Button {
                     openOrCreateChat()
                 } label: {
-                    Image(systemName: "message")
-                        .foregroundStyle(.white.opacity(0.6))
+                    Image("chatMessage")
+                        .foregroundStyle(.newWhite.opacity(0.6))
                         .font(.system(size: 16))
                 }
                 .padding(.vertical, 10)

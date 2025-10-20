@@ -28,7 +28,7 @@ struct ContactCard: View {
                         .resizable()
                         .frame(width: 40, height: 40)
                         .symbolRenderingMode(.palette)
-                        .foregroundStyle(.secondaryText, .white)
+                        .foregroundStyle(.secondaryText, .ourWhite)
                 }
                 
                 VStack(alignment: .leading) {

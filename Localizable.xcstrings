@@ -1157,12 +1157,12 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "all"
+            "value" : "All"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Todos"
           }
         }

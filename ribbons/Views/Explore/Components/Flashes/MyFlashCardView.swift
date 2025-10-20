@@ -9,7 +9,7 @@ import SwiftUI
 import CloudKit
 
 struct MyFlashCardView: View {
-    let background = AnyShapeStyle(Color.white.opacity(0.9))
+    let background = AnyShapeStyle(Color.ourWhite.opacity(0.9))
     
     @EnvironmentObject var userRepository: UserRepository
     @EnvironmentObject var exploreViewModel: ExploreViewModel
@@ -48,7 +48,7 @@ struct MyFlashCardView: View {
 
 
                                 RoundedRectangle(cornerRadius: 18) // maior que o da imagem
-                                    .fill(Color.white)
+                                    .fill(Color.ourWhite)
                                     .frame(width: 71, height: 71)
                                 Image(uiImage: image)
                                     .resizable()
@@ -104,7 +104,7 @@ struct MyFlashCardView: View {
                         .foregroundStyle(Color.accentColor)
                         .frame(width: 23, height: 23)
                         .background(Circle().fill(.thickMaterial))
-                        .overlay(Circle().stroke(.white, lineWidth: 1))
+                        .overlay(Circle().stroke(.ourWhite, lineWidth: 1))
                 }
                 .offset(x: -4, y: -4)
             }

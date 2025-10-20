@@ -57,7 +57,7 @@ struct PhoneNumberView: View {
                             .padding(.vertical, 12)
                             .background(
                                 RoundedRectangle(cornerRadius: 8)
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(.ourWhite)
                             )
                         }
                         
@@ -85,7 +85,7 @@ struct PhoneNumberView: View {
                         .padding(.vertical, 16)
                         .background(
                             RoundedRectangle(cornerRadius: 8)
-                                .foregroundStyle(.white)
+                                .foregroundStyle(.ourWhite)
                         )
                     }
                 }
@@ -111,8 +111,8 @@ struct PhoneNumberView: View {
                         .font(.archivo(18, weight: .bold))
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(phone.isEmpty || isLoading ? Color.gray.opacity(0.5) : Color.white)
-                        .foregroundColor(phone.isEmpty || isLoading ? Color.white : .primaryText)
+                        .background(phone.isEmpty || isLoading ? Color.gray.opacity(0.5) : Color.ourWhite)
+                        .foregroundColor(phone.isEmpty || isLoading ? Color.ourWhite : .primaryText)
                         .cornerRadius(20)
                         .padding(.horizontal, 24)
                 }

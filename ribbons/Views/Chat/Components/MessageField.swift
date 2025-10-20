@@ -30,7 +30,7 @@ struct MessageField: View {
                 } label: {
                     ZStack {
                         Image(systemName: "paperplane.fill")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.ourWhite)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 12)
                     }
@@ -75,7 +75,7 @@ struct CustomTextField: View {
         ZStack(alignment: .leading) {
             // If text is empty, show the placeholder on top of the TextField
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color.white)
+                .fill(Color.ourWhite)
                 .frame(height: 40)
             if text.isEmpty {
                 placeholder

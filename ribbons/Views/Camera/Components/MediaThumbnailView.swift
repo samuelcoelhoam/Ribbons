@@ -19,7 +19,7 @@ struct MediaThumbnailView: View {
                 ZStack {
                     Color.black
                     Image(systemName: "play.circle.fill")
-                        .foregroundColor(.white)
+                        .foregroundColor(.ourWhite)
                         .font(.system(size: 24))
                 }
             } else {
@@ -27,7 +27,7 @@ struct MediaThumbnailView: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
-        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.white, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.ourWhite, lineWidth: 1))
         .clipped()
     }
 }

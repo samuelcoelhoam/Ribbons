@@ -12,10 +12,10 @@ struct SliderButton: View {
 
     // MARK: - Custom Colors
     var background: Color? = nil
-    var borderColor: Color = .white
+    var borderColor: Color = .newWhite
     var textColor: Color = .primaryText
     var iconColor: Color = .primaryText
-    var arrowColor: Color = .white
+    var arrowColor: Color = .newWhite
     
     // MARK: - State
     @State private var offset: CGFloat = .zero
@@ -53,7 +53,7 @@ struct SliderButton: View {
             ZStack(alignment: .center) {
                 // Fundo
                 RoundedRectangle(cornerRadius: 25)
-                    .fill(background ?? .white.opacity(0.4))
+                    .fill(background ?? .ourWhite.opacity(0.4))
                     .frame(height: 55)
                     .overlay(
                         RoundedRectangle(cornerRadius: 25)
@@ -78,7 +78,7 @@ struct SliderButton: View {
                 HStack {
                     ZStack {
                         RoundedRectangle(cornerRadius: 20)
-                            .fill(.white)
+                            .fill(.newWhite)
                             .frame(width: 58, height: 58)
                         Image(systemName: "chevron.right")
                             .resizable()
@@ -108,7 +108,7 @@ struct SliderButton: View {
 // MARK: - PulsingArrows
 struct PulsingArrows: View {
     @State private var animate = false
-    var color: Color = .white
+    var color: Color = .ourWhite
     
     var body: some View {
         HStack(spacing: 4) {

@@ -49,7 +49,7 @@ struct CustomProfilePicView: View {
                 } label: {
                     ZStack {
                         RoundedRectangle(cornerRadius: 20)
-                            .fill(Color.white.opacity(0.6))
+                            .fill(Color.ourWhite.opacity(0.6))
                             .frame(width: imageSize, height: imageSize)
                             .overlay {
                                 if let data = selectedImageData, let uiImage = UIImage(data: data) {
@@ -112,8 +112,8 @@ struct CustomProfilePicView: View {
                         .font(.archivo(18, weight: .bold))
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(selectedImageData == nil || isLoading ? Color.gray.opacity(0.5) : Color.white)
-                        .foregroundColor(selectedImageData == nil || isLoading ? Color.white : .primaryText)
+                        .background(selectedImageData == nil || isLoading ? Color.gray.opacity(0.5) : Color.ourWhite)
+                        .foregroundColor(selectedImageData == nil || isLoading ? Color.ourWhite : .primaryText)
                         .cornerRadius(20)
                         .padding(.horizontal, 24)
                 }

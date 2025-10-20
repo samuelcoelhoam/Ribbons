@@ -38,11 +38,11 @@ struct ShareInterestView: View {
                     
                     .background(
                         RoundedRectangle(cornerRadius: 20)
-                            .fill(.white.opacity(0.4))
+                            .fill(.ourWhite.opacity(0.4))
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 20)
-                            .stroke(.white, lineWidth: 1)
+                            .stroke(.ourWhite, lineWidth: 1)
                     )
                     .frame(maxWidth: .infinity, maxHeight: 550)
                     
@@ -78,7 +78,7 @@ struct ShareInterestView: View {
                             Text("Share")
                                 .font(.archivo(16, weight: .bold))
                         }
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.ourWhite)
                         .padding()
                         .frame(maxWidth: .infinity)
                         .background(

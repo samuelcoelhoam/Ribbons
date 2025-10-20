@@ -76,7 +76,7 @@ struct ChatListView: View {
                             NavigationLink {
                                 AddFriendsView()
                             } label: {
-                                CircleIcon(image: Image("add_friend"))
+                                CircleIcon(image: Image("add_friend").renderingMode(.template))
                                     .font(.system(size: 24, weight: .semibold))
                                     .foregroundStyle(.secondaryText)
                                     .background(Circle().fill(.thickMaterial))
@@ -99,15 +99,15 @@ struct ChatListView: View {
                                 }) {
                                     Text(filter.label)
                                         .font(.archivo(16, weight: .medium))
-                                        .foregroundStyle(vm.selectedFilter == filter ? Color.white : Color.gray.opacity(0.9))
+                                        .foregroundStyle(vm.selectedFilter == filter ? Color.ourWhite : Color.gray.opacity(0.9))
                                         .padding(.horizontal, 16)
                                         .padding(.vertical, 8)
                                         .background(
                                             Capsule()
-                                                .fill(vm.selectedFilter == filter ? Color.primaryText : Color.white.opacity(0.3))
+                                                .fill(vm.selectedFilter == filter ? Color.primaryText : Color.ourWhite.opacity(0.3))
                                         )
                                         .overlay(
-                                            Capsule().stroke(vm.selectedFilter == filter ? Color.clear : Color.white, lineWidth: 1)
+                                            Capsule().stroke(vm.selectedFilter == filter ? Color.clear : Color.ourWhite, lineWidth: 1)
                                         )
                                 }
                             }

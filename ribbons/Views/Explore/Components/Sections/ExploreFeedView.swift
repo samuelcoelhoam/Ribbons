@@ -107,8 +107,8 @@ struct EmptyFeedView: View {
                         .scaledToFit()
                         .frame(width: 40, height: 40)
                         .padding(10)
-                        .background(RoundedRectangle(cornerRadius: 25).fill(.white.opacity(0.3)))
-                        .overlay(RoundedRectangle(cornerRadius: 25).stroke(.white, lineWidth: 1))
+                        .background(RoundedRectangle(cornerRadius: 25).fill(.ourWhite.opacity(0.3)))
+                        .overlay(RoundedRectangle(cornerRadius: 25).stroke(.ourWhite, lineWidth: 1))
                         .accessibilityLabel("\(service.displayName) platform icon")
                 }
             }

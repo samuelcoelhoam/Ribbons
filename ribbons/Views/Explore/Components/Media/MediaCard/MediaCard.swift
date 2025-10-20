@@ -55,11 +55,11 @@ struct MediaCard: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(.white.opacity(0.3))
+                .fill(.ourWhite.opacity(0.3))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(.white, lineWidth: 2)
+                .stroke(.ourWhite, lineWidth: 2)
         )
         .contextMenu {
             if let interest = item as? InterestItem,

@@ -86,7 +86,7 @@ struct SteamLinkSheet: View {
                                 .font(.archivo(16, weight: .bold))
                                 .frame(maxWidth: .infinity)
                                 .padding()
-                                .background(Color.white)
+                                .background(Color.ourWhite)
                                 .cornerRadius(20)
                                 .foregroundColor(.primaryText)
                         }

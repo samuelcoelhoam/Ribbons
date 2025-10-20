@@ -34,7 +34,7 @@ struct FriendFlashCardView: View {
                             .cornerRadius(18)
 
                             RoundedRectangle(cornerRadius: 18) // maior que o da imagem
-                                .fill(Color.white)
+                                .fill(Color.ourWhite)
                                 .frame(width: 71, height: 71)
                             Image(uiImage: image)
                                 .resizable()

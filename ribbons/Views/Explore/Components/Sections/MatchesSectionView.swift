@@ -145,8 +145,8 @@ struct EmptyMatchesView: View {
                 }
                 .padding(.vertical, 15)
                 .frame(maxWidth: .infinity)
-                .background(RoundedRectangle(cornerRadius: 20).fill(.white.opacity(0.3)))
-                .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white, lineWidth: 1))
+                .background(RoundedRectangle(cornerRadius: 20).fill(.ourWhite.opacity(0.3)))
+                .overlay(RoundedRectangle(cornerRadius: 20).stroke(.ourWhite, lineWidth: 1))
             }
             .padding(.horizontal)
         }

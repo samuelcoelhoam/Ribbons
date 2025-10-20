@@ -35,7 +35,7 @@ struct ToastView: View {
     }
     .padding()
     .frame(minWidth: 0, maxWidth: UIScreen.main.bounds.height * 0.8)
-    .background(Color.white)
+    .background(Color.ourWhite)
     .cornerRadius(20)
     .shadow(color: Color.gray.opacity(0.5), radius: 5)
     .padding(.horizontal, 16)

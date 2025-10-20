@@ -123,10 +123,10 @@ struct MessageRow: View {
             Text(message.text)
                 .padding(10)
                 .background(Rectangle()
-                    .fill(isCurrentUser ? Color.primaryText : Color.grayLight)
+                    .fill(isCurrentUser ? Color.primaryText : Color.friendMessage.opacity(0.7))
                     .cornerRadius(15, corners: isCurrentUser ? [.bottomLeft,.topLeft,.topRight] : [.bottomRight,.topLeft,.topRight])
                 )
-                .foregroundColor(isCurrentUser ? .ourWhite : .secondaryText)
+                .foregroundColor(isCurrentUser ? .ourWhite : .textMessage)
         case .photo:
             if let image = viewModel.image {
                 Image(uiImage: image).resizable().scaledToFill().frame(width:150,height:150).clipped().cornerRadius(12)

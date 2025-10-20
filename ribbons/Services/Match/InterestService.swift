@@ -164,6 +164,28 @@ class InterestService: ObservableObject {
         }
     }
     
+    func loadLatestGames() async -> [MediaItem]? {
+        let steamService = SteamService()
+        
+        guard let data = KeychainHelper.shared.read(service: "steam", account: "userURL"),
+              let savedURL = String(data: data, encoding: .utf8) else {
+            logger.warning("Nenhuma URL de perfil da Steam salva no Keychain.")
+            return nil
+        }
+        
+        do {
+            let steamid = try await steamService.extractSteamID(from: savedURL)
+            let games = try await steamService.fetchRecentlyPlayedGames(for: steamid)
+            let gameDataList = games.map { $0.toGameData() }
+            logger.debug("Recentes Games da Steam carregados: \(gameDataList.count)")
+            return gameDataList
+        } catch {
+            logger.error("Erro ao carregar jogos da Steam: \(error.localizedDescription)")
+            return nil
+        }
+    }
+
+    
     // MARK: - Livros / YouTube
     
     func loadBooks() async -> [MediaItem]? {

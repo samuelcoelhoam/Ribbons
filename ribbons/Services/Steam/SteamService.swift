@@ -69,6 +69,14 @@ struct SteamService {
         
         return games
     }
+        
+    func top3Games(from games: [SteamGame]) -> [SteamGame] {
+        games
+            .filter { $0.playtime_forever > 0 }
+            .sorted { $0.playtime_forever > $1.playtime_forever }
+            .prefix(3)
+            .map { $0 }
+    }
     
     func fetchRecentlyPlayedGames(for steamid: String) async throws -> [SteamGame] {
         let urlString = "https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/?key=\(apiKey)&steamid=\(steamid)&count=10"
@@ -85,14 +93,6 @@ struct SteamService {
         }
         
         return games
-    }
-        
-    func top3Games(from games: [SteamGame]) -> [SteamGame] {
-        games
-            .filter { $0.playtime_forever > 0 }
-            .sorted { $0.playtime_forever > $1.playtime_forever }
-            .prefix(3)
-            .map { $0 }
     }
     
     func errorMessage(from error: Error) -> String {

@@ -107,7 +107,7 @@ class BackgroundSyncService: ObservableObject {
                 group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLikedVideos() ?? []) }
             }
             if defaults.hasPermission(for: .steam) {
-                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadGames() ?? []) }
+                group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestGames() ?? []) }
             }
         }
         
@@ -296,11 +296,12 @@ class BackgroundSyncService: ObservableObject {
     }
     
     func updateGames() async -> [MediaItem] {
-        
+        print("vamooooo")
+
         var newInterests: [MediaItem] = []
         
         await withTaskGroup(of: Void.self) { group in
-            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadGames() ?? []) }
+            group.addTask { await newInterests.append(contentsOf: self.interestRepository.loadLatestGames() ?? []) }
         }
         
         return newInterests
@@ -379,10 +380,10 @@ class BackgroundSyncService: ObservableObject {
             logger.error("syncGames -> currentUser é nil, abortando")
             return
         }
-
+        print("STEAM PORRA")
         
-        let newInterests = await updateBooks()
-        self.logger.info("syncGames() -> Encontradas \(newInterests.count) novas músicas")
+        let newInterests = await updateGames()
+        self.logger.info("syncGames() -> Encontradas \(newInterests.count) novos jogos")
 
         await withCheckedContinuation { continuation in
             Task {

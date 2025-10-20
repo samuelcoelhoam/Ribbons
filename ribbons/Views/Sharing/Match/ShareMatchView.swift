@@ -106,7 +106,7 @@ struct ShareMatchView: View {
                                 Text("Share")
                                     .font(.archivo(16, weight: .bold))
                             }
-                            .foregroundStyle(.ourWhite)
+                            .foregroundStyle(.newWhite)
                             .padding()
                             .frame(maxWidth: .infinity)
                             .background(

@@ -36,7 +36,7 @@ struct RootTab: View {
                         ZStack {
                             if selectedSection == section {
                                 Capsule()
-                                    .fill(Color.gray.opacity(0.1))
+                                    .foregroundStyle(Color.tabBarControl.opacity(0.1))
                                     .matchedGeometryEffect(id: "sectionCapsule", in: namespace)
                                     .padding(.horizontal, -6)
                                     .padding(.vertical, -2) // ligeiramente menor que a branca

@@ -71,9 +71,9 @@ struct AuthView: View {
                         case .failure(let error):
                             print("Erro no Sign in with Apple: \(error)")
                         }                    }
-                    .clipShape(.rect(cornerRadius: 48))
-                    .signInWithAppleButtonStyle( colorScheme == .dark ? .black : .white)
-                    .frame(maxWidth: 250) // Mantém um limite de largura, mas não o fixa
+                    .clipShape(.rect(cornerRadius: 36))
+                    .signInWithAppleButtonStyle( colorScheme == .dark ? .white : .black)
+                    .frame(maxWidth: 300) // Mantém um limite de largura, mas não o fixa
                     .frame(height: 50) // Manter a altura mínima para o design, mas esteja ciente que pode cortar o texto em extremos.
                     // OU O MAIS SEGURO:
                     .fixedSize(horizontal: false, vertical: true)

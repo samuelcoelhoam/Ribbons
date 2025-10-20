@@ -76,10 +76,16 @@ struct ChatListView: View {
                             NavigationLink {
                                 AddFriendsView()
                             } label: {
-                                CircleIcon(image: Image("add_friend").renderingMode(.template))
+                                Image("add_friend")
+                                    .renderingMode(.template)
                                     .font(.system(size: 24, weight: .semibold))
-                                    .foregroundStyle(.secondaryText)
+                                    .foregroundColor(.secondaryText)
+                                    .padding(10)
                                     .background(Circle().fill(.thickMaterial))
+//                                CircleIcon(image: Image("add_friend").renderingMode(.template))
+//                                    .font(.system(size: 24, weight: .semibold))
+//                                    .foregroundStyle(.secondaryText)
+//                                    .background(Circle().fill(.thickMaterial))
                             }
                             
                         }

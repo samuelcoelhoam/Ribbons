@@ -154,7 +154,7 @@ struct TermsOfUseView: View {
                     )
                     .overlay(
                         Capsule()
-                            .stroke(.ourWhite, lineWidth: 2)
+                            .stroke(.newWhite, lineWidth: 2)
                     )
                     .padding(.horizontal, 40)
                     .accessibilityLabel("I am aware button")

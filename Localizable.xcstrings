@@ -1983,6 +1983,16 @@
         }
       }
     },
+    "Connect the books you’ve read or want to read and see what your friends are discovering too." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte os livros que você leu ou deseja ler e veja o que seus amigos também estão descobrindo."
+          }
+        }
+      }
+    },
     "Connect to streaming platforms to see content from friends" : {
       "localizations" : {
         "pt-BR" : {
@@ -2054,6 +2064,7 @@
       }
     },
     "Connect your music service with just one tap, automatic updates to your shelf, no hassle." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2065,6 +2076,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conecte sua plataforma de música com apenas um clique!"
+          }
+        }
+      }
+    },
+    "Connect your music service with one tap and showcase your favorite artists and albums." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte seu serviço de música com um toque e mostre seus artistas e álbuns favoritos."
           }
         }
       }
@@ -2090,6 +2111,7 @@
       }
     },
     "Connect your reading, show your style, and see what your friends are reading too." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2100,11 +2122,22 @@
       }
     },
     "Connect your service and let your friends stay in the loop about what you're watching." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conecte seu serviço e deixe seus amigos por dentro do que você está assistindo."
+          }
+        }
+      }
+    },
+    "Connect your service and share with friends the channels you follow and what you’re enjoying right now." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte seu serviço e compartilhe com os amigos os canais que você segue e o que está curtindo no momento."
           }
         }
       }
@@ -4190,7 +4223,14 @@
       }
     },
     "Paste Access Key" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colar chave de acesso"
+          }
+        }
+      }
     },
     "Paste Hardcover Access Key" : {
       "extractionState" : "stale",
@@ -5064,7 +5104,18 @@
         }
       }
     },
+    "Sync with Steam and automatically share the games you’re playing." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronize com o Steam e compartilhe automaticamente os jogos que você está jogando."
+          }
+        }
+      }
+    },
     "Sync with Steam and automatically share your games." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {

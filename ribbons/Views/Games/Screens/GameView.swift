@@ -49,7 +49,7 @@ struct GameView: View {
                                 .lineLimit(nil)
                                 .fixedSize(horizontal: false, vertical: true)
                             
-                            Text("Sync with Steam and automatically share your games.")
+                            Text("Sync with Steam and automatically share the games you’re playing.")
                                 .font(.archivo(16, weight: .medium))
                                 .foregroundColor(.terciaryText)
                                 .padding(.trailing, 20)

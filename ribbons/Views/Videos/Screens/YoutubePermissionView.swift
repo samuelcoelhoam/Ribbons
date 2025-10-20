@@ -46,7 +46,7 @@ struct YoutubePermissionView: View {
                                 .lineLimit(nil)
                                 .fixedSize(horizontal: false, vertical: true)
                             
-                            Text("Connect your service and let your friends stay in the loop about what you're watching.")
+                            Text("Connect your service and share with friends the channels you follow and what you’re enjoying right now.")
                                 .font(.archivo(16, weight: .medium))
                                 .foregroundColor(.terciaryText)
                                 .padding(.trailing, 20)

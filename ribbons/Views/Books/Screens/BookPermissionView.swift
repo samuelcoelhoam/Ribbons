@@ -17,7 +17,7 @@ struct BookPermissionView: View {
                         HStack {
                             Spacer()
                             
-                            ProgressView(value: 2, total: 4)
+                            ProgressView(value: 3, total: 4)
                                 .frame(width: 100)
                                 .tint(.primaryText)
                             
@@ -43,7 +43,7 @@ struct BookPermissionView: View {
                                 .lineLimit(nil)
                                 .fixedSize(horizontal: false, vertical: true)
                             
-                            Text("Connect your reading, show your style, and see what your friends are reading too.")
+                            Text("Connect the books you’ve read or want to read and see what your friends are discovering too.")
                                 .font(.archivo(16, weight: .medium))
                                 .foregroundColor(.terciaryText)
                                 .padding(.trailing, 20)

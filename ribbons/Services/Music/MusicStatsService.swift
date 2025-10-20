@@ -111,6 +111,60 @@ class MusicStatsService {
         }
     }
     
+    func fetchLatestPlayedAlbums() async throws -> [AlbumData] {
+        
+        var albumRequest = MusicLibraryRequest<Album>()
+        albumRequest.limit = 100 // pode ajustar conforme necessário
+        let albumResponse = try await albumRequest.response()        
+        var albums: [AlbumData] = []
+        
+        for albu in albumResponse.items {
+            if let album = try await searchAlbumByTitle(albu.title, artist: albu.artistName) {
+                albums.append(
+                    AlbumData(
+                        id: album.id.rawValue,
+                        name: album.title,
+                        artist: album.artistName,
+                        imageUrl: album.artwork?.url(width: 300, height: 300)?.absoluteString,
+                        totalPlays: 1,
+                        service: .appleMusic
+                    )
+                )
+            }
+        }
+        
+        
+        return albums
+    }
+
+    
+    func fetchLatestPlayedArtists() async throws -> [ArtistData] {
+
+        var artistRequest = MusicLibraryRequest<Artist>()
+        artistRequest.limit = 50 // pode ajustar conforme necessário
+        let artistResponse = try await artistRequest.response()
+
+        var artists: [ArtistData] = []
+
+        for artis in artistResponse.items {
+            if let artist = try await searchArtistByName(artis.name) {
+                artists.append(
+                    ArtistData(
+                        id: UUID().uuidString,
+                        name: artist.name,
+                        imageUrl: artist.artwork?.url(width: 300, height: 300)?.absoluteString,
+                        genre: artist.genres?.first?.name,
+                        totalPlays: 1,
+                        service: .appleMusic
+                    )
+                )
+            }
+        }
+        
+        return artists
+    }
+
+    
     func fetchRecentPlaysSummary() async throws -> (albums: [AlbumData], artists: [ArtistData]) {
             
             var request = MusicLibraryRequest<Song>()

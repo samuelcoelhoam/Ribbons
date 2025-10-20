@@ -2081,6 +2081,7 @@
       }
     },
     "Connect your music service with one tap and showcase your favorite artists and albums." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2089,6 +2090,9 @@
           }
         }
       }
+    },
+    "Connect your music service with one tap and showcase your saved artists and albums." : {
+
     },
     "Connect your platforms and see what friends are enjoying" : {
       "localizations" : {

@@ -50,6 +50,28 @@ class InterestService: ObservableObject {
         }
     }
     
+    func loadLatestAlbumsFromAppleMusic() async -> [MediaItem]? {
+        do {
+            let albums = try await statsService.fetchLatestPlayedAlbums()
+            logger.debug("Top Albums do Apple Music carregados: \(albums.count)")
+            return albums
+        } catch {
+            logger.error("Erro ao buscar álbuns mais ouvidos: \(error.localizedDescription)")
+            return nil
+        }
+    }
+    
+    func loadLatestArtistsFromAppleMusic() async -> [MediaItem]? {
+        do {
+            let artists = try await statsService.fetchLatestPlayedArtists()
+            logger.debug("Top Artists do Apple Music carregados: \(artists.count)")
+            return artists
+        } catch {
+            logger.error("Erro ao buscar artistas mais ouvidos: \(error.localizedDescription)")
+            return nil
+        }
+    }
+    
     // MARK: - Spotify
     
     // MARK: - Unified
@@ -98,7 +120,7 @@ class InterestService: ObservableObject {
             return nil
         case .appleMusic:
             logger.debug("Carregando novos álbuns do Apple Music…")
-            return await loadTopAlbumsFromAppleMusic()
+            return await loadLatestAlbumsFromAppleMusic()
         }
     }
     
@@ -114,7 +136,7 @@ class InterestService: ObservableObject {
             return nil
         case .appleMusic:
             logger.debug("Carregando novos artistas do Apple Music…")
-            return await loadTopArtistsFromAppleMusic()
+            return await loadLatestArtistsFromAppleMusic()
         }
     }
     

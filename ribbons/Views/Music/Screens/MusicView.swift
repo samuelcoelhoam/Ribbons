@@ -47,7 +47,7 @@ struct MusicView: View {
                                 .lineLimit(nil)
                                 .fixedSize(horizontal: false, vertical: true)
                             
-                            Text("Connect your music service with one tap and showcase your favorite artists and albums.")
+                            Text("Connect your music service with one tap and showcase your saved artists and albums.")
                                 .font(.archivo(16, weight: .medium))
                                 .foregroundColor(.terciaryText)
                                 .padding(.trailing, 20)

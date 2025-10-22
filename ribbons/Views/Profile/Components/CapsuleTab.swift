@@ -13,8 +13,8 @@ struct CapsuleTab: View {
     let sections: [String]
     
     var body: some View {
-        HStack(spacing: 10) {
-            ForEach(sections, id: \.self) { (section: String) in
+        HStack(spacing: 0) {
+            ForEach(sections, id: \.self) { section in
                 Button {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.8, blendDuration: 0.2)) {
                         selectedSection = section
@@ -25,16 +25,15 @@ struct CapsuleTab: View {
                         isSelected: selectedSection == section,
                         namespace: namespace
                     )
+                    .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.plain)
                 .accessibilityLabel("\(section) tab")
                 .accessibilityHint(selectedSection == section ? "Currently selected. Double tap to switch to another tab" : "Double tap to select \(section)")
                 .accessibilityAddTraits(selectedSection == section ? [.isSelected, .isButton] : .isButton)
             }
-            .padding(.horizontal)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .padding(.horizontal, 10)
+        .padding(6)
         .background(
             Capsule()
                 .fill(Color.offWhite.opacity(0.4))
@@ -60,16 +59,15 @@ private struct CapsuleTabLabel: View {
                 Capsule()
                     .fill(Color.gray.opacity(0.1))
                     .matchedGeometryEffect(id: "sectionCapsule", in: namespace)
-                    .padding(.horizontal, -4)
-                    .padding(.vertical, -2)
+                    .padding(4)
             }
             
             Text(title)
-                .font(.archivo(15, weight: .semiBold))
+                .font(.archivo(16, weight: .semiBold))
                 .foregroundColor(isSelected ? .accent : .grayLight)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .lineLimit(1)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity)
         }
+        .frame(height: 44)
     }
 }

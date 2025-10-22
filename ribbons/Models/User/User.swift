@@ -8,13 +8,15 @@
 import CloudKit
 import UIKit
 
-struct User : Hashable {
+struct User : Hashable, Identifiable {
     let recordID: CKRecord.ID
     var userId: String
     var email: String?
     var name: String?
     var profilePic: UIImage?
     var interests: [CKRecord.Reference]?
+
+    var id: CKRecord.ID { recordID }
     
     init?(record: CKRecord) {
         guard let userId = record["userId"] as? String else { return nil }
@@ -25,7 +27,8 @@ struct User : Hashable {
         self.name = record["name"] as? String
         
         if let asset = record["profilePic"] as? CKAsset,
-           let data = try? Data(contentsOf: asset.fileURL!),
+           let url = asset.fileURL,
+           let data = try? Data(contentsOf: url),
            let image = UIImage(data: data) {
             self.profilePic = image
         }

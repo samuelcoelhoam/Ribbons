@@ -16,6 +16,11 @@ struct ProfileView: View {
     
     @StateObject var profileViewModel: ProfileViewModel
     
+    var isOwner: Bool {
+        guard let currentUser = userRepository.currentUserModel else { return false }
+        return user?.recordID == currentUser.recordID
+    }
+    
     @State var selectedSection: String = ""
     
     // Controle do diálogo
@@ -31,10 +36,19 @@ struct ProfileView: View {
         }
     }
     
-    var sections: [String] = [
-        NSLocalizedString("interests_section", comment: "Title for the interests section"),
-        NSLocalizedString("matches_section", comment: "Title for the matches section")
-    ]
+    var sections: [String] {
+        var base = [
+            NSLocalizedString("interests_section", comment: "Title for the interests section"),
+            NSLocalizedString("matches_section", comment: "Title for the matches section")
+        ]
+        
+        if isOwner {
+            base.append(NSLocalizedString("friends_section", comment: "Title for the friends section"))
+        }
+        
+        return base
+    }
+
     
     var body: some View {
         if let user = user {
@@ -123,12 +137,18 @@ struct ProfileView: View {
                             // MARK: - Conteúdo
                             Group {
                                 switch selectedSection {
-                                case sections.first:
+                                case sections[0]:
                                     InterestView(user: user)
                                         .accessibilityLabel("\(isCurrentUser ? "My Interests" : "Interests") section")
-                                case sections.last:
+
+                                case sections[1]:
                                     MatchView(user: user)
                                         .accessibilityLabel("\(isCurrentUser ? "My Matches" : "Matches") section")
+
+                                case sections.count > 2 ? sections[2] : "":
+                                    FriendsView()
+                                        .accessibilityLabel("\(isCurrentUser ? "My Friends" : "Friends") section")
+
                                 default:
                                     EmptyView()
                                 }

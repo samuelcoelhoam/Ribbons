@@ -12,7 +12,8 @@ struct MediaSearchView: View {
     @StateObject private var searchViewModel = MediaSearchViewModel()
     @State var toast: Toast? = nil
     @State var showAlert = false
-    var medias: [MediaCategory] = [.book, .artist, .album]
+    @State private var isShowingAuthorizationAlert = false
+    var medias: [MediaCategory] = [.book, .artist, .album, .game]
 
     var body: some View {
         VStack {
@@ -124,17 +125,22 @@ struct MediaSearchView: View {
         }
         .padding(.top, 50)
         .modifier(ToastModifier(toast: $toast))
-        .alert("You need to authorize Apple Music.", isPresented: Binding<Bool>(
-            get: { searchViewModel.errorMessage != nil },
-            set: { if !$0 { searchViewModel.errorMessage = nil } }
-        ), actions: {
+        .onChange(of: searchViewModel.errorMessage) { _, newValue in
+            isShowingAuthorizationAlert = (newValue != nil)
+        }
+        .alert("You need to authorize Apple Music.", isPresented: $isShowingAuthorizationAlert, actions: {
             Button("Settings") {
+                // Clear error safely before/after opening settings
+                searchViewModel.errorMessage = nil
                 if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                     UIApplication.shared.open(settingsURL)
                 }
             }
             .accessibilityLabel("Open settings")
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel", role: .cancel) {
+                // Clear error safely on cancel as well
+                searchViewModel.errorMessage = nil
+            }
             .accessibilityLabel("Cancel and stay in app")
         }, message: {
             Text("For search and manual input, it is necessary to allow access to Apple Music – it will not connect to your music history, it is search purpose only.")

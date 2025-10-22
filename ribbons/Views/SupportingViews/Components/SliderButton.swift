@@ -30,7 +30,7 @@ struct SliderButton: View {
         DragGesture()
             .onChanged { value in
                 withAnimation(.easeOut) {
-                    offset = max(0, value.translation.width)
+                    offset = min(max(0, value.translation.width - 10), widthOfSlide)
                     userDragging = true
                 }
             }
@@ -79,7 +79,7 @@ struct SliderButton: View {
                     ZStack {
                         RoundedRectangle(cornerRadius: 20)
                             .fill(.newWhite)
-                            .frame(width: 58, height: 58)
+                            .frame(width: 60, height: 60)
                         Image(systemName: "chevron.right")
                             .resizable()
                             .scaledToFit()

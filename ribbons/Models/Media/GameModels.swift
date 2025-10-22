@@ -21,8 +21,8 @@ extension TwitchGame {
     func imageUrl(size: CGSize = CGSize(width: 600, height: 800)) -> String? {
         guard let url = box_art_url else { return nil }
         return url
-            .replacingOccurrences(of: "{width}", with: "\(Int(size.width))")
-            .replacingOccurrences(of: "{height}", with: "\(Int(size.height))")
+            .replacingOccurrences(of: "{width}", with: "600")
+            .replacingOccurrences(of: "{height}", with: "800")
     }
     
     func toGameData() -> GameData {
@@ -51,6 +51,42 @@ struct TwitchTokenResponse: Decodable {
     let access_token: String
     let expires_in: Int
     let token_type: String
+}
+
+struct IGDBGame: Codable, Identifiable {
+    let id: Int
+    let name: String
+    let summary: String?
+    let first_release_date: Int?
+    let cover: IGDBCover?
+    let artworks: [IGDBImage]?
+    let logos: [IGDBImage]?
+    
+    var coverURL: String? {
+        guard let url = cover?.url else { return nil }
+        return "https:" + url.replacingOccurrences(of: "t_thumb", with: "t_cover_big")
+    }
+    
+    var titleArtURL: String? {
+        if let logo = logos?.first?.url {
+            return "https:" + logo.replacingOccurrences(of: "t_thumb", with: "t_logo_med")
+        }
+        if let art = artworks?.first?.url {
+            return "https:" + art.replacingOccurrences(of: "t_thumb", with: "t_1080p")
+        }
+        return coverURL
+    }
+}
+
+struct IGDBImage: Codable {
+    let id: Int
+    let url: String
+}
+
+
+struct IGDBCover: Codable {
+    let id: Int
+    let url: String
 }
 
 
@@ -125,6 +161,21 @@ extension SteamGame {
         )
     }
 }
+
+extension IGDBGame {
+    func toGameData() -> GameData {
+        GameData(
+            id: String(id),
+            name: name,
+            imageUrl: coverURL ?? "",
+            detail: summary ?? "",
+            totalPlaytime: 0,
+            service: .twitch,
+            link: "https://www.igdb.com/games/\(name.replacingOccurrences(of: " ", with: "-").lowercased())"
+        )
+    }
+}
+
 
 
 // MARK: - GameData unificado

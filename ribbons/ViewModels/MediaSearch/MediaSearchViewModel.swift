@@ -102,6 +102,12 @@ class MediaSearchCoordinator {
                     tracks.map { $0.toArtistData()}
                 }
                 .eraseToAnyPublisher()
+        case .game:
+            return IGDBService.shared.searchGames(query: query)
+                .map { tracks in
+                    tracks.map { $0.toGameData()}
+                }
+                .eraseToAnyPublisher()
         case .album:
             return AppleMusicService.shared.searchAlbum(query: query)
                 .map { tracks in

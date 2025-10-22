@@ -54,20 +54,20 @@ struct MainContentMediaView: View {
                         .accessibilityLabel("Details: \(detailText)")
                 }
                 
-                HStack {
-                    Image(systemName: "triangle.fill")
-                        .rotationEffect(.degrees(90))
-                        .font(.archivo(12, weight: .regular))
-                        .foregroundStyle(.primaryText)
-                        .accessibilityHidden(true)
-                    
-                    Text("\(item.playCount ?? 0) plays this week")
-                        .font(.archivo(12, weight: .regular))
-                        .foregroundStyle(.primaryText)
-                }
-                .padding(.top, 5)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(item.playCount ?? 0) plays this week")
+//                HStack {
+//                    Image(systemName: "triangle.fill")
+//                        .rotationEffect(.degrees(90))
+//                        .font(.archivo(12, weight: .regular))
+//                        .foregroundStyle(.primaryText)
+//                        .accessibilityHidden(true)
+//                    
+//                    Text("\(item.playCount ?? 0) plays this week")
+//                        .font(.archivo(12, weight: .regular))
+//                        .foregroundStyle(.primaryText)
+//                }
+//                .padding(.top, 5)
+//                .accessibilityElement(children: .combine)
+//                .accessibilityLabel("\(item.playCount ?? 0) plays this week")
         
                 
                 FooterMediaView(item: item)

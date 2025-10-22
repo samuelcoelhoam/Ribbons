@@ -47,11 +47,6 @@ final class ChatListViewModel: ObservableObject {
     
     func load() async {
         await repository.loadChats()
-        // repository has @Published in ChatService; we read directly from shared service
-        // But to avoid coupling we get value from ChatService.shared:
-//        if let svc = repository as? ChatService {
-//            self.chats = svc.chats
-//        }
     }
     
     var filteredChats: [Chat] {

@@ -82,10 +82,6 @@ struct ChatListView: View {
                                     .foregroundColor(.secondaryText)
                                     .padding(10)
                                     .background(Circle().fill(.thickMaterial))
-//                                CircleIcon(image: Image("add_friend").renderingMode(.template))
-//                                    .font(.system(size: 24, weight: .semibold))
-//                                    .foregroundStyle(.secondaryText)
-//                                    .background(Circle().fill(.thickMaterial))
                             }
                             
                         }

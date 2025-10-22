@@ -8,12 +8,12 @@
 import Foundation
 import CloudKit
 
+@MainActor
 extension FriendRequestService {
     //MARK: FRIEND REQUEST FROM DEEPLINK RELATED OPERATIONS
     
     //acha pedidos com o invite token do link
     func handleOpenFriendshipRequest(inviteToken: String, completion: @escaping (Bool) -> Void) {
-        
         userRepository.ensureUser { user in
             guard let user else {
                 self.friendRequests = []

@@ -39,7 +39,8 @@ struct FriendsView: View {
                             NavigationLink {
                                 ProfileView(user: friend, profileViewModel: ProfileViewModel())
                             } label: {
-                                UserListItem(user: friend)
+//                                UserListItem(user: friend)
+                                Text(" ")
                             }
                         }
                     }

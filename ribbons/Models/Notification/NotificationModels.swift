@@ -8,18 +8,13 @@
 import Foundation
 import CloudKit
 
+
 struct FriendRequestNotification: NotificationItem {
     var category: NotificationCategory = .friendshipRequest
     let request: FriendRequest
     let sender: User
     var createdAt: Date { request.date }
     var id: String { request.id.recordName }
-    var isNew: Bool {
-        if let lastSeen = NotificationService.shared.getLastSeenDate() {
-            return createdAt > lastSeen
-        }
-        return true
-    }
     var title: String { "Someone sent you a friednship request!" }
 }
 
@@ -28,14 +23,8 @@ struct MatchNotification: NotificationItem {
     var category: NotificationCategory = .match
     let match: Match
     let friend: User
-    var createdAt: Date { Date() }
+    var createdAt: Date { match.createdAt }
     var id: String { match.id.uuidString }
-    var isNew: Bool {
-        if let lastSeen = NotificationService.shared.getLastSeenDate() {
-            return createdAt > lastSeen
-        }
-        return true
-    }
     var title: String { "Someone sent you a friednship request!" }
     
     init(category: NotificationCategory, match: Match, friend: User) {
@@ -58,7 +47,6 @@ enum NotificationCategory {
 protocol NotificationItem: Identifiable {
     var id: String { get }
     var category: NotificationCategory { get }
-    var isNew: Bool { get }
     var createdAt: Date { get }
     var title: String { get }
 }

@@ -279,16 +279,14 @@ class YoutubeService {
         }
     }
     
-    public func saveYoutubeAccessToken(_ youtubeToken: String) {
+    @MainActor public func saveYoutubeAccessToken(_ youtubeToken: String) {
         
         if let data = youtubeToken.data(using: .utf8) {
             KeychainHelper.shared.save(data, service: "youtube", account: "userToken")
-            if let userIdData = KeychainHelper.shared.read(service: "youtube", account: "userToken"),
-               let userId = String(data: userIdData, encoding: .utf8) {
-            }
+            let userIdData = KeychainHelper.shared.read(service: "youtube", account: "userToken")
         }
         
-        if let id = userRepository.currentUserModel?.userId {
+        if let id = userRepository.currentUserID {
             let recordID = CKRecord.ID(recordName: id)
             
             

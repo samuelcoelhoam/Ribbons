@@ -35,12 +35,12 @@ class PushNotificatioinViewModel: ObservableObject {
             
     }
     
-    func subscribeToNotifications() {
+    @MainActor func subscribeToNotifications() {
         subscribeToRequestNotifications()
         subscribeToMatchNotifications()
     }
     
-    func subscribeToRequestNotifications() {
+    @MainActor func subscribeToRequestNotifications() {
         
         guard let user = UserRepository.shared.currentUser else {return}
         
@@ -66,7 +66,7 @@ class PushNotificatioinViewModel: ObservableObject {
         
     }
     
-    func subscribeToMatchNotifications() {
+    @MainActor func subscribeToMatchNotifications() {
         
         guard let user = UserRepository.shared.currentUser else {return}
         

@@ -61,7 +61,7 @@ struct MainContentMediaView: View {
                         .foregroundStyle(.primaryText)
                         .accessibilityHidden(true)
                     
-                    Text("\(item.playCount ?? 0) plays this week.")
+                    Text("\(item.playCount ?? 0) plays this week")
                         .font(.archivo(12, weight: .regular))
                         .foregroundStyle(.primaryText)
                 }

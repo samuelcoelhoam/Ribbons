@@ -8,6 +8,7 @@ import Apollo
 import HardcoverAPI
 import CloudKit
 
+@MainActor
 class HardcoverAPIViewModel: ObservableObject {
     @Published var userRepo = UserRepository.shared
     @Published var books: [BookQuery.Data.Me.User_book.Book] = []

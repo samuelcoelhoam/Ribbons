@@ -8,8 +8,9 @@
 import Foundation
 import CloudKit
 import os
+import SwiftData
 
-
+@MainActor
 class UserRepository: ObservableObject {
     @Published var currentUser: CKRecord? = nil
     @Published var currentUserID: String? = nil
@@ -23,55 +24,66 @@ class UserRepository: ObservableObject {
     
     static let shared = UserRepository()
     
+    private var cacheManager: UserCacheManager?
+    private var friendCacheManager: FriendCacheManager?
+    private var interestCacheManager: InterestCacheManager?
+    private var matchCacheManager: MatchCacheManager?
+
+    func configureCache(context: ModelContext) {
+        self.cacheManager = UserCacheManager(context: context)
+        self.friendCacheManager = FriendCacheManager(context: context)
+        self.interestCacheManager = InterestCacheManager(context: context)
+    }
+
+    
     init() {
-        // Carregar sincronamente o que for possível
         self.currentUserID = self.returnUserID()
         
-        // Iniciar carregamento assíncrono
         self.loadCurrentUser()
     }
     
     
     private func loadCurrentUser() {
-            guard !isLoadingUser else { return }
-            
-            isLoadingUser = true
-            returnUser { [weak self] record in
-                DispatchQueue.main.async {
-                    self?.isLoadingUser = false
-                    guard let self = self else { return }
-                    
-                    if let userRecord = record {
-                        self.currentUser = userRecord
-                        self.currentUserModel = User(record: userRecord)
-                        
-                        // Carregar amigos APÓS garantir que o currentUserModel está montado
-                        self.fetchFriends(of: userRecord.recordID) { friends in
-                            self.friends = friends
-                            self.log.info("Friends carregados: \(friends.count)")
-                        }
-                    } else {
-                        self.log.error("Falha ao carregar usuário atual")
+        guard !isLoadingUser else { return }
+
+        isLoadingUser = true
+        returnUser { [weak self] record in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.isLoadingUser = false
+                
+                if let userRecord = record {
+                    self.currentUser = userRecord
+                    self.currentUserModel = User(record: userRecord)
+                    self.fetchFriends(for: userRecord.recordID) { friends in
+                        self.friends = friends
+                        self.log.info("Friends carregados: \(friends.count)")
                     }
+                } else if let model = self.currentUserModel {
+                    self.fetchFriends(for: model.recordID) { friends in
+                        self.friends = friends
+                        self.log.info("Friends carregados via cache: \(friends.count)")
+                    }
+                } else {
+                    self.log.error("Falha ao carregar usuário atual")
                 }
             }
         }
+    }
+
     
     func ensureUserModel(completion: @escaping (User?) -> Void) {
-        // Se já temos o model, retornar imediatamente
         if let currentUserModel = currentUserModel {
             completion(currentUserModel)
             return
         }
         
-        // Se não temos o model mas temos o record, criar o model
         if let currentUser = currentUser {
             self.currentUserModel = User(record: currentUser)
             completion(self.currentUserModel)
             return
         }
         
-        // Se não temos nada, carregar o usuário
         ensureUser { [weak self] record in
             guard let self = self else {
                 completion(nil)
@@ -97,39 +109,46 @@ class UserRepository: ObservableObject {
     }
     
     func returnUser(completion: @escaping (CKRecord?) -> Void) {
-        if let userIdData = KeychainHelper.shared.read(service: "appleSignIn", account: "userId"),
-           let userId = String(data: userIdData, encoding: .utf8) {
-            
-            let predicate = NSPredicate(format: "userId == %@", userId)
-            CloudKitService.shared.fetch(
-                recordType: "User",
-                predicate: predicate
-            ) { [weak self] result in
-                switch result {
-                case .success(let records):
-                    if let record = records.first {
-                        DispatchQueue.main.async {
-                            self?.currentUser = record
-                            completion(record)
-                        }
-                    } else {
-                        self?.log.error("error: returnUser() -> usuario nao existe")
-                        completion(nil)
-                    }
-                case .failure(let error):
-                    self?.log.error("error: returnUser() -> \(error.localizedDescription)")
-                    completion(nil)
-                }
-            }
-        } else {
+        guard let userId = returnUserID() else {
             completion(nil)
+            return
+        }
+
+        if let cachedUser = cacheManager?.getCachedUser(by: userId) {
+            self.currentUserModel = cachedUser
+            completion(nil)
+            return
+        }
+
+        CloudKitService.shared.fetch(
+            recordType: "User",
+            predicate: NSPredicate(format: "userId == %@", userId)
+        ) { [weak self] result in
+            switch result {
+            case .success(let records):
+                guard let record = records.first else {
+                    completion(nil)
+                    return
+                }
+
+                if let user = User(record: record) {
+                    self?.currentUserModel = user
+                    // 3️⃣ Salva no cache local
+                    self?.cacheManager?.saveUser(user)
+                }
+
+                self?.currentUser = record
+                completion(record)
+
+            case .failure:
+                completion(nil)
+            }
         }
     }
+
     
-    //helper para garantir a existentencia do user
     func ensureUser(completion: @escaping (CKRecord?) -> Void) {
          if let currentUser = currentUser {
-             // Garantir que o model também existe
              if currentUserModel == nil {
                  currentUserModel = User(record: currentUser)
              }
@@ -234,17 +253,26 @@ class UserRepository: ObservableObject {
             }
         }
     }
+    
+    func fetchFriends(for userId: CKRecord.ID, completion: @escaping ([User]) -> Void) {
+        if let cached = friendCacheManager?.getCachedFriends(of: userId.recordName) {
+            self.friends = cached
+            completion(cached)
+            refreshFriendsFromCloud(for: userId)
+            return
+        }
+        refreshFriendsFromCloud(for: userId, completion: completion)
+    }
 
-    //busca amigos de alguem
-    func fetchFriends(of userRecordID: CKRecord.ID, completion: @escaping ([User]) -> Void) {
+    func refreshFriendsFromCloud(for userId: CKRecord.ID, completion: (([User]) -> Void)? = nil) {
         
-        let predicate = NSPredicate(format: "recordID == %@", userRecordID)
+        let predicate = NSPredicate(format: "recordID == %@", userId)
         
         CloudKitService.shared.fetch(recordType: "User", predicate: predicate, resultsLimit: 1) { result in
             switch result {
             case .success(let records):
                 guard let userRecord = records.first else {
-                    completion([])
+                    completion?([])
                     return
                 }
                 
@@ -252,7 +280,7 @@ class UserRepository: ObservableObject {
                     let friendIDs = friendRefs.map { $0.recordID }
                     
                     if friendIDs.isEmpty {
-                        completion([])
+                        completion?([])
                         return
                     }
                     
@@ -263,23 +291,39 @@ class UserRepository: ObservableObject {
                         case .success(let friendRecords):
                             let friends = friendRecords.compactMap(User.init(record:))
                             self.friends = friends
-                            completion(friends)
+                            self.friendCacheManager?.saveFriends(friends, for: userId.recordName)
+                            completion?(friends)
                         case .failure:
-                            completion([])
+                            completion?([])
                         }
                     }
                 } else {
-                    completion([])
+                    completion?([])
                 }
                 
             case .failure:
-                completion([])
+                completion?([])
             }
         }
     }
     
-    //buscar interesses de um usuario
     func fetchInterest(of user: User, completion: @escaping ([InterestItem]) -> Void) {
+        let userID = user.recordID.recordName
+        
+        if let cached = interestCacheManager?.getCachedInterests(for: userID), !cached.isEmpty {
+            log.debug("fetchInterest(of:) -> \(cached.count) interesses carregados via cache")
+            completion(cached)
+            
+            refreshInterestsFromCloud(of: user)
+            return
+        }
+        
+        refreshInterestsFromCloud(of: user, completion: completion)
+    }
+
+    
+    //buscar interesses de um usuario
+    private func refreshInterestsFromCloud(of user: User, completion: (([InterestItem]) -> Void)? = nil) {
         let userRef = CKRecord.Reference(recordID: user.recordID, action: .none)
         let predicate = NSPredicate(format: "user == %@", userRef)
 
@@ -306,11 +350,11 @@ class UserRepository: ObservableObject {
 
                 self?.log.debug("fetchFriendInterest() -> InterestItems criados: \(interestItems.count)")
 
-                completion(interestItems)
+                completion?(interestItems)
 
             case .failure(let error):
                 self?.log.error("fetchFriendInterest() -> Erro ao buscar Interests de \(user.name ?? "ERROR"): \(error.localizedDescription)")
-                completion([])
+                completion?([])
             }
         }
     }
@@ -693,7 +737,8 @@ class UserRepository: ObservableObject {
             return
         }
         
-        fetchFriends(of: currentUser.recordID) { [weak self] friends in
+        // fix incorrect label: fetchFriends(for:)
+        fetchFriends(for: currentUser.recordID) { [weak self] friends in
             DispatchQueue.main.async {
                 self?.friends = friends
                 self?.log.info("refreshFriends() -> Amigos atualizados: \(friends.count)")

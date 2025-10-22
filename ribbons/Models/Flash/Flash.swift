@@ -9,7 +9,7 @@
 import CloudKit
 import Foundation
 
-struct Flash {
+struct Flash: Equatable {
     var id: CKRecord.ID
     var user: CKRecord.Reference
     var photo: CKRecord.Reference
@@ -65,5 +65,11 @@ struct UserFlashes: Equatable {
 
     static func ==(lhs: UserFlashes, rhs: UserFlashes) -> Bool {
         lhs.user.recordID == rhs.user.recordID
+    }
+}
+
+extension Flash {
+    static func == (lhs: Flash, rhs: Flash) -> Bool {
+        return lhs.id == rhs.id
     }
 }

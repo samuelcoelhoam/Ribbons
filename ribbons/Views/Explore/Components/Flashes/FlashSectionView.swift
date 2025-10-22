@@ -49,7 +49,7 @@ struct FlashSectionView: View {
                 .hidden()
         )
         .onAppear {
-            flashFeedViewModel.loadAllFlashes()
+            flashFeedViewModel.loadFlashesFeed()
         }
     }
     

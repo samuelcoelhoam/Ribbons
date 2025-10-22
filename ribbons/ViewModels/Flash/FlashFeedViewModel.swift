@@ -32,33 +32,94 @@ class FlashFeedViewModel: ObservableObject {
     
     func reloadFlashes() {
         print("🔄 Recebida notificação de mudança no CloudKit, recarregando feed...")
-        loadAllFlashes()
+        loadFlashesFeed()
     }
 
+    func removeFlash(_ flash: Flash) {
+        if let userIndex = flashesByUser.firstIndex(where: { $0.user.recordID == flash.user.recordID }) {
+            var userFlashes = flashesByUser[userIndex]
+            userFlashes.flashes.removeAll { $0.id == flash.id }
+            flashesByUser[userIndex] = userFlashes
+        }
+    }
     
     // MARK: - Carregar Flashes
     
-    func loadAllFlashes() {
+//    func loadAllFlashes() {
+//        guard let currentUser = userRepository.currentUser else {
+//            print("⚠️ FlashFeedViewModel: Usuário atual não encontrado")
+//            return
+//        }
+//        
+//        isLoading = true
+//        
+//        // Cria lista de referências (usuário + amigos)
+//        var allRefs: [CKRecord.Reference] = [
+//            CKRecord.Reference(recordID: currentUser.recordID, action: .none)
+//        ]
+//        
+//        allRefs.append(contentsOf: userRepository.friends.map {
+//            CKRecord.Reference(recordID: $0.recordID, action: .none)
+//        })
+//        
+//        // Predicate: flashes do usuário e dos amigos
+//        let predicate = NSPredicate(format: "user IN %@", allRefs)
+//        let sort = NSSortDescriptor(key: "date", ascending: false)
+//        
+//        CloudKitService.shared.fetch(
+//            recordType: "Flash",
+//            predicate: predicate
+//        ) { result in
+//            DispatchQueue.main.async {
+//                self.isLoading = false
+//                
+//                switch result {
+//                case .success(let records):
+//                    let flashes = records.map { Flash(record: $0) }
+//                    self.groupFlashesByUser(flashes)
+//                    
+//                    CloudKitService.shared.subscribeToFlashes(for: allRefs)
+//
+//                case .failure(let error):
+//                    print("Erro ao carregar flashes: \(error.localizedDescription)")
+//                    self.flashesByUser = []
+//                }
+//            }
+//        }
+//    }
+    
+    func loadFlashesFeed() {
+        // 1. Certifica-se de que o usuário atual foi carregado
         guard let currentUser = userRepository.currentUser else {
-            print("⚠️ FlashFeedViewModel: Usuário atual não encontrado")
+            print("⚠️ loadFlashesFeed() -> currentUser ainda não carregado")
+            userRepository.ensureUser { user in
+                if user != nil {
+                    self.loadFlashesFeed()
+                }
+            }
             return
         }
         
         isLoading = true
         
-        // Cria lista de referências (usuário + amigos)
+        // 2. Monta lista de referências: usuário + amigos
         var allRefs: [CKRecord.Reference] = [
             CKRecord.Reference(recordID: currentUser.recordID, action: .none)
         ]
         
-        allRefs.append(contentsOf: userRepository.friends.map {
+        let friendRefs = userRepository.friends.map {
             CKRecord.Reference(recordID: $0.recordID, action: .none)
-        })
+        }
         
-        // Predicate: flashes do usuário e dos amigos
+        allRefs.append(contentsOf: friendRefs)
+        
+        // 3. Cria o predicate e ordenação
         let predicate = NSPredicate(format: "user IN %@", allRefs)
         let sort = NSSortDescriptor(key: "date", ascending: false)
         
+        print("📡 loadFlashesFeed() -> Buscando flashes de \(allRefs.count) pessoas (usuário + amigos)")
+        
+        // 4. Busca os flashes do CloudKit
         CloudKitService.shared.fetch(
             recordType: "Flash",
             predicate: predicate
@@ -69,18 +130,45 @@ class FlashFeedViewModel: ObservableObject {
                 switch result {
                 case .success(let records):
                     let flashes = records.map { Flash(record: $0) }
-                    self.groupFlashesByUser(flashes)
+                    let now = Date()
                     
+                    // 5. Filtra flashes com menos de 24h
+                    let validFlashes = flashes.filter { flash in
+                        return now.timeIntervalSince(flash.date) < 24 * 60 * 60
+                    }
+                    
+                    // 6. Identifica e apaga flashes expirados
+                    let expiredFlashes = flashes.filter { !validFlashes.contains($0) }
+                    if !expiredFlashes.isEmpty {
+                        print("🗑️ loadFlashesFeed() -> Apagando \(expiredFlashes.count) flashes expirados")
+                        for flash in expiredFlashes {
+                            CloudKitService.shared.delete(recordID: flash.id) { result in
+                                switch result {
+                                case .success:
+                                    print("✅ Flash expirado apagado: \(flash.id.recordName)")
+                                    self.removeFlash(flash)
+                                case .failure(let error):
+                                    print("❌ Erro ao apagar flash expirado: \(error.localizedDescription)")
+                                }
+                            }
+                        }
+                    }
+                    
+                    // 7. Agrupa flashes válidos por usuário e atualiza o feed
+                    self.groupFlashesByUser(validFlashes)
+                    print("✅ loadFlashesFeed() -> Flashes válidos carregados: \(validFlashes.count)")
+                    
+                    // 8. Garante que as notificações do CloudKit estão configuradas
                     CloudKitService.shared.subscribeToFlashes(for: allRefs)
-
+                    
                 case .failure(let error):
-                    print("Erro ao carregar flashes: \(error.localizedDescription)")
+                    print("❌ loadFlashesFeed() -> Erro ao carregar flashes: \(error.localizedDescription)")
                     self.flashesByUser = []
                 }
             }
         }
     }
-    
+
     // MARK: - Agrupar Flashes
     
     private func groupFlashesByUser(_ flashes: [Flash]) {

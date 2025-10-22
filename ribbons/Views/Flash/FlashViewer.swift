@@ -191,13 +191,23 @@ struct FlashViewer: View {
             restartProgress()
             viewModel.updateViewedStatus(for: currentFlash)
         }
-        .confirmationDialog("This photo will be removed from your update and will no longer be visible to you or your friends.", isPresented: $showingDeleteConfirmation, titleVisibility: .visible) {
+        .confirmationDialog(
+            "This photo will be removed from your update and will no longer be visible to you or your friends.",
+            isPresented: $showingDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
             Button("Delete Flash", role: .destructive) {
                 deleteCurrentFlash()
-                startProgress(from: progress)
+                viewModel.nextFlash()
             }
             Button("Cancel", role: .cancel) {
                 startProgress(from: progress)
+            }
+        }
+        .onChange(of: showingDeleteConfirmation) { _, isPresented in
+            // Quando o diálogo for fechado sem ação (tocando fora, por exemplo)
+            if !isPresented && isPaused {
+                resumeProgress()
             }
         }
         .gesture(

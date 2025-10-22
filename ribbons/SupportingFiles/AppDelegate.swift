@@ -58,14 +58,33 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             return
         }
         
-        // 🔹 Verifica se é uma notificação do CloudKit
-        let ckNotification = CKNotification(fromRemoteNotificationDictionary: notification)
-        if ckNotification?.subscriptionID == "flash-changes" {
-            // Posta uma notificação interna para o ViewModel reagir
-            NotificationCenter.default.post(name: .flashFeedDidChange, object: nil)
-            completionHandler(.newData)
-            return
-        }
+        if let ckNotification = CKNotification(fromRemoteNotificationDictionary: notification) {
+
+               switch ckNotification.notificationType {
+               case .query:
+                   // Notificação de criação/atualização de registro
+                   if let queryNotification = ckNotification as? CKQueryNotification,
+                      let recordFields = queryNotification.recordFields,
+                      let chatId = recordFields["chatId"] as? String {
+
+                       if ChatState.shared.currentActiveChatId == chatId {
+                           // Usuário está vendo o chat → ignorar notificação
+                           completionHandler(.noData)
+                       } else {
+                           // Usuário não está no chat → postar notificação interna para ViewModel reagir
+                           NotificationCenter.default.post(name: .chatDidReceiveMessage, object: nil, userInfo: ["chatId": chatId])
+                           completionHandler(.newData)
+                       }
+                   } else {
+                       completionHandler(.newData)
+                   }
+
+               default:
+                   completionHandler(.newData)
+               }
+               
+               return
+           }
 
         
         // Tratar outras notificações do app aqui
@@ -205,4 +224,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             task.setTaskCompleted(success: true)
         }
     }
+}
+
+import Foundation
+
+extension Notification.Name {
+    static let chatDidReceiveMessage = Notification.Name("chatDidReceiveMessage")
 }

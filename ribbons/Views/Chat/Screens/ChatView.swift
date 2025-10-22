@@ -22,6 +22,8 @@ struct ChatView: View {
     @EnvironmentObject var exploreViewModel: ExploreViewModel
     @Environment(\.dismiss) var dismiss
     
+    @StateObject private var chatState = ChatState.shared
+
     private var currentUser: String { userRepository.currentUser?.recordID.recordName ?? "" }
     
     init(chat: Chat, match: Match? = nil, item: MediaItem? = nil) {
@@ -36,6 +38,7 @@ struct ChatView: View {
             messagesSection
             messageInputArea
         }
+        
         .background(
             Image(.backgroundStandard)
                 .resizable()
@@ -44,6 +47,7 @@ struct ChatView: View {
         )
         .navigationBarBackButtonHidden(true)
         .onAppear {
+            chatState.currentActiveChatId = chat.id
             viewModel.bindUpdates()
             viewModel.markAllAsRead()
             if let match = match {
@@ -52,6 +56,10 @@ struct ChatView: View {
             if let item = item {
                 replyViewModel.startReplyingInterest(to: item)
             }
+                    CloudKitNotificationService.shared.subscribeToChatMessages(chatId: chat.id)
+                }
+        .onDisappear {
+            chatState.currentActiveChatId = nil
         }
         .onChange(of: chat.messages) {
             chatManager.currentChat = chat

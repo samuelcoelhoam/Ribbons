@@ -46,17 +46,16 @@ struct HeaderMediaView: View {
                 Image("\(service)")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 20, height: 20)
+                    .frame(width: service == .twitch ? 24 : 20, height: service == .twitch ? 24 : 20)
                     .onTapGesture {
-                        if let link = item.link {
-                            if let url = URL(string: link) {
-                                UIApplication.shared.open(url)
-                            }
+                        if let link = item.link, let url = URL(string: link) {
+                            UIApplication.shared.open(url)
                         }
                     }
                     .accessibilityLabel("\(service.displayName) icon")
                     .accessibilityHint("Touch to go.")
             }
+
         }
         .frame(maxWidth: .infinity)
     }

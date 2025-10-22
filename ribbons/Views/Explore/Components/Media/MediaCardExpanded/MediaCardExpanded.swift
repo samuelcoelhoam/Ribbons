@@ -73,9 +73,9 @@ struct MediaCardExpanded: View {
                             .multilineTextAlignment(.center)
                     }
                     
-                    //Playcount
-                    PlayCountView(item: item)
-                    .padding(.bottom, -15)
+//                    //Playcount
+//                    PlayCountView(item: item)
+//                    .padding(.bottom, -15)
                     
                     //Rate -> feito
                     

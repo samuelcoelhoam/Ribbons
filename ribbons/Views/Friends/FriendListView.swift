@@ -38,7 +38,7 @@ struct FriendListView: View {
             }
             .onAppear {
                 if friendList.isEmpty, let currentUserID = userRepository.currentUser?.recordID {
-                    userRepository.fetchFriends(of: currentUserID) { users in
+                    userRepository.fetchFriends(for: currentUserID) { users in
                         self.friendList = users
                     }
                 }

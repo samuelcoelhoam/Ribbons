@@ -36,9 +36,11 @@ struct MediaCardMedium: View {
                             .font(.archivo(14, weight: .regular))
                             .foregroundStyle(.secondaryText)
                         
-                        //playcount
-                        PlayCountView(item: item, fontSize: 12)
-                        .padding(5)
+                        Spacer()
+                        
+//                        //playcount
+//                        PlayCountView(item: item, fontSize: 12)
+//                        .padding(5)
                         
                         
                         //ajustar

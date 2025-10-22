@@ -21,18 +21,18 @@ struct Match: Identifiable, Equatable {
     
     var logger = Logger()
 
-    init(users: [User], interests: [InterestItem]) {
+    init(users: [User], interests: [InterestItem], createdAt: Date = Date.now) {
         self.id = UUID()
         self.users = users
         self.interests = interests
-        self.createdAt = Date.now
+        self.createdAt = createdAt
     }
     
-    init(id: String, users: [User], interests: [InterestItem]) {
+    init(id: String, users: [User], interests: [InterestItem], createdAt: Date = Date.now) {
         self.id = UUID(uuidString: id) ?? UUID()
         self.users = users
         self.interests = interests
-        self.createdAt = Date.now
+        self.createdAt = createdAt
     }
 
     func toCKRecord() -> CKRecord {

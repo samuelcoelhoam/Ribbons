@@ -67,7 +67,7 @@ class SimilarityManager: ObservableObject {
         return dot / (normA * normB)
     }
 
-    func findMatches(myRecords: [InterestItem],
+    @MainActor func findMatches(myRecords: [InterestItem],
                      friendRecords: [InterestItem],
                      topK: Int = 1,
                      minSimilarity: Double = 0.99999999999999) -> [Match] {

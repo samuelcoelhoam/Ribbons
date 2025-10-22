@@ -10,6 +10,7 @@ import CloudKit
 import os
 import GoogleSignIn
 
+@MainActor
 class PermissionsManager: ObservableObject {
     var database = CloudKitService.shared
     var userRepository = UserRepository.shared

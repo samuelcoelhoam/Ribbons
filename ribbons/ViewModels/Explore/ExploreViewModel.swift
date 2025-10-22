@@ -139,7 +139,7 @@ class ExploreViewModel: ObservableObject {
                         switch result {
                         case .success(let records):
                             self.matches = records
-                            self.matches = self.matches.sorted(by: { $0.createdAt < $1.createdAt })
+                            self.matches = self.matches.sorted(by: { $0.createdAt > $1.createdAt })
                         case .failure(let error):
                             print("Error fetching matches: \(error)")
                             self.matches = []

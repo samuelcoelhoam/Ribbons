@@ -10,6 +10,7 @@ import CloudKit
 import os
 import UserNotifications
 
+@MainActor
 class MatchService: ObservableObject {
     let userRepository = UserRepository.shared
     
@@ -492,7 +493,8 @@ class MatchService: ObservableObject {
                         let match = Match(
                             id: record.recordID.recordName,
                             users: users,
-                            interests: interests
+                            interests: interests,
+                            createdAt: record.creationDate ?? Date.now
                         )
                         matches.append(match)
                         outerGroup.leave()

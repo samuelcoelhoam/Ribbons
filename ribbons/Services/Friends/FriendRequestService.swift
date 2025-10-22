@@ -10,6 +10,7 @@ import CloudKit
 import os
 import FirebaseFirestore
 
+@MainActor
 class FriendRequestService: ObservableObject{
     
     @Published var userRepository = UserRepository.shared

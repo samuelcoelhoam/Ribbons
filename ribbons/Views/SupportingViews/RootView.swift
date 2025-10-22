@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  RootView.swift
 //  ribbons
 //
 //  Created by Jorge Samuel Silva Coelho on 05/08/25.
@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Firebase
+import SwiftData
 
 struct RootView: View {
     @StateObject private var chatService = ChatService()
@@ -21,6 +22,8 @@ struct RootView: View {
     @StateObject private var backgroundService = BackgroundSyncService.shared
     @StateObject private var chatListViewModel = ChatListViewModel()
     @StateObject private var chatManager = ChatManager()
+
+    @Environment(\.modelContext) private var modelContext
 
     init() {
         FirebaseApp.configure()
@@ -38,10 +41,12 @@ struct RootView: View {
                 }
             }
         }
+        .modelContainer(for: [CachedUser.self, CachedFriend.self])
         .animation(.easeInOut, value: authViewModel.hasUserRecord)
         .animation(.easeIn, value: !authViewModel.isLoading)
         .onAppear {
             authViewModel.checkAuth()
+            userRepository.configureCache(context: modelContext)
         }
         .onOpenURL { url in
             friendRequestService.handleDeeplink(url: url)
@@ -59,4 +64,9 @@ struct RootView: View {
         .environmentObject(chatListViewModel)
         .environmentObject(chatService)
     }
+}
+
+#Preview {
+    RootView()
+        .modelContainer(for: [CachedUser.self])
 }

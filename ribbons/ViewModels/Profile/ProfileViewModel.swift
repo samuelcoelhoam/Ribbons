@@ -26,7 +26,7 @@ class ProfileViewModel: ObservableObject {
         self.friendRequestService = friendRequestService
     }
     
-    func blockFriend(_ friend: User) {
+    @MainActor func blockFriend(_ friend: User) {
         if let currentUser = userRepository?.currentUser, let service = friendRequestService {
             service.removeFriend(userID: currentUser.recordID, friendID: friend.recordID)
             firebase.deleteAllChatsWithFriend(forUserId: currentUser.recordID.recordName, forFriendID: friend.userId)
@@ -42,7 +42,7 @@ class ProfileViewModel: ObservableObject {
         }
     }
     
-    func blockFriendAsync(_ friend: User) async throws {
+    @MainActor func blockFriendAsync(_ friend: User) async throws {
         try await withCheckedThrowingContinuation { continuation in
             if let currentUser = userRepository?.currentUser, let service = friendRequestService {
                 service.removeFriend(userID: currentUser.recordID, friendID: friend.recordID)

@@ -8,9 +8,11 @@
 import Foundation
 import os
 
+@MainActor
 class NotificationService: ObservableObject {
     
     static let shared = NotificationService()
+    
     
     @Published var friendService = FriendRequestService.shared
     @Published var matchService = MatchService.shared
@@ -20,7 +22,7 @@ class NotificationService: ObservableObject {
     private let log = Logger()
     
     // puxar friend request e sort por data
-    func getAllNotificationables(completion: @escaping ([any NotificationItem]) -> Void) {
+    @MainActor func getAllNotificationables(completion: @escaping ([any NotificationItem]) -> Void) {
         log.info("getAllNotificationables() -> Iniciando getAllNotificationables")
         
         var allNotifications: [any NotificationItem] = []
@@ -44,7 +46,7 @@ class NotificationService: ObservableObject {
         }
         
         group.notify(queue: .main) {
-            let sorted = allNotifications.sorted { $0.createdAt < $1.createdAt }
+            let sorted = allNotifications.sorted { $0.createdAt > $1.createdAt }
             self.log.info("getAllNotificationables() -> Notifications carregadas. Total: \(sorted.count)")
             completion(sorted)
         }

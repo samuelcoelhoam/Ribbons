@@ -65,28 +65,28 @@ struct InterestShareStyle: View {
                             }
                         
                         
-                        if showPlays {
-                            if let interest = interest {
-                                HStack {
-                                    Image(systemName: "triangle.fill")
-                                        .rotationEffect(.degrees(90))
-                                        .font(.archivo(14, weight: .regular))
-                                        .foregroundStyle(.primaryText)
-                                        .accessibilityHidden(true)
-                                    
-                                    Text("\(interest.playCount ?? 0) plays this week")
-                                        .font(.archivo(14, weight: .regular))
-                                        .foregroundStyle(.primaryText)
-                                }
-                                .padding(10)
-                                .background(
-                                    Capsule().fill(.ourWhite.opacity(0.4))
-                                )
-                                .overlay(
-                                    Capsule().stroke(.ourWhite, lineWidth: 1)
-                                )
-                            }
-                        }
+//                        if showPlays {
+//                            if let interest = interest {
+//                                HStack {
+//                                    Image(systemName: "triangle.fill")
+//                                        .rotationEffect(.degrees(90))
+//                                        .font(.archivo(14, weight: .regular))
+//                                        .foregroundStyle(.primaryText)
+//                                        .accessibilityHidden(true)
+//                                    
+//                                    Text("\(interest.playCount ?? 0) plays this week")
+//                                        .font(.archivo(14, weight: .regular))
+//                                        .foregroundStyle(.primaryText)
+//                                }
+//                                .padding(10)
+//                                .background(
+//                                    Capsule().fill(.ourWhite.opacity(0.4))
+//                                )
+//                                .overlay(
+//                                    Capsule().stroke(.ourWhite, lineWidth: 1)
+//                                )
+//                            }
+//                        }
                     }
                 }
                 

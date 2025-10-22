@@ -34,7 +34,7 @@ struct FooterMediaView: View {
     var body: some View {
         HStack {
             if !isOwner {
-                HStack{
+                HStack(alignment: .center){
                     ForEach(["🤩", "👀", "🤮"], id: \.self) { emoji in
                         GeometryReader { geo in
                             ZStack {
@@ -58,6 +58,7 @@ struct FooterMediaView: View {
                 }
                 .padding(.vertical, 10)
                 .padding(.horizontal, 10)
+                .frame(maxHeight: 44)
                 .background(
                     Capsule()
                         .foregroundStyle(.lightPinkButton.opacity(0.5))
@@ -83,6 +84,7 @@ struct FooterMediaView: View {
                 }
                 .padding(.vertical, 10)
                 .padding(.horizontal, 15)
+                .frame(maxHeight: 44)
                 .background(
                     Capsule()
                         .foregroundStyle(.pinkButton.opacity(0.25))

@@ -10,6 +10,7 @@ import UIKit
 import AuthenticationServices
 import GoogleSignIn
 
+@MainActor
 class ConfigurationViewModel: ObservableObject {
     
     @Published var isDeletingData = false

@@ -48,10 +48,10 @@ struct ShareInterestView: View {
                     
                     // MARK: - Toggle Buttons
                     HStack(spacing: 15) {
-                        Button { showPlays.toggle() } label: {
-                            CircleIcon(image: Image(systemName: "play.fill"), size: 14)
-                                .foregroundStyle(.secondaryText.opacity(0.8))
-                        }
+//                        Button { showPlays.toggle() } label: {
+//                            CircleIcon(image: Image(systemName: "play.fill"), size: 14)
+//                                .foregroundStyle(.secondaryText.opacity(0.8))
+//                        }
                         Button { showStars.toggle() } label: {
                             CircleIcon(image: Image(systemName: "star.fill"))
                                 .foregroundStyle(.secondaryText.opacity(0.8))

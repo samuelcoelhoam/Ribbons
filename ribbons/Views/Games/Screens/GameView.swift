@@ -91,6 +91,7 @@ struct GameView: View {
                             .padding()
                         }
                     }
+                    .padding(.top, 40)
                     .padding(.horizontal, 36)
                 }
             }

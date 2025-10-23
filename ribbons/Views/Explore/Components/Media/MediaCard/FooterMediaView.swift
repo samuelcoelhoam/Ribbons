@@ -55,7 +55,7 @@ struct FooterMediaView: View {
                                     Text(emoji).font(.system(size: 22))
                                         .background (
                                             tappedEmoji == emoji ? Circle()
-                                                    .fill(Color.pinkButton.opacity(0.25))
+                                                    .fill(Color.pinkButton.opacity(0.15))
                                                     .frame(width: 36, height: 36)
                                                     .transition(.scale)
                                                     .animation(.easeInOut(duration: 0.2), value: tappedEmoji)

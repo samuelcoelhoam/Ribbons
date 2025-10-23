@@ -85,8 +85,10 @@ struct BookPermissionView: View {
                             .padding()
                         }
                     }
+                    .padding(.top, 40)
                     .padding(.horizontal, 36)
                 }
+                
             }
             .background {
                 Image(.backgrounSecondary)

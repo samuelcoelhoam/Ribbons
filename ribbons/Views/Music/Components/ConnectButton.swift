@@ -21,6 +21,7 @@ struct ConnectButton: View {
                 Image(platform)
                     .resizable()
                     .frame(width: platform.lowercased() == "hardcover" ? size/2 + size/4 : size, height: platform.lowercased() == "youtube" ? size/2 + size/4 : size)
+                    .padding(.vertical)
                     .background {
                         if platform.lowercased() == "spotify" {
                             RoundedRectangle(cornerRadius: 10)

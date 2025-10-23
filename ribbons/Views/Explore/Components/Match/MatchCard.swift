@@ -129,7 +129,7 @@ private extension MatchCard {
                                 .frame(maxWidth: 28, maxHeight: 28)
                                 .background (
                                     tappedEmoji == emoji ? Circle()
-                                            .fill(Color.pinkButton.opacity(0.25))
+                                            .fill(Color.pinkButton.opacity(0.15))
                                             .frame(width: 36, height: 36)
                                             .transition(.scale)
                                             .animation(.easeInOut(duration: 0.2), value: tappedEmoji)

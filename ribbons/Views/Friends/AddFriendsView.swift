@@ -97,6 +97,7 @@ struct AddFriendsView: View {
                             
                             Spacer(minLength: 0)
                         }
+                        .padding(.top, 40)
                         .frame(maxWidth: .infinity)
                         .padding(.horizontal, 20)
                         .padding(.bottom, 40)

@@ -62,7 +62,7 @@ class HardcoverAPIViewModel: ObservableObject {
         
         let recordID = CKRecord.ID(recordName: userId)
         
-        CloudKitService.shared.update(recordID: recordID, modify: { record in
+        CloudKitService.shared.update(in: CloudKitService.shared.privateDB, recordID: recordID, modify: { record in
             record["hardcoverKey"] = self.apiKey as CKRecordValue
             
         }) { result in

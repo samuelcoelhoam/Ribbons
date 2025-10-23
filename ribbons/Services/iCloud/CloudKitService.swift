@@ -15,8 +15,12 @@ final class CloudKitService {
     var logger = Logger()
     private init() {}
     
-    private let publicDB = CKContainer.default().publicCloudDatabase
     
+     private let container = CKContainer.default()
+     
+     var privateDB: CKDatabase { container.privateCloudDatabase }
+     var publicDB: CKDatabase { container.publicCloudDatabase }
+
     // MARK: - Salvar genérico
     func save(record: CKRecord, completion: @escaping (Result<CKRecord, Error>) -> Void) {
         publicDB.save(record) { savedRecord, error in
@@ -29,6 +33,18 @@ final class CloudKitService {
             }
         }
     }
+    
+    func save(record: CKRecord, in database: CKDatabase, completion: @escaping (Result<CKRecord, Error>) -> Void) {
+            database.save(record) { savedRecord, error in
+                DispatchQueue.main.async {
+                    if let error = error {
+                        completion(.failure(error))
+                    } else if let savedRecord = savedRecord {
+                        completion(.success(savedRecord))
+                    }
+                }
+            }
+        }
     
     func save(recordType: String, fields: [String: CKRecordValue], completion: @escaping (Result<CKRecord, Error>) -> Void) {
         let record = CKRecord(recordType: recordType)
@@ -119,6 +135,23 @@ final class CloudKitService {
             }
         }
     }
+    
+    func update(in database: CKDatabase, recordID: CKRecord.ID, modify: @escaping (CKRecord) -> Void, completion: @escaping (Result<Void, Error>) -> Void) {
+           database.fetch(withRecordID: recordID) { record, error in
+               guard let record = record, error == nil else {
+                   completion(.failure(error ?? NSError(domain: "FetchError", code: -1)))
+                   return
+               }
+               modify(record)
+               database.save(record) { _, error in
+                   if let error = error {
+                       completion(.failure(error))
+                   } else {
+                       completion(.success(()))
+                   }
+               }
+           }
+       }
     
     //MARK: Buscar por ID
     func fetch(recordID: CKRecord.ID, completion: @escaping (Result<CKRecord, Error>) -> Void) {

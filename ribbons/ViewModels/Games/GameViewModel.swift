@@ -73,7 +73,7 @@ class GameViewModel: ObservableObject {
         
         let recordID = CKRecord.ID(recordName: userId)
         
-        CloudKitService.shared.update(recordID: recordID, modify: { record in
+        CloudKitService.shared.update(in: CloudKitService.shared.privateDB, recordID: recordID, modify: { record in
             record["steamURL"] = urlString as CKRecordValue
             
         }) { result in

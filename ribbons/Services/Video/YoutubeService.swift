@@ -290,7 +290,7 @@ class YoutubeService {
             let recordID = CKRecord.ID(recordName: id)
             
             
-            CloudKitService.shared.update(recordID: recordID, modify: { record in
+            CloudKitService.shared.update(in: CloudKitService.shared.privateDB, recordID: recordID, modify: { record in
                 record["youtubeToken"] = youtubeToken as CKRecordValue
                 
             }) { result in

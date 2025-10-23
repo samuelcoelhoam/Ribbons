@@ -169,22 +169,39 @@ final class AuthViewModel: ObservableObject {
             case .success(let records):
                 if records.isEmpty {
                     // Usuário não existe, salvar com recordID = userId
-                    let recordID = CKRecord.ID(recordName: userId)
-                    let record = CKRecord(recordType: "User", recordID: recordID)
-                    record["userId"] = userId as CKRecordValue
+                    let publicRecordID = CKRecord.ID(recordName: userId)
+                    let publicRecord = CKRecord(recordType: "User", recordID: publicRecordID)
+                    publicRecord["userId"] = userId as CKRecordValue
                     if !email.isEmpty {
-                        record["email"] = email as CKRecordValue
+                        publicRecord["email"] = email as CKRecordValue
                     }
-                    CloudKitService.shared.save(record: record) { result in
-                        switch result {
-                        case .success:
-                            print("Usuário salvo no CloudKit com ID consistente")
-                            completion(true)
-                        case .failure(let error):
-                            print("Erro ao salvar no CloudKit: \(error)")
-                            completion(false)
-                        }
-                    }
+                    CloudKitService.shared.save(record: publicRecord, in: CloudKitService.shared.publicDB) { publicResult in
+                                        switch publicResult {
+                                        case .success:
+
+                                            let privateRecordID = CKRecord.ID(recordName: userId)
+                                            let privateRecord = CKRecord(recordType: "User", recordID: privateRecordID)
+                                            privateRecord["userId"] = userId as CKRecordValue
+                                            if !email.isEmpty {
+                                                privateRecord["email"] = email as CKRecordValue
+                                            }
+
+                                            CloudKitService.shared.save(record: privateRecord, in: CloudKitService.shared.privateDB) { privateResult in
+                                                switch privateResult {
+                                                case .success:
+                                                    print("✅ Usuário salvo no banco privado também")
+                                                    completion(true)
+                                                case .failure(let error):
+                                                    print("⚠️ Erro ao salvar no CloudKit (privado): \(error)")
+                                                    completion(false)
+                                                }
+                                            }
+
+                                        case .failure(let error):
+                                            print("⚠️ Erro ao salvar no CloudKit (público): \(error)")
+                                            completion(false)
+                                        }
+                                    }
                     
                     
                 } else {
@@ -324,15 +341,15 @@ final class AuthViewModel: ObservableObject {
     }
     
     func sendCode(to phoneNumber: String, completion: @escaping (Bool) -> Void) {
-//        Auth.auth().settings?.isAppVerificationDisabledForTesting = true
-
+        //        Auth.auth().settings?.isAppVerificationDisabledForTesting = true
+        
         var formattedNumber = phoneNumber
-                if !formattedNumber.hasPrefix("+") {
-                    formattedNumber = "+" + formattedNumber
-                }
-                formattedNumber = formattedNumber.filter { $0.isNumber || $0 == "+" }
-                
-                print("Tentando enviar SMS para: \(formattedNumber)")
+        if !formattedNumber.hasPrefix("+") {
+            formattedNumber = "+" + formattedNumber
+        }
+        formattedNumber = formattedNumber.filter { $0.isNumber || $0 == "+" }
+        
+        print("Tentando enviar SMS para: \(formattedNumber)")
         
         PhoneAuthProvider.provider().verifyPhoneNumber(formattedNumber, uiDelegate: nil) { verificationID, error in
             if let error = error {

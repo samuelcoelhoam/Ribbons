@@ -78,11 +78,11 @@ struct ShowRateView: View {
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(.ourWhite.opacity(0.3))
+                .fill(.offWhite.opacity(0.3))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(.ourWhite.opacity(0.8), lineWidth: 1)
+                .stroke(.offWhite.opacity(0.8), lineWidth: 1)
         )
     }
 }

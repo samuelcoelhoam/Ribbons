@@ -43,11 +43,26 @@ struct FooterMediaView: View {
                                     exploreViewModel.explode(emoji: emoji, from: frame)
                                     
                                     tappedEmoji = emoji
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                        withAnimation(.easeInOut(duration: 0.2)) {
+                                            tappedEmoji = nil
+                                        }
+                                    }
                                     if let chat = chatService.chats.first(where: { $0.userIds.contains(ownerID) }) {
                                         chatService.sendReplyInterest(text: tappedEmoji ?? "", to: chat, repliedToInterest: item)
                                     }
                                 } label: {
                                     Text(emoji).font(.system(size: 22))
+                                        .background (
+                                            tappedEmoji == emoji ? Circle()
+                                                    .fill(Color.pinkButton.opacity(0.25))
+                                                    .frame(width: 36, height: 36)
+                                                    .transition(.scale)
+                                                    .animation(.easeInOut(duration: 0.2), value: tappedEmoji)
+                                            
+                                            : nil
+                                            
+                                        )
                                 }
                                 .buttonStyle(.plain)
                             }

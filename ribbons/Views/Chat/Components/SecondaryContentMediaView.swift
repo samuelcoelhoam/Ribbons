@@ -62,22 +62,6 @@ struct SecondaryContentMediaView: View {
                         .padding(.bottom, 8)
                 }
                 
-                HStack (spacing: 6) {
-                    Image(systemName: "triangle.fill")
-                        .rotationEffect(.degrees(90))
-                        .font(.archivo(9, weight: .regular))
-                        .foregroundStyle(.primaryText)
-                        .accessibilityHidden(true)
-                    
-                    Text("\(item.playCount ?? 0) plays this week")
-                        .font(.archivo(9, weight: .regular))
-                        .foregroundStyle(.primaryText)
-                        .lineLimit(1)
-                        .frame(width: 100, alignment: .leading)
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(item.playCount ?? 0) plays this week")
-                
             }
         }
         .accessibilityElement(children: .contain)

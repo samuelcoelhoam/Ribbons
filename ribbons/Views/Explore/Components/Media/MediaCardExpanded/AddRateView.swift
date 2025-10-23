@@ -55,11 +55,11 @@ struct AddRateView: View {
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(.ourWhite.opacity(0.3))
+                .fill(.offWhite.opacity(0.3))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(.ourWhite, lineWidth: 1)
+                .stroke(.offWhite, lineWidth: 1)
         )
     }
     

@@ -109,11 +109,17 @@ private extension MatchCard {
             ForEach(["🪩", "🤩", "😭", "👀", "🥰"], id: \.self) { emoji in
                 GeometryReader { geo in
                     ZStack {
+                        
                         Button {
                             let frame = geo.frame(in: .global)
                             exploreViewModel.explode(emoji: emoji, from: frame)
                             
                             tappedEmoji = emoji
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                                withAnimation(.easeInOut(duration: 0.2)) {
+                                                    tappedEmoji = nil
+                                                }
+                                            }
                             if let chat = chatService.chats.first(where: { $0.userIds.contains(otherUser.userId) }) {
                                 chatService.sendReplyMatch(text: tappedEmoji ?? "", to: chat, repliedToMatch: match)
                             }
@@ -121,7 +127,18 @@ private extension MatchCard {
                             Text(emoji)
                                 .font(.body)
                                 .frame(maxWidth: 28, maxHeight: 28)
+                                .background (
+                                    tappedEmoji == emoji ? Circle()
+                                            .fill(Color.pinkButton.opacity(0.25))
+                                            .frame(width: 36, height: 36)
+                                            .transition(.scale)
+                                            .animation(.easeInOut(duration: 0.2), value: tappedEmoji)
+                                    
+                                    : nil
+                                    
+                                )
                         }
+                        
                         .buttonStyle(.plain)
                         .sensoryFeedback(.success, trigger: tappedEmoji)
                     }

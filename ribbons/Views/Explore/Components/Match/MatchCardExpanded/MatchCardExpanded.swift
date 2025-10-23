@@ -78,9 +78,6 @@ struct MatchCardExpanded: View {
                 onShare: onShare
             )
             .padding(.top, -10)
-            .onAppear{
-                print(match.interests.first?.displayName)
-            }
         }
         .padding(.horizontal, 35)
     }

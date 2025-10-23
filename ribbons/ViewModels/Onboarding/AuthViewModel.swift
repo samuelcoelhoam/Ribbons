@@ -332,7 +332,7 @@ final class AuthViewModel: ObservableObject {
                 }
                 formattedNumber = formattedNumber.filter { $0.isNumber || $0 == "+" }
                 
-                print("Tentando enviar SMS para: \(formattedNumber)")
+              
         
         PhoneAuthProvider.provider().verifyPhoneNumber(formattedNumber, uiDelegate: nil) { verificationID, error in
             if let error = error {

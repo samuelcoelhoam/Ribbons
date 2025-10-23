@@ -296,7 +296,6 @@ class BackgroundSyncService: ObservableObject {
     }
     
     func updateGames() async -> [MediaItem] {
-        print("vamooooo")
 
         var newInterests: [MediaItem] = []
         
@@ -380,7 +379,6 @@ class BackgroundSyncService: ObservableObject {
             logger.error("syncGames -> currentUser é nil, abortando")
             return
         }
-        print("STEAM PORRA")
         
         let newInterests = await updateGames()
         self.logger.info("syncGames() -> Encontradas \(newInterests.count) novos jogos")

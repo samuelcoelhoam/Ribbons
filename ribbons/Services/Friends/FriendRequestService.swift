@@ -49,15 +49,13 @@ class FriendRequestService: ObservableObject{
                     CloudKitService.shared.save(record: requestRecord) { result in
                         switch result {
                         case .success(let record):
-                            self?.log.info("info: createFriendRequest() -> Friend request enviada: \(record)")
+                            self?.log.info("info: createFriendRequest() -> Friend request enviada.")
                         case .failure(let error):
                             self?.log.error("error: createFriendRequest() -> \(error.localizedDescription)")
                         }
                     }
                 } else {
-                    self?.userRepository.ensureUser { result in
-                        print()
-                    }
+                    self?.userRepository.ensureUser {_ in}
                 }
             } else {
                 self?.log.error("error: createFriendRequest() -> não pode mandar outro")
@@ -80,7 +78,7 @@ class FriendRequestService: ObservableObject{
                 if let error = error {
                     self.log.error("error: createChat() -> \(error.localizedDescription)")
                 } else {
-                    self.log.info("info: createChat() -> Chat criado com id \(chatId)")
+                    self.log.info("info: createChat() -> Chat criado com id.")
                 }
             }
         } catch {
@@ -202,7 +200,7 @@ class FriendRequestService: ObservableObject{
         } completion: { result in
             switch result {
             case .success(let updatedUser):
-                self.log.info("info: removeFriend() -> Removido \(friendID.recordName) da lista de \(updatedUser.recordID.recordName)")
+                self.log.info("info: removeFriend() -> Removido.")
                 CloudKitService.shared.update(recordID: friendID) { friendRecord in
                     if var friends = friendRecord["friends"] as? [CKRecord.Reference] {
                         friends.removeAll { $0.recordID == userID }
@@ -211,7 +209,7 @@ class FriendRequestService: ObservableObject{
                    } completion: { friendResult in
                     switch friendResult {
                     case .success(let updatedFriend):
-                        self.log.info("info: removeFriend() -> Removido \(userID.recordName) da lista de \(updatedFriend.recordID.recordName)")
+                        self.log.info("info: removeFriend() -> Removido.")
                         self.matchRepository.deleteMatch(withFriend: userID) {_ in}
                         
                     case .failure(let error):

@@ -34,7 +34,6 @@ class GameViewModel: ObservableObject {
             let normalizedURL = "https://steamcommunity.com/profiles/\(steamid)"
             saveValidProfileURL(normalizedURL)
             updatePermissionStatus(.allowed)
-            print("\(PermissionAccess.gamePermission)")
         } catch {
             errorMessage = steamService.errorMessage(from: error)
         }

@@ -92,7 +92,6 @@ struct CustomizeProfileView: View {
                             
                             Button {
                                 showActionSheet = true
-                                print("editar foto")
                             } label: {
                                 CircleIcon(image: Image(systemName: "pencil"), background: Color.ourWhite.opacity(0.8))
                                     .foregroundStyle(.primaryText)

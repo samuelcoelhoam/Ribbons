@@ -342,7 +342,7 @@ class MatchService: ObservableObject {
                     self.database.delete(recordID: record.recordID) { deleteResult in
                         switch deleteResult {
                         case .success:
-                            self.logger.info("deleteMatches(withInterest:) -> Match apagado \(record.recordID.recordName)")
+                            self.logger.info("deleteMatches(withInterest:) -> Match apagado.")
                         case .failure(let error):
                             self.logger.error("deleteMatches(withInterest:) -> Erro: \(error.localizedDescription)")
                             success = false
@@ -390,7 +390,7 @@ class MatchService: ObservableObject {
                 self.database.delete(recordID: record.recordID) { result in
                     switch result {
                     case .success(_):
-                        self.logger.info("deleteMatch(match:) -> sucesso ao deletar \(record.recordID.recordName)")
+                        self.logger.info("deleteMatch(match:) -> sucesso ao deletar.")
                         completion(.success(()))
                     case .failure(let error):
                         self.logger.error("deleteMatch(match:) -> erro: \(error.localizedDescription)")
@@ -486,9 +486,6 @@ class MatchService: ObservableObject {
                     }
                     
                     innerGroup.notify(queue: .main) {
-                        self.logger.debug("fetchMatchesAsModel() -> Record \(record.recordID.recordName) com \(userRefs.count) users e \(interestRefs.count) interests")
-                        
-                        self.logger.debug("fetchMatchesAsModel() -> Match criado com \(users.count) users [\(users.map { $0.name ?? "nil" }.joined(separator: ", "))] e \(interests.count) interests [\(interests.map { $0.displayName ?? "vazio" }.joined(separator: ", "))]")
                         
                         let match = Match(
                             id: record.recordID.recordName,

@@ -67,9 +67,7 @@ class ConfigurationViewModel: ObservableObject {
     }
     
     func deleteData() {
-        UserRepository.shared.deleteAllMyData { result in
-            print(result)
-        }
+        UserRepository.shared.deleteAllMyData {_ in}
     }
     
     func revokeAccess() {

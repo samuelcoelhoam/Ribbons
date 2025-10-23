@@ -194,7 +194,6 @@ struct MessageRow: View {
                 $0.id == message.repliedToMessageId
             }) {
                 let preview = item.displayName ?? "Match"
-                print(item.displayName)
                 return (text: preview, type: .interest)
             } else {
                 return (text: message.repliedToMessageText ?? "Interest", type: nil)

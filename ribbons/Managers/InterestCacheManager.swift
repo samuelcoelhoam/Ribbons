@@ -58,8 +58,6 @@ class InterestCacheManager {
         }
         
         try? context.save()
-        
-        print("Cache atualizado: \(updatedOrNew) novos/alterados, \(deleted) removidos para usuário \(userID)")
     }
 
     

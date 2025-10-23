@@ -338,15 +338,9 @@ class UserRepository: ObservableObject {
                 for record in interestRecords {
                     let recordID = record.recordID.recordName
                     let displayName = record["displayName"] as? String ?? "sem displayName"
-                    self?.log.debug("fetchFriendInterest() -> Amigo: \(user.name ?? "ERROR"), Interest ID: \(recordID), Nome: \(displayName)")
                 }
 
                 let interestItems = interestRecords.compactMap { InterestItem(record: $0, user: user) }
-
-
-                for item in interestItems {
-                    self?.log.debug("fetchFriendInterest() -> Item criado -> Amigo: \(user.name ?? "ERROR"), Interest ID: \(item.id), Nome: \(item.displayName ?? "ERROR")")
-                }
 
                 self?.log.debug("fetchFriendInterest() -> InterestItems criados: \(interestItems.count)")
 
@@ -401,7 +395,6 @@ class UserRepository: ObservableObject {
 
                 let recordID = record.recordID.recordName
                 let displayName = record["displayName"] as? String ?? "sem displayName"
-                self?.log.debug("fetchInterest() -> Interest ID: \(recordID), displayName: \(displayName)")
 
                 let interest = InterestItem(record: record, user: nil)
                 self?.log.debug("fetchInterest() -> InterestItem criado: \(interest?.displayName ?? "error")")

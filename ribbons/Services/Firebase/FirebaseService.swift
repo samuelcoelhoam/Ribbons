@@ -21,7 +21,7 @@ final class FirebaseService {
                 self?.log.error("error: deleteChat() -> \(error.localizedDescription)")
                 completion?(false)
             } else {
-                self?.log.info("info: deleteChat() -> Chat deletado com id \(chat.id)")
+                self?.log.info("info: deleteChat() -> Chat deletado.")
                 completion?(true)
             }
         }
@@ -39,7 +39,7 @@ final class FirebaseService {
                 }
                 
                 guard let documents = snapshot?.documents, !documents.isEmpty else {
-                    self?.log.info("info: deleteAllChats(forUserId:) -> Nenhum chat encontrado para o usuário \(userId)")
+                    self?.log.info("info: deleteAllChats(forUserId:) -> Nenhum chat encontrado para o usuário.")
                     completion?(true)
                     return
                 }
@@ -54,7 +54,7 @@ final class FirebaseService {
                         self?.log.error("error: deleteAllChats(forUserId:) -> \(batchError.localizedDescription)")
                         completion?(false)
                     } else {
-                        self?.log.info("info: deleteAllChats(forUserId:) -> Todos os chats do usuário \(userId) foram deletados")
+                        self?.log.info("info: deleteAllChats(forUserId:) -> Todos os chats do usuário foram deletados")
                         completion?(true)
                     }
                 }
@@ -74,7 +74,7 @@ final class FirebaseService {
                 }
                 
                 guard let documents = snapshot?.documents, !documents.isEmpty else {
-                    self?.log.info("info: deleteAllChatsWithFriend(forUserId:) -> Nenhum chat encontrado para o usuário \(userId)")
+                    self?.log.info("info: deleteAllChatsWithFriend(forUserId:) -> Nenhum chat encontrado para o usuário.")
                     completion?(true)
                     return
                 }
@@ -89,7 +89,7 @@ final class FirebaseService {
                         self?.log.error("error: deleteAllChatsWithFriend(forUserId:) -> \(batchError.localizedDescription)")
                         completion?(false)
                     } else {
-                        self?.log.info("info: deleteAllChatsWithFriend(forUserId:) -> Todos os chats do usuário \(userId) foram deletados")
+                        self?.log.info("info: deleteAllChatsWithFriend(forUserId:) -> Todos os chats do usuário foram deletados")
                         completion?(true)
                     }
                 }

@@ -44,7 +44,7 @@ struct Match: Identifiable, Equatable {
         let interestRefs = interests.compactMap { interest -> CKRecord.Reference? in
             let rid = interest.recordID
             let ownerName = interest.owner?.name
-            logger.debug("toCKRecord() -> Associando interesse ao Match. Interest ID: \(rid.recordName), Nome do dono: \(ownerName ?? "ERROR")")
+            logger.debug("toCKRecord() -> Associando interesse ao Match.")
             return CKRecord.Reference(recordID: rid, action: .none)
         }
         record["interests"] = interestRefs as CKRecordValue

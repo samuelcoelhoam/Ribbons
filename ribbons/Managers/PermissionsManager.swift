@@ -55,7 +55,6 @@ class PermissionsManager: ObservableObject {
             logger.error("Nenhum usuário logado em userRepository")
             return
         }
-        logger.info("👤 Usuário encontrado: \(user.recordID.recordName, privacy: .public)")
         
         deleteLocalCredentials(service: service)
         
@@ -78,23 +77,23 @@ class PermissionsManager: ObservableObject {
                     MatchService.shared.deleteMatch(withInterest: interest) { result in
                         switch result {
                         case .success(let matchesApagados):
-                            self.logger.info("\(matchesApagados.count) matches apagados para Interest \(interest.recordID.recordName)")
+                            self.logger.info("\(matchesApagados.count) matches apagados para Interest.")
                         case .failure(let error):
-                            self.logger.error("Erro ao apagar matches para Interest \(interest.recordID.recordName): \(error.localizedDescription)")
+                            self.logger.error("Erro ao apagar matches para Interest.")
                         }
                     }
                 }
                 
                 if !service.key.isEmpty {
-                    self.logger.info("Limpando chave \(service.key) no registro do usuário")
+                    self.logger.info("Limpando chave no registro do usuário")
                     self.database.update(recordID: user.recordID) { record in
                         record[service.key] = nil
                     } completion: { result in
                         switch result {
                         case .success:
-                            self.logger.info("Chave \(service.key) limpa no CloudKit")
+                            self.logger.info("Chave limpa no CloudKit")
                         case .failure(let error):
-                            self.logger.error("Erro ao limpar chave \(service.key): \(error.localizedDescription)")
+                            self.logger.error("Erro ao limpar chave: \(error.localizedDescription)")
                         }
                     }
                 } else {
@@ -108,7 +107,7 @@ class PermissionsManager: ObservableObject {
         }
         
         // atualizar status da permissão localmente
-        logger.info("Atualizando status da permissão local para .denied (key: \(service.permissionKey))")
+        logger.info("Atualizando status da permissão local para .denied.")
         updatePermissionStatus(.denied, key: service.permissionKey)
     }
 

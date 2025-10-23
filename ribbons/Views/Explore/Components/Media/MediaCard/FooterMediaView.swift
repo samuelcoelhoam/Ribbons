@@ -78,14 +78,6 @@ struct FooterMediaView: View {
                     Capsule()
                         .foregroundStyle(.lightPinkButton.opacity(0.5))
                 )
-                //            ForEach(["🤩", "👀", "🤮"], id: \.self) { emoji in
-                //                Button { print(emoji) } label: {
-                //                    Text(emoji).font(.system(size: 16))
-                //                }
-                //                .buttonStyle(.plain)
-                //            }
-                
-                
                 
                 Spacer()
                     .frame(maxWidth: 10)

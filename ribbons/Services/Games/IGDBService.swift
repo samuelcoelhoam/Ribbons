@@ -12,9 +12,6 @@ import CryptoKit
 class IGDBService {
     static let shared = IGDBService()
     
-    private var clientID = "YOUR_TWITCH_CLIENT_ID"
-    private var clientSecret = "YOUR_TWITCH_CLIENT_SECRET"
-    
     private var cancellables = Set<AnyCancellable>()
     private var token: String?
     

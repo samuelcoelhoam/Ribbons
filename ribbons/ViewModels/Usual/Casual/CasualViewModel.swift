@@ -17,13 +17,6 @@ final class CasualViewModel: ObservableObject {
     @Published var hasAddedFriends = UserDefaults.standard.bool(forKey: "hasAddedFriends")
     @Published var wasInvitedByFriend = false
     
-    init() {
-        print("CasualViewModel init - hasAllowedPermissions: \(hasAllowedPermissions)")
-        print("CasualViewModel init - hasFinishedOnBoarding: \(hasFinishedOnBoarding)")
-        print("CasualViewModel init - hasAddedFriends: \(hasAddedFriends)")
-    }
-
-    
     func allowPermissions() {
         hasAllowedPermissions = true
         UserDefaults.standard.set(true, forKey: "hasAllowedPermissions")

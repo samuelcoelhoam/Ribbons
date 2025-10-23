@@ -387,7 +387,6 @@ struct FlashViewer: View {
 
     private func pauseProgress() {
         isPaused = true
-        print("pausou")
         timer?.invalidate()
     }
 

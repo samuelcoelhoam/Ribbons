@@ -32,10 +32,7 @@ class ProfileViewModel: ObservableObject {
             firebase.deleteAllChatsWithFriend(forUserId: currentUser.recordID.recordName, forFriendID: friend.userId)
             
             if let userRepository = userRepository {
-                userRepository.refreshFriends { success in
-                    if success {
-                        print("Amigos atualizados com sucesso")
-                    }
+                userRepository.refreshFriends { _ in}
                 }
             }
             

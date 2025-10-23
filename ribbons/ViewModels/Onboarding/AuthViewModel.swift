@@ -344,12 +344,12 @@ final class AuthViewModel: ObservableObject {
         //        Auth.auth().settings?.isAppVerificationDisabledForTesting = true
         
         var formattedNumber = phoneNumber
-        if !formattedNumber.hasPrefix("+") {
-            formattedNumber = "+" + formattedNumber
-        }
-        formattedNumber = formattedNumber.filter { $0.isNumber || $0 == "+" }
-        
-        print("Tentando enviar SMS para: \(formattedNumber)")
+                if !formattedNumber.hasPrefix("+") {
+                    formattedNumber = "+" + formattedNumber
+                }
+                formattedNumber = formattedNumber.filter { $0.isNumber || $0 == "+" }
+                
+              
         
         PhoneAuthProvider.provider().verifyPhoneNumber(formattedNumber, uiDelegate: nil) { verificationID, error in
             if let error = error {

@@ -71,39 +71,6 @@ class ChatService: ObservableObject{
         }
     }
     
-    //MARK: - Listen to messages for one chat
-//    private func listenMessages(for chat: inout Chat) {
-//        let chatId = chat.id
-//        let listener = db.collection("chats")
-//            .document(chatId)
-//            .collection("messages")
-//            .order(by: "timestamp")
-//            .addSnapshotListener { querySnapshot, error in
-//                if let error = error {
-//                    print("Error fetching messages for chat \(chatId): \(error)")
-//                    return
-//                }
-//                
-//                guard let documents = querySnapshot?.documents else { return }
-//                
-//                let messages = documents.compactMap { doc -> Message? in
-//                    do {
-//                        var msg = try doc.data(as: Message.self)
-//                        msg.id = doc.documentID
-//                        return msg
-//                    } catch {
-//                        print("Error decoding Message: \(error)")
-//                        return nil
-//                    }
-//                }
-//                
-//                if let index = self.chats.firstIndex(where: { $0.id == chatId }) {
-//                    self.chats[index].messages = messages
-//                }
-//            }
-//        
-//        listeners.append(listener)
-//    }
     private func listenMessages(for chat: inout Chat) {
             let chatId = chat.id
             let listener = db.collection("chats")
@@ -112,7 +79,6 @@ class ChatService: ObservableObject{
                 .order(by: "timestamp")
                 .addSnapshotListener { querySnapshot, error in
                     if let error = error {
-                        print("Error fetching messages for chat \(chatId): \(error)")
                         return
                     }
                     
@@ -129,7 +95,6 @@ class ChatService: ObservableObject{
                         }
                     }
                     
-                    // Atualize na main thread para garantir que as views sejam atualizadas
                     DispatchQueue.main.async {
                         if let index = self.chats.firstIndex(where: { $0.id == chatId }) {
                             self.chats[index].messages = messages
@@ -367,7 +332,6 @@ extension ChatService {
                 .collection("messages")
                 .document(newMessage.id)
                 .setData(from: newMessage)
-            print("respondendo ao match de \(repliedToMatch.interests.first?.displayName)")
         } catch {
             print("Error sending reply message: \(error)")
         }
@@ -439,11 +403,11 @@ extension ChatService {
                         .document(newMessage.id)
                         .setData(from: newMessage)
                 } catch {
-                    print("Erro ao enviar mensagem de mídia como resposta: \(error)")
+                    print("Erro ao enviar mensagem de mídia como resposta.")
                 }
                 
             case .failure(let error):
-                print("Falha ao salvar mídia no CloudKit: \(error)")
+                print("Falha ao salvar mídia no CloudKit.")
             }
         }
     }
@@ -504,7 +468,7 @@ extension ChatService {
                 if let error = error {
                     print("Erro ao atualizar status de leitura: \(error)")
                 } else {
-                    print("Status de leitura atualizado para mensagem \(messageId)")
+                    print("Status de leitura atualizado para mensagem.")
                 }
             }
     }

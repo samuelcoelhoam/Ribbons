@@ -29,7 +29,6 @@ extension FriendRequestService {
                 switch result {
                 case .success(let records):
                     guard let requestRecord = records.first else {
-                        self?.log.warning("Nenhum pedido encontrado para o token \(inviteToken)")
                         completion(false)
                         return
                     }
@@ -74,13 +73,7 @@ extension FriendRequestService {
         
         if url.pathComponents.contains("invite"),
            let token = url.pathComponents.last {
-            handleOpenFriendshipRequest(inviteToken: token) { result in
-                if result {
-                    self.log.info("info: handleDeeplink() -> result")
-                } else {
-                    self.log.error("error: handleDeeplink() -> erro ao criar openFriendshipRequest")
-                }
-            }
+            handleOpenFriendshipRequest(inviteToken: token) {_ in}
         }
     }
 }

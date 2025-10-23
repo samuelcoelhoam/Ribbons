@@ -308,7 +308,7 @@ extension CloudKitService {
             if let error = error {
                 print("⚠️ Erro ao criar subscription: \(error.localizedDescription)")
             } else {
-                print("✅ Subscription de Flash criada com sucesso.")
+                print("Subscription de Flash criada com sucesso.")
             }
         }
     }

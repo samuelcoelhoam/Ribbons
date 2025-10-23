@@ -31,7 +31,7 @@ class FlashFeedViewModel: ObservableObject {
 
     
     func reloadFlashes() {
-        print("🔄 Recebida notificação de mudança no CloudKit, recarregando feed...")
+        print("Recebida notificação de mudança no CloudKit, recarregando feed...")
         loadFlashesFeed()
     }
 
@@ -42,51 +42,6 @@ class FlashFeedViewModel: ObservableObject {
             flashesByUser[userIndex] = userFlashes
         }
     }
-    
-    // MARK: - Carregar Flashes
-    
-//    func loadAllFlashes() {
-//        guard let currentUser = userRepository.currentUser else {
-//            print("⚠️ FlashFeedViewModel: Usuário atual não encontrado")
-//            return
-//        }
-//        
-//        isLoading = true
-//        
-//        // Cria lista de referências (usuário + amigos)
-//        var allRefs: [CKRecord.Reference] = [
-//            CKRecord.Reference(recordID: currentUser.recordID, action: .none)
-//        ]
-//        
-//        allRefs.append(contentsOf: userRepository.friends.map {
-//            CKRecord.Reference(recordID: $0.recordID, action: .none)
-//        })
-//        
-//        // Predicate: flashes do usuário e dos amigos
-//        let predicate = NSPredicate(format: "user IN %@", allRefs)
-//        let sort = NSSortDescriptor(key: "date", ascending: false)
-//        
-//        CloudKitService.shared.fetch(
-//            recordType: "Flash",
-//            predicate: predicate
-//        ) { result in
-//            DispatchQueue.main.async {
-//                self.isLoading = false
-//                
-//                switch result {
-//                case .success(let records):
-//                    let flashes = records.map { Flash(record: $0) }
-//                    self.groupFlashesByUser(flashes)
-//                    
-//                    CloudKitService.shared.subscribeToFlashes(for: allRefs)
-//
-//                case .failure(let error):
-//                    print("Erro ao carregar flashes: \(error.localizedDescription)")
-//                    self.flashesByUser = []
-//                }
-//            }
-//        }
-//    }
     
     func loadFlashesFeed() {
         // 1. Certifica-se de que o usuário atual foi carregado
@@ -145,7 +100,6 @@ class FlashFeedViewModel: ObservableObject {
                             CloudKitService.shared.delete(recordID: flash.id) { result in
                                 switch result {
                                 case .success:
-                                    print("✅ Flash expirado apagado: \(flash.id.recordName)")
                                     self.removeFlash(flash)
                                 case .failure(let error):
                                     print("❌ Erro ao apagar flash expirado: \(error.localizedDescription)")

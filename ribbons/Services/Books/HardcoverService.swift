@@ -94,7 +94,6 @@ class RequestLoggingInterceptor: ApolloInterceptor {
         response: HTTPResponse<Operation>?,
         completion: @escaping (Result<GraphQLResult<Operation.Data>, Error>) -> Void
     ) where Operation : GraphQLOperation {
-        print("Requisição enviada:")
         chain.proceedAsync(request: request, response: response, interceptor: self, completion: completion)
     }
 }

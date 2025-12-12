@@ -15,7 +15,7 @@ class MusicStatsService {
     func fetchMostPlayedAlbums() async throws -> [AlbumData] {
         
         var request = MusicLibraryRequest<Song>()
-        request.limit = 200
+        request.limit = 201
         
         let response = try await request.response()
         let playedSongs = response.items
